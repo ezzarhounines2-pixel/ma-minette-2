@@ -124,5 +124,27 @@
   "tvmaze_id": "87157",
   "added": "2026-12-24",
   "maj": "2026-12-24"
+ },
+ {
+  "slug": "sevdan-bir-ates",
+  "titre": "Sevdan Bir Ateş",
+  "annees": "2026–",
+  "chaine": "Show TV",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Murat Ünalmış, Özge Özacar, Gökçe Eyüboğlu, Sitare Akbaş, Taner Rumeli",
+  "synopsis": "Le jour de son mariage, Leyla disparaît sans laisser de traces. Sept ans plus tard, Mirza, sur le point de refaire sa vie, part vers Alep retrouver son neveu enlevé par son propre père — et y retrouve Leyla, ainsi que la petite Hüma, qui est en réalité sa fille. Entre Cappadoce et Syrie, une lutte familiale et un amour impossible.",
+  "statut": "En cours",
+  "hue": [
+   "#991b1b",
+   "#ea580c"
+  ],
+  "file": "sevdan-episodes.json",
+  "badge": "Nouveau",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "tvmaze_id": "93729",
+  "added": "2026-12-24"
  }
 ]
