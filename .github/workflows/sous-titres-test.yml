@@ -1,4 +1,4 @@
-name: Test sous-titres FR (manuel)
+name: Test traducteur TR->FR (manuel)
 on:
   workflow_dispatch:
 permissions:
@@ -7,16 +7,65 @@ concurrency:
   group: ma-minette-ecriture
   cancel-in-progress: false
 jobs:
-  sous-titres:
+  traducteur:
     runs-on: ubuntu-slim
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r requirements.txt
-      - run: python extract_subtitles.py --limit 5
+      - run: python -m pip install -q -r requirements.txt argostranslate
+      - name: Traduire Karakuyu épisode 1
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from yt_dlp import YoutubeDL
+          VID = "L850aVhWq1c"
+          def parse_ts(s):
+              s = s.replace(",", ".")
+              h, m, sec = s.split(":")
+              return int(h) * 3600 + int(m) * 60 + float(sec)
+          with YoutubeDL({"quiet": True, "no_warnings": True}) as ydl:
+              info = ydl.extract_info(f"https://www.youtube.com/watch?v={VID}", download=False)
+          url = None
+          for src in ("subtitles", "automatic_captions"):
+              for fmt in (info.get(src) or {}).get("tr", []):
+                  if fmt.get("ext") == "srt":
+                      url = fmt["url"]
+                      break
+              if url:
+                  break
+          if not url:
+              raise SystemExit("Aucune piste TR SRT trouvee")
+          txt = urllib.request.urlopen(url).read().decode("utf-8", "ignore")
+          cues = []
+          for block in re.split(r"\n\s*\n", txt.strip()):
+              lines = block.strip().splitlines()
+              idx = next((i for i, l in enumerate(lines) if "-->" in l), None)
+              if idx is None:
+                  continue
+              a, b = lines[idx].split(" --> ")
+              b = b.split(" ")[0]
+              text = re.sub("<[^>]+>", "", " ".join(lines[idx + 1:])).strip()
+              if text:
+                  cues.append([round(parse_ts(a), 3), round(parse_ts(b), 3), text])
+          print("Cues TR:", len(cues))
+          import argostranslate.package, argostranslate.translate
+          argostranslate.package.update_package_index()
+          pkg = [p for p in argostranslate.package.get_available_packages() if p.from_code == "tr" and p.to_code == "fr"][0]
+          argostranslate.package.install_from_path(pkg.download())
+          fr = []
+          for i, (a, b, t) in enumerate(cues):
+              out = argostranslate.translate.translate(t, "tr", "fr")
+              fr.append([a, b, out])
+              if i < 5:
+                  print("TR:", t, "=> FR:", out)
+          print("Cues FR:", len(fr))
+          os.makedirs("site/sous-titres", exist_ok=True)
+          with open("site/sous-titres/karakuyu-1.json", "w", encoding="utf-8") as f:
+              json.dump({"v": 1, "lang": "fr", "cues": fr}, f, ensure_ascii=False, separators=(",", ":"))
+          PY
       - run: python build_site.py
       - run: |
           mkdir -p public/sous-titres
@@ -26,8 +75,8 @@ jobs:
           git config user.email "auto@users.noreply.github.com"
           git add donnees site public
           if git diff --cached --quiet; then
-            echo "Aucun nouveau sous-titre pour le moment"
+            echo "Aucun changement"
             exit 0
           fi
-          git commit -m "Sous-titres FR automatiques"
+          git commit -m "Test traducteur sous-titres FR"
           git push origin HEAD:main
