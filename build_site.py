@@ -560,7 +560,7 @@ header.top{background:rgba(10,10,10,.90);backdrop-filter:blur(14px) saturate(1.2
 .poster-overlay b{display:block;font-size:14px;line-height:1.25}
 .poster-overlay span{display:block;font-size:12.5px;color:#e5e5e5;margin-top:2px}
 /* Titre + infos en bas de l'affiche, sur léger fond noir */
-.poster-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 10px 10px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 100%);color:#fff;pointer-events:none}
+.poster-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 10px 10px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.82) 42%,rgba(0,0,0,.55) 68%,rgba(0,0,0,0) 100%);color:#fff;pointer-events:none}
 .poster-title{font-size:16px;font-weight:800;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .poster-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .pchip{font-size:11.5px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);color:#fff}
@@ -588,6 +588,35 @@ header.top{position:sticky;top:0;z-index:70}
 body.modal-open header.top{background:#0a0a0a}
 #view-series:not(.hidden),#view-watch:not(.hidden){padding-top:152px}
 .catbtn .cat-ic{display:inline-block;font-size:19px;line-height:1;margin-right:3px;transform:translateY(1px)}
+/* Menu v2 : en-tête collé en haut + 4 zones tactiles égales (icône au-dessus du libellé court) */
+.top{position:sticky;top:0;z-index:50;background:#141414;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.catnav-in{max-width:820px;padding:8px 12px 10px}
+.catmenu{display:flex;gap:6px;width:100%;overflow:visible}
+.catbtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;font-size:12.5px;line-height:1.15;border-radius:12px}
+.catbtn .cat-ic{margin:0;font-size:20px;transform:none}
+.catbtn:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.catbtn .cat-ic{display:inline-flex}
+.catbtn .cat-ic svg{width:23px;height:23px;display:block}
+/* État actif : l'icône et le fond du segment changent de couleur ensemble, en douceur */
+.catbtn{transition:background-color .25s ease,color .25s ease,transform .12s ease}
+.catbtn:active{transform:scale(.96)}
+.catbtn .cat-ic{opacity:.72;transition:opacity .25s ease,transform .25s ease}
+.catbtn.active .cat-ic{opacity:1;transform:scale(1.14)}
+/* Onglets inactifs : boutons noirs bien en relief, on voit que ce sont des boutons */
+.catbtn{transition:background-color .25s ease,color .25s ease,transform .12s ease,box-shadow .25s ease}
+.catbtn{background:linear-gradient(180deg,#2b2b31,#151518);border:1px solid rgba(255,255,255,.14);color:#c9c9cf;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+.catbtn .cat-ic{color:#ececf0;opacity:.85}
+.catbtn:hover{border-color:rgba(255,255,255,.28)}
+.catbtn.active{background:linear-gradient(180deg,#f6121d,#b8060f);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.35),0 3px 7px rgba(0,0,0,.45)}
+.catbtn.active .cat-ic{color:#fff;opacity:1}
+.catbtn:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}
+/* Bouton actif : même noir, mais enfoncé (pressé), icône et bordure rouges */
+.catbtn.active{background:linear-gradient(180deg,#232329,#0d0d10);border-color:rgba(229,9,20,.65);color:#fff;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4)}
+.catbtn.active .cat-ic{color:#ff4747}
+/* Bouton actif : fond rouge bien visible, pour montrer clairement quel onglet est actif */
+.catbtn.active{background:linear-gradient(180deg,#f6121d,#b8060f);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.35),0 3px 7px rgba(0,0,0,.45)}
+.catbtn.active .cat-ic{color:#fff}
+@media (prefers-reduced-motion: reduce){.catbtn{transition:none}.catbtn:active{transform:none}.catbtn .cat-ic{transition:none}}
 
 /* ===== Boutons précédent/suivant : gros, noir et rouge, juste sous le lecteur, avant le résumé (25/12) ===== */
 #view-watch .controls{flex-direction:row;flex-wrap:nowrap;gap:12px;margin-top:16px}
@@ -675,6 +704,35 @@ body.modal-open header.top{background:#0a0a0a}
 .entry-btn{min-width:220px;min-height:60px;font-size:20px;margin-top:14px;opacity:0;pointer-events:none;transition:opacity .4s ease}
 .entry-splash.ready .entry-btn{opacity:1;pointer-events:auto}
 .entry-hint{color:#5a6d8a;font-size:13.5px;margin:10px 0 0}
+/* Canapé au milieu : les personnages viennent s'y asseoir avec le pop-corn */
+.sofa{position:absolute;left:50%;bottom:4%;width:min(86%,360px);height:47%;transform:translateX(-50%);animation:sofaUp .7s cubic-bezier(.22,.61,.36,1) 1.05s both}
+@keyframes sofaUp{from{transform:translate(-50%,115%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.sofa-back{position:absolute;top:0;left:4%;right:4%;height:64%;border-radius:16px 16px 10px 10px;background:linear-gradient(90deg,transparent calc(33.3% - 1px),rgba(0,0,0,.18) 33.3%,transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(0,0,0,.18) 66.6%,transparent calc(66.6% + 1px)),linear-gradient(180deg,#c81e1e,#991b1b);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.sofa-arm{position:absolute;top:16%;width:12%;height:74%;border-radius:12px;background:linear-gradient(180deg,#dc2626,#b91c1c);box-shadow:inset 0 3px 0 rgba(255,255,255,.22)}
+.sofa-arm.arm-l{left:0}.sofa-arm.arm-r{right:0}
+.sofa-base{position:absolute;bottom:0;left:0;right:0;height:46%;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#7f1d1d);box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}
+.sofa-foot{position:absolute;bottom:-7px;width:9%;height:8px;border-radius:3px;background:#3f2a20}
+.sofa-foot.foot-l{left:8%}.sofa-foot.foot-r{right:8%}
+.popcorn{position:absolute;left:50%;bottom:38%;font-size:58px;line-height:1;transform:translateX(-50%);transform-origin:50% 82%;animation:popIn .45s cubic-bezier(.34,1.56,.64,1) 1.9s both}
+@keyframes popIn{from{transform:translateX(-50%) scale(0) rotate(-14deg);opacity:0}to{transform:translateX(-50%) scale(1) rotate(0deg);opacity:1}}
+.pellet{position:absolute;left:50%;bottom:41%;font-size:25px;line-height:1;opacity:0;pointer-events:none}
+.zut-bubble{position:absolute;right:4%;top:3%;background:#fff;color:#14213d;font-weight:800;font-size:19px;padding:8px 15px;border-radius:14px;box-shadow:0 6px 18px rgba(20,33,61,.25);opacity:0;transform:scale(.5) rotate(-8deg);pointer-events:none}
+div.entry-stage.gag .popcorn{animation:popTip .55s ease forwards}
+@keyframes popTip{0%{transform:translateX(-50%) scale(1) rotate(0deg)}35%{transform:translateX(-44%) translateY(-8px) scale(1.06) rotate(44deg)}100%{transform:translateX(-28%) translateY(38px) scale(1) rotate(80deg)}}
+div.entry-stage.gag .pellet{animation:pelletFly .9s cubic-bezier(.17,.67,.35,1) both}
+@keyframes pelletFly{0%{opacity:0;transform:translate(-50%,0) scale(.35) rotate(0deg)}10%{opacity:1}62%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.05) rotate(var(--r))}}
+div.entry-stage.gag .zut-bubble{animation:zutPop 1.8s ease both}
+@keyframes zutPop{0%{opacity:0;transform:scale(.5) rotate(-8deg)}18%{opacity:1;transform:scale(1.1) rotate(2deg)}30%{transform:scale(1) rotate(0deg)}78%{opacity:1}100%{opacity:0;transform:scale(.92) translateY(-6px)}}
+div.entry-stage.gag .char-m{animation:OopsM .55s ease}
+@keyframes OopsM{0%,100%{transform:translateX(-30%) rotate(-3deg)}25%{transform:translateX(-30%) rotate(-7deg) translateY(-5px)}55%{transform:translateX(-30%) rotate(0deg) translateY(2px)}}
+.entry-splash.jump .sofa{animation:none;transform:translate(-50%,0);opacity:1}
+.entry-splash.jump .popcorn{animation:none;transform:translateX(-50%) scale(1);opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .entry-stage .sofa{animation:none;transform:translate(-50%,0);opacity:1}
+  .entry-stage .popcorn{animation:none;opacity:1;transform:translateX(-50%)}
+  .entry-stage .pellet,.entry-stage .zut-bubble{display:none}
+  .entry-stage.gag .popcorn,.entry-stage.gag .char-m{animation:none}
+}
 .entry-splash.jump .char-f{animation:none;transform:translateX(24%) rotate(3deg)}
 .entry-splash.jump .char-m{animation:none;transform:translateX(-30%) rotate(-3deg)}
 .entry-splash.jump .kiss{animation:none;opacity:1;transform:translate(-50%,0) scale(1.05) rotate(6deg)}
@@ -694,14 +752,25 @@ body.modal-open header.top{background:#0a0a0a}
     <div class="entry-logo" aria-hidden="true">♥</div>
     <div class="entry-title">Ma Minette</div>
     <p class="entry-sub">Mes séries turques préférées</p>
-    <div class="entry-stage" aria-hidden="true">
+    <div class="entry-stage" id="entryStage" aria-hidden="true">
       <img class="char char-f" src="__INTRO_FEMME__" alt="">
       <img class="char char-m" src="__INTRO_HOMME__" alt="">
-      <div class="kiss">💋</div>
-      <span class="sheart h1">❤</span><span class="sheart h2">❤</span><span class="sheart h3">❤</span>
+      <div class="sofa"><div class="sofa-back"></div><div class="sofa-arm arm-l"></div><div class="sofa-arm arm-r"></div><div class="sofa-base"></div><div class="sofa-foot foot-l"></div><div class="sofa-foot foot-r"></div></div>
+      <div class="popcorn">🍿</div>
+      <span class="pellet" style="--dx:64px;--dy:26px;--r:140deg">🍿</span>
+      <span class="pellet" style="--dx:96px;--dy:12px;--r:-120deg">🍿</span>
+      <span class="pellet" style="--dx:52px;--dy:48px;--r:80deg">🍿</span>
+      <span class="pellet" style="--dx:-58px;--dy:22px;--r:-160deg">🍿</span>
+      <span class="pellet" style="--dx:-84px;--dy:8px;--r:110deg">🍿</span>
+      <span class="pellet" style="--dx:-36px;--dy:44px;--r:-70deg">🍿</span>
+      <span class="pellet" style="--dx:30px;--dy:52px;--r:200deg">🍿</span>
+      <span class="pellet" style="--dx:110px;--dy:44px;--r:-90deg">🍿</span>
+      <span class="pellet" style="--dx:-102px;--dy:36px;--r:60deg">🍿</span>
+      <span class="pellet" style="--dx:6px;--dy:64px;--r:180deg">🍿</span>
+      <div class="zut-bubble">Zut&nbsp;!</div>
     </div>
     <button type="button" class="btn entry-btn" id="enterBtn">Entrer ▶</button>
-    <p class="entry-hint">Touchez l’écran pour passer l’animation</p>
+    <p class="entry-hint">Touchez l’écran pour la scène du pop-corn 🍿</p>
   </div>
 </div>
 <header class="top">
@@ -719,10 +788,10 @@ body.modal-open header.top{background:#0a0a0a}
   <nav class="catnav" aria-label="Catégories de séries">
     <div class="catnav-in">
       <div class="catmenu">
-        <button class="catbtn" data-catlink="home"><span class="cat-ic" aria-hidden="true">🏠</span>Accueil</button>
-        <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true">📺</span>En production</button>
-        <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true">🏁</span>Séries terminées</button>
-        <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true">📅</span>Prochainement</button>
+        <button class="catbtn" data-catlink="home"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6.5 20V14h11V20"/><path d="M8 14a4 4 0 0 1 8 0"/><path d="M12 10V7.6"/><path d="M13.2 4.9A1.7 1.7 0 1 0 13.2 7.3 1.35 1.35 0 1 1 13.2 4.9Z"/><path d="M4.3 20V9.5M3.4 12.8h1.8M3.6 9.5 4.3 7l.7 2.5"/><path d="M19.7 20V9.5M18.8 12.8h1.8M18.3 9.5 19 7l.7 2.5"/><path d="M10.8 20v-2.4a1.2 1.2 0 0 1 2.4 0V20"/></svg></span>Accueil</button>
+        <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 10.4 5.2 4.4h15.6l.6 6"/><path d="M7.7 4.6 6.4 10.3M11.9 4.6l-1.3 5.7M16.1 4.6l-1.3 5.7"/><path d="M3.5 10.2h17V19a1.6 1.6 0 0 1-1.6 1.6H5.1A1.6 1.6 0 0 1 3.5 19Z"/><path d="M6.6 14h6.2M6.6 17h3.8"/></svg></span>En cours</button>
+        <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4.5c0 2.8-2.2 5-5 5s-5-2.2-5-5Z"/><path d="M7 5.2H4.9a2.6 2.6 0 0 0 2.7 4.6M17 5.2h2.1a2.6 2.6 0 0 1-2.7 4.6"/><path d="M12 13.5V17M9.4 17h5.2M8.6 20h6.8"/><polygon points="12,7.2 12.42,8.06 13.36,8.18 12.68,8.84 12.86,9.76 12,9.3 11.14,9.76 11.32,8.84 10.64,8.18 11.58,8.06" fill="currentColor" stroke="none"/></svg></span>Terminées</button>
+        <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.2A2.2 2.2 0 0 1 5.2 7h13.6A2.2 2.2 0 0 1 21 9.2v1.1a2.4 2.4 0 0 0 0 3.4v1.1a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 14.8v-1.1a2.4 2.4 0 0 0 0-3.4Z"/><path d="M15.5 7v10" stroke-dasharray="2 2.2"/><polygon points="9.3,9.9 9.9,11.2 11.3,11.35 10.25,12.3 10.55,13.65 9.3,12.95 8.05,13.65 8.35,12.3 7.3,11.35 8.7,11.2" fill="currentColor" stroke="none"/></svg></span>Bientôt</button>
       </div>
     </div>
   </nav>
@@ -1455,16 +1524,42 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   const splash = $('entrySplash'); if(!splash) return;
   try{ if(sessionStorage.getItem('mm-entered')){ splash.remove(); return; } }catch(e){}
   const readyTimer = setTimeout(() => splash.classList.add('ready'), 2900);
+  const stage = $('entryStage');
+  const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let gagDone = false;
+  function speakZut(){
+    try{
+      if(!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance('Zut !');
+      u.lang = 'fr-FR'; u.rate = 1.05; u.pitch = 1.2;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function playGag(){
+    if(gagDone || reducedMotion || !stage) return;
+    gagDone = true;
+    stage.classList.add('gag');
+    speakZut();
+  }
   splash.addEventListener('click', ev => {
     if(ev.target.closest && ev.target.closest('#enterBtn')) return;
     splash.classList.add('jump','ready');
     clearTimeout(readyTimer);
+    playGag();
   });
   const btn = $('enterBtn');
   if(btn) btn.addEventListener('click', () => {
     try{ sessionStorage.setItem('mm-entered','1'); }catch(e){}
-    splash.classList.add('exit');
-    setTimeout(() => { splash.remove(); const ht = $('homeTitle'); if(ht) ht.focus({preventScroll:true}); }, 460);
+    if(!gagDone && !reducedMotion){
+      splash.classList.add('jump','ready');
+      playGag();
+      setTimeout(() => splash.classList.add('exit'), 1050);
+      setTimeout(() => { splash.remove(); const ht = $('homeTitle'); if(ht) ht.focus({preventScroll:true}); }, 1550);
+    } else {
+      splash.classList.add('exit');
+      setTimeout(() => { splash.remove(); const ht = $('homeTitle'); if(ht) ht.focus({preventScroll:true}); }, 460);
+    }
   });
 })();
 router();
