@@ -7,6 +7,50 @@ from datetime import datetime, date, timedelta
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees', '')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'index.html')
+SW_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'sw.js')
+SW_CONTENT = r'''/* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
+   Les vidéos YouTube (autre origine) ne sont jamais interceptées.
+   v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
+const CACHE = 'ma-minette-v2';
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put('index.html', copy));
+          return res;
+        })
+        .catch(() => caches.match('index.html'))
+    );
+    return;
+  }
+  e.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(hit =>
+      hit || fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+        return res;
+      })
+    )
+  );
+});
+'''
 
 def load(name):
     with open(BASE + name, encoding='utf-8') as f:
@@ -614,7 +658,7 @@ body.modal-open header.top{background:#0a0a0a}
       <div class="search">
         <label class="sr-only" for="searchInput">Chercher une série</label>
         <span aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="Rechercher une série… (FR = français)" aria-label="Chercher une série">
+        <input id="searchInput" type="search" placeholder="Rechercher…" aria-label="Chercher une série">
       </div>
   </div>
   <nav class="catnav" aria-label="Catégories de séries">
@@ -785,7 +829,7 @@ function cardHTML(s){
       ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
-      <span class="poster-overlay" aria-hidden="true"><b>${resumed ? '▶ Reprendre l’épisode ' + prog.n : '▶ Voir la fiche'}</b><span>${s.episodes.length} épisodes • ${esc(s.dispo_label)}</span></span>
+      <span class="poster-overlay" aria-hidden="true"><b>${resumed ? '▶ Reprendre l’épisode ' + prog.n : '▶ Voir la fiche'}</b><span>${s.episodes.length} épisodes • ${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')}</span></span>
       ${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}
     </div>
     <div class="body">
@@ -806,7 +850,7 @@ function heroBox(s, ep, kicker, isResume){
     <div class="hero-in">
       <p class="hero-kicker">${kicker}</p>
       <h2 class="hero-title">${esc(s.titre)}</h2>
-      <p class="hero-meta">${esc(s.dispo_label || '')} • ${where}</p>
+      <p class="hero-meta">${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')} • ${where}</p>
       <div class="hero-btns">
         <button class="nbtn primary" id="heroPlay" data-sid="${s.id}" data-n="${ep.n}">${playLbl}</button>
         <button class="nbtn ghost" id="heroInfo" data-sid="${s.id}">ℹ Plus d’infos</button>
@@ -1518,6 +1562,8 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
+    with open(SW_OUT, 'w', encoding='utf-8') as f:
+        f.write(SW_CONTENT)
     total = sum(len(s['episodes']) for s in SERIES)
     embed = sum(1 for s in SERIES for e in s['episodes'] if e['mode'] == 'embed')
     ext = total - embed
