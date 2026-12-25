@@ -529,6 +529,35 @@ body.modal-open header.top{background:#0a0a0a}
 @keyframes heartUp{0%{opacity:0;transform:translateY(14px) scale(.5)}35%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.05)}}
 .entry-btn{min-width:220px;min-height:60px;font-size:20px;margin-top:14px;opacity:0;pointer-events:none;transition:opacity .4s ease}
 .entry-splash.ready .entry-btn{opacity:1;pointer-events:auto}
+/* Bouton Entrer raffiné (25/12 soir) : grand, arrondi, dégradé + ombre douce, montée en douceur et reflet unique */
+.entry-btn{position:relative;overflow:hidden;min-width:min(260px,82vw);min-height:62px;padding:14px 34px;font-size:21px;font-weight:800;letter-spacing:.01em;
+  border-radius:14px;border:1px solid rgba(0,0,0,.14);background:linear-gradient(180deg,#f6121d,#b8060f);
+  box-shadow:0 12px 28px rgba(229,9,20,.34),inset 0 1px 0 rgba(255,255,255,.35);
+  transform:translateY(10px);transition:opacity .4s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+.entry-splash.ready .entry-btn{transform:none}
+.entry-btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:34%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg)}
+.entry-splash.ready .entry-btn::after{animation:btnReflet .9s ease .35s 1 both}
+@keyframes btnReflet{from{left:-45%}to{left:125%}}
+.entry-btn:active{transform:scale(.98)}
+.entry-btn:focus-visible{outline:3px solid #14213d;outline-offset:3px}
+.entry-hint{color:#3d5170}
+.intro-layer{position:absolute;inset:0;z-index:3;background:#000;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s}
+.entry-splash.intro-on .intro-layer{opacity:1;visibility:visible;pointer-events:auto}
+.intro-layer video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+/* Interaction bouton <-> vidéo peaufinee (25/12 soir) */
+.intro-layer{transition:opacity .65s ease,visibility .65s}
+.entry-in{transition:opacity .65s ease,transform .65s ease,filter .65s ease}
+.entry-splash.intro-on .entry-in{opacity:0;transform:scale(.985);filter:blur(3px)}
+.entry-splash.ready .entry-btn:active{transform:scale(.97)}
+.intro-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14);opacity:0;transition:opacity .4s ease}
+.entry-splash.intro-on .intro-progress{opacity:1}
+.intro-progress i{display:block;height:100%;width:0;background:#e50914}
+.intro-skip{position:absolute;left:50%;bottom:18px;transform:translate(-50%,6px);background:rgba(10,10,10,.62);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);white-space:nowrap;opacity:0;pointer-events:none}
+.entry-splash.intro-on .intro-skip{animation:introSkipHint 4.6s ease .9s both}
+@keyframes introSkipHint{0%{opacity:0;transform:translate(-50%,6px)}18%{opacity:1;transform:translate(-50%,0)}78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion: reduce){.intro-progress,.intro-skip{display:none}.entry-in,.intro-layer{transition:none}}
+@media (prefers-reduced-motion: reduce){.entry-btn{transform:none;transition:none}.entry-btn::after{display:none}.entry-btn:active{transform:none}}
 .entry-hint{color:#5a6d8a;font-size:13.5px;margin:10px 0 0}
 /* Canapé au milieu : les personnages viennent s'y asseoir avec le pop-corn */
 .sofa{position:absolute;left:50%;bottom:4%;width:min(86%,360px);height:47%;transform:translateX(-50%);animation:sofaUp .7s cubic-bezier(.22,.61,.36,1) 1.05s both}
@@ -617,6 +646,26 @@ div.entry-stage.gag .char-m{animation:OopsM .55s ease}
 /* Onglet cliqué : fond rouge, texte et icône en noir avec petit relief embossé + léger grain */
 .catbtn.active{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px),linear-gradient(180deg,#f6121d,#b8060f);background-size:3px 3px,100% 100%;background-color:#d10812;color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.32)}
 .catbtn.active .cat-ic{color:#141414;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+
+/* ===== Menu lisible PRO (25/12 soir) : blanc épais sur rouge uni, fini le noir sur rouge + grain =====
+   Pourquoi : noir #141414 sur rouge saturé à 12,5 px = contraste faible, illisible.
+   Maintenant : libellés 13,5 px gras (clamp responsive), icônes blanches pleines 25 px,
+   onglet actif = blanc sur rouge uni foncé + fine barre blanche en bas (repère en plus de la couleur),
+   inactifs = blanc cassé sur noir doux. Aucun zoom d'icône (netteté préservée). */
+.catbtn{font-size:clamp(12px,3.4vw,13.5px);font-weight:700;letter-spacing:.01em;color:#e9e9ed;
+  background:linear-gradient(180deg,#26262c,#17171a);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.4)}
+.catbtn .cat-ic{color:#fff;opacity:1}
+.catbtn .cat-ic svg{width:25px;height:25px}
+.catbtn:hover{color:#fff;border-color:rgba(255,255,255,.34)}
+.catbtn.active{background-image:none;background-color:#c20811;color:#fff;font-weight:800;
+  border-color:rgba(255,255,255,.35);text-shadow:none;
+  box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.92),inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.45)}
+.catbtn.active .cat-ic{color:#fff;opacity:1;filter:none;transform:none}
+.catbtn.active:hover{color:#fff}
+.catmenu{gap:8px}
+@media (max-width:360px){.catbtn{font-size:11.5px;padding:8px 2px;letter-spacing:0}}
+@media (prefers-reduced-motion: reduce){.catbtn{transition:none}.catbtn:active{transform:none}}
 
 /* Apparition douce des affiches au défilement : fondu + petite montée en cascade, désactivé si mouvement réduit */
 html.reveal-on .reveal{opacity:0;transform:translateY(16px) scale(.985)}
@@ -708,9 +757,10 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
       <span class="pellet" style="--dx:6px;--dy:64px;--r:180deg">🍿</span>
       <div class="zut-bubble">Zut&nbsp;!</div>
     </div>
-    <button type="button" class="btn entry-btn" id="enterBtn">Entrer ▶</button>
-    <p class="entry-hint">Touchez l’écran pour la scène du pop-corn 🍿</p>
+    <button type="button" class="btn entry-btn" id="enterBtn">Entrer <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <p class="entry-hint">La scène démarre quand vous touchez Entrer</p>
   </div>
+  <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro.mp4"></video><div class="intro-progress"><i id="introProgressBar"></i></div><div class="intro-skip">Touchez pour passer</div></div>
 </div>
 <header class="top">
   <div class="top-in">
@@ -727,10 +777,10 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
   <nav class="catnav" aria-label="Catégories de séries">
     <div class="catnav-in">
       <div class="catmenu">
-        <button class="catbtn" data-catlink="home"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6.5 20V14h11V20"/><path d="M8 14a4 4 0 0 1 8 0"/><path d="M12 10V7.6"/><path d="M13.2 4.9A1.7 1.7 0 1 0 13.2 7.3 1.35 1.35 0 1 1 13.2 4.9Z"/><path d="M4.3 20V9.5M3.4 12.8h1.8M3.6 9.5 4.3 7l.7 2.5"/><path d="M19.7 20V9.5M18.8 12.8h1.8M18.3 9.5 19 7l.7 2.5"/><path d="M10.8 20v-2.4a1.2 1.2 0 0 1 2.4 0V20"/></svg></span>Accueil</button>
-        <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 10.4 5.2 4.4h15.6l.6 6"/><path d="M7.7 4.6 6.4 10.3M11.9 4.6l-1.3 5.7M16.1 4.6l-1.3 5.7"/><path d="M3.5 10.2h17V19a1.6 1.6 0 0 1-1.6 1.6H5.1A1.6 1.6 0 0 1 3.5 19Z"/><path d="M6.6 14h6.2M6.6 17h3.8"/></svg></span>En cours</button>
-        <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4.5c0 2.8-2.2 5-5 5s-5-2.2-5-5Z"/><path d="M7 5.2H4.9a2.6 2.6 0 0 0 2.7 4.6M17 5.2h2.1a2.6 2.6 0 0 1-2.7 4.6"/><path d="M12 13.5V17M9.4 17h5.2M8.6 20h6.8"/><polygon points="12,7.2 12.42,8.06 13.36,8.18 12.68,8.84 12.86,9.76 12,9.3 11.14,9.76 11.32,8.84 10.64,8.18 11.58,8.06" fill="currentColor" stroke="none"/></svg></span>Terminées</button>
-        <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.2A2.2 2.2 0 0 1 5.2 7h13.6A2.2 2.2 0 0 1 21 9.2v1.1a2.4 2.4 0 0 0 0 3.4v1.1a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 14.8v-1.1a2.4 2.4 0 0 0 0-3.4Z"/><path d="M15.5 7v10" stroke-dasharray="2 2.2"/><polygon points="9.3,9.9 9.9,11.2 11.3,11.35 10.25,12.3 10.55,13.65 9.3,12.95 8.05,13.65 8.35,12.3 7.3,11.35 8.7,11.2" fill="currentColor" stroke="none"/></svg></span>Bientôt</button>
+        <button class="catbtn" data-catlink="home"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6.5 20V14h11V20"/><path d="M8 14a4 4 0 0 1 8 0"/><path d="M12 10V7.6"/><path d="M13.2 4.9A1.7 1.7 0 1 0 13.2 7.3 1.35 1.35 0 1 1 13.2 4.9Z"/><path d="M4.3 20V9.5M3.4 12.8h1.8M3.6 9.5 4.3 7l.7 2.5"/><path d="M19.7 20V9.5M18.8 12.8h1.8M18.3 9.5 19 7l.7 2.5"/><path d="M10.8 20v-2.4a1.2 1.2 0 0 1 2.4 0V20"/></svg></span>Accueil</button>
+        <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 10.4 5.2 4.4h15.6l.6 6"/><path d="M7.7 4.6 6.4 10.3M11.9 4.6l-1.3 5.7M16.1 4.6l-1.3 5.7"/><path d="M3.5 10.2h17V19a1.6 1.6 0 0 1-1.6 1.6H5.1A1.6 1.6 0 0 1 3.5 19Z"/><path d="M6.6 14h6.2M6.6 17h3.8"/></svg></span>En cours</button>
+        <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4.5c0 2.8-2.2 5-5 5s-5-2.2-5-5Z"/><path d="M7 5.2H4.9a2.6 2.6 0 0 0 2.7 4.6M17 5.2h2.1a2.6 2.6 0 0 1-2.7 4.6"/><path d="M12 13.5V17M9.4 17h5.2M8.6 20h6.8"/><polygon points="12,7.2 12.42,8.06 13.36,8.18 12.68,8.84 12.86,9.76 12,9.3 11.14,9.76 11.32,8.84 10.64,8.18 11.58,8.06" fill="currentColor" stroke="none"/></svg></span>Terminées</button>
+        <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.2A2.2 2.2 0 0 1 5.2 7h13.6A2.2 2.2 0 0 1 21 9.2v1.1a2.4 2.4 0 0 0 0 3.4v1.1a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 14.8v-1.1a2.4 2.4 0 0 0 0-3.4Z"/><path d="M15.5 7v10" stroke-dasharray="2 2.2"/><polygon points="9.3,9.9 9.9,11.2 11.3,11.35 10.25,12.3 10.55,13.65 9.3,12.95 8.05,13.65 8.35,12.3 7.3,11.35 8.7,11.2" fill="currentColor" stroke="none"/></svg></span>Bientôt</button>
       </div>
     </div>
   </nav>
@@ -1509,39 +1559,55 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   const stage = $('entryStage');
   const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let gagDone = false;
-  function speakZut(){
-    try{
-      if(!('speechSynthesis' in window)) return;
-      const u = new SpeechSynthesisUtterance('Zut !');
-      u.lang = 'fr-FR'; u.rate = 1.05; u.pitch = 1.2;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    }catch(e){}
+  const introVideo = $('introVideo');
+  const enterBtn = $('enterBtn');
+  let introStarted = false;
+  let introDone = false;
+  let safetyTimer = null;
+  function finishEntry(){
+    if(introDone) return;
+    introDone = true;
+    if(safetyTimer) clearTimeout(safetyTimer);
+    try{ sessionStorage.setItem('mm-entered','1'); }catch(e){}
+    splash.remove();
+    const ht = $('homeTitle');
+    if(ht) ht.focus({preventScroll:true});
   }
-  function playGag(){
-    if(gagDone || reducedMotion || !stage) return;
-    gagDone = true;
-    stage.classList.add('gag');
-    speakZut();
+  const progressBar = $('introProgressBar');
+  function updateProgress(){
+    if(introVideo && introVideo.duration && progressBar){
+      progressBar.style.width = (introVideo.currentTime / introVideo.duration * 100) + '%';
+    }
   }
   splash.addEventListener('click', ev => {
     if(ev.target.closest && ev.target.closest('#enterBtn')) return;
-    splash.classList.add('jump','ready');
-    clearTimeout(readyTimer);
-    playGag();
-  });
-  const btn = $('enterBtn');
-  if(btn) btn.addEventListener('click', () => {
-    try{ sessionStorage.setItem('mm-entered','1'); }catch(e){}
-    if(!gagDone && !reducedMotion){
-      splash.classList.add('jump','ready');
-      playGag();
-      setTimeout(() => splash.classList.add('exit'), 1050);
-      setTimeout(() => { splash.remove(); const ht = $('homeTitle'); if(ht) ht.focus({preventScroll:true}); }, 1550);
-    } else {
-      splash.classList.add('exit');
-      setTimeout(() => { splash.remove(); const ht = $('homeTitle'); if(ht) ht.focus({preventScroll:true}); }, 460);
+    if(!introStarted){
+      if(!reducedMotion && !splash.classList.contains('ready')){
+        splash.classList.add('jump','ready');
+        clearTimeout(readyTimer);
+      }
+      return;
     }
+    finishEntry();
+  });
+  if(enterBtn) enterBtn.addEventListener('click', () => {
+    if(introStarted || introDone) return;
+    if(reducedMotion){
+      splash.classList.add('exit');
+      setTimeout(finishEntry, 460);
+      return;
+    }
+    if(!introVideo){ finishEntry(); return; }
+    introStarted = true;
+    clearTimeout(readyTimer);
+    splash.classList.add('jump','ready','intro-on');
+    introVideo.addEventListener('ended', finishEntry, {once:true});
+    introVideo.addEventListener('error', () => finishEntry(), {once:true});
+    try{ introVideo.currentTime = 0; }catch(e){}
+    introVideo.addEventListener('timeupdate', updateProgress);
+    const played = introVideo.play();
+    if(played && played.catch) played.catch(() => finishEntry());
+    safetyTimer = setTimeout(finishEntry, 16000);
   });
 })();
 router();
