@@ -1332,11 +1332,9 @@ function renderWatch(s, ep){
   else if(ep.lang && ep.lang.sq && ep.lang.sq_kind !== 'audio-sq'){ ccParams = '&cc_load_policy=1&cc_lang_pref=sq'; }
   wrap.innerHTML = `<iframe id="playerFrame" title="Lecture — ${esc(s.titre)}, épisode ${ep.n}"
     src="https://www.youtube-nocookie.com/embed/${ep.id}?${params}${ccParams}"
-    allow="accelerometer; autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-  wrap.insertAdjacentHTML('beforeend', '<button type="button" id="playerShield" class="player-shield" aria-label="Mettre en pause"><span class="shield-ic" aria-hidden="true">❚❚</span></button>');
+    allow="accelerometer; autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   if(ep.subfr) wrap.insertAdjacentHTML('beforeend', '<div id="ccOverlay" class="cc-overlay" aria-hidden="true"></div>');
   startSubSync(ep, s.id);
-  bindShield();
   // Passage automatique à l’épisode suivant quand l’API YouTube est disponible.
   try{
     if(window.YT && YT.Player){
