@@ -574,6 +574,28 @@ body.modal-open header.top{background:#0a0a0a}
 .resume-meta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .badge.nouveau{left:auto;right:12px;background:#e50914;color:#fff}
 @media (max-width:620px){.resume-card{flex-basis:180px;width:180px}}
+/* Lot quotidien : compte à rebours épisode suivant */
+.next-countdown{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:12px 0;font-size:17px;font-weight:700}
+.next-countdown .btn{min-height:52px}
+/* Lot Favoris + affiches Netflix : rangées horizontales accueil, cœur favori */
+.card{position:relative}
+.card-open{display:block;width:100%;background:none;border:none;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fav-btn{position:absolute;top:10px;right:10px;z-index:6;width:48px;height:48px;min-width:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.62);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fav-btn[aria-pressed="true"]{background:#e50914;border-color:#ffb3b8}
+.fav-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card .badge.nouveau{top:98px;left:auto;right:10px}
+.card .langpick{top:66px;right:10px}
+.rowgrid{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.rowgrid::-webkit-scrollbar{display:none}
+.rowgrid .card,.rowgrid .upcard{flex:0 0 min(62vw,250px);width:min(62vw,250px);scroll-snap-align:start;display:flex;flex-direction:column}
+.rowgrid .card-open{flex:1 1 auto}
+.rowgrid .upcard .body{flex:1 1 auto}
+@media (min-width:640px){.rowgrid .card,.rowgrid .upcard{flex-basis:260px;width:260px}}
+@media (max-width:400px){.rowgrid .card,.rowgrid .upcard{flex-basis:62vw;width:62vw}}
+.resume-card{flex-basis:232px;width:232px}
+@media (max-width:620px){.resume-card{flex-basis:218px;width:218px}}
+.fav-series-btn[aria-pressed="true"]{background:#e50914;border-color:#e50914;color:#fff}
+#homeTitle:focus,#catTitle:focus,#searchTitle:focus,.watch-title:focus,#seriesDetail h2:focus{outline:none}
 </style>
 </head>
 <body>
@@ -592,6 +614,7 @@ body.modal-open header.top{background:#0a0a0a}
         <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true">🏁</span>Séries terminées</button>
         <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true">📅</span>Prochainement</button>
         <button class="catbtn" data-catlink="fr"><span class="cat-ic" aria-hidden="true">🇫🇷</span>Français</button>
+        <button class="catbtn" data-catlink="fav"><span class="cat-ic" aria-hidden="true">❤️</span>Favoris</button>
       </div>
       <div class="search">
         <label class="sr-only" for="searchInput">Chercher une série</label>
@@ -601,10 +624,6 @@ body.modal-open header.top{background:#0a0a0a}
     </div>
   </nav>
 </header>
-<div class="top10bar">
-  <div class="top10-window" id="top10Window" tabindex="0" role="region" aria-label="Dernières séries mises à jour — faites glisser horizontalement pour parcourir, ou utilisez les touches fléchées du clavier"><div class="top10-track" id="top10Track"></div></div>
-  <div class="majbar" id="majBar" role="status"></div>
-</div>
 
 <main>
   <!-- Accueil -->
@@ -649,6 +668,7 @@ body.modal-open header.top{background:#0a0a0a}
     <h2 class="watch-title" id="watchTitle" tabindex="-1"></h2>
     <p class="orig" id="watchOrig"></p>
     <div class="player-wrap" id="playerWrap"></div>
+    <div class="next-countdown hidden" id="nextCountdown" role="status"><span id="nextCountdownTxt"></span><button class="btn" id="nextNowBtn" type="button">▶ Épisode suivant</button><button class="btn ghost" id="nextCancelBtn" type="button">Annuler</button></div>
     <div class="ext-notice hidden" id="extNotice">
       <div class="big" aria-hidden="true">▶️</div>
       <p><strong>Cette version officielle ne peut pas être lue directement ici.</strong><br>
@@ -692,6 +712,8 @@ function storeSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch
 let watched = storeGet('mm-watched', {});      // {serieId: [n, ...]}
 let progress = storeGet('mm-progress', {});    // {serieId: {n, t}}
 let lastWatch = storeGet('mm-last', null);     // {sid, n}
+let favs = storeGet('mm-favs', []);          // [serieId, ...] (ordre d'ajout)
+if(!Array.isArray(favs)) favs = [];
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
@@ -714,61 +736,33 @@ function fmtMaj(iso){
   const p = iso.split('-');
   return p.length === 3 ? `${+p[2]}/${+p[1]}/${p[0]}` : iso;
 }
-function renderTop10(){
-  const track = $('top10Track');
-  if(!track) return;
-  const byMaj = (a,b) => (b.maj || '').localeCompare(a.maj || '') || b.episodes.length - a.episodes.length;
-  let items = SERIES.filter(s => s.maj && s.maj > '2020-06-01').sort(byMaj);
-  if(!items.length) items = [...SERIES].sort(byMaj).slice(0, 10);
-  track.innerHTML = items.map((s,i) => {
-    const ep = firstEmbed(s);
-    const frN = s.episodes.reduce((n, e) => n + (e.lang && e.lang.fr ? 1 : 0), 0);
-    const img = ep && ep.id
-      ? `<img src="https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : '';
-    return `<button class="top10-item" data-serie="${s.id}" aria-label="${esc(s.titre)}"><span class="t10-imgwrap" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})"><span class="t10-init" aria-hidden="true">${esc(s.titre.charAt(0))}</span>${img}${frN ? '<span class="langpick" role="img" aria-label="' + frN + ' épisode(s) en français">🇫🇷 FR</span>' : ''}</span><span class="top10-cap"><b>${esc(s.titre)}</b></span></button>`;
-  }).join('');
-  const majBar = $('majBar');
-  if(majBar && items.length){
-    const maxMaj = items[0].maj || '';
-    const same = items.filter(s => (s.maj || '') === maxMaj);
-    const names = same.map(s => esc(s.titre)).join(', ');
-    const pl = same.length > 1;
-    majBar.innerHTML = `🆕 Dernière${pl ? 's' : ''} mise${pl ? 's' : ''} à jour${pl ? 's' : ''} le ${fmtMaj(maxMaj)} : <b>${names}</b>`;
-  }
-  track.querySelectorAll('.top10-item').forEach(b =>
-    b.addEventListener('click', () => location.hash = '#/serie/' + b.dataset.serie));
-  // Glisser-déposer à la souris pour faire défiler la rangée (le tactile défile nativement)
-  const win = $('top10Window');
-  if(!win || win.dataset.dragInit) return;
-  win.dataset.dragInit = '1';
-  let down = false, startX = 0, startL = 0, moved = false;
-  win.addEventListener('pointerdown', e => {
-    if(e.pointerType !== 'mouse') return;
-    down = true; moved = false; startX = e.clientX; startL = win.scrollLeft;
-    win.classList.add('dragging');
-    try{ win.setPointerCapture(e.pointerId); }catch(_){}
-  });
-  win.addEventListener('pointermove', e => {
-    if(!down) return;
-    const dx = e.clientX - startX;
-    if(Math.abs(dx) > 5) moved = true;
-    win.scrollLeft = startL - dx;
-  });
-  const endDrag = () => {
-    if(!down) return;
-    down = false; win.classList.remove('dragging');
-    if(moved) window.setTimeout(() => { moved = false; }, 60);
-  };
-  win.addEventListener('pointerup', endDrag);
-  win.addEventListener('pointercancel', endDrag);
-  win.addEventListener('click', e => {
-    if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
-  }, true);
-}
 function isWatched(sid, n){ return (watched[sid] || []).includes(n); }
 function markWatched(sid, n){
   watched[sid] = watched[sid] || [];
   if(!watched[sid].includes(n)){ watched[sid].push(n); storeSet('mm-watched', watched); }
+}
+function isFav(sid){ return favs.includes(sid); }
+function favButtonHTML(s){
+  const on = isFav(s.id);
+  return `<button type="button" class="fav-btn" data-fav="${s.id}" aria-pressed="${on}" aria-label="${on ? 'Retirer des favoris : ' : 'Ajouter aux favoris : '}${esc(s.titre)}" title="${on ? 'Dans mes favoris' : 'Ajouter aux favoris'}">${on ? '♥' : '♡'}</button>`;
+}
+function paintFavButtons(){
+  document.querySelectorAll('[data-fav]').forEach(b => {
+    const on = isFav(b.dataset.fav);
+    b.setAttribute('aria-pressed', on);
+    if(b.classList.contains('fav-btn')){ b.textContent = on ? '♥' : '♡'; }
+    else { b.textContent = on ? '♥ Dans mes favoris' : '♡ Ajouter aux favoris'; }
+    const s = byId[b.dataset.fav];
+    if(s && b.classList.contains('fav-btn')) b.setAttribute('aria-label', (on ? 'Retirer des favoris : ' : 'Ajouter aux favoris : ') + s.titre);
+  });
+}
+function toggleFav(sid){
+  favs = isFav(sid) ? favs.filter(id => id !== sid) : [...favs, sid];
+  storeSet('mm-favs', favs);
+  paintFavButtons();
+  const h = location.hash || '';
+  if(h.indexOf('#/cat/fav') === 0) renderCat('fav');
+  else if(h === '' || h === '#' || h === '#/') renderHome();
 }
 
 /* ---------- Accueil ---------- */
@@ -781,9 +775,11 @@ function cardHTML(s){
   const prog = progress[s.id];
   const resumed = prog && s.episodes.some(e => e.n === prog.n);
   const pct = (prog && ep && ep.duree && prog.n === ep.n && prog.t > 15) ? Math.min(95, Math.round(prog.t / ep.duree * 100)) : 0;
-  return `<button class="card" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
+  return `<div class="card">
+    ${favButtonHTML(s)}
+    <button type="button" class="card-open" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
-      ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
+      ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
       ${frN ? `<span class="langpick" role="img" aria-label="${frN} épisode(s) en français" title="${frN} épisode(s) en français">🇫🇷 FR</span>` : ''}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
@@ -796,7 +792,8 @@ function cardHTML(s){
       <p class="dispo ${esc(s.dispo_classe)}">${s.dispo_classe === 'complet' ? '✅' : (s.dispo_classe === 'encours' ? '🔄' : '⚠️')} ${esc(s.dispo_label)}</p>
       ${resumed ? `<span class="resumechip">Reprendre l’épisode ${prog.n}</span>` : ''}
     </div>
-  </button>`;
+    </button>
+  </div>`;
 }
 let heroIsResume = false;
 function heroBox(s, ep, kicker, isResume){
@@ -816,7 +813,7 @@ function heroBox(s, ep, kicker, isResume){
     </div></div>`;
 }
 function sectionHTML(icon, title, cat, cards){
-  return `<section class="homesec"><div class="nrow-head"><h2>${icon} ${title}</h2><button class="seeall" data-catlink="${cat}" aria-label="Tout voir : ${title}">Tout voir ›</button></div><div class="grid">${cards}</div></section>`;
+  return `<section class="homesec"><div class="nrow-head"><h2>${icon} ${title}</h2><button class="seeall" data-catlink="${cat}" aria-label="Tout voir : ${title}">Tout voir ›</button></div><div class="rowgrid" role="region" aria-label="${title} — faites glisser horizontalement">${cards}</div></section>`;
 }
 function renderHome(){
   const encours = SERIES.filter(s => s.statut === 'En cours');
@@ -827,6 +824,18 @@ function renderHome(){
   heroIsResume = false;
   const hz = $('heroZone');
   let heroDone = false;
+  const newCands = SERIES.filter(s => s.statut === 'En cours').map(s => {
+    const seen = [...(watched[s.id] || []), ...(progress[s.id] ? [progress[s.id].n] : [])];
+    if(!seen.length || !s.episodes.length) return null;
+    const latest = s.episodes[s.episodes.length - 1];
+    const majTs = s.maj ? new Date(s.maj + 'T12:00:00').getTime() : 0;
+    const recent = !majTs || (Date.now() - majTs < 14 * 864e5);
+    return (latest.n > Math.max(...seen) && recent) ? {s, ep: latest, majTs} : null;
+  }).filter(Boolean).sort((a, b) => b.majTs - a.majTs);
+  if(newCands.length){
+    hz.innerHTML = heroBox(newCands[0].s, newCands[0].ep, '🆕 NOUVEL ÉPISODE DISPONIBLE', false);
+    heroDone = true;
+  }
   if(lastWatch && byId[lastWatch.sid]){
     const s = byId[lastWatch.sid];
     const ep = s.episodes.find(e => e.n === lastWatch.n);
@@ -844,6 +853,8 @@ function renderHome(){
   if(hp) hp.addEventListener('click', () => location.hash = '#/voir/' + hp.dataset.sid + '/' + hp.dataset.n);
   if(hi) hi.addEventListener('click', () => location.hash = '#/serie/' + hi.dataset.sid);
   const sections = [];
+  const favList = favs.map(id => byId[id]).filter(Boolean);
+  if(favList.length) sections.push(sectionHTML('❤️', 'Mes favoris', 'fav', favList.map(cardHTML).join('')));
   if(encours.length) sections.push(sectionHTML('📺', 'En production', 'encours', encours.map(cardHTML).join('')));
   if(terminees.length) sections.push(sectionHTML('🏁', 'Séries terminées', 'terminees', terminees.map(cardHTML).join('')));
   if(soon.length) sections.push(sectionHTML('📅', 'Prochainement — bientôt à l’antenne', 'prochainement', soon.map(upcardHTML).join('')));
@@ -878,8 +889,10 @@ function renderResume(){
 /* ---------- Navigation par catégories + recherche ---------- */
 function bindCards(root){
   if(!root) return;
-  root.querySelectorAll('.card').forEach(c =>
+  root.querySelectorAll('.card-open').forEach(c =>
     c.addEventListener('click', () => location.hash = '#/serie/' + c.dataset.serie));
+  root.querySelectorAll('.fav-btn[data-fav]').forEach(b =>
+    b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); toggleFav(b.dataset.fav); }));
 }
 function setActiveCat(key){
   document.querySelectorAll('.catbtn').forEach(b => {
@@ -912,6 +925,15 @@ function renderCat(cat){
       : 'Aucune série annoncée pour le moment. Les prochaines nouveautés apparaîtront ici dès leur annonce.';
     grid.innerHTML = soon.map(upcardHTML).join('');
     $('catEmpty').classList.toggle('hidden', soon.length > 0);
+  } else if(cat === 'fav') {
+    const list = favs.map(id => byId[id]).filter(Boolean);
+    $('catTitle').textContent = '❤️ Mes favoris';
+    $('catLead').textContent = list.length
+      ? list.length + (list.length > 1 ? ' séries que vous aimez, retrouvées ici en un instant.' : ' série que vous aimez, retrouvée ici en un instant.')
+      : 'Touchez le cœur ♡ en haut d’une affiche pour l’ajouter ici. Vos favoris restent sur cet appareil.';
+    grid.innerHTML = list.map(cardHTML).join('');
+    bindCards(grid);
+    $('catEmpty').classList.toggle('hidden', list.length > 0);
   } else if(cat === 'fr') {
     const frCount = s => s.episodes.reduce((n, e) => n + (e.lang && e.lang.fr ? 1 : 0), 0);
     const list = SERIES.filter(s => frCount(s) > 0).sort((a, b) => frCount(b) - frCount(a) || a.titre.localeCompare(b.titre, 'fr'));
@@ -979,6 +1001,8 @@ function renderSeries(s){
         </dl>
         ${s.note ? `<p class="note">💡 ${esc(s.note)}</p>` : ''}
         <button class="btn" id="startBtn">${startLabel}</button>
+        <button class="btn ghost" id="lastBtn">⏭ Dernier épisode (${s.episodes.length})</button>
+        <button class="btn ghost fav-series-btn" id="favSeriesBtn" data-fav="${s.id}" aria-pressed="${isFav(s.id)}">${isFav(s.id) ? '♥ Dans mes favoris' : '♡ Ajouter aux favoris'}</button>
       </div>
     </div>
     <div class="eps-head"><h3>Choisir un épisode</h3><span style="color:var(--muted)">${s.episodes.length} épisodes, dans l’ordre</span></div>
@@ -993,6 +1017,10 @@ function renderSeries(s){
       </button>`; }).join('')}
     </div>`;
   $('startBtn').addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + startN);
+  const lb = $('lastBtn');
+  if(lb) lb.addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + s.episodes[s.episodes.length - 1].n);
+  const fb = $('favSeriesBtn');
+  if(fb) fb.addEventListener('click', () => toggleFav(s.id));
   const sb = $('seriesBack');
   if(sb){ sb.textContent = s.statut === 'En cours' ? '← En production' : '← Séries terminées'; sb.onclick = () => location.hash = s.statut === 'En cours' ? '#/cat/encours' : '#/cat/terminees'; }
   $('seriesDetail').querySelectorAll('.epbtn').forEach(b =>
@@ -1052,6 +1080,13 @@ function saveProgress(){
     }
   }catch(e){}
 }
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') saveProgress(); });
+window.addEventListener('pagehide', saveProgress);
+let nextTimer = null;
+function cancelNextCountdown(){
+  if(nextTimer){ clearInterval(nextTimer); nextTimer = null; }
+  const box = $('nextCountdown'); if(box) box.classList.add('hidden');
+}
 function onPlayerStateChange(ev){
   if(!current) return;
   const YT = window.YT;
@@ -1065,10 +1100,32 @@ function onPlayerStateChange(ev){
     if(progress[current.sid] && progress[current.sid].n === current.n){ delete progress[current.sid]; storeSet('mm-progress', progress); }
     const s = byId[current.sid];
     const nxt = s.episodes.find(e => e.n === current.n + 1);
-    if(nxt) setTimeout(() => { if(current) location.hash = '#/voir/' + s.id + '/' + nxt.n; }, 900);
+    if(nxt){
+      const box = $('nextCountdown'), txt = $('nextCountdownTxt');
+      const fromSid = s.id, fromN = current.n;
+      const stillHere = () => current && current.sid === fromSid && current.n === fromN;
+      if(box && txt){
+        cancelNextCountdown();
+        let left = 8;
+        box.classList.remove('hidden');
+        txt.textContent = 'Épisode suivant (' + nxt.n + ') dans ' + left + ' s';
+        const go = () => { cancelNextCountdown(); if(stillHere()) location.hash = '#/voir/' + fromSid + '/' + nxt.n; };
+        $('nextNowBtn').onclick = go;
+        $('nextCancelBtn').onclick = () => cancelNextCountdown();
+        nextTimer = setInterval(() => {
+          if(!stillHere()){ cancelNextCountdown(); return; }
+          left--;
+          if(left <= 0) go();
+          else txt.textContent = 'Épisode suivant (' + nxt.n + ') dans ' + left + ' s';
+        }, 1000);
+      } else {
+        setTimeout(() => { if(stillHere()) location.hash = '#/voir/' + fromSid + '/' + nxt.n; }, 900);
+      }
+    }
   }
 }
 function renderWatch(s, ep){
+  cancelNextCountdown();
   current = {sid: s.id, n: ep.n};
   lastWatch = {sid: s.id, n: ep.n}; storeSet('mm-last', lastWatch);
   markWatched(s.id, ep.n);
@@ -1220,7 +1277,7 @@ function router(){
     const s = byId[parts[1]];
     const ep = s.episodes.find(e => e.n === parseInt(parts[2], 10)) || s.episodes[0];
     renderWatch(s, ep); setActiveCat(s.statut === 'En cours' ? 'encours' : 'terminees'); show('view-watch');
-  } else if(parts[0] === 'cat' && ['encours','terminees','prochainement'].includes(parts[1])){
+  } else if(parts[0] === 'cat' && ['encours','terminees','prochainement','fr','fav'].includes(parts[1])){
     clearTimer(); current = null;
     renderCat(parts[1]); show('view-cat');
   } else if(parts[0] === 'recherche'){
@@ -1228,7 +1285,7 @@ function router(){
     renderSearch(); show('view-search');
   } else {
     clearTimer(); current = null;
-    renderTop10(); renderHome(); setActiveCat('home'); show('view-home');
+    renderHome(); setActiveCat('home'); show('view-home');
   }
 }
 document.addEventListener('click', e => {
