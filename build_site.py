@@ -476,7 +476,7 @@ main{padding:28px clamp(16px,3vw,40px) 76px}
   .homesec{margin-top:34px}
   .homesec:first-child{margin-top:26px}
   .card .body,.upcard .body{padding:11px 12px 13px}
-  .card .card-title,.upcard .card-title{font-size:16.5px}
+  .card .card-title,.upcard .card-title{font-size:18px}
   .poster .initial{font-size:52px}
 }
 
@@ -601,6 +601,7 @@ body.modal-open header.top{background:#0a0a0a}
 .player-shield .shield-ic{font-size:54px;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .35s ease;pointer-events:none}
 .player-shield.show .shield-ic{opacity:1}
 .player-shield:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.top-in .search{margin-left:auto}
 </style>
 </head>
 <body>
@@ -610,6 +611,11 @@ body.modal-open header.top{background:#0a0a0a}
       <span class="heart" aria-hidden="true">♥</span>
       <span><b>Ma Minette</b><small>Mes séries turques préférées</small></span>
     </button>
+      <div class="search">
+        <label class="sr-only" for="searchInput">Chercher une série</label>
+        <span aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="Rechercher une série… (FR = français)" aria-label="Chercher une série">
+      </div>
   </div>
   <nav class="catnav" aria-label="Catégories de séries">
     <div class="catnav-in">
@@ -618,12 +624,6 @@ body.modal-open header.top{background:#0a0a0a}
         <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true">📺</span>En production</button>
         <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true">🏁</span>Séries terminées</button>
         <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true">📅</span>Prochainement</button>
-        <button class="catbtn" data-catlink="fav"><span class="cat-ic" aria-hidden="true">❤️</span>Favoris</button>
-      </div>
-      <div class="search">
-        <label class="sr-only" for="searchInput">Chercher une série</label>
-        <span aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="Rechercher une série… (FR = français)" aria-label="Chercher une série">
       </div>
     </div>
   </nav>
@@ -780,7 +780,6 @@ function cardHTML(s){
   const resumed = prog && s.episodes.some(e => e.n === prog.n);
   const pct = (prog && ep && ep.duree && prog.n === ep.n && prog.t > 15) ? Math.min(95, Math.round(prog.t / ep.duree * 100)) : 0;
   return `<div class="card">
-    ${favButtonHTML(s)}
     <button type="button" class="card-open" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
       ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
@@ -791,8 +790,8 @@ function cardHTML(s){
     </div>
     <div class="body">
       <span class="card-title">${esc(s.titre)}</span>
-      <p class="meta">${esc(s.annees)} • ${s.episodes.length} épisodes</p>
-      <p class="dispo ${esc(s.dispo_classe)}">${s.dispo_classe === 'complet' ? '✅' : (s.dispo_classe === 'encours' ? '🔄' : '⚠️')} ${esc(s.dispo_label)}</p>
+      <p class="meta">${s.episodes.length} épisodes</p>
+      <p class="dispo ${esc(s.dispo_classe)}">${s.dispo_classe === 'complet' ? '✅ Complète' : (s.dispo_classe === 'encours' ? '🔄 En cours' : '⚠️ Incomplète')}</p>
       ${resumed ? `<span class="resumechip">Reprendre l’épisode ${prog.n}</span>` : ''}
     </div>
     </button>
@@ -808,7 +807,6 @@ function heroBox(s, ep, kicker, isResume){
       <p class="hero-kicker">${kicker}</p>
       <h2 class="hero-title">${esc(s.titre)}</h2>
       <p class="hero-meta">${esc(s.dispo_label || '')} • ${where}</p>
-      <p class="hero-syn">${esc(s.synopsis || '')}</p>
       <div class="hero-btns">
         <button class="nbtn primary" id="heroPlay" data-sid="${s.id}" data-n="${ep.n}">${playLbl}</button>
         <button class="nbtn ghost" id="heroInfo" data-sid="${s.id}">ℹ Plus d’infos</button>
@@ -823,7 +821,7 @@ function renderHome(){
   const terminees = SERIES.filter(s => s.statut !== 'En cours');
   const soon = UPCOMING || [];
   const totalEps = SERIES.reduce((a,s) => a + s.episodes.length, 0);
-  $('homeLead').textContent = SERIES.length + ' séries · ' + totalEps + ' épisodes — parcourez les sections ci-dessous, touchez une vignette pour regarder, ou cherchez une série grâce à la barre en haut.';
+  $('homeLead').textContent = SERIES.length + ' séries · ' + totalEps + ' épisodes';
   heroIsResume = false;
   const hz = $('heroZone');
   let heroDone = false;
@@ -856,8 +854,6 @@ function renderHome(){
   if(hp) hp.addEventListener('click', () => location.hash = '#/voir/' + hp.dataset.sid + '/' + hp.dataset.n);
   if(hi) hi.addEventListener('click', () => location.hash = '#/serie/' + hi.dataset.sid);
   const sections = [];
-  const favList = favs.map(id => byId[id]).filter(Boolean);
-  if(favList.length) sections.push(sectionHTML('❤️', 'Mes favoris', 'fav', favList.map(cardHTML).join('')));
   if(encours.length) sections.push(sectionHTML('📺', 'En production', 'encours', encours.map(cardHTML).join('')));
   if(terminees.length) sections.push(sectionHTML('🏁', 'Séries terminées', 'terminees', terminees.map(cardHTML).join('')));
   if(soon.length) sections.push(sectionHTML('📅', 'Prochainement — bientôt à l’antenne', 'prochainement', soon.map(upcardHTML).join('')));
@@ -998,14 +994,13 @@ function renderSeries(s){
         <p class="synopsis">${esc(s.synopsis)}</p>
         <dl class="infolist">
           <dt>Chaîne d’origine</dt><dd>${esc(s.chaine)} (Turquie)</dd>
-          <dt>Années</dt><dd>${esc(s.annees)}</dd>
+          <dt>Années</dt><dd>${esc(s.annees).replace(/[-–—]+\s*$/, '')}${s.annees && /[-–—]\s*$/.test(s.annees) ? ' — en cours' : ''}</dd>
           <dt>Épisodes</dt><dd>${s.episodes.length}${s.statut === 'En cours' ? ' pour le moment — la suite arrive chaque semaine' : ''}</dd>
           <dt>Avec</dt><dd>${esc(s.casting)}</dd>
         </dl>
         ${s.note ? `<p class="note">💡 ${esc(s.note)}</p>` : ''}
         <button class="btn" id="startBtn">${startLabel}</button>
         <button class="btn ghost" id="lastBtn">⏭ Dernier épisode (${s.episodes.length})</button>
-        <button class="btn ghost fav-series-btn" id="favSeriesBtn" data-fav="${s.id}" aria-pressed="${isFav(s.id)}">${isFav(s.id) ? '♥ Dans mes favoris' : '♡ Ajouter aux favoris'}</button>
       </div>
     </div>
     <div class="eps-head"><h3>Choisir un épisode</h3><span style="color:var(--muted)">${s.episodes.length} épisodes, dans l’ordre</span></div>
@@ -1022,8 +1017,6 @@ function renderSeries(s){
   $('startBtn').addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + startN);
   const lb = $('lastBtn');
   if(lb) lb.addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + s.episodes[s.episodes.length - 1].n);
-  const fb = $('favSeriesBtn');
-  if(fb) fb.addEventListener('click', () => toggleFav(s.id));
   const sb = $('seriesBack');
   if(sb){ sb.textContent = s.statut === 'En cours' ? '← En production' : '← Séries terminées'; sb.onclick = () => location.hash = s.statut === 'En cours' ? '#/cat/encours' : '#/cat/terminees'; }
   $('seriesDetail').querySelectorAll('.epbtn').forEach(b =>
@@ -1178,12 +1171,12 @@ function renderWatch(s, ep){
   const langNote = $('langNote');
   if(ep.lang && ep.lang.fr && ep.lang.fr_note){
     langNote.textContent = (ep.lang.fr_kind === 'audio-fr') ? ep.lang.fr_note
-      : '🇫🇷 Les sous-titres français sont activés automatiquement. Si rien ne s’affiche, touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.';
+      : '🇫🇷 Sous-titres français : touchez CC dans le lecteur si rien ne s’affiche.';
     langNote.classList.remove('hidden');
   }
   else if(ep.lang && ep.lang.sq && ep.lang.sq_note){
     langNote.textContent = (ep.lang.sq_kind === 'audio-sq') ? ep.lang.sq_note
-      : '🇦🇱 Pas de français détecté pour cet épisode : les sous-titres albanais sont activés automatiquement en secours. Si rien ne s’affiche, touchez CC dans le lecteur, puis Paramètres → Sous-titres → Albanais.';
+      : '🇦🇱 Sous-titres albanais en secours : touchez CC dans le lecteur si rien ne s’affiche.';
     langNote.classList.remove('hidden');
   }
   else { langNote.textContent = ''; langNote.classList.add('hidden'); }
