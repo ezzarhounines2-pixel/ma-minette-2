@@ -563,6 +563,17 @@ body.modal-open header.top{background:#0a0a0a}
 .player-wrap{position:relative}
 .cc-overlay{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;max-width:88%;z-index:6;pointer-events:none;text-align:center;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(15px,2.6vw,22px);line-height:1.35;font-weight:600;padding:6px 14px;border-radius:8px;white-space:pre-line}
 .cc-overlay:empty{display:none}
+/* Lot A : rangée Reprendre + badge Nouveau */
+.resume-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.resume-row::-webkit-scrollbar{display:none}
+.resume-card{flex:0 0 240px;width:240px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;color:var(--ink);padding:0;box-shadow:var(--shadow);min-height:48px}
+.resume-thumb{position:relative;display:block;aspect-ratio:16/9;background:#262626;overflow:hidden}
+.resume-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.resume-meta{display:block;padding:10px 12px 12px}
+.resume-meta b{display:block;font-size:16px;line-height:1.25}
+.resume-meta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.badge.nouveau{left:auto;right:12px;background:#e50914;color:#fff}
+@media (max-width:620px){.resume-card{flex-basis:180px;width:180px}}
 </style>
 </head>
 <body>
@@ -580,6 +591,7 @@ body.modal-open header.top{background:#0a0a0a}
         <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true">📺</span>En production</button>
         <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true">🏁</span>Séries terminées</button>
         <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true">📅</span>Prochainement</button>
+        <button class="catbtn" data-catlink="fr"><span class="cat-ic" aria-hidden="true">🇫🇷</span>Français</button>
       </div>
       <div class="search">
         <label class="sr-only" for="searchInput">Chercher une série</label>
@@ -764,12 +776,14 @@ let query = '';
 function cardHTML(s){
   const ep = firstEmbed(s);
   const frN = s.episodes.reduce((n, e) => n + (e.lang && e.lang.fr ? 1 : 0), 0);
+  const majTs = s.maj ? new Date(s.maj + 'T12:00:00').getTime() : 0;
+  const isNew = majTs && (Date.now() - majTs < 10 * 864e5) && (Date.now() - majTs >= -864e5);
   const prog = progress[s.id];
   const resumed = prog && s.episodes.some(e => e.n === prog.n);
   const pct = (prog && ep && ep.duree && prog.n === ep.n && prog.t > 15) ? Math.min(95, Math.round(prog.t / ep.duree * 100)) : 0;
   return `<button class="card" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
-      ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}
+      ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
       ${frN ? `<span class="langpick" role="img" aria-label="${frN} épisode(s) en français" title="${frN} épisode(s) en français">🇫🇷 FR</span>` : ''}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
@@ -839,18 +853,25 @@ function renderHome(){
 }
 function renderResume(){
   const z = $('resumeZone');
-  if(heroIsResume){ z.innerHTML = ''; return; }
-  if(!lastWatch || !byId[lastWatch.sid]){ z.innerHTML = ''; return; }
-  const s = byId[lastWatch.sid];
-  const ep = s.episodes.find(e => e.n === lastWatch.n);
-  if(!ep){ z.innerHTML = ''; return; }
-  const prog = progress[s.id];
-  const where = (prog && prog.n === ep.n && prog.t > 15) ? `Reprendre à ${fmtDur(prog.t)}` : `Épisode ${ep.n}`;
-  z.innerHTML = `<button class="resume" id="resumeBtn">
-      <span class="play" aria-hidden="true">▶</span>
-      <span><small>Continuer là où vous étiez</small><b>${esc(s.titre)} — ${where}</b></span>
+  const items = Object.keys(progress).map(sid => {
+    const s = byId[sid], p = progress[sid];
+    if(!s || !p || !p.n) return null;
+    const ep = s.episodes.find(e => e.n === p.n);
+    return ep ? {s, ep, p} : null;
+  }).filter(Boolean).sort((a, b) => (b.p.ts || 0) - (a.p.ts || 0) || (b.p.t || 0) - (a.p.t || 0));
+  if(!items.length){ z.innerHTML = ''; return; }
+  const cards = items.slice(0, 8).map(({s, ep, p}) => {
+    const pct = (ep.duree && p.t > 15) ? Math.min(95, Math.round(p.t / ep.duree * 100)) : 0;
+    const left = ep.duree ? Math.max(0, ep.duree - (p.t || 0)) : 0;
+    const img = ep.id ? `<img src="https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+    const sub = (p.t > 15 ? `Reprendre à ${fmtDur(p.t)}` : `Épisode ${ep.n}`) + (left ? ` • reste ${fmtDur(left)}` : '');
+    return `<button class="resume-card" data-sid="${s.id}" data-n="${ep.n}" aria-label="Reprendre ${esc(s.titre)}, épisode ${ep.n}">
+      <span class="resume-thumb">${img}${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}</span>
+      <span class="resume-meta"><b>${esc(s.titre)}</b><small>Épisode ${ep.n} • ${esc(sub)}</small></span>
     </button>`;
-  $('resumeBtn').addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + ep.n);
+  }).join('');
+  z.innerHTML = `<section aria-label="Reprendre vos séries"><div class="nrow-head"><h2>▶ Reprendre vos séries</h2></div><div class="resume-row">${cards}</div></section>`;
+  z.querySelectorAll('.resume-card').forEach(b => b.addEventListener('click', () => location.hash = '#/voir/' + b.dataset.sid + '/' + b.dataset.n));
 }
 
 /* ---------- Prochainement (séries annoncées, pas encore diffusées) ---------- */
@@ -891,6 +912,16 @@ function renderCat(cat){
       : 'Aucune série annoncée pour le moment. Les prochaines nouveautés apparaîtront ici dès leur annonce.';
     grid.innerHTML = soon.map(upcardHTML).join('');
     $('catEmpty').classList.toggle('hidden', soon.length > 0);
+  } else if(cat === 'fr') {
+    const frCount = s => s.episodes.reduce((n, e) => n + (e.lang && e.lang.fr ? 1 : 0), 0);
+    const list = SERIES.filter(s => frCount(s) > 0).sort((a, b) => frCount(b) - frCount(a) || a.titre.localeCompare(b.titre, 'fr'));
+    $('catTitle').textContent = '🇫🇷 Séries avec sous-titres français';
+    $('catLead').textContent = list.length
+      ? list.length + ' séries avec des épisodes en français confirmé 🇫🇷 (les plus pourvues en premier).'
+      : 'Aucune série en français confirmée pour le moment.';
+    grid.innerHTML = list.map(cardHTML).join('');
+    bindCards(grid);
+    $('catEmpty').classList.toggle('hidden', list.length > 0);
   } else {
     const enc = cat === 'encours';
     const list = SERIES.filter(s => enc ? s.statut === 'En cours' : s.statut !== 'En cours');
@@ -1006,6 +1037,7 @@ function selectCaptionLang(lang){
       if(found) track = found;
     }catch(e){}
     ytPlayer.setOption('captions', 'track', track);
+    try{ ytPlayer.setOption('captions', 'reload', true); }catch(e){}
     return true;
   }catch(e){ return false; }
 }
@@ -1015,7 +1047,7 @@ function saveProgress(){
   try{
     const t = Math.floor(ytPlayer.getCurrentTime()), d = ytPlayer.getDuration() || 0;
     if(t > 5 && (!d || t < d - 20)){
-      progress[current.sid] = {n: current.n, t};
+      progress[current.sid] = {n: current.n, t, ts: Date.now()};
       storeSet('mm-progress', progress);
     }
   }catch(e){}
@@ -1136,12 +1168,17 @@ function renderWatch(s, ep){
             if(found) track = found;
           }catch(e){}
           p.setOption('captions', 'track', track);
+          try{ p.setOption('captions', 'reload', true); }catch(e){}
         }catch(e){}
+      };
+      const scheduleCC = () => {
+        applyCC(ytPlayer);
+        [1200, 3500].forEach(d => setTimeout(() => { if(current && current.n === ep.n) applyCC(ytPlayer); }, d));
       };
       ytPlayer = new YT.Player('playerFrame', {events: {
         onApiChange: () => applyCC(ytPlayer),
-        onReady: () => applyCC(ytPlayer),
-        onStateChange: onPlayerStateChange,
+        onReady: () => scheduleCC(),
+        onStateChange: (ev) => { if(ev.data === window.YT.PlayerState.PLAYING) applyCC(ytPlayer); onPlayerStateChange(ev); },
         onError: () => {
           // Lecture intégrée refusée (géo-blocage, embed désactivé, vidéo indisponible) :
           // on bascule proprement vers le lien officiel YouTube au lieu d'un écran mort.
