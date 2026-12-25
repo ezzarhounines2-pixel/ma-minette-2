@@ -419,18 +419,20 @@ def main():
                     log("  [résumés TR] " + line.strip())
     except Exception as e:
         log(f"Récupération des résumés TR interrompue ({e}) — nouvel essai au prochain passage.")
+    # Reconstruire à chaque passage : un changement de build_site.py doit être
+    # publié même sans nouvel épisode (sinon le site en ligne reste figé).
+    b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
+                       capture_output=True, text=True, cwd=BASE, timeout=300)
+    log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
+    if b.returncode != 0:
+        log(f"ERREUR build_site.py : {b.stderr[:400]}")
+        return 1
     if changed:
-        b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
-                           capture_output=True, text=True, cwd=BASE, timeout=300)
-        log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
-        if b.returncode != 0:
-            log(f"ERREUR build_site.py : {b.stderr[:400]}")
-            return 1
         rec = deploy()
         if rec and rec.get('url'):
             log(f"Site redéployé automatiquement : {rec['url']} (expire le {rec.get('expires_at')})")
     else:
-        log("Aucun nouvel épisode — le site est à jour.")
+        log("Aucun nouvel épisode — site régénéré à l'identique.")
     if espace_ok:
         maybe_run_discovery()
     else:
