@@ -596,6 +596,11 @@ body.modal-open header.top{background:#0a0a0a}
 @media (max-width:620px){.resume-card{flex-basis:218px;width:218px}}
 .fav-series-btn[aria-pressed="true"]{background:#e50914;border-color:#e50914;color:#fff}
 #homeTitle:focus,#catTitle:focus,#searchTitle:focus,.watch-title:focus,#seriesDetail h2:focus{outline:none}
+/* Lecteur protégé : toucher l'image = pause/lecture, jamais de sortie vers YouTube */
+.player-shield{position:absolute;left:0;right:0;top:0;bottom:54px;z-index:5;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.player-shield .shield-ic{font-size:54px;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.player-shield.show .shield-ic{opacity:1}
+.player-shield:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -613,7 +618,6 @@ body.modal-open header.top{background:#0a0a0a}
         <button class="catbtn" data-catlink="encours"><span class="cat-ic" aria-hidden="true">📺</span>En production</button>
         <button class="catbtn" data-catlink="terminees"><span class="cat-ic" aria-hidden="true">🏁</span>Séries terminées</button>
         <button class="catbtn" data-catlink="prochainement"><span class="cat-ic" aria-hidden="true">📅</span>Prochainement</button>
-        <button class="catbtn" data-catlink="fr"><span class="cat-ic" aria-hidden="true">🇫🇷</span>Français</button>
         <button class="catbtn" data-catlink="fav"><span class="cat-ic" aria-hidden="true">❤️</span>Favoris</button>
       </div>
       <div class="search">
@@ -780,7 +784,6 @@ function cardHTML(s){
     <button type="button" class="card-open" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
       ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
-      ${frN ? `<span class="langpick" role="img" aria-label="${frN} épisode(s) en français" title="${frN} épisode(s) en français">🇫🇷 FR</span>` : ''}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
       <span class="poster-overlay" aria-hidden="true"><b>${resumed ? '▶ Reprendre l’épisode ' + prog.n : '▶ Voir la fiche'}</b><span>${s.episodes.length} épisodes • ${esc(s.dispo_label)}</span></span>
@@ -1013,7 +1016,7 @@ function renderSeries(s){
         ${e.resume ? '<span class="hasres" aria-hidden="true" title="Résumé en français disponible">📝</span>' : ''}
         <span class="num">${e.n}</span>
         <span class="dur">${e.mode === 'external' ? 'sur YouTube ↗' : fmtDur(e.duree)}</span>
-        ${e.lang && e.lang.fr ? `<span class="langfr" title="${esc(e.lang.fr_label)}">🇫🇷 FR</span>` : (e.lang && e.lang.sq ? `<span class="langfr" title="${esc(e.lang.sq_label)}">🇦🇱 SQ</span>` : '')}
+        ${e.lang && !e.lang.fr && e.lang.sq ? `<span class="langfr" title="${esc(e.lang.sq_label)}">🇦🇱 SQ</span>` : ''}
       </button>`; }).join('')}
     </div>`;
   $('startBtn').addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + startN);
@@ -1092,9 +1095,11 @@ function onPlayerStateChange(ev){
   const YT = window.YT;
   clearTimer();
   if(ev.data === YT.PlayerState.PLAYING){
+    const shp = $('playerShield'); if(shp) shp.setAttribute('aria-label', 'Mettre en pause');
     saveProgress();
     ytTimer = setInterval(saveProgress, 5000);
   } else if(ev.data === YT.PlayerState.PAUSED){
+    const shp2 = $('playerShield'); if(shp2) shp2.setAttribute('aria-label', 'Lire');
     saveProgress();
   } else if(ev.data === YT.PlayerState.ENDED){
     if(progress[current.sid] && progress[current.sid].n === current.n){ delete progress[current.sid]; storeSet('mm-progress', progress); }
@@ -1123,6 +1128,44 @@ function onPlayerStateChange(ev){
       }
     }
   }
+}
+let shieldTimer = null;
+function shieldFlash(icon){
+  const sh = $('playerShield'); if(!sh) return;
+  const ic = sh.querySelector('.shield-ic'); if(ic) ic.textContent = icon;
+  sh.classList.add('show');
+  clearTimeout(shieldTimer);
+  shieldTimer = setTimeout(() => sh.classList.remove('show'), 650);
+}
+function togglePlayPause(){
+  if(!ytPlayer || !ytPlayer.playVideo) return;
+  let st = null; try{ st = ytPlayer.getPlayerState(); }catch(e){}
+  if(st === 1){ ytPlayer.pauseVideo(); shieldFlash('❚❚'); }
+  else { ytPlayer.playVideo(); shieldFlash('▶'); }
+}
+function seekBy(sec){
+  if(!ytPlayer || !ytPlayer.getCurrentTime || !ytPlayer.seekTo) return;
+  try{ ytPlayer.seekTo(ytPlayer.getCurrentTime() + sec, true); shieldFlash(sec < 0 ? '« 10 s' : '10 s »'); }catch(e){}
+}
+function bindShield(){
+  const sh = $('playerShield'); if(!sh) return;
+  let lastTap = 0, tapTimer = null;
+  sh.addEventListener('click', ev => {
+    const now = Date.now();
+    const rect = sh.getBoundingClientRect();
+    const x = ev.clientX ? (ev.clientX - rect.left) / Math.max(1, rect.width) : 0.5;
+    if(now - lastTap < 300){
+      clearTimeout(tapTimer); tapTimer = null; lastTap = 0;
+      if(x < 0.4) seekBy(-10); else if(x > 0.6) seekBy(10); else togglePlayPause();
+      return;
+    }
+    lastTap = now;
+    tapTimer = setTimeout(() => { tapTimer = null; lastTap = 0; togglePlayPause(); }, 280);
+  });
+  sh.addEventListener('keydown', ev => {
+    if(ev.key === 'ArrowRight'){ ev.preventDefault(); seekBy(10); }
+    else if(ev.key === 'ArrowLeft'){ ev.preventDefault(); seekBy(-10); }
+  });
 }
 function renderWatch(s, ep){
   cancelNextCountdown();
@@ -1203,9 +1246,11 @@ function renderWatch(s, ep){
   else if(ep.lang && ep.lang.sq && ep.lang.sq_kind !== 'audio-sq'){ ccParams = '&cc_load_policy=1&cc_lang_pref=sq'; }
   wrap.innerHTML = `<iframe id="playerFrame" title="Lecture — ${esc(s.titre)}, épisode ${ep.n}"
     src="https://www.youtube-nocookie.com/embed/${ep.id}?${params}${ccParams}"
-    allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    allow="accelerometer; autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  wrap.insertAdjacentHTML('beforeend', '<button type="button" id="playerShield" class="player-shield" aria-label="Mettre en pause"><span class="shield-ic" aria-hidden="true">❚❚</span></button>');
   if(ep.subfr) wrap.insertAdjacentHTML('beforeend', '<div id="ccOverlay" class="cc-overlay" aria-hidden="true"></div>');
   startSubSync(ep, s.id);
+  bindShield();
   // Passage automatique à l’épisode suivant quand l’API YouTube est disponible.
   try{
     if(window.YT && YT.Player){
