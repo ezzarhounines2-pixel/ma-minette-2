@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+auto_update.log
+# Lien privé ship.page (token de prolongation) : ne jamais publier dans le dépôt.
+donnees/last-deploy.json
+.env
+.DS_Store
+*.tmp

@@ -1,1 +1,0 @@
-# ma-minette-2

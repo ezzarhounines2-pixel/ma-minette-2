@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "omur-usta",
+  "titre": "Ömür Usta",
+  "annees": "2026–",
+  "chaine": "NOW",
+  "genre": [
+   "Drame",
+   "Familial",
+   "Romance"
+  ],
+  "casting": "Nurgül Yeşilçay, Bülent Inal, Gonca Vuslateri",
+  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. Ömür is a strong woman who lost her youth when she was forced to marry at fifteen, only to be abandoned with three children. Determined to rebuild her life, she starts her own business and earns respect in her neighborhood as \"Ömür the Mech",
+  "statut": "En cours",
+  "hue": [
+   "#7f1d1d",
+   "#b45309"
+  ],
+  "file": "omur-usta-episodes.json",
+  "badge": "Nouveau",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "tvmaze_id": "93852",
+  "added": "2026-12-24"
+ },
+ {
+  "slug": "susuz-yaz",
+  "titre": "Susuz Yaz",
+  "annees": "2026–",
+  "chaine": "Kanal D",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Batuhan Bozkurt Yüzgüleç, Mert Ramazan Demir, Lizge Cömert",
+  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. In the 1970s, in the village of Çarlak in Adana, Osman and his older brother Hasan work the land to make ends meet, but Osman's deep love for Bahar upsets the balance between the two brothers.",
+  "statut": "En cours",
+  "hue": [
+   "#881337",
+   "#be185d"
+  ],
+  "file": "susuz-yaz-episodes.json",
+  "badge": "Nouveau",
+  "note": "⚠️ Série incomplète pour le moment : 3 épisode(s) sur 4 diffusés sont disponibles dans le lecteur intégré ; épisode(s) manquant(s) : 1. Les nouveaux épisodes officiels seront ajoutés au fur et à mesure.",
+  "complet": false,
+  "episodes_manquants": [
+   1
+  ],
+  "diffuses": 4,
+  "tvmaze_id": "95725",
+  "added": "2026-12-24"
+ },
+ {
+  "slug": "gunesin-dogdugu-yer",
+  "titre": "Güneşin Doğduğu Yer",
+  "annees": "2026–",
+  "chaine": "ATV",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Burak Özçivit, Beyza Gümülcine, Sibel Taşçıoğlu",
+  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. The story revolves around the life of Kenan, the son of the Kozan family—one of Çukurova's long-established families—and how his life changes after he meets the love of his life. The story begins in Germany and continues in the world of Ada",
+  "statut": "En cours",
+  "hue": [
+   "#1e3a5f",
+   "#0369a1"
+  ],
+  "file": "gunesin-dogdugu-yer-episodes.json",
+  "badge": "Nouveau",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "episodes_manquants": [],
+  "diffuses": 14,
+  "tvmaze_id": "93903",
+  "added": "2026-12-24"
+ },
+ {
+  "slug": "alti-ustu-istanbul",
+  "titre": "Altı Üstü İstanbul",
+  "annees": "2026–",
+  "chaine": "ATV",
+  "genre": [
+   "Drame",
+   "Comédie",
+   "Romance"
+  ],
+  "casting": "Feyyaz Duman, Nehir Erdoğan, İlker Aksum",
+  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. Altı Üstü İstanbul centers on the struggle for survival of Emir and his friends, who live in a suburban neighborhood. As they chase their dreams, these young people face power, money, and betrayal; with every step they take, they will have ",
+  "statut": "En cours",
+  "hue": [
+   "#065f46",
+   "#059669"
+  ],
+  "file": "alti-ustu-istanbul-episodes.json",
+  "badge": "Nouveau",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "episodes_manquants": [],
+  "diffuses": 26,
+  "tvmaze_id": "92070",
+  "added": "2026-12-24",
+  "maj": "2026-12-24"
+ },
+ {
+  "slug": "guller-ve-gunahlar",
+  "titre": "Güller ve Günahlar",
+  "annees": "2025–",
+  "chaine": "Kanal D",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Oya Unustası, Cemre Baysel, Murat Yıldırım",
+  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. When Serhat was a boy, life struck him twice — his father abandoned the family, and their fortune vanished. He rebuilt his life through sheer will, becoming a successful businessman devoted to two values: family and integrity. But everythin",
+  "statut": "En cours",
+  "hue": [
+   "#4c1d95",
+   "#9d174d"
+  ],
+  "file": "guller-ve-gunahlar-episodes.json",
+  "badge": "Nouveau",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "episodes_manquants": [],
+  "diffuses": 32,
+  "tvmaze_id": "87157",
+  "added": "2026-12-24",
+  "maj": "2026-12-24"
+ }
+]
