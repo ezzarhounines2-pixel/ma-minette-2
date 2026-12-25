@@ -484,7 +484,7 @@ body.modal-open header.top{background:#0a0a0a}
       <div class="search">
         <label class="sr-only" for="searchInput">Chercher une série</label>
         <span aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="Rechercher une série… (FR = français)" aria-label="Chercher une série">
+        <input id="searchInput" type="search" placeholder="Rechercher…" aria-label="Chercher une série">
       </div>
   </div>
   <nav class="catnav" aria-label="Catégories de séries">
@@ -655,7 +655,7 @@ function cardHTML(s){
       ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
-      <span class="poster-overlay" aria-hidden="true"><b>${resumed ? '▶ Reprendre l’épisode ' + prog.n : '▶ Voir la fiche'}</b><span>${s.episodes.length} épisodes • ${esc(s.dispo_label)}</span></span>
+      <span class="poster-overlay" aria-hidden="true"><b>${resumed ? '▶ Reprendre l’épisode ' + prog.n : '▶ Voir la fiche'}</b><span>${s.episodes.length} épisodes • ${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')}</span></span>
       ${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}
     </div>
     <div class="body">
@@ -676,7 +676,7 @@ function heroBox(s, ep, kicker, isResume){
     <div class="hero-in">
       <p class="hero-kicker">${kicker}</p>
       <h2 class="hero-title">${esc(s.titre)}</h2>
-      <p class="hero-meta">${esc(s.dispo_label || '')} • ${where}</p>
+      <p class="hero-meta">${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')} • ${where}</p>
       <div class="hero-btns">
         <button class="nbtn primary" id="heroPlay" data-sid="${s.id}" data-n="${ep.n}">${playLbl}</button>
         <button class="nbtn ghost" id="heroInfo" data-sid="${s.id}">ℹ Plus d’infos</button>

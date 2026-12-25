@@ -1,12 +1,11 @@
-/* Ma Minette — service worker : coquille mise en cache, repli hors-ligne.
-   Les vidéos YouTube (autre origine) ne sont jamais interceptées. */
-const CACHE = 'ma-minette-v1';
+/* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
+   Les vidéos YouTube (autre origine) ne sont jamais interceptées.
+   v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
+const CACHE = 'ma-minette-v2';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
-
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
@@ -14,7 +13,6 @@ self.addEventListener('activate', e => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
