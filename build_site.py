@@ -65,12 +65,13 @@ def eps_from_dict(d):
                     'duree': v.get('duree'), 'mode': mode})
     return eps
 
-def S(id, titre, annees, chaine, genre, casting, synopsis, statut, c1, c2, episodes, badge=None, note=None, maj='2020-01-01'):
+def S(id, titre, annees, chaine, genre, casting, synopsis, statut, c1, c2, episodes, badge=None, note=None, maj='2020-01-01', added=None):
     s = {'id': id, 'titre': titre, 'annees': annees, 'chaine': chaine, 'genre': genre,
          'casting': casting, 'synopsis': synopsis, 'statut': statut,
          'hue': [c1, c2], 'episodes': episodes, 'maj': maj}
     if badge: s['badge'] = badge
     if note: s['note'] = note
+    if added: s['added'] = added
     return s
 
 SERIES = [
@@ -80,7 +81,7 @@ SERIES = [
       "Treize ans après avoir fui son village, elle doit y revenir affronter son passé et la famille Maranoğlu.",
       'En cours', '#7f1d1d', '#b45309',
       eps_from_dict(load('karakuyu-episodes.json')),
-      badge='Nouveau', note="La suite chaque jeudi, dès la mise en ligne officielle.", maj='2026-12-24'),
+      badge='Nouveau', note="La suite chaque jeudi, dès la mise en ligne officielle.", maj='2026-12-24', added='2026-12-24'),
     S('fatmagul', 'Fatmagül’ün Suçu Ne ?', '2010–2012', 'Kanal D', ['Drame'],
       'Beren Saat, Engin Akyürek',
       "Jeune fiancée, Fatmagül est victime d’un crime terrible. Kerim, témoin innocent, est désigné coupable à sa place. "
@@ -167,7 +168,7 @@ if os.path.exists(AUTO_FILE):
             _new.append(S(_a['slug'], _a['titre'], _a['annees'], _a['chaine'], _a['genre'],
                           _a['casting'], _a['synopsis'], _a['statut'], _a['hue'][0], _a['hue'][1],
                           _eps, badge=_a.get('badge'), note=_note,
-                          maj=_a.get('maj') or _a.get('added') or '2026-12-24'))
+                          maj=_a.get('maj') or _a.get('added') or '2026-12-24', added=_a.get('added')))
         SERIES[1:1] = _new
     except Exception as _e:
         print('(auto-series ignoré :', _e, ')')
@@ -744,6 +745,64 @@ div.entry-stage.gag .char-m{animation:OopsM .55s ease}
   .entry-stage .sheart{animation:none;opacity:.9}
   .entry-btn{opacity:1;pointer-events:auto}
 }
+/* Badges nouveautés : bandeau fin pleine largeur collé en haut de l'affiche, style bouton relief ; rouge = série, noir = épisode, mots alternés qui clignotent */
+.badge2{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 8px;border-radius:0;font-size:12px;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1;border-left:0;border-right:0;border-top:0}
+.badge2.serie{background:linear-gradient(180deg,#f6121d,#b8060f);border:0;border-bottom:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)}
+.badge2.episode{background:linear-gradient(180deg,#2b2b31,#0d0d10);border:0;border-bottom:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 6px rgba(0,0,0,.4)}
+/* Médailles en relief assorties : série = badge rouge + médaille noire ★ ; épisode = badge noir + médaille rouge ▶ */
+.b2-ic{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10px;line-height:1;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 2px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.5);text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.badge2.serie .b2-ic{background:radial-gradient(circle at 35% 30%,#4a4a52,#17171b 72%)}
+.badge2.episode .b2-ic{background:radial-gradient(circle at 35% 30%,#ff7a7a,#c40e18 75%);border-color:rgba(255,255,255,.4)}
+.b2w-wrap{position:relative;display:inline-grid;justify-items:center;min-width:68px}
+.b2w{grid-area:1/1;opacity:0;animation:b2alt 2.4s ease-in-out infinite;white-space:nowrap}
+.b2w.w2{animation-delay:1.2s}
+@keyframes b2alt{0%{opacity:0}10%{opacity:1}42%{opacity:1}52%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.b2w{animation:none;opacity:1}.b2w-wrap{display:inline-grid;grid-template-columns:auto auto;min-width:0}.b2w{grid-area:auto}.b2w.w1::after{content:"\00a0"}}
+/* Titres de sections : pleine largeur, bien centrés, relief comme les boutons du menu */
+#catTitle,#homeTitle,#searchTitle,.section-title{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#2b2b31,#141417);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:14px 16px;font-size:20px;line-height:1.25;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+#catTitle,#homeTitle,#searchTitle{margin:4px 0 14px}
+.nrow-head{position:relative;margin-bottom:14px}
+.nrow-head h2{display:flex;align-items:center;justify-content:center;width:100%;text-align:center;background:linear-gradient(180deg,#2b2b31,#141417);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:13px 90px;font-size:19px;line-height:1.25;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+.nrow-head .seeall{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;color:#d8d8de}
+@media (max-width:620px){#catTitle,#homeTitle,#searchTitle,.section-title{font-size:18px;padding:12px 10px}.nrow-head h2{font-size:17px;padding:12px 70px}}
+
+/* Tout centrer : fiche série + liste d'épisodes en bandeaux centrés ; pendant le visionnage, titre masqué (déjà sur la vidéo) */
+.series-info h2{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#2b2b31,#141417);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:13px 16px;font-size:20px;line-height:1.25;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+.eps-head{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.eps-head h3{display:block;width:100%;text-align:center;margin:0;background:linear-gradient(180deg,#2b2b31,#141417);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;padding:11px 14px;font-size:18px;line-height:1.25;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+.eps-head>span{display:block;text-align:center}
+.ep-resume h3{display:block;text-align:center}
+.watch-title,#watchOrig{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important}
+@media (max-width:620px){.series-info h2{font-size:18px;padding:12px 10px}.eps-head h3{font-size:16px;padding:10px}}
+
+/* Boutons précédent/suivant : même ligne juste sous le lecteur, taille normale (plus de gros blocs) */
+#view-watch .controls{flex-direction:row;flex-wrap:nowrap;gap:10px;margin-top:12px}
+#view-watch .controls .btn{flex:1 1 0;min-width:0;min-height:48px;padding:10px 8px;font-size:14px;line-height:1.2;border-radius:10px;white-space:nowrap}
+
+/* Infos sur l'affiche : ligne nette SOUS l'image, l'affiche reste propre */
+.poster-infos{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:8px 8px 4px;font-size:12.5px;line-height:1.3;color:#c8c8ce}
+.poster-infos .pi{display:inline-flex;align-items:center;gap:4px}
+.poster-infos .st-c{color:#4ade80;font-weight:600}
+.poster-infos .st-e{color:#facc15;font-weight:600}
+.poster-infos .st-i{color:#f87171;font-weight:600}
+.poster-infos .red{color:#ff5b64;font-weight:700}
+
+/* Onglet cliqué : fond rouge, texte et icône en noir avec petit relief embossé + léger grain */
+.catbtn.active{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px),linear-gradient(180deg,#f6121d,#b8060f);background-size:3px 3px,100% 100%;background-color:#d10812;color:#141414;text-shadow:0 1px 0 rgba(255,255,255,.32)}
+.catbtn.active .cat-ic{color:#141414;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+
+/* Apparition douce des affiches au défilement : fondu + petite montée en cascade, désactivé si mouvement réduit */
+html.reveal-on .reveal{opacity:0;transform:translateY(16px) scale(.985)}
+html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+@media (prefers-reduced-motion: reduce){html.reveal-on .reveal{opacity:1;transform:none}}
+
+/* Logo animé : cœur qui bat doucement + reflet qui traverse le titre « Ma Minette » (désactivé si mouvement réduit) */
+.logo .heart{animation:coeurBat 1.8s ease-in-out infinite}
+@keyframes coeurBat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.08)}48%{transform:scale(1)}}
+.logo b{background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffb3ba 47%,#ffd479 50%,#fff 62%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:titreReflet 3.6s ease-in-out infinite}
+@keyframes titreReflet{0%{background-position:110% 0}55%{background-position:-30% 0}100%{background-position:-30% 0}}
+@media (prefers-reduced-motion: reduce){.logo .heart{animation:none}.logo b{animation:none;background:none;color:#fff;-webkit-text-fill-color:#fff}}
+
 </style>
 </head>
 <body>
@@ -944,18 +1003,22 @@ function cardHTML(s){
   const frN = s.episodes.reduce((n, e) => n + (e.lang && e.lang.fr ? 1 : 0), 0);
   const majTs = s.maj ? new Date(s.maj + 'T12:00:00').getTime() : 0;
   const isNew = majTs && (Date.now() - majTs < 10 * 864e5) && (Date.now() - majTs >= -864e5);
+  const addedTs = s.added ? new Date(s.added + 'T12:00:00').getTime() : 0;
+  const isNewSeries = addedTs && (Date.now() - addedTs < 10 * 864e5) && (Date.now() - addedTs >= -864e5);
+  const newBadge = isNewSeries ? '<span class="badge2 serie" role="img" aria-label="Nouvelle série"><i class="b2-ic" aria-hidden="true">★</i><span class="b2w-wrap" aria-hidden="true"><span class="b2w w1">Nouvelle</span><span class="b2w w2">Série</span></span></span>' : (isNew && !isNewSeries ? '<span class="badge2 episode" role="img" aria-label="Nouvel épisode"><i class="b2-ic" aria-hidden="true">▶</i><span class="b2w-wrap" aria-hidden="true"><span class="b2w w1">Nouvel</span><span class="b2w w2">Épisode</span></span></span>' : '');
   const prog = progress[s.id];
   const resumed = prog && s.episodes.some(e => e.n === prog.n);
   const pct = (prog && ep && ep.duree && prog.n === ep.n && prog.t > 15) ? Math.min(95, Math.round(prog.t / ep.duree * 100)) : 0;
   return `<div class="card">
     <button type="button" class="card-open" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
-      ${s.badge ? `<span class="badge${s.statut==='En cours'?' encours':''}">${esc(s.badge)}</span>` : ''}${isNew && !(s.badge && /nouveau/i.test(s.badge)) ? '<span class="badge nouveau">🆕 Nouveau</span>' : ''}
+      ${newBadge}
       <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
       ${thumbImg(s)}
-      <span class="poster-caption" aria-hidden="true"><span class="poster-title">${esc(s.titre)}</span><span class="poster-chips"><span class="pchip">📺 ${s.episodes.length} épisodes</span><span class="pchip">${s.dispo_classe === 'complet' ? '✅ Complète' : (s.dispo_classe === 'encours' ? '🔄 En cours' : '⚠️ Incomplète')}</span>${resumed ? `<span class="pchip red">▶ Reprendre ép. ${prog.n}</span>` : ''}</span></span>
+      <span class="poster-caption" aria-hidden="true"><span class="poster-title">${esc(s.titre)}</span></span>
       ${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}
     </div>
+    <div class="poster-infos"><span class="pi">📺 ${s.episodes.length}</span><span class="pi ${s.dispo_classe === 'complet' ? 'st-c' : (s.dispo_classe === 'encours' ? 'st-e' : 'st-i')}">${s.dispo_classe === 'complet' ? '✅ Complète' : (s.dispo_classe === 'encours' ? '🔄 En cours' : '⚠️ Incomplète')}</span>${resumed ? `<span class="pi red">▶ Reprendre ép. ${prog.n}</span>` : ''}</div>
     </button>
   </div>`;
 }
@@ -978,6 +1041,29 @@ function heroBox(s, ep, kicker, isResume){
 function sectionHTML(icon, title, cat, cards){
   return `<section class="homesec"><div class="nrow-head"><h2>${icon} ${title}</h2><button class="seeall" data-catlink="${cat}" aria-label="Tout voir : ${title}">Tout voir ›</button></div><div class="rowgrid" role="region" aria-label="${title} — faites glisser horizontalement">${cards}</div></section>`;
 }
+/* Apparition douce des affiches au défilement (respecte prefers-reduced-motion) */
+let revealIO = null, revealQueued = false;
+function initReveal(){
+  if(revealIO === null){
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('reveal-on');
+    revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if(e.isIntersecting){ e.target.style.transitionDelay = Math.min(i * 70, 280) + 'ms'; e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+    }, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+  }
+  if(!revealIO) return;
+  document.querySelectorAll('.card:not(.reveal), .upcard:not(.reveal), .resume-card:not(.reveal)').forEach(el => { el.classList.add('reveal'); revealIO.observe(el); });
+}
+function watchReveal(){
+  initReveal();
+  if(!('MutationObserver' in window) || !document.body) return;
+  const mo = new MutationObserver(() => {
+    if(revealQueued) return; revealQueued = true;
+    requestAnimationFrame(() => { revealQueued = false; initReveal(); });
+  });
+  mo.observe(document.body, {childList: true, subtree: true});
+}
+watchReveal();
 function renderHome(){
   const encours = SERIES.filter(s => s.statut === 'En cours');
   const terminees = SERIES.filter(s => s.statut !== 'En cours');
