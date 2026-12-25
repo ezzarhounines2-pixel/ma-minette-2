@@ -1,0 +1,82 @@
+name: Ma Minette — mises à jour automatiques
+
+# Passage normal toutes les 30 min (minutes décalées : moins de congestion GitHub),
+# plus un passage quotidien qui lance aussi la vérification des langues FR/SQ (bornée).
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+    - cron: "23 4 * * *"
+  # Bouton « Run workflow » pour tester manuellement dans l'onglet Actions.
+  workflow_dispatch:
+
+# Le robot a le droit d'écrire dans le dépôt (commits automatiques des données et du site).
+permissions:
+  contents: write
+
+# Un seul passage à la fois écrit dans le dépôt (évite les conflits de push).
+concurrency:
+  group: ma-minette-ecriture
+  cancel-in-progress: false
+
+jobs:
+  mises-a-jour:
+    runs-on: ubuntu-slim
+    timeout-minutes: 35
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installer yt-dlp
+        run: python -m pip install -r requirements.txt
+
+      - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
+        env:
+          PYTHONUNBUFFERED: "1"
+          MA_MINETTE_CI: "1"
+        run: python auto_update.py --ci
+
+      - name: Langues FR/SQ (quotidien seulement, 40 épisodes max)
+        if: github.event.schedule == '23 4 * * *'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python probe_langues.py --limit 40
+
+      - name: Sous-titres FR légers (quotidien seulement, 40 épisodes max)
+        if: github.event.schedule == '23 4 * * *'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python extract_subtitles.py --limit 40
+
+      - name: Préparer le dossier public (ce que Cloudflare Pages publiera)
+        run: |
+          mkdir -p public
+          cp site/index.html site/manifest.webmanifest site/sw.js site/icon-180.png site/icon-192.png site/icon-512.png public/
+          if [ -d site/sous-titres ]; then cp -r site/sous-titres public/; fi
+
+      - name: Commettre les changements
+        run: |
+          git config user.name "Ma Minette Auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add donnees site public
+          if git diff --cached --quiet; then
+            echo "Dernier commit : $(git log -1 --format=%cs) — aucun changement à publier."
+            # Battement de coeur si le dernier commit date de plus de 50 jours :
+            # évite la désactivation GitHub des planifications après 60 jours sans activité.
+            if [ "$(git log -1 --format=%ct)" -lt $(( $(date +%s) - 4320000 )) ]; then
+              git commit --allow-empty -m "Battement de coeur automatique"
+            else
+              exit 0
+            fi
+          else
+            git commit -m "Mise à jour automatique Ma Minette ($(date +%Y-%m-%d %H:%M UTC))"
+          fi
+          branch="${GITHUB_REF_NAME:-main}"
+          git pull --rebase origin "$branch" || true
+          git push origin "HEAD:$branch" || { git pull --rebase origin "$branch"; git push origin "HEAD:$branch"; }
