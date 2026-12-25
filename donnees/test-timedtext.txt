@@ -1,0 +1,5 @@
+[liste] HTTP 200 | octets=0 | cues=0 | debut: 
+
+[TR auto SRT] HTTP 200 | octets=0 | cues=0 | debut: 
+
+[FR depuis TR SRT] HTTP 429 | octets=0 | cues=0 | debut: 
