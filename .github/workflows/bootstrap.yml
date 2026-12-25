@@ -1,0 +1,20 @@
+name: Bootstrap (une seule fois)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deballer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p x
+          python3 -m zipfile -e ma-minette.zip x
+          cp -a x/ma-minette/. .
+          rm -rf x ma-minette.zip .github/workflows/bootstrap.yml README.md
+          git config user.name "Ma Minette Auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add -A
+          git commit -m "Bootstrap"
+          git push origin HEAD:main
