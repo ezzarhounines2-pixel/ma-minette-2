@@ -12972,21 +12972,27 @@ def main():
         ),
     }
     _base_dir = os.path.dirname(os.path.abspath(__file__))
+    _public_dir = os.path.join(_base_dir, 'public')
+    os.makedirs(_public_dir, exist_ok=True)
     for _nom in ('icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable-512.png', 'icon-maskable-192.png'):
-        _trouve = None
-        for _dossier in (_base_dir, os.path.join(_base_dir, 'public')):
-            _cand = os.path.join(_dossier, _nom)
-            if os.path.isfile(_cand):
-                _trouve = _cand
-                break
+        # Priorité : fichier déposé à la racine, sinon icône embarquée (écrase l'ancienne icône de public/).
+        _racine = os.path.join(_base_dir, _nom)
         _dest = os.path.join(os.path.dirname(OUT), _nom)
-        if _trouve:
-            shutil.copyfile(_trouve, _dest)
-            print(f"  icône copiée : {_nom}")
+        _dest_public = os.path.join(_public_dir, _nom)
+        if os.path.isfile(_racine):
+            shutil.copyfile(_racine, _dest)
+            shutil.copyfile(_racine, _dest_public)
+            print(f"  icône copiée (racine + public) : {_nom}")
         elif _nom in _ICONES_EMBARQUEES:
+            _octets = base64.b64decode(''.join(_ICONES_EMBARQUEES[_nom]))
             with open(_dest, 'wb') as _f:
-                _f.write(base64.b64decode(''.join(_ICONES_EMBARQUEES[_nom])))
-            print(f"  icône embarquée écrite : {_nom}")
+                _f.write(_octets)
+            with open(_dest_public, 'wb') as _f:
+                _f.write(_octets)
+            print(f"  icône embarquée écrite (site + public) : {_nom}")
+        elif os.path.isfile(_dest_public):
+            shutil.copyfile(_dest_public, _dest)
+            print(f"  icône reprise de public : {_nom}")
         else:
             print(f"  icône introuvable (dépôt à faire) : {_nom}")
     total = sum(len(s['episodes']) for s in SERIES)
