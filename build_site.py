@@ -2061,12 +2061,12 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     function planNouveautePour(serie, ctx, estNouveau){
       const ep = ctx.dernierEp(serie);
       if(!ep) return null;
-      const res = premieresPhrases(ep.resume || '', 2, 280);
+      const res = premieresPhrases(ep.resume || '', 3, 380);
       const infos = [serie.chaine, (serie.genre || []).join(', '), dureeEp(ep.duree), (ep.lang && ep.lang.fr) ? 'Sous-titres FR auto' : ''].filter(Boolean);
       const annonce = estNouveau
         ? ("Le nouvel épisode de " + serie.titre + ", l'épisode " + ep.n + ", est sorti.")
         : ("Le dernier épisode de " + serie.titre + ", l'épisode " + ep.n + ", est disponible.");
-      const resVoix = premieresPhrases(ep.resume || '', 2, 280);
+      const resVoix = premieresPhrases(ep.resume || '', 3, 380);
       const phrasesRes = resVoix ? (resVoix.match(/[^.!?]+[.!?]+/g) || [resVoix]).map(x => x.trim()).filter(Boolean) : [];
       const morceaux = [annonce].concat(phrasesRes).concat(["Je ne te dis pas la suite : à toi de la découvrir."]);
       const txt = morceaux.join(' ');
@@ -2075,7 +2075,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       const cuts = [];
       let accC = 0;
       morceaux.forEach((mo, ix) => { cuts.push({delai: Math.round(accC), t: debuts[Math.min(ix, debuts.length - 1)]}); accC += mo.length / 15 * 1000; });
-      return {type:'nouveaute', duree:dureeAudioPour(txt, Math.min(12000, Math.max(9000, txt.length / 16 * 1000 + 1200))), texte:txt, titre:serie.titre, episode:ep.n, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
+      return {type:'nouveaute', sid:serie.id, duree:dureeAudioPour(txt, Math.min(20000, Math.max(10000, txt.length / 14 * 1000 + 1500))), texte:txt, titre:serie.titre, episode:ep.n, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
     }
     function infoReprise(ctx){
       if(ctx.last && ctx.last.sid){
@@ -2135,8 +2135,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         if(!info) return null;
         ctx.repriseId = info.sid;
         let audioFragments = null;
-        if(info.kind === 'arretee') audioFragments = ['rep_arretee', 'titre_' + info.sid, 'ep_' + info.episode];
-        if(info.kind === 'arretee' && info.minute) audioFragments.push('min_' + info.minute);
+        if(info.kind === 'arretee'){ audioFragments = ['rep_arretee', 'titre_' + info.sid, 'ep_' + info.episode]; if(info.minute) audioFragments.push('min_' + info.minute); }
+        else if(info.kind === 'entamee') audioFragments = ['tu_as_commence', 'titre_' + info.sid, 'il_te_reste', 'ep_' + info.episode];
         else if(info.kind === 'decouverte') audioFragments = ['aujourdhui', 'titre_' + info.sid, 'tattend'];
         let dureeRep = INTRO_CONFIG.dureeRepriseMs;
         if(audioFragments && typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO && INTRO_AUDIO.fragments){
@@ -2173,7 +2173,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         try{ if(typeof MESSAGE_PERSO !== 'undefined' && MESSAGE_PERSO) perso = String(MESSAGE_PERSO).trim(); }catch(e){}
         if(!perso){ try{ if(INTRO_JOUR && INTRO_JOUR.plans){ const mp = INTRO_JOUR.plans.find(pp => pp.type === 'message'); if(mp && mp.texte) perso = mp.texte; } }catch(e){} }
         if(!perso) perso = "Ton canapé et ton pop-corn t'attendent. Belle soirée, Ma Minette.";
-        return {type:'message', duree:dureeAudioPour(perso, duree(perso, 4)), texte:perso};
+        return {type:'message', duree:3800, texte:perso, muet:true};
       }
     };
     const ctx = introContexte();
@@ -2188,6 +2188,25 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         if(p){ p.section = nom; plans.push(p); }
       }catch(e){}
     });
+    try{
+      const novP = plans.find(pp => pp.section === 'nouveaute');
+      const repP = plans.find(pp => pp.section === 'reprise');
+      if(novP && repP && repP.repriseInfo && novP.sid && repP.repriseInfo.sid === novP.sid && (repP.repriseInfo.kind === 'arretee' || repP.repriseInfo.kind === 'entamee')){
+        const ri = repP.repriseInfo;
+        let base = [];
+        if(ri.kind === 'arretee'){ base = ['rep_arretee', 'titre_' + ri.sid, 'ep_' + ri.episode]; if(ri.minute) base.push('min_' + ri.minute); }
+        else base = ['tu_as_commence', 'titre_' + ri.sid, 'il_te_reste', 'ep_' + ri.episode];
+        const frags = base.concat(['et_nouvel_ep', 'res_' + ri.sid]);
+        if(typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO && INTRO_AUDIO.fragments && frags.every(k => INTRO_AUDIO.fragments[k] && INTRO_AUDIO.fragments[k].src)){
+          novP.audioFragments = frags;
+          novP.texte = ri.texte + " Et le nouvel épisode est sorti. " + (novP.resume || '') + " Je ne te dis pas la suite : à toi de la découvrir.";
+          novP.info = (novP.info ? novP.info + ' · ' : '') + "Ta reprise : épisode " + ri.episode + (ri.minute ? ", " + ri.minute + "e minute" : "");
+          let tot = 0; frags.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) tot += f.dur; });
+          if(tot) novP.duree = Math.max(novP.duree, Math.round(tot * 1000) + 900);
+          plans.splice(plans.indexOf(repP), 1);
+        }
+      }
+    }catch(e){}
     if(!plans.length){
       const a = builders.accueil(ctx); if(a){ a.section = 'accueil'; plans.push(a); }
       const m = builders.message(ctx); if(m){ m.section = 'message'; plans.push(m); }
@@ -2406,28 +2425,19 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         if(pct >= 100 && slideInterval){ clearInterval(slideInterval); slideInterval = null; }
       }, 100);
     }
-    function speakText(txt, voixOpts){
-      try{
-        if(!window.speechSynthesis || !txt) return;
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'fr-FR'; u.rate = (voixOpts && voixOpts.rate) || .95; u.pitch = (voixOpts && voixOpts.pitch) || .92; const vv = voixFrMasculine(); if(vv){ u.voice = vv; u.lang = vv.lang || u.lang; }
-        speechSynthesis.cancel(); speechSynthesis.speak(u);
-      }catch(e){}
-    }
-    function parleDevice(plan){
-      try{ if(voixAudio){ voixAudio.pause(); voixAudio = null; } }catch(e){}
-      speakText(plan.texte || '', plan.voix);
-    }
     function joueAudio(src){
       return new Promise((res, rej) => {
         try{
           try{ speechSynthesis.cancel(); }catch(e){}
-          try{ if(voixAudio){ voixAudio.pause(); } }catch(e){}
-          const a = new Audio(src); voixAudio = a; a.volume = .95;
+          let a = voixAudio;
+          if(!a){ a = new Audio(); voixAudio = a; }
+          try{ a.pause(); }catch(e){}
+          a.volume = .95;
           let termine = false;
           const fini = () => { if(!termine){ termine = true; res(true); } };
           a.onended = fini;
           a.onerror = () => { if(!termine){ termine = true; rej(new Error('audio')); } };
+          a.src = src;
           const pr = a.play(); if(pr && pr.catch) pr.catch(rej);
           planTimers.push(setTimeout(fini, 40000));
         }catch(e){ rej(e); }
@@ -2435,15 +2445,17 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     }
     function parlePlan(plan){
       try{
+        if(!plan || plan.muet || plan.type === 'message') return;
         const audio = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO) ? INTRO_AUDIO : null;
-        if(plan.audioFragments && audio && audio.fragments){
+        if(!audio) return;
+        if(plan.audioFragments && audio.fragments){
           const srcs = [];
           plan.audioFragments.forEach(k => { const f = audio.fragments[k]; if(f && f.src) srcs.push(f.src); });
           if(srcs.length && srcs.length === plan.audioFragments.length){
             (async () => {
               for(const src of srcs){
                 if(introDone) return;
-                try{ await joueAudio(src); }catch(e){ parleDevice(plan); return; }
+                try{ await joueAudio(src); }catch(e){ return; }
                 await new Promise(r => setTimeout(r, 80));
               }
             })();
@@ -2451,10 +2463,9 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           }
         }
         const txt = plan.texte || '';
-        const ent = (audio && audio.texts) ? audio.texts[txt] : null;
-        if(ent && ent.src){ joueAudio(ent.src).catch(() => parleDevice(plan)); return; }
+        const ent = audio.texts ? audio.texts[txt] : null;
+        if(ent && ent.src){ joueAudio(ent.src).catch(() => {}); return; }
       }catch(e){}
-      parleDevice(plan);
     }
     let acc = 300;
     plans.forEach((plan, i) => {
@@ -2549,6 +2560,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     if(!introVideo){ finishEntry(); return; }
     introStarted = true;
     clearTimeout(readyTimer);
+    try{
+      voixAudio = new Audio();
+      const _a = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO && INTRO_AUDIO.texts) ? INTRO_AUDIO.texts["Salam aleykoum. Je suis content de te revoir."] : null;
+      if(_a && _a.src){ voixAudio.src = _a.src; voixAudio.volume = .95; const _p = voixAudio.play(); if(_p && _p.catch) _p.catch(() => {}); }
+    }catch(e){}
     let IV = null; try{ IV = INTRO_JOUR; }catch(e){}
     splash.classList.add('jump','ready','intro-on');
     let slidesMode = false;
@@ -2826,7 +2842,7 @@ def _textes_voix_intro(message_perso, intro_jour):
         return a is None or (-2 <= a <= 14)
     def texte_nouveaute(s, est_nouveau=True):
         ep = s['episodes'][-1]
-        res = _premieres_phrases_fr(ep.get('resume') or '', 280, 2)
+        res = _premieres_phrases_fr(ep.get('resume') or '', 380, 3)
         phrases = [p.strip() for p in re.findall(r'[^.!?]+[.!?]+', res) if p.strip()]
         annonce = f"Le nouvel épisode de {s['titre']}, l'épisode {ep['n']}, est sorti." if est_nouveau else f"Le dernier épisode de {s['titre']}, l'épisode {ep['n']}, est disponible."
         return ' '.join([annonce] + phrases + ["Je ne te dis pas la suite : à toi de la découvrir."])
@@ -2855,14 +2871,21 @@ def _textes_voix_intro(message_perso, intro_jour):
                 break
     if not perso:
         perso = "Ton canapé et ton pop-corn t'attendent. Belle soirée, Ma Minette."
-    ajoute(perso, '+0%')
+    # Message de fin : affiche a l'ecran seulement (muet), jamais parle.
     fragments = {
         'rep_arretee': "Tu t'étais arrêtée à",
         'aujourdhui': "Aujourd'hui,",
         'tattend': "t'attend.",
+        'et_nouvel_ep': "Et le nouvel épisode est sorti.",
+        'tu_as_commence': "Tu as commencé",
+        'il_te_reste': "il te reste",
     }
     for s in SERIES:
         fragments['titre_' + s['id']] = s['titre']
+    for s in en_cours:
+        _res = _premieres_phrases_fr(s['episodes'][-1].get('resume') or '', 380, 3)
+        if _res:
+            fragments['res_' + s['id']] = _res + " Je ne te dis pas la suite : à toi de la découvrir."
     nmax = 0
     for s in SERIES:
         for e in s.get('episodes') or []:
