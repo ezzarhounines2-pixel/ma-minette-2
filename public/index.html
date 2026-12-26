@@ -553,7 +553,7 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background-color:rgba(255,255,255,.14);background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/7 - 1px),rgba(255,255,255,.35) calc(100%/7 - 1px),rgba(255,255,255,.35) calc(100%/7));opacity:0;transition:opacity .4s ease}
 .entry-splash.intro-on .intro-progress{opacity:1}
 .intro-progress i{display:block;height:100%;width:0;background:#e50914}
-.intro-skip-btn{z-index:6;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:136px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(8,8,10,.72);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;opacity:0;transition:opacity .4s ease}
+.intro-skip-btn{z-index:6;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:224px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(8,8,10,.72);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;opacity:0;transition:opacity .4s ease}
 .intro-skip-btn svg{width:17px;height:17px;flex:none}
 .entry-splash.intro-on .intro-skip-btn{opacity:1}
 .intro-skip-btn:active{transform:translateX(-50%) scale(.97)}
@@ -589,7 +589,7 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-teaser-host{z-index:1;position:absolute;left:50%;top:36%;width:128%;aspect-ratio:16/9;transform:translate(-50%,-50%)}
 .intro-teaser-host iframe,.intro-teaser-host>div{width:100%!important;height:100%!important;border:0;display:block}
 .intro-teaser-shade{z-index:3;position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 30%,transparent 40%,rgba(0,0,0,.94) 86%)}
-.intro-teaser-txt{z-index:4;position:absolute;left:20px;right:20px;bottom:calc(78px + env(safe-area-inset-bottom));text-align:center}
+.intro-teaser-txt{z-index:4;position:absolute;left:20px;right:20px;bottom:calc(108px + env(safe-area-inset-bottom));text-align:center}
 .intro-teaser-txt p{color:#f2f2f5}
 .intro-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;text-align:left;width:min(88vw,340px)}
 .intro-row img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.18);flex:none;background:#111}
@@ -597,6 +597,11 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-list{text-align:left}
 .intro-list p{color:#fff;font-size:19px;margin:0 0 8px}
 .intro-slide .intro-info{margin-top:10px;color:#8f8f99;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.intro-cta{pointer-events:auto;margin-top:16px;min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.65);background:rgba(8,8,10,.78);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit}
+.intro-cta:active{transform:scale(.98)}
+.intro-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.intro-row-btn{pointer-events:auto;flex:none;margin-left:auto;min-height:48px;min-width:72px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.intro-row-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .intro-badge{position:relative;overflow:hidden;display:inline-block;background:#b00610;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:6px;margin-bottom:12px}
 .intro-badge::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
 .intro-slide.active .intro-badge::after{animation:none}
@@ -832,7 +837,7 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
     <button type="button" class="btn entry-btn" id="enterBtn">Entrer <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
     <p class="entry-hint">La scène démarre quand vous touchez Entrer</p>
   </div>
-  <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro-resume.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Passer l'introduction">Passer <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro-resume.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Quitter le résumé">Quitter le résumé <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
 </div>
 <header class="top">
   <div class="top-in">
@@ -1707,9 +1712,24 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   let teaserDirect = false;
   let teaserTimer = null;
   let voixAudio = null;
+  let wakeLockSentinel = null;
+  function demandeWakeLock(){
+    try{
+      if(!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+      if(document.visibilityState && document.visibilityState !== 'visible') return;
+      navigator.wakeLock.request('screen').then(sw => {
+        wakeLockSentinel = sw;
+        try{ sw.addEventListener('release', () => { if(wakeLockSentinel === sw) wakeLockSentinel = null; }); }catch(e){}
+      }).catch(() => {});
+    }catch(e){}
+  }
+  function libereWakeLock(){
+    try{ if(wakeLockSentinel){ const sw = wakeLockSentinel; wakeLockSentinel = null; sw.release().catch(() => {}); } }catch(e){}
+  }
   function finishEntry(){
     if(introDone) return;
     introDone = true;
+    libereWakeLock();
     if(safetyTimer) clearTimeout(safetyTimer);
     planTimers.forEach(clearTimeout); planTimers.length = 0;
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -1795,18 +1815,24 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
      tard : ecrire un constructeur dans builders{} puis ajouter son nom dans
      INTRO_CONFIG.ordre. Rien d'autre a toucher dans le rendu. */
   const INTRO_CONFIG = {
-    ordre: ['accueil', 'nouveaute', 'aussiNouveau', 'reprise', 'idee', 'bientot', 'message'],
+    ordre: ["accueil", "nouveaute", "aussiNouveau", "reprise", "idee", "bientot", "message"],
     fenetreNouveauteJours: 14,
     maxAutresNouveautes: 3,
     maxBientot: 2,
     eviterDejaAnnonces: true,
     retourRapideHeures: 3,
+    resumePhrases: 3,
+    resumeMaxCaracteres: 380,
+    dureeMessageMs: 3800,
     dureeIntroMs: 4200,
     dureeListeMs: 6000,
     dureeRepriseMs: 5200,
     dureeIdeeMs: 5000,
     dureeBientotMs: 4200
   };
+  const INTRO_TAP_TERMINE = false;
+  const INTRO_BOUTONS_ACTION = true;
+  const ECRAN_TOUJOURS_ALLUME = true;
   function introLireJSON(cle, defaut){
     try{ const v = JSON.parse(localStorage.getItem(cle) || 'null'); return v == null ? defaut : v; }catch(e){ return defaut; }
   }
@@ -1886,12 +1912,12 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     function planNouveautePour(serie, ctx, estNouveau){
       const ep = ctx.dernierEp(serie);
       if(!ep) return null;
-      const res = premieresPhrases(ep.resume || '', 3, 380);
+      const res = premieresPhrases(ep.resume || '', INTRO_CONFIG.resumePhrases, INTRO_CONFIG.resumeMaxCaracteres);
       const infos = [serie.chaine, (serie.genre || []).join(', '), dureeEp(ep.duree), (ep.lang && ep.lang.fr) ? 'Sous-titres FR auto' : ''].filter(Boolean);
       const annonce = estNouveau
         ? ("Le nouvel épisode de " + serie.titre + ", l'épisode " + ep.n + ", est sorti.")
         : ("Le dernier épisode de " + serie.titre + ", l'épisode " + ep.n + ", est disponible.");
-      const resVoix = premieresPhrases(ep.resume || '', 3, 380);
+      const resVoix = premieresPhrases(ep.resume || '', INTRO_CONFIG.resumePhrases, INTRO_CONFIG.resumeMaxCaracteres);
       const phrasesRes = resVoix ? (resVoix.match(/[^.!?]+[.!?]+/g) || [resVoix]).map(x => x.trim()).filter(Boolean) : [];
       const morceaux = [annonce].concat(phrasesRes).concat(["Je ne te dis pas la suite : à toi de la découvrir."]);
       const txt = morceaux.join(' ');
@@ -1900,7 +1926,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       const cuts = [];
       let accC = 0;
       morceaux.forEach((mo, ix) => { cuts.push({delai: Math.round(accC), t: debuts[Math.min(ix, debuts.length - 1)]}); accC += mo.length / 15 * 1000; });
-      return {type:'nouveaute', sid:serie.id, duree:dureeAudioPour(txt, Math.min(20000, Math.max(10000, txt.length / 14 * 1000 + 1500))), texte:txt, titre:serie.titre, episode:ep.n, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
+      return {type:'nouveaute', sid:serie.id, duree:dureeAudioPour(txt, Math.min(20000, Math.max(10000, txt.length / 14 * 1000 + 1500))), texte:txt, titre:serie.titre, episode:ep.n, cta:{label:'Voir l’épisode ' + ep.n, href:'#/voir/' + serie.id + '/' + ep.n}, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
     }
     function infoReprise(ctx){
       if(ctx.last && ctx.last.sid){
@@ -1950,7 +1976,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         const items = ctx.enCours
           .filter(s => s.id !== ctx.mainId && ctx.nouveauPourVisiteur(s))
           .slice(0, INTRO_CONFIG.maxAutresNouveautes)
-          .map(s => { const ep = ctx.dernierEp(s); return {titre:s.titre, episode:ep.n, vid:ep.id || '', cle:ctx.cle(s.id, ep.n)}; });
+          .map(s => { const ep = ctx.dernierEp(s); return {titre:s.titre, sid:s.id, episode:ep.n, vid:ep.id || '', cle:ctx.cle(s.id, ep.n)}; });
         if(!items.length) return null;
         const txtA = "Aussi tout frais : " + items.map(o => o.titre + ", épisode " + o.episode).join(' ; ') + ".";
         return {type:'liste', duree:dureeAudioPour(txtA, INTRO_CONFIG.dureeListeMs), texte:txtA, items:items};
@@ -1969,7 +1995,10 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           audioFragments.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) totalFrag += f.dur; });
           if(totalFrag) dureeRep = Math.max(dureeRep, Math.round(totalFrag * 1000) + 900);
         }
-        return {type:'reprise', duree:dureeRep, texte:info.texte, badge:info.badge, repriseInfo:info, cle:ctx.cle(info.sid, info.episode), audioFragments:audioFragments};
+        const ctaRep = info.kind === 'arretee' ? {label:'Reprendre l’épisode ' + info.episode, href:'#/voir/' + info.sid + '/' + info.episode}
+          : info.kind === 'entamee' ? {label:'Voir le prochain épisode', href:'#/voir/' + info.sid + '/' + info.episode}
+          : {label:'Découvrir la série', href:'#/voir/' + info.sid + '/' + info.episode};
+        return {type:'reprise', duree:dureeRep, texte:info.texte, badge:info.badge, repriseInfo:info, cle:ctx.cle(info.sid, info.episode), audioFragments:audioFragments, cta:ctaRep};
       },
       idee(ctx){
         const cand = ctx.enCours
@@ -1981,7 +2010,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           })[0] || null;
         if(!cand) return null;
         const ep = ctx.prochainNonVu(cand);
-        return {type:'idee', duree:dureeAudioPour("Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", INTRO_CONFIG.dureeIdeeMs), texte:"Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", titre:cand.titre, vid:ep ? (ep.id || '') : '', info:((cand.chaine || '') + ' · ' + (cand.genre || []).join(', ')).trim()};
+        return {type:'idee', duree:dureeAudioPour("Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", INTRO_CONFIG.dureeIdeeMs), texte:"Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", titre:cand.titre, sid:cand.id, episode:ep ? ep.n : 0, vid:ep ? (ep.id || '') : '', cta:{label:'Découvrir cette série', href:'#/voir/' + cand.id + '/' + (ep ? ep.n : 1)}, info:((cand.chaine || '') + ' · ' + (cand.genre || []).join(', ')).trim()};
       },
       bientot(ctx){
         const items = ((typeof UPCOMING !== 'undefined' && UPCOMING) ? UPCOMING : [])
@@ -1998,7 +2027,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         try{ if(typeof MESSAGE_PERSO !== 'undefined' && MESSAGE_PERSO) perso = String(MESSAGE_PERSO).trim(); }catch(e){}
         if(!perso){ try{ if(INTRO_JOUR && INTRO_JOUR.plans){ const mp = INTRO_JOUR.plans.find(pp => pp.type === 'message'); if(mp && mp.texte) perso = mp.texte; } }catch(e){} }
         if(!perso) perso = "Ton canapé et ton pop-corn t'attendent. Belle soirée, Ma Minette.";
-        return {type:'message', duree:3800, texte:perso, muet:true};
+        return {type:'message', duree:INTRO_CONFIG.dureeMessageMs, texte:perso, muet:true};
       }
     };
     const ctx = introContexte();
@@ -2026,6 +2055,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           novP.audioFragments = frags;
           novP.texte = ri.texte + " Et le nouvel épisode est sorti. " + (novP.resume || '') + " Je ne te dis pas la suite : à toi de la découvrir.";
           novP.info = (novP.info ? novP.info + ' · ' : '') + "Ta reprise : épisode " + ri.episode + (ri.minute ? ", " + ri.minute + "e minute" : "");
+          novP.cta = {label:'Continuer avec le nouvel épisode', href:'#/voir/' + ri.sid + '/' + novP.episode};
           let tot = 0; frags.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) tot += f.dur; });
           if(tot) novP.duree = Math.max(novP.duree, Math.round(tot * 1000) + 900);
           plans.splice(plans.indexOf(repP), 1);
@@ -2151,6 +2181,19 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       h.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>';
       return h;
     }
+    function ctaBouton(cta){
+      const b = mk('button', 'intro-cta', cta.label);
+      b.type = 'button';
+      b.addEventListener('click', ev => { ev.stopPropagation(); const href = cta.href; finishEntry(); if(href) location.hash = href; });
+      return b;
+    }
+    function ctaLigne(it){
+      const b = mk('button', 'intro-row-btn', 'Voir');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Voir ' + it.titre + ', épisode ' + it.episode);
+      b.addEventListener('click', ev => { ev.stopPropagation(); const href = '#/voir/' + it.sid + '/' + it.episode; finishEntry(); location.hash = href; });
+      return b;
+    }
     const slides = plans.map(plan => {
       const sl = mk('section', 'intro-slide', null);
       if(plan.type === 'intro'){
@@ -2183,6 +2226,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         if(plan.resume) tx.appendChild(mk('p', '', plan.resume));
         if(plan.info) tx.appendChild(mk('p', 'intro-info', plan.info));
+        if(plan.cta && INTRO_BOUTONS_ACTION) tx.appendChild(ctaBouton(plan.cta));
         tz.appendChild(tx);
         sl.appendChild(tz);
       } else if(plan.type === 'reprise'){
@@ -2197,6 +2241,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         sl.appendChild(mk('h3', '', info ? info.titre : 'Ma Minette'));
         sl.appendChild(mk('p', '', plan.texte));
+        if(plan.cta && INTRO_BOUTONS_ACTION) sl.appendChild(ctaBouton(plan.cta));
       } else if(plan.type === 'liste'){
         sl.appendChild(mk('span', 'intro-badge', 'Aussi nouveau'));
         const lw = mk('div', 'intro-list', null);
@@ -2209,6 +2254,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
             row.appendChild(im);
           }
           row.appendChild(mk('span', '', it.titre + ' — épisode ' + it.episode));
+          if(it.sid && INTRO_BOUTONS_ACTION) row.appendChild(ctaLigne(it));
           lw.appendChild(row);
         });
         sl.appendChild(lw);
@@ -2223,6 +2269,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         sl.appendChild(mk('h3', '', plan.titre));
         if(plan.info) sl.appendChild(mk('p', '', plan.info));
+        if(plan.cta && INTRO_BOUTONS_ACTION) sl.appendChild(ctaBouton(plan.cta));
       } else if(plan.type === 'bientot'){
         sl.appendChild(mk('span', 'intro-badge', 'Bientôt'));
         if(plan.items && plan.items.length){
@@ -2373,7 +2420,9 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       }
       return;
     }
-    finishEntry();
+    /* Pendant l'intro, toucher l'écran ne termine rien (consigne C9), sauf si le paramètre l'autorise. */
+    if(INTRO_TAP_TERMINE) finishEntry();
+    return;
   });
   if(enterBtn) enterBtn.addEventListener('click', () => {
     if(introStarted || introDone) return;
@@ -2385,6 +2434,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     if(!introVideo){ finishEntry(); return; }
     introStarted = true;
     clearTimeout(readyTimer);
+    try{ document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && introStarted && !introDone && ECRAN_TOUJOURS_ALLUME) demandeWakeLock(); }); }catch(e){}
+    if(ECRAN_TOUJOURS_ALLUME) demandeWakeLock();
     try{
       voixAudio = new Audio();
       const _a = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO && INTRO_AUDIO.texts) ? INTRO_AUDIO.texts["Salam aleykoum. Je suis content de te revoir."] : null;
