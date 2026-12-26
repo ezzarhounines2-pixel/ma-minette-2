@@ -1013,21 +1013,48 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .epbtn.external .dur{color:#d29aa2}
 :focus-visible{outline-color:#c98a92}
 
-.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:auto;height:auto;z-index:120;background:#000;color:#fff;border:2px solid #fff;border-radius:8px;padding:10px 16px;font-weight:800;text-decoration:none}</style>
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:auto;height:auto;z-index:120;background:#000;color:#fff;border:2px solid #fff;border-radius:8px;padding:10px 16px;font-weight:800;text-decoration:none}
+/* Entree v6 : landing video d'intro puis logo-bouton « Entrer » (sequence validee par l'auteur) */
+.entry-splash{background:#050505;color:#fff}
+.entry-stage-video{position:absolute;inset:0;z-index:6;background:#000}
+.entry-stage-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.entry-skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:7;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.66);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px 18px;cursor:pointer}
+.entry-sound{position:absolute;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:7;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.66);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:10px 16px;cursor:pointer}
+.entry-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;min-height:56px;border-radius:999px;border:2px solid #fff;background:#8e3b46;color:#fff;font:inherit;font-weight:900;font-size:17px;padding:14px 24px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.entry-prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:7}
+.entry-prog i{display:block;height:100%;width:0;background:#8e3b46}
+.entry-hidden{display:none!important}
+.entry-stage-logo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.entry-logo-wrap{width:min(230px,58vw);aspect-ratio:1/1;border-radius:22%;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65);background:#121214}
+.entry-logo-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.logo-enter-btn{background:none;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:16px}
+.logo-enter-btn .enter-logo-img{width:min(230px,58vw);aspect-ratio:1/1;border-radius:22%;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65);display:block;animation:logoPulse 1.8s ease-in-out infinite;background:#121214}
+.logo-enter-btn .enter-logo-img img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-enter-btn .enter-label{background:#8e3b46;color:#fff;font-weight:900;font-size:20px;letter-spacing:.02em;padding:12px 42px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.logo-enter-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.entry-skip:focus-visible,.entry-sound:focus-visible,.entry-tap:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.entry-stage-logo .entry-hint{color:#b3b3b3;margin:2px 0 0}
+.entry-splash.intro-on .entry-stage-video{opacity:0;visibility:hidden}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion: reduce){.logo-enter-btn .enter-logo-img{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
 <div id="entrySplash" class="entry-splash" role="dialog" aria-modal="true" aria-label="Bienvenue sur Ma Minette">
   <div class="entry-in">
-    <div class="logo-video-wrap"><video id="logoIntroVideo" muted playsinline preload="auto" poster="logo-carreA-poster.jpg" aria-label="Logo animé Ma Minette"><source src="logo-carreA-intro-longue.webm" type="video/webm"><source src="logo-carreA-intro-longue.mp4" type="video/mp4"></video></div>
-    <div class="logo-anim" role="img" aria-label="Ma Minette">
-      <div class="logo-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg></div>
-      <div class="logo-letters" aria-hidden="true"><span style="animation-delay:.10s">M</span><span style="animation-delay:.17s">a</span><span class="logo-sp" style="animation-delay:.24s"></span><span style="animation-delay:.31s">M</span><span style="animation-delay:.38s">i</span><span style="animation-delay:.45s">n</span><span style="animation-delay:.52s">e</span><span style="animation-delay:.59s">t</span><span style="animation-delay:.66s">t</span><span style="animation-delay:.73s">e</span></div>
-      <div class="logo-rule" aria-hidden="true"></div>
-      <p class="logo-sub" aria-hidden="true">Mes séries turques</p>
+    <div class="entry-stage-logo" id="entryStageLogo">
+      <div class="entry-logo-wrap" id="entryLogoWrap"><video id="logoIntroVideo" muted playsinline preload="auto" poster="logo-carreA-poster.jpg" aria-label="Logo animé Ma Minette"><source src="logo-carreA-animation-courte.webm" type="video/webm"><source src="logo-carreA-animation-courte.mp4" type="video/mp4"></video></div>
+      <button type="button" class="logo-enter-btn entry-hidden" id="enterBtn" aria-label="Entrer sur Ma Minette"><span class="enter-logo-img"><img src="logo-carreA-poster.jpg" alt="Logo Ma Minette"></span><span class="enter-label">Entrer</span></button>
+      <p class="entry-hint entry-hidden" id="entryLogoHint">Touchez le logo pour entrer</p>
     </div>
-    <button type="button" class="btn entry-btn" id="enterBtn">Entrer <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-    <p class="entry-hint">Le résumé démarre quand vous touchez Entrer</p>
+  </div>
+  <div class="entry-stage-video" id="entryStageVideo" aria-label="Vidéo d’introduction">
+    <video id="entryIntroVideo" muted playsinline preload="auto" src="intro.mp4"></video>
+    <button type="button" class="entry-skip" id="entrySkipBtn">Passer&nbsp;›</button>
+    <button type="button" class="entry-sound" id="entrySoundBtn" aria-pressed="false">Activer le son</button>
+    <button type="button" class="entry-tap entry-hidden" id="entryTapBtn">Toucher pour lancer l’intro</button>
+    <div class="entry-prog" aria-hidden="true"><i id="entryProgBar"></i></div>
   </div>
   <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Quitter le résumé">Quitter le résumé <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
 </div>
@@ -1908,12 +1935,73 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   const introVideo = $('introVideo');
   const enterBtn = $('enterBtn');
   const logoVid = $('logoIntroVideo');
+  const entryVid = $('entryIntroVideo');
+  const entryStageVideo = $('entryStageVideo');
+  const entryStageLogo = $('entryStageLogo');
+  const entryLogoWrap = $('entryLogoWrap');
+  const entrySkipBtn = $('entrySkipBtn');
+  const entrySoundBtn = $('entrySoundBtn');
+  const entryTapBtn = $('entryTapBtn');
+  const entryProgBar = $('entryProgBar');
+  const entryLogoHint = $('entryLogoHint');
+  let logoBtnShown = false;
+  let logoStageShown = false;
+  function showLogoButton(){
+    if(logoBtnShown) return;
+    logoBtnShown = true;
+    if(logoVid){ try{ logoVid.pause(); }catch(e){} }
+    if(entryLogoWrap) entryLogoWrap.classList.add('entry-hidden');
+    if(enterBtn) enterBtn.classList.remove('entry-hidden');
+    if(entryLogoHint) entryLogoHint.classList.remove('entry-hidden');
+    if(enterBtn) enterBtn.focus({preventScroll:true});
+  }
+  function showLogoStage(){
+    if(logoStageShown) return;
+    logoStageShown = true;
+    if(entryVid){ try{ entryVid.pause(); }catch(e){} }
+    if(entryStageVideo) entryStageVideo.classList.add('entry-hidden');
+    if(entryStageLogo) entryStageLogo.classList.remove('entry-hidden');
+    if(reducedMotion){ showLogoButton(); return; }
+    if(logoVid){
+      try{ logoVid.currentTime = 0; }catch(e){}
+      const lp = logoVid.play();
+      if(lp && lp.catch) lp.catch(()=>showLogoButton());
+    } else showLogoButton();
+  }
   if(logoVid){
-    if(reducedMotion){ try{ logoVid.pause(); }catch(e){} }
-    else { try{ const lp = logoVid.play(); if(lp && lp.catch) lp.catch(()=>{}); }catch(e){} }
-    logoVid.addEventListener('ended', ()=>{ try{ logoVid.pause(); }catch(e){} });
+    logoVid.addEventListener('ended', showLogoButton);
+    logoVid.addEventListener('error', showLogoButton);
     if(enterBtn) enterBtn.addEventListener('click', ()=>{ try{ logoVid.pause(); }catch(e){} });
   }
+  if(entryStageLogo) entryStageLogo.addEventListener('click', (e)=>{
+    if(!logoBtnShown && e.target !== enterBtn && !(enterBtn && enterBtn.contains(e.target))) showLogoButton();
+  });
+  if(entryVid){
+    entryVid.addEventListener('ended', showLogoStage);
+    entryVid.addEventListener('error', showLogoStage);
+    entryVid.addEventListener('timeupdate', ()=>{
+      if(entryProgBar && entryVid.duration) entryProgBar.style.width = Math.round(100 * entryVid.currentTime / entryVid.duration) + '%';
+    });
+    const entryPlay = (withSound)=>{
+      if(withSound){
+        entryVid.muted = false;
+        if(entrySoundBtn){ entrySoundBtn.textContent = 'Couper le son'; entrySoundBtn.setAttribute('aria-pressed','true'); }
+      }
+      const pr = entryVid.play();
+      if(pr && pr.catch) pr.catch(()=>{ if(entryTapBtn) entryTapBtn.classList.remove('entry-hidden'); });
+      else if(entryTapBtn) entryTapBtn.classList.add('entry-hidden');
+    };
+    if(entrySkipBtn) entrySkipBtn.addEventListener('click', showLogoStage);
+    if(entrySoundBtn) entrySoundBtn.addEventListener('click', ()=>{
+      entryVid.muted = !entryVid.muted;
+      entrySoundBtn.textContent = entryVid.muted ? 'Activer le son' : 'Couper le son';
+      entrySoundBtn.setAttribute('aria-pressed', entryVid.muted ? 'false' : 'true');
+      if(!entryVid.muted){ const pr2 = entryVid.play(); if(pr2 && pr2.catch) pr2.catch(()=>{}); }
+    });
+    if(entryTapBtn) entryTapBtn.addEventListener('click', ()=>{ entryTapBtn.classList.add('entry-hidden'); entryPlay(true); });
+    if(reducedMotion) showLogoStage();
+    else entryPlay(false);
+  } else if(entryStageLogo){ showLogoButton(); }
 
   let introStarted = false;
   let introDone = false;
