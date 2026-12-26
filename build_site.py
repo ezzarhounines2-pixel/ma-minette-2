@@ -1276,6 +1276,7 @@ body[data-mmscr="series"] #heroZone,body[data-mmscr="series"] #dailyZone,body[da
 .mm-watch-btn{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:4;padding:0}
 .mm-watch-btn.on{background:#8e3b46;border-color:#fff}
 .mm-watch-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card .mm-watch-btn{top:auto;bottom:8px}
 .mm-watch-detail{margin-top:10px}
 .mm-ms-h{font-size:20px;margin:18px 2px 10px}
 .mm-ms-row{display:flex;gap:12px;align-items:center;background:#141414;border:1px solid #2b2b2b;border-radius:12px;padding:10px;margin-bottom:10px}
@@ -3899,6 +3900,7 @@ function mmShowScreen(key){
     if(show.indexOf(id)>=0) el.classList.remove('mmscr-off'); else el.classList.add('mmscr-off');
   });
   document.body.setAttribute('data-mmscr',key);
+  if(key==='messeries'){ try{mmRenderMesSeries();}catch(e){} }
   var ht=document.getElementById('homeTitle'); if(ht) ht.textContent=(key==='messeries')?'Mes séries en cours':'Mes séries';
   var vh=document.getElementById('view-home');
   if(vh){ vh.classList.remove('mmscr-fade'); void vh.offsetWidth; vh.classList.add('mmscr-fade'); }
@@ -3977,7 +3979,7 @@ function mmRenderMesSeries(){
   SERIES.forEach(function(s){
     if(!s.episodes||!s.episodes.length) return;
     if(mm2Started(s)) started.push(s);
-    else if(mmIsInWatch(s.id)) toWatch.push(s);
+    if(mmIsInWatch(s.id)) toWatch.push(s); /* v10.11 : le + est toujours visible dans Mes series, meme pour une serie commencee */
   });
   started.sort(function(a,b){
     var ta=(progress[a.id]&&progress[a.id].ts)||0, tb=(progress[b.id]&&progress[b.id].ts)||0;
