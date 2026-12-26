@@ -837,6 +837,326 @@
    "src": "audio-intro/0af531508afc4b58e719.mp3",
    "rate": "+2%",
    "dur": 20.38
+  },
+  "a_toi_decouvrir": {
+   "src": "audio-intro/8f9543a69427dba21a80.mp3",
+   "rate": "+2%",
+   "dur": 1.69
+  },
+  "vu_karakuyu_1": {
+   "src": "audio-intro/abae4550366ba63fd2b3.mp3",
+   "rate": "+2%",
+   "dur": 14.0
+  },
+  "vu_karakuyu_2": {
+   "src": "audio-intro/a4ee7c02e2450b6c2917.mp3",
+   "rate": "+2%",
+   "dur": 16.85
+  },
+  "vu_omur-usta_1": {
+   "src": "audio-intro/8cfa3bb156a8df39b00a.mp3",
+   "rate": "+2%",
+   "dur": 16.92
+  },
+  "vu_omur-usta_2": {
+   "src": "audio-intro/b8143649e5a66d023013.mp3",
+   "rate": "+2%",
+   "dur": 15.15
+  },
+  "vu_omur-usta_3": {
+   "src": "audio-intro/2793ed3f6cd24e96a770.mp3",
+   "rate": "+2%",
+   "dur": 16.92
+  },
+  "vu_omur-usta_4": {
+   "src": "audio-intro/c758e6a89ace7dafe7ca.mp3",
+   "rate": "+2%",
+   "dur": 16.46
+  },
+  "vu_omur-usta_5": {
+   "src": "audio-intro/0b50c958150b6c45f7ab.mp3",
+   "rate": "+2%",
+   "dur": 16.62
+  },
+  "vu_omur-usta_6": {
+   "src": "audio-intro/aba4ea6039b26a897e96.mp3",
+   "rate": "+2%",
+   "dur": 15.69
+  },
+  "vu_omur-usta_7": {
+   "src": "audio-intro/e76a0cd7ffd4e4221419.mp3",
+   "rate": "+2%",
+   "dur": 11.23
+  },
+  "vu_omur-usta_8": {
+   "src": "audio-intro/b4d80da551da1fe8ed44.mp3",
+   "rate": "+2%",
+   "dur": 15.46
+  },
+  "vu_omur-usta_9": {
+   "src": "audio-intro/30d7c242e33b0acb4af5.mp3",
+   "rate": "+2%",
+   "dur": 14.0
+  },
+  "vu_omur-usta_10": {
+   "src": "audio-intro/7b2465b1a09fb7dfb4eb.mp3",
+   "rate": "+2%",
+   "dur": 16.69
+  },
+  "vu_omur-usta_11": {
+   "src": "audio-intro/5ca72a369bfc4adbd85d.mp3",
+   "rate": "+2%",
+   "dur": 15.46
+  },
+  "vu_omur-usta_12": {
+   "src": "audio-intro/87f2efe9c01b573b51eb.mp3",
+   "rate": "+2%",
+   "dur": 16.85
+  },
+  "vu_omur-usta_13": {
+   "src": "audio-intro/a1961eac7d340168837a.mp3",
+   "rate": "+2%",
+   "dur": 15.46
+  },
+  "vu_susuz-yaz_1": {
+   "src": "audio-intro/16c4e677f24cb1e179d7.mp3",
+   "rate": "+2%",
+   "dur": 13.85
+  },
+  "vu_susuz-yaz_2": {
+   "src": "audio-intro/b6dbac8f2f6d6024e51c.mp3",
+   "rate": "+2%",
+   "dur": 12.85
+  },
+  "vu_susuz-yaz_3": {
+   "src": "audio-intro/1bab0df83d49df6b52ab.mp3",
+   "rate": "+2%",
+   "dur": 16.77
+  },
+  "vu_susuz-yaz_4": {
+   "src": "audio-intro/265e01b586d36c527040.mp3",
+   "rate": "+2%",
+   "dur": 16.08
+  },
+  "vu_gunesin-dogdugu-yer_1": {
+   "src": "audio-intro/dff4184335f8e698836d.mp3",
+   "rate": "+2%",
+   "dur": 16.85
+  },
+  "vu_gunesin-dogdugu-yer_2": {
+   "src": "audio-intro/3111e0d0aac8bc17b013.mp3",
+   "rate": "+2%",
+   "dur": 16.85
+  },
+  "vu_gunesin-dogdugu-yer_3": {
+   "src": "audio-intro/57c501e37b8e1b794609.mp3",
+   "rate": "+2%",
+   "dur": 16.23
+  },
+  "vu_gunesin-dogdugu-yer_4": {
+   "src": "audio-intro/7aae75cf806745bb7028.mp3",
+   "rate": "+2%",
+   "dur": 12.08
+  },
+  "vu_gunesin-dogdugu-yer_5": {
+   "src": "audio-intro/6459d9fbd46d4127fcb5.mp3",
+   "rate": "+2%",
+   "dur": 13.38
+  },
+  "vu_gunesin-dogdugu-yer_6": {
+   "src": "audio-intro/ac44175ccc29adea099e.mp3",
+   "rate": "+2%",
+   "dur": 16.92
+  },
+  "vu_gunesin-dogdugu-yer_7": {
+   "src": "audio-intro/3bd5621ebe477ad753f7.mp3",
+   "rate": "+2%",
+   "dur": 12.0
+  },
+  "vu_gunesin-dogdugu-yer_8": {
+   "src": "audio-intro/6d93936ebb525d69dad2.mp3",
+   "rate": "+2%",
+   "dur": 13.77
+  },
+  "vu_gunesin-dogdugu-yer_9": {
+   "src": "audio-intro/19e43daf33f05941d93a.mp3",
+   "rate": "+2%",
+   "dur": 12.77
+  },
+  "vu_gunesin-dogdugu-yer_10": {
+   "src": "audio-intro/74b7f282b7048118bdee.mp3",
+   "rate": "+2%",
+   "dur": 12.0
+  },
+  "vu_gunesin-dogdugu-yer_11": {
+   "src": "audio-intro/25d299e3a1482c4312af.mp3",
+   "rate": "+2%",
+   "dur": 11.85
+  },
+  "vu_gunesin-dogdugu-yer_12": {
+   "src": "audio-intro/de4cdf7968e4e6dd1442.mp3",
+   "rate": "+2%",
+   "dur": 15.38
+  },
+  "vu_gunesin-dogdugu-yer_13": {
+   "src": "audio-intro/e7a9931fd622a09f7f67.mp3",
+   "rate": "+2%",
+   "dur": 10.38
+  },
+  "vu_gunesin-dogdugu-yer_14": {
+   "src": "audio-intro/1228b65aca1f038f618a.mp3",
+   "rate": "+2%",
+   "dur": 10.46
+  },
+  "manque_1": {
+   "src": "audio-intro/d8ad1862cdb5bd71db24.mp3",
+   "rate": "+2%",
+   "dur": 1.77
+  },
+  "manque_2": {
+   "src": "audio-intro/982ce9d7aeb0617ce6dd.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_3": {
+   "src": "audio-intro/4581fdb13999005f34c0.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_4": {
+   "src": "audio-intro/ace843361fffd73a4b4f.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_5": {
+   "src": "audio-intro/f40a5ff5b92352e13779.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_6": {
+   "src": "audio-intro/50745853c1e8bb90cffa.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_7": {
+   "src": "audio-intro/e85b44ebbc0665b7939b.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_8": {
+   "src": "audio-intro/002f4691d4263bf7671f.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_9": {
+   "src": "audio-intro/c0aac92c5a22f90f2a80.mp3",
+   "rate": "+2%",
+   "dur": 1.85
+  },
+  "manque_10": {
+   "src": "audio-intro/027279fb4af197ae3237.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_11": {
+   "src": "audio-intro/0ae6a7e776b0f3e0eb9e.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_12": {
+   "src": "audio-intro/a60009e07d3dc71b6002.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_13": {
+   "src": "audio-intro/0050a14de1b977822234.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_14": {
+   "src": "audio-intro/5dd5c32270c68c419009.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_15": {
+   "src": "audio-intro/6f7b3baeccd1d8d843ca.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_16": {
+   "src": "audio-intro/84a9e62849cf34d99bac.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_17": {
+   "src": "audio-intro/495d85baed9aca6ca431.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_18": {
+   "src": "audio-intro/373e250da96bddf4e5a7.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_19": {
+   "src": "audio-intro/f438f20ebfbc1e8ca060.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_20": {
+   "src": "audio-intro/4d3a3c826735976043a6.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_21": {
+   "src": "audio-intro/bd2357e6677399c4874e.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_22": {
+   "src": "audio-intro/c200e0beacb521e41bd2.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_23": {
+   "src": "audio-intro/73a07afa1c4efa62b0b8.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_24": {
+   "src": "audio-intro/08b302d3fcf3054b65dc.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_25": {
+   "src": "audio-intro/561e07da9eedde0bb775.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_26": {
+   "src": "audio-intro/51cb82e9848f96809ae4.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_27": {
+   "src": "audio-intro/2fc5d6dc36c27d6ac0be.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_28": {
+   "src": "audio-intro/aee3f94f8f41275e9397.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_29": {
+   "src": "audio-intro/21a4d8460c1417ca90fa.mp3",
+   "rate": "+2%",
+   "dur": 1.92
+  },
+  "manque_30": {
+   "src": "audio-intro/e6dfe297cfa1ea2887fb.mp3",
+   "rate": "+2%",
+   "dur": 1.92
   }
  }
 }
