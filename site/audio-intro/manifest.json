@@ -6,46 +6,6 @@
    "rate": "-2%",
    "dur": 3.46
   },
-  "Le nouvel épisode de Karakuyu, l'épisode 2, est sorti. Ferda décide de s’installer à Karakuyu : tout bascule. Décidée à sauver sa sœur de cette vie étouffante, Ferda renonce à vendre ses terres — un coup dur pour Kahraman et Kadir, qui préparaient l’ouverture de leur usine. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/db3a90a3b6ad2fb2fb22.mp3",
-   "rate": "+2%",
-   "dur": 25.0
-  },
-  "Le dernier épisode de Karakuyu, l'épisode 2, est disponible. Ferda décide de s’installer à Karakuyu : tout bascule. Décidée à sauver sa sœur de cette vie étouffante, Ferda renonce à vendre ses terres — un coup dur pour Kahraman et Kadir, qui préparaient l’ouverture de leur usine. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/5b358e424d2e1d5f1eff.mp3",
-   "rate": "+2%",
-   "dur": 25.46
-  },
-  "Le nouvel épisode de Ömür Usta, l'épisode 13, est sorti. Ömür a chassé Fikret de la maison, mais la voilà face au procès que ses propres enfants lui intentent. Après cette immense déception, elle leur tient tête et impose désormais ses règles dans la maison. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/11a89cd4e6df161dda57.mp3",
-   "rate": "+2%",
-   "dur": 23.77
-  },
-  "Le dernier épisode de Ömür Usta, l'épisode 13, est disponible. Ömür a chassé Fikret de la maison, mais la voilà face au procès que ses propres enfants lui intentent. Après cette immense déception, elle leur tient tête et impose désormais ses règles dans la maison. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/2beea87d437fa0a2b366.mp3",
-   "rate": "+2%",
-   "dur": 24.23
-  },
-  "Le nouvel épisode de Susuz Yaz, l'épisode 4, est sorti. Le retour inattendu d’Osman fait resurgir les secrets enfouis depuis des années à la ferme des Kocabaş. Sans rien savoir de ce qui s’est passé pendant son absence, Osman se prépare à affronter les vérités qui l’attendent à la ferme. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/b439d19ac30070b6ad0b.mp3",
-   "rate": "+2%",
-   "dur": 26.08
-  },
-  "Le dernier épisode de Susuz Yaz, l'épisode 4, est disponible. Le retour inattendu d’Osman fait resurgir les secrets enfouis depuis des années à la ferme des Kocabaş. Sans rien savoir de ce qui s’est passé pendant son absence, Osman se prépare à affronter les vérités qui l’attendent à la ferme. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/2b9206b6978363a9eb29.mp3",
-   "rate": "+2%",
-   "dur": 26.54
-  },
-  "Le nouvel épisode de Güneşin Doğduğu Yer, l'épisode 14, est sorti. Au milieu d’une lutte dangereuse, Kenan est contraint de faire confiance à Korap. Munise, elle, vit une dure confrontation avec sa mère. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/b2aee242292407378577.mp3",
-   "rate": "+2%",
-   "dur": 19.54
-  },
-  "Le dernier épisode de Güneşin Doğduğu Yer, l'épisode 14, est disponible. Au milieu d’une lutte dangereuse, Kenan est contraint de faire confiance à Korap. Munise, elle, vit une dure confrontation avec sa mère. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/241b1b9b7eceafd7dac1.mp3",
-   "rate": "+2%",
-   "dur": 20.0
-  },
   "Le nouvel épisode de Altı Üstü İstanbul, l'épisode 26, est sorti. Je ne te dis pas la suite : à toi de la découvrir.": {
    "src": "audio-intro/926387c447e438303b84.mp3",
    "rate": "+2%",
@@ -136,10 +96,45 @@
    "rate": "+0%",
    "dur": 4.08
   },
-  "Ton canapé et ton pop-corn t'attendent. Belle soirée, Ma Minette.": {
-   "src": "audio-intro/38802290eb0ef98eb995.mp3",
-   "rate": "+0%",
-   "dur": 5.0
+  "Le nouvel épisode de Karakuyu, l'épisode 2, est sorti. Ferda décide de s’installer à Karakuyu : tout bascule. Décidée à sauver sa sœur de cette vie étouffante, Ferda renonce à vendre ses terres — un coup dur pour Kahraman et Kadir, qui préparaient l’ouverture de leur usine. Kahraman tente de la faire changer d’avis ; Kadir s’emploie, par ses propres méthodes, à la faire partir. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/8bd76b9d7eda6d5b87dc.mp3",
+   "rate": "+2%",
+   "dur": 33.15
+  },
+  "Le dernier épisode de Karakuyu, l'épisode 2, est disponible. Ferda décide de s’installer à Karakuyu : tout bascule. Décidée à sauver sa sœur de cette vie étouffante, Ferda renonce à vendre ses terres — un coup dur pour Kahraman et Kadir, qui préparaient l’ouverture de leur usine. Kahraman tente de la faire changer d’avis ; Kadir s’emploie, par ses propres méthodes, à la faire partir. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/17994d3fc73c2589eb6b.mp3",
+   "rate": "+2%",
+   "dur": 33.62
+  },
+  "Le nouvel épisode de Ömür Usta, l'épisode 13, est sorti. Ömür a chassé Fikret de la maison, mais la voilà face au procès que ses propres enfants lui intentent. Après cette immense déception, elle leur tient tête et impose désormais ses règles dans la maison. Pour leur demander des comptes sur les pièges tendus contre elle, elle débarque chez Nevra et lui montre clairement qu’elle n’est plus l’Ömür d’avant. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/230135358c71703d9656.mp3",
+   "rate": "+2%",
+   "dur": 35.38
+  },
+  "Le dernier épisode de Ömür Usta, l'épisode 13, est disponible. Ömür a chassé Fikret de la maison, mais la voilà face au procès que ses propres enfants lui intentent. Après cette immense déception, elle leur tient tête et impose désormais ses règles dans la maison. Pour leur demander des comptes sur les pièges tendus contre elle, elle débarque chez Nevra et lui montre clairement qu’elle n’est plus l’Ömür d’avant. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/f7067b90de50b24abd80.mp3",
+   "rate": "+2%",
+   "dur": 35.85
+  },
+  "Le nouvel épisode de Susuz Yaz, l'épisode 4, est sorti. Le retour inattendu d’Osman fait resurgir les secrets enfouis depuis des années à la ferme des Kocabaş. Sans rien savoir de ce qui s’est passé pendant son absence, Osman se prépare à affronter les vérités qui l’attendent à la ferme. Bahar est mise en difficulté par ce retour, tandis que Hasan commence à craindre que ses actions passées ne soient révélées. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/c050a2fe8a9d99ce2da3.mp3",
+   "rate": "+2%",
+   "dur": 35.69
+  },
+  "Le dernier épisode de Susuz Yaz, l'épisode 4, est disponible. Le retour inattendu d’Osman fait resurgir les secrets enfouis depuis des années à la ferme des Kocabaş. Sans rien savoir de ce qui s’est passé pendant son absence, Osman se prépare à affronter les vérités qui l’attendent à la ferme. Bahar est mise en difficulté par ce retour, tandis que Hasan commence à craindre que ses actions passées ne soient révélées. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/1173e24e6f92d07287c1.mp3",
+   "rate": "+2%",
+   "dur": 36.15
+  },
+  "Le nouvel épisode de Güneşin Doğduğu Yer, l'épisode 14, est sorti. Au milieu d’une lutte dangereuse, Kenan est contraint de faire confiance à Korap. Munise, elle, vit une dure confrontation avec sa mère. Le prochain geste de Kenan vient d’un endroit auquel Celadet ne s’attend pas. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/6a8409aeb4f4186a7846.mp3",
+   "rate": "+2%",
+   "dur": 25.54
+  },
+  "Le dernier épisode de Güneşin Doğduğu Yer, l'épisode 14, est disponible. Au milieu d’une lutte dangereuse, Kenan est contraint de faire confiance à Korap. Munise, elle, vit une dure confrontation avec sa mère. Le prochain geste de Kenan vient d’un endroit auquel Celadet ne s’attend pas. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/4c7f553ddab593300a4e.mp3",
+   "rate": "+2%",
+   "dur": 26.0
   }
  },
  "fragments": {
@@ -807,6 +802,41 @@
    "src": "audio-intro/223fefb7a6b20035a2a3.mp3",
    "rate": "+2%",
    "dur": 1.31
+  },
+  "et_nouvel_ep": {
+   "src": "audio-intro/666345eb1f7e6669c2d4.mp3",
+   "rate": "+2%",
+   "dur": 2.38
+  },
+  "tu_as_commence": {
+   "src": "audio-intro/1cc316bdbe7988e4a197.mp3",
+   "rate": "+2%",
+   "dur": 1.08
+  },
+  "il_te_reste": {
+   "src": "audio-intro/9a8da22ea7d60422da70.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "res_karakuyu": {
+   "src": "audio-intro/7846040405d729dcadb7.mp3",
+   "rate": "+2%",
+   "dur": 28.92
+  },
+  "res_omur-usta": {
+   "src": "audio-intro/6a5c81371feb843a8b6f.mp3",
+   "rate": "+2%",
+   "dur": 31.0
+  },
+  "res_susuz-yaz": {
+   "src": "audio-intro/2c2cfcb6af1b842847e3.mp3",
+   "rate": "+2%",
+   "dur": 31.38
+  },
+  "res_gunesin-dogdugu-yer": {
+   "src": "audio-intro/0af531508afc4b58e719.mp3",
+   "rate": "+2%",
+   "dur": 20.38
   }
  }
 }
