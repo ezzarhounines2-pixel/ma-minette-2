@@ -8,6 +8,56 @@ from datetime import datetime, date, timedelta
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees', '')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'index.html')
 SW_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'sw.js')
+# Environnement : 'test' uniquement sur la branche GitHub test (ou MA_MINETTE_ENV=test en local).
+# Sur main / en local : comportement production inchangé, aucun bandeau.
+ENVI_TEST = (os.environ.get('MA_MINETTE_ENV','').strip().lower() == 'test' or os.environ.get('GITHUB_REF_NAME','').strip().lower() == 'test')
+def _lot_dezip():
+    """Lot déposé en une fois : si lot-a-deposer.zip est à la racine du dépôt, le robot le dézippe
+    lui-même dans donnees/ (mêmes noms de fichiers = écrasement), une seule fois par version du lot
+    (marqueur donnees/.lot-applique, commité par le workflow avec donnees/). Sans ce fichier :
+    aucun effet, build inchangé. build_site.py dans le lot est ignoré (déjà déposé à la racine)."""
+    try:
+        racine = os.path.dirname(os.path.abspath(__file__))
+        lot = os.path.join(racine, 'lot-a-deposer.zip')
+        if not os.path.isfile(lot):
+            return
+        with open(lot, 'rb') as _f:
+            empreinte = hashlib.sha256(_f.read()).hexdigest()
+        marqueur = os.path.join(racine, 'donnees', '.lot-applique')
+        if os.path.isfile(marqueur):
+            try:
+                with open(marqueur, encoding='utf-8') as _f:
+                    if _f.read().strip() == empreinte:
+                        print(f"Lot déjà appliqué ({empreinte[:12]}…) : données inchangées.")
+                        return
+            except Exception:
+                pass
+        import zipfile
+        applique = []
+        os.makedirs(os.path.join(racine, 'donnees'), exist_ok=True)
+        with zipfile.ZipFile(lot) as z:
+            for info in z.infolist():
+                if info.is_dir():
+                    continue
+                nom = info.filename.replace('\\', '/')
+                if nom == 'build_site.py':
+                    continue
+                if not (nom.startswith('donnees/') and nom.endswith('.json') and '/' not in nom[8:]):
+                    continue
+                dest = os.path.join(racine, 'donnees', os.path.basename(nom))
+                with z.open(info) as src, open(dest, 'wb') as dst:
+                    shutil.copyfileobj(src, dst)
+                applique.append(os.path.basename(nom))
+        with open(marqueur, 'w', encoding='utf-8') as _f:
+            _f.write(empreinte + '\n')
+        try:
+            os.remove(lot)
+        except OSError:
+            pass
+        print(f"Lot appliqué ({empreinte[:12]}…) : {', '.join(applique)}")
+    except Exception as _e:
+        print(f"Avertissement lot : {_e} (build continue avec les données actuelles)")
+_lot_dezip()
 SW_CONTENT = r'''/* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
    Les vidéos YouTube (autre origine) ne sont jamais interceptées.
    v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
@@ -702,6 +752,19 @@ body.modal-open header.top{background:#0a0a0a}
 .entry-stage .sheart.h2{left:49%;animation-delay:2.35s;font-size:clamp(24px,6vw,34px)}
 .entry-stage .sheart.h3{left:57%;animation-delay:2.5s}
 @keyframes heartUp{0%{opacity:0;transform:translateY(14px) scale(.5)}35%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.05)}}
+.logo-anim{display:flex;flex-direction:column;align-items:center;gap:16px;margin:6px 0 30px}
+.logo-heart{width:66px;height:66px;border-radius:50%;background:linear-gradient(160deg,#e50914,#b00610);display:grid;place-items:center;color:#fff;box-shadow:0 12px 28px rgba(176,6,16,.35);animation:logoCoeurIn .9s cubic-bezier(.22,.61,.36,1) both}
+.logo-heart svg{width:33px;height:33px}
+@keyframes logoCoeurIn{from{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.logo-letters{display:flex;align-items:baseline;gap:1px;font-size:clamp(30px,8vw,42px);font-weight:850;letter-spacing:.01em;color:#14213d;line-height:1.05}
+.logo-letters span{opacity:0;transform:translateY(14px);animation:logoLettreIn .55s ease forwards}
+.logo-letters span.logo-sp{width:.32em}
+@keyframes logoLettreIn{to{opacity:1;transform:translateY(0)}}
+.logo-rule{width:124px;height:2px;background:#c20811;border-radius:2px;transform:scaleX(0);animation:logoTraitIn .8s .8s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes logoTraitIn{to{transform:scaleX(1)}}
+.logo-sub{margin:0;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#5b6b82;opacity:0;animation:logoFadeIn .8s 1.05s ease forwards}
+@keyframes logoFadeIn{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.logo-heart,.logo-letters span,.logo-rule,.logo-sub{animation:none!important;opacity:1!important;transform:none!important}}
 .entry-btn{min-width:220px;min-height:60px;font-size:20px;margin-top:14px;opacity:0;pointer-events:none;transition:opacity .4s ease}
 .entry-splash.ready .entry-btn{opacity:1;pointer-events:auto}
 /* Bouton Entrer raffiné (25/12 soir) : grand, arrondi, dégradé + ombre douce, montée en douceur et reflet unique */
@@ -949,6 +1012,83 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
 .card .dispo.complet{color:#e8e8ec}.card .dispo.encours{color:#ff6b6b}.card .dispo.incomplet{color:#9a9a9a}
 .tags{justify-content:center}
 .lead{display:block;width:fit-content;max-width:100%;margin:0 auto 14px;text-align:center}
+#accueilJour{background:#141414;border-radius:16px;padding:18px 14px 6px;margin:14px 0 18px;color:#f5f5f5}
+#accueilJour .aj-card{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+#accueilJour .aj-title{color:#fff}
+#accueilJour .aj-kicker{color:#ff4d57}
+#accueilJour .aj-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+#accueilJour .aj-chip.active{background:#e50914;border-color:#e50914}
+#accueilJour .aj-card h3{color:#fff}
+#accueilJour .aj-card p{color:#d9d9d9}
+#accueilJour .aj-info{color:#9a9a9a!important}
+#accueilJour .aj-mini-title{color:#ff4d57}
+#accueilJour .aj-row{border-top-color:rgba(255,255,255,.12)}
+#accueilJour .aj-mid strong{color:#fff}
+#accueilJour .aj-ep{color:#9a9a9a}
+#accueilJour .aj-line{border-top-color:rgba(255,255,255,.12)}
+#accueilJour .aj-line strong{color:#fff}
+#accueilJour .aj-line span{color:#a8a8a8}
+#accueilJour .aj-btn{background:#fff;color:#111;border:0;border-radius:8px}
+#accueilJour .aj-mini{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+#accueilJour .aj-resume-link{color:#fff}
+#accueilJour .aj-player{border-radius:12px;overflow:hidden}
+#view-home:has(#accueilJour:not(:empty)) #heroZone,#view-home:has(#accueilJour:not(:empty)) #dailyZone{display:none}
+#accueilJour{margin:4px 0 8px}
+.aj-head{text-align:center;margin:16px 0 14px}
+.aj-kicker{color:#c20811;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.aj-title{font-size:25px;font-weight:850;line-height:1.15;color:#14213d;margin:6px 0 4px}
+.aj-sub{color:#5b6b82;font-size:14.5px;line-height:1.45;max-width:360px;margin:0 auto}
+.aj-card{background:#fff;border:1px solid #e3e8f0;border-radius:14px;overflow:hidden;margin:0 0 14px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+.aj-card>img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:#111}
+.aj-body{padding:16px;text-align:center}
+.aj-badge{display:inline-block;background:#c20811;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.aj-badge.alt{background:#14213d}
+.aj-card h3{font-size:21px;font-weight:800;line-height:1.2;color:#14213d;margin:10px 0 8px}
+.aj-card p{font-size:15.5px;line-height:1.55;color:#33415c;text-align:left;margin:0}
+.aj-info{font-size:11px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8494ab!important;text-align:center!important;margin-top:10px!important}
+.aj-btn{width:100%;margin-top:14px}
+.aj-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid #eef1f6;text-align:left}
+.aj-row:first-of-type{border-top:0}
+.aj-row img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid rgba(20,33,61,.12);flex:none;background:#111}
+.aj-mid{flex:1;min-width:0}
+.aj-mid strong{display:block;font-size:16px;color:#14213d;line-height:1.25}
+.aj-ep{font-size:13px;color:#8494ab}
+.aj-mini{flex:none;min-height:48px;padding:10px 18px}
+.aj-line{padding:8px 2px;border-top:1px solid #eef1f6;text-align:left}
+.aj-line strong{display:block;color:#14213d;font-size:16px}
+.aj-line span{font-size:13.5px;color:#5b6b82}
+.aj-heart{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(160deg,#e50914,#b00610);display:grid;place-items:center;color:#fff}
+.aj-heart svg{width:22px;height:22px}
+.aj-msg{text-align:center!important;font-size:16px!important}
+.aj-player{position:relative;background:#000}
+.aj-player img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.aj-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.aj-play svg{width:34px;height:34px;margin-left:4px}
+.aj-play:active{transform:translate(-50%,-50%) scale(.94)}
+.aj-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aj-dur{position:absolute;right:10px;bottom:12px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:5px}
+.aj-prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35)}
+.aj-prog i{display:block;height:100%;background:#e50914}
+.aj-mini-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c20811;text-align:left;margin:12px 0 5px}
+.aj-resume-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;color:#14213d;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.aj-listen{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:12px;padding:6px 18px 6px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:750;cursor:pointer;font-family:inherit}
+.aj-listen-ico{width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:15px;flex:none}
+.aj-listen[aria-pressed="true"] .aj-listen-ico{background:#e50914;color:#fff}
+.aj-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.aj-manque{border:1px solid rgba(255,255,255,.5);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px;display:inline-flex;align-items:center;min-height:26px}
+.aj-listen:active{transform:scale(.98)}
+.aj-listen:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#accueilJour .aj-sous-titre{text-align:center;color:#a8a8a8;font-size:14px;line-height:1.45;margin:0 0 2px}
+.aj-choix{display:flex;gap:10px;margin-top:12px}
+.aj-choix-btn{flex:1 1 0;min-height:48px;padding:10px 8px;font-size:14.5px;line-height:1.25;text-decoration:none;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px}
+.aj-choix-btn.primaire{background:#fff;color:#111;border-color:#fff}
+.aj-submenu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}
+.aj-chip{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid #cfd8e6;background:#fff;color:#14213d;font-size:13.5px;font-weight:750;cursor:pointer;font-family:inherit}
+.aj-chip:active{transform:scale(.97)}
+.aj-chip:focus-visible{outline:3px solid #c20811;outline-offset:2px}
+.aj-chip.active{background:#c20811;border-color:#c20811;color:#fff}
+.aj-card{scroll-margin-top:126px}
+.aj-card.aj-focus{outline:3px solid #c20811;outline-offset:2px}
 .lang-choices{justify-content:center}
 .search-ic{display:inline-flex;color:#9a9a9a}
 .ext-play{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b6b,#c40e18);color:#fff;font-size:27px;padding-left:5px;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.4)}
@@ -984,33 +1124,90 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
 #view-watch .controls .btn{gap:7px;font-size:13.5px}
 #view-watch .controls .btn svg{width:16px;height:16px}
 
+
+/* ===== Beta fusionnée (26/12/2026) : résumé auto, Sélecteur, filtres, annotation.
+   Préfixe mm- pour ne jamais entrer en collision avec les styles existants. ===== */
+.mm-digest{background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:16px;margin:6px 0 18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.mm-dtop{display:flex;align-items:center;gap:12px}
+.mm-dkick{color:#c98a92;font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.mm-segs{display:flex;gap:6px;flex:1}
+.mm-seg{flex:1;min-height:48px;background:none;border:0;padding:10px 2px;cursor:pointer}
+.mm-seg i{display:block;height:6px;border-radius:99px;background:#3a3a3a;overflow:hidden}
+.mm-seg b{display:block;height:100%;width:0;background:#c98a92}
+.mm-seg.done b{width:100%}
+.mm-seg.active b{animation:mmsegfill 6s linear forwards}
+@keyframes mmsegfill{to{width:100%}}
+.mm-digest.voicing .mm-seg.active b{width:100%;animation:none}
+.mm-digest.paused .mm-seg.active b{animation-play-state:paused}
+.mm-rot{position:relative;min-height:96px;margin-top:4px;touch-action:pan-y}
+.mm-rot-item{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.mm-rot-item.active{opacity:1;pointer-events:auto}
+.mm-rot-item p{margin:6px 0;font-size:1.16rem;line-height:1.45}
+.mm-rmeta{display:block;color:#b3b3b3;font-size:.92rem;margin-top:4px}
+.mm-dcontrols{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mm-dbtn{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid #454545;background:#2a2a2a;color:#f5f5f5;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;flex:1 1 120px}
+.mm-dbtn.mm-primary{background:#8e3b46;border-color:#8e3b46;color:#fff}
+.mm-dbtn[aria-pressed="true"]{background:#8e3b46;border-color:#8e3b46;color:#fff}
+.mm-dbtn.mm-off{opacity:.6}
+.mm-dbtn.mm-off #mmVoiceLabel{text-decoration:line-through}
+.mm-prio-chip{margin:12px 0 0;background:#8e3b46;color:#fff;border-radius:8px;padding:10px 12px;font-weight:700;font-size:.9rem}
+.mm-ddetail{margin-top:14px;border-top:1px solid #333;padding-top:10px}
+.mm-ddetail h3{margin:4px 0 10px;font-size:1rem}
+.mm-ddetail li{margin:8px 0;color:#dcdcdc}
+.mm-speedrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#b3b3b3;font-size:.88rem}
+.mm-spdbtn{min-height:44px;min-width:52px;padding:8px 12px;border-radius:999px;border:1px solid #454545;background:#2a2a2a;color:#f5f5f5;font-weight:700;cursor:pointer}
+.mm-spdbtn[aria-pressed="true"]{background:#8e3b46;border-color:#8e3b46;color:#fff}
+.mm-dfoot{color:#b3b3b3;font-size:.85rem;margin:12px 0 0}
+.mm-selcard{background:#1f1f1f;border:1px solid #333;border-radius:14px;overflow:hidden;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.mm-selhero{position:relative;height:205px;background:#000}
+.mm-selhero img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.mm-selhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 72%,#1f1f1f 100%)}
+.mm-selhero .mm-tag{position:absolute;top:12px;left:12px;z-index:1;background:#8e3b46;color:#fff;font-weight:800;font-size:.78rem;border-radius:99px;padding:5px 12px}
+.mm-selhero .mm-when{position:absolute;left:12px;bottom:10px;z-index:1;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:.8rem;font-weight:700;border-radius:8px;padding:5px 10px}
+.mm-selbody{padding:2px 16px 16px}
+.mm-selbody h2{margin:6px 0 4px;font-size:1.35rem;text-align:center}
+.mm-selmeta{color:#b3b3b3;margin:0 0 10px;text-align:center}
+.mm-progress{height:10px;border-radius:99px;background:#333;overflow:hidden;margin:10px 0}
+.mm-progress b{display:block;height:100%;background:#c98a92}
+.mm-annotline{margin:8px 0 0;color:#e8a7ae;font-size:.92rem;text-align:center}
+.mm-ordrow{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.mm-ordrow .mm-dbtn{flex:1 1 150px}
+.mm-selhead{text-align:center}
+.mm-selhead h2{margin:18px 0 4px;font-size:1.3rem}
+.mm-selhead p{color:#b3b3b3;margin:0 0 12px}
+.mm-panel{background:#1f1f1f;border:1px solid #333;border-radius:12px;padding:16px;margin:18px 0}
+.mm-searchbox{width:100%;min-height:52px;border-radius:999px;border:1px solid #333;background:#121212;color:#f5f5f5;padding:0 18px;font-size:1rem}
+.mm-fgroup{margin-top:16px}
+.mm-fgroup h3{margin:0 0 8px;font-size:.95rem}
+.mm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mm-chip{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid #454545;background:#2a2a2a;color:#f5f5f5;font-weight:700;font-size:.9rem;cursor:pointer}
+.mm-chip .mm-cnt{opacity:.72;font-weight:600}
+.mm-chip[aria-pressed="true"]{background:#8e3b46;border-color:#8e3b46;color:#fff}
+.mm-fbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mm-fbar .btn{flex:1 1 170px}
+.mm-annotrow{margin-top:16px}
+.mm-annot-flex{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mm-annot-flex input{flex:1 1 200px;min-height:52px;border-radius:999px;border:1px solid #454545;background:#121212;color:#f5f5f5;padding:0 16px;font-size:1rem}
+.mm-annot-flex .btn{flex:0 1 auto;width:auto}
+.card .poster img{object-fit:cover}
+@media (prefers-reduced-motion: reduce){
+  .mm-rot-item{transition:none}
+  .mm-seg.active b{animation:none;width:100%}
+}
+
 </style>
 </head>
 <body>
 <div id="entrySplash" class="entry-splash" role="dialog" aria-modal="true" aria-label="Bienvenue sur Ma Minette">
   <div class="entry-in">
-    <div class="entry-logo" aria-hidden="true">♥</div>
-    <div class="entry-title">Ma Minette</div>
-    <p class="entry-sub">Mes séries turques préférées</p>
-    <div class="entry-stage" id="entryStage" aria-hidden="true">
-      <img class="char char-f" src="__INTRO_FEMME__" alt="">
-      <img class="char char-m" src="__INTRO_HOMME__" alt="">
-      <div class="sofa"><div class="sofa-back"></div><div class="sofa-arm arm-l"></div><div class="sofa-arm arm-r"></div><div class="sofa-base"></div><div class="sofa-foot foot-l"></div><div class="sofa-foot foot-r"></div></div>
-      <div class="popcorn">🍿</div>
-      <span class="pellet" style="--dx:64px;--dy:26px;--r:140deg">🍿</span>
-      <span class="pellet" style="--dx:96px;--dy:12px;--r:-120deg">🍿</span>
-      <span class="pellet" style="--dx:52px;--dy:48px;--r:80deg">🍿</span>
-      <span class="pellet" style="--dx:-58px;--dy:22px;--r:-160deg">🍿</span>
-      <span class="pellet" style="--dx:-84px;--dy:8px;--r:110deg">🍿</span>
-      <span class="pellet" style="--dx:-36px;--dy:44px;--r:-70deg">🍿</span>
-      <span class="pellet" style="--dx:30px;--dy:52px;--r:200deg">🍿</span>
-      <span class="pellet" style="--dx:110px;--dy:44px;--r:-90deg">🍿</span>
-      <span class="pellet" style="--dx:-102px;--dy:36px;--r:60deg">🍿</span>
-      <span class="pellet" style="--dx:6px;--dy:64px;--r:180deg">🍿</span>
-      <div class="zut-bubble">Zut&nbsp;!</div>
+    <div class="logo-anim" role="img" aria-label="Ma Minette">
+      <div class="logo-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg></div>
+      <div class="logo-letters" aria-hidden="true"><span style="animation-delay:.10s">M</span><span style="animation-delay:.17s">a</span><span class="logo-sp" style="animation-delay:.24s"></span><span style="animation-delay:.31s">M</span><span style="animation-delay:.38s">i</span><span style="animation-delay:.45s">n</span><span style="animation-delay:.52s">e</span><span style="animation-delay:.59s">t</span><span style="animation-delay:.66s">t</span><span style="animation-delay:.73s">e</span></div>
+      <div class="logo-rule" aria-hidden="true"></div>
+      <p class="logo-sub" aria-hidden="true">Mes séries turques</p>
     </div>
     <button type="button" class="btn entry-btn" id="enterBtn">Entrer <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-    <p class="entry-hint">La scène démarre quand vous touchez Entrer</p>
+    <p class="entry-hint">Le résumé démarre quand vous touchez Entrer</p>
   </div>
   <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro-resume.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Quitter le résumé">Quitter le résumé <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
 </div>
@@ -1041,11 +1238,15 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
 <main>
   <!-- Accueil -->
   <section id="view-home">
+    <div id="mmResumeRoot"></div>
+    <section id="accueilJour" aria-label="Page d'accueil — le résumé de ta visite"></section>
     <div id="heroZone"></div>
     <div id="dailyZone"></div>
     <div id="resumeZone"></div>
+    <div id="mmSelecteurRoot"></div>
     <h1 id="homeTitle" tabindex="-1">Mes séries</h1>
     <p class="lead" id="homeLead"></p>
+    <div id="mmFiltresRoot"></div>
     <div id="homeSections"></div>
   </section>
 
@@ -1143,7 +1344,7 @@ function fmtDur(s){
 function firstEmbed(s){ return s.episodes.find(e => e.mode === 'embed') || s.episodes[0]; }
 function thumbImg(s, cls){
   const ep = firstEmbed(s);
-  return ep && ep.id ? `<img class="${cls||''}" src="https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+  return ep && ep.id ? `<img class="${cls||''}" src="https://i.ytimg.com/vi/${ep.id}/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
 }
 function statusTag(s){
   const txt = s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète');
@@ -1209,7 +1410,7 @@ function cardHTML(s){
   const prog = progress[s.id];
   const resumed = prog && s.episodes.some(e => e.n === prog.n);
   const pct = (prog && ep && ep.duree && prog.n === ep.n && prog.t > 15) ? Math.min(95, Math.round(prog.t / ep.duree * 100)) : 0;
-  return `<div class="card">
+  return `<div class="card" data-mmsid="${s.id}" data-mmgenre="${esc((s.genre||[]).join('|'))}" data-mmchaine="${esc(s.chaine||'')}" data-mmstatut="${esc(s.statut||'')}" data-mmdispo="${esc(s.dispo_classe||'')}" data-mmresume="${s.episodes.some(e=>e.resume)?'oui':'non'}" data-mmtitre="${esc(norm(s.titre))}">
     <button type="button" class="card-open" data-serie="${s.id}" aria-label="${esc(s.titre)}, ${s.episodes.length} épisodes">
     <div class="poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
       ${newBadge}
@@ -1224,7 +1425,7 @@ function cardHTML(s){
 }
 let heroIsResume = false;
 function heroBox(s, ep, kicker, isResume){
-  const img = (ep && ep.id) ? `<img class="hero-bg" src="https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg" alt="" onerror="this.remove()">` : '';
+  const img = (ep && ep.id) ? `<img class="hero-bg" src="https://i.ytimg.com/vi/${ep.id}/maxresdefault.jpg" alt="" onerror="this.remove()">` : '';
   const where = isResume ? ('Épisode ' + ep.n + ' sur ' + s.episodes.length) : (s.episodes.length + ' épisodes');
   const playLbl = isResume ? IC.play + ' Reprendre' : IC.play + ' Lecture';
   return `<div class="hero">${img}<div class="hero-shade"></div>
@@ -1379,7 +1580,7 @@ function renderResume(){
   const cards = items.slice(0, 8).map(({s, ep, p}) => {
     const pct = (ep.duree && p.t > 15) ? Math.min(95, Math.round(p.t / ep.duree * 100)) : 0;
     const left = ep.duree ? Math.max(0, ep.duree - (p.t || 0)) : 0;
-    const img = ep.id ? `<img src="https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+    const img = ep.id ? `<img src="https://i.ytimg.com/vi/${ep.id}/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
     const sub = (p.t > 15 ? `Reprendre à ${fmtDur(p.t)}` : `Épisode ${ep.n}`) + (left ? ` • reste ${fmtDur(left)}` : '');
     return `<button class="resume-card" data-sid="${s.id}" data-n="${ep.n}" aria-label="Reprendre ${esc(s.titre)}, épisode ${ep.n}">
       <span class="resume-thumb">${img}${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}</span>
@@ -1870,7 +2071,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
 (function initEntrySplash(){
   const splash = $('entrySplash'); if(!splash) return;
   try{ if(sessionStorage.getItem('mm-entered')){ splash.remove(); return; } }catch(e){}
-  const readyTimer = setTimeout(() => splash.classList.add('ready'), 2900);
+  const readyTimer = setTimeout(() => splash.classList.add('ready'), 2100);
   const stage = $('entryStage');
   const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let gagDone = false;
@@ -2115,7 +2316,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
               minute = Math.max(5, Math.min(120, Math.round(Math.floor(prog.t / 60) / 5) * 5));
               minuteTexte = ', à la ' + minute + 'e minute';
             }
-            return {titre:ser.titre, vid:ep.id || '', texte:"Tu t'étais arrêtée à " + ser.titre + ", épisode " + ctx.last.n + minuteTexte + ".", sid:ser.id, episode:ctx.last.n, badge:'Ta reprise', kind:'arretee', minute:minute};
+            return {titre:ser.titre, vid:ep.id || '', texte:"Tu t'étais arrêtée à " + ser.titre + ", épisode " + ctx.last.n + minuteTexte + ".", sid:ser.id, episode:ctx.last.n, badge:'Ta reprise', kind:'arretee', minute:minute, dernierN:ser.episodes[ser.episodes.length - 1].n, resumeVu:premieresPhrases(ep.resume || '', 2, 220), dureeTxt:dureeEp(ep.duree), dureeSec:ep.duree || 0};
           }
         }
       }
@@ -2124,12 +2325,13 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       if(entamees.length){
         const s = entamees[0];
         const ep = ctx.prochainNonVu(s);
-        return {titre:s.titre, vid:ep.id || '', texte:"Tu as commencé « " + s.titre + " » : il te reste l'épisode " + ep.n + ".", sid:s.id, episode:ep.n, badge:'Ta reprise', kind:'entamee'};
+        const epPrec = s.episodes.find(e => e.n === ep.n - 1) || null;
+        return {titre:s.titre, vid:ep.id || '', texte:"Tu as commencé « " + s.titre + " » : il te reste l'épisode " + ep.n + ".", sid:s.id, episode:ep.n, badge:'Ta reprise', kind:'entamee', dernierN:s.episodes[s.episodes.length - 1].n, resumeVu:epPrec ? premieresPhrases(epPrec.resume || '', 2, 220) : '', dureeTxt:dureeEp(ep.duree), dureeSec:ep.duree || 0};
       }
       const cand = ctx.enCours.find(s => s.id !== ctx.mainId && ctx.prochainNonVu(s)) || ctx.enCours.find(s => ctx.prochainNonVu(s)) || null;
       if(cand){
         const ep = ctx.prochainNonVu(cand);
-        return {titre:cand.titre, vid:ep.id || '', texte:"Aujourd'hui, « " + cand.titre + " » t'attend.", sid:cand.id, episode:ep.n, badge:'À découvrir', kind:'decouverte'};
+        return {titre:cand.titre, vid:ep.id || '', texte:"Aujourd'hui, « " + cand.titre + " » t'attend.", sid:cand.id, episode:ep.n, badge:'À découvrir', kind:'decouverte', dernierN:cand.episodes[cand.episodes.length - 1].n, resumeVu:'', dureeTxt:dureeEp(ep.duree), dureeSec:ep.duree || 0};
       }
       return null;
     }
@@ -2231,6 +2433,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           novP.texte = ri.texte + " Et le nouvel épisode est sorti. " + (novP.resume || '') + " Je ne te dis pas la suite : à toi de la découvrir.";
           novP.info = (novP.info ? novP.info + ' · ' : '') + "Ta reprise : épisode " + ri.episode + (ri.minute ? ", " + ri.minute + "e minute" : "");
           novP.cta = {label:'Continuer avec le nouvel épisode', href:'#/voir/' + ri.sid + '/' + novP.episode};
+          novP.repriseInfo = ri;
           let tot = 0; frags.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) tot += f.dur; });
           if(tot) novP.duree = Math.max(novP.duree, Math.round(tot * 1000) + 900);
           plans.splice(plans.indexOf(repP), 1);
@@ -2243,6 +2446,342 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     }
     return plans;
   }
+  let accueilAudio = null;
+  let idLectureAccueil = 0;
+  let btnEcouteActif = null;
+  function arreterLectureAccueil(){
+    idLectureAccueil++;
+    try{ if(accueilAudio) accueilAudio.pause(); }catch(e){}
+  }
+  function jouerSequenceAudio(srcs){
+    const monId = ++idLectureAccueil;
+    let a = accueilAudio;
+    if(!a){ a = new Audio(); accueilAudio = a; }
+    return (async () => {
+      for(const src of srcs){
+        if(monId !== idLectureAccueil) return;
+        await new Promise(resolve => {
+          let termine = false;
+          const fini = () => { if(!termine){ termine = true; resolve(true); } };
+          try{
+            a.onended = fini;
+            a.onerror = fini;
+            a.src = src; a.volume = .95;
+            const pr = a.play(); if(pr && pr.catch) pr.catch(fini);
+            setTimeout(fini, 30000);
+          }catch(e){ fini(); }
+        });
+        if(monId !== idLectureAccueil) return;
+        await new Promise(r => setTimeout(r, 120));
+      }
+    })();
+  }
+  function boutonEcoute(srcs){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'aj-listen';
+    b.setAttribute('aria-label', 'Écouter le résumé audio');
+    b.setAttribute('aria-pressed', 'false');
+    const ico = document.createElement('span');
+    ico.className = 'aj-listen-ico'; ico.textContent = '▶'; ico.setAttribute('aria-hidden', 'true');
+    const txt = document.createElement('span');
+    txt.className = 'aj-listen-txt'; txt.textContent = 'Écouter';
+    b.appendChild(ico); b.appendChild(txt);
+    function maj(playing){
+      ico.textContent = playing ? '■' : '▶';
+      txt.textContent = playing ? 'Arrêter' : 'Écouter';
+      b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    b.addEventListener('click', () => {
+      if(btnEcouteActif === b){
+        arreterLectureAccueil();
+        maj(false);
+        btnEcouteActif = null;
+        try{ libereWakeLock(); }catch(e){}
+        return;
+      }
+      if(btnEcouteActif){
+        const pTxt = btnEcouteActif.querySelector('.aj-listen-txt');
+        const pIco = btnEcouteActif.querySelector('.aj-listen-ico');
+        if(pTxt) pTxt.textContent = 'Écouter';
+        if(pIco) pIco.textContent = '▶';
+        btnEcouteActif.setAttribute('aria-pressed', 'false');
+      }
+      arreterLectureAccueil();
+      btnEcouteActif = b;
+      maj(true);
+      try{ demandeWakeLock(); }catch(e){}
+      const prom = jouerSequenceAudio(srcs);
+      const monId = idLectureAccueil;
+      prom.then(() => {
+        if(monId === idLectureAccueil && btnEcouteActif === b){
+          maj(false);
+          btnEcouteActif = null;
+          try{ libereWakeLock(); }catch(e){}
+        }
+      });
+    });
+    return b;
+  }
+  function renderAccueilJour(){
+    const host = document.getElementById('accueilJour');
+    if(!host || typeof SERIES === 'undefined' || !SERIES.length) return;
+    try{ arreterLectureAccueil(); btnEcouteActif = null; }catch(e){}
+    let plans = [];
+    try{ plans = buildIntroPlans(); }catch(e){ plans = []; }
+    if(!plans.length){ host.innerHTML = ''; return; }
+    const mkA = (tag, cls, txt) => { const el = document.createElement(tag); if(cls) el.className = cls; if(txt != null) el.textContent = txt; return el; };
+    const par = {}; plans.forEach(pp => { par[pp.section] = pp; });
+    function marquerVuPlan(){
+      try{
+        const deja = introLireJSON('mm-intro-vus', {}) || {};
+        plans.forEach(pp => {
+          if(pp.type === 'nouveaute' && pp.cle) deja[pp.cle] = Date.now();
+          if(pp.type === 'liste' && pp.items) pp.items.forEach(it => { if(it.cle) deja[it.cle] = Date.now(); });
+        });
+        localStorage.setItem('mm-intro-vus', JSON.stringify(deja));
+      }catch(e){}
+    }
+    function ctaLien(cta){
+      const a = mkA('a', 'btn aj-btn', cta.label);
+      a.href = cta.href;
+      a.addEventListener('click', marquerVuPlan);
+      return a;
+    }
+    const navBar = mkA('nav', 'aj-submenu', null);
+    navBar.setAttribute('aria-label', 'Rubriques du résumé');
+    function carte(badge, badgeAlt, secId, secLabel){
+      const card = mkA('div', 'aj-card');
+      if(secId) card.id = secId;
+      const body = mkA('div', 'aj-body');
+      body.appendChild(mkA('span', 'aj-badge' + (badgeAlt ? ' alt' : ''), badge));
+      card.appendChild(body);
+      host.appendChild(card);
+      if(secId && secLabel){
+        const chip = mkA('button', 'aj-chip', secLabel);
+        chip.type = 'button';
+        chip.addEventListener('click', () => {
+          navBar.querySelectorAll('.aj-chip').forEach(c => { c.classList.remove('active'); c.removeAttribute('aria-current'); });
+          chip.classList.add('active'); chip.setAttribute('aria-current', 'true');
+          const cible = document.getElementById(secId);
+          if(cible){
+            cible.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+            cible.classList.add('aj-focus');
+            setTimeout(() => cible.classList.remove('aj-focus'), 1600);
+          }
+        });
+        navBar.appendChild(chip);
+      }
+      return {card, body};
+    }
+    host.innerHTML = '';
+    const head = mkA('div', 'aj-head');
+    head.appendChild(mkA('div', 'aj-kicker', "Page d'accueil"));
+    head.appendChild(mkA('h2', 'aj-title', "Aujourd'hui sur Ma Minette"));
+    host.appendChild(head);
+    host.appendChild(navBar);
+    function srcsEcouteAccueil(plan, ri, estFusion){
+      try{
+        const audio = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO) ? INTRO_AUDIO : null;
+        if(!audio || !plan) return [];
+        const fragSrc = k => (audio.fragments && audio.fragments[k] && audio.fragments[k].src) ? audio.fragments[k].src : '';
+        let srcs = [];
+        const frags = plan.audioFragments || [];
+        const base = estFusion ? frags.slice(0, -2) : frags;
+        base.forEach(k => { const v = fragSrc(k); if(v) srcs.push(v); });
+        let manques = 0;
+        if(ri && ri.dernierN){
+          manques = Math.max(0, ri.dernierN - ri.episode + (ri.kind === 'entamee' ? 1 : 0));
+          const vuKey = ri.kind === 'arretee' ? ('vu_' + ri.sid + '_' + ri.episode) : (ri.kind === 'entamee' ? ('vu_' + ri.sid + '_' + (ri.episode - 1)) : null);
+          if(vuKey && fragSrc(vuKey)) srcs.push(fragSrc(vuKey));
+        }
+        if(estFusion){
+          if(manques >= 2 && fragSrc('manque_' + Math.min(30, manques))) srcs.push(fragSrc('manque_' + Math.min(30, manques)));
+          else if(fragSrc('et_nouvel_ep')) srcs.push(fragSrc('et_nouvel_ep'));
+          if(fragSrc('a_toi_decouvrir')) srcs.push(fragSrc('a_toi_decouvrir'));
+          return srcs;
+        }
+        if(manques >= 1 && fragSrc('manque_' + Math.min(30, manques))) srcs.push(fragSrc('manque_' + Math.min(30, manques)));
+        if(srcs.length) return srcs;
+        const ent = audio.texts ? audio.texts[plan.texte || ''] : null;
+        return ent && ent.src ? [ent.src] : [];
+      }catch(e){ return []; }
+    }
+    function srcsPourPlan(plan){
+      try{
+        const audio = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO) ? INTRO_AUDIO : null;
+        if(!audio || !plan) return [];
+        if(plan.audioFragments && audio.fragments){
+          const srcs = []; let ok = true;
+          plan.audioFragments.forEach(k => { const f = audio.fragments[k]; if(f && f.src) srcs.push(f.src); else ok = false; });
+          if(ok && srcs.length) return srcs;
+        }
+        const ent = audio.texts ? audio.texts[plan.texte || ''] : null;
+        return ent && ent.src ? [ent.src] : [];
+      }catch(e){ return []; }
+    }
+    function court2(txt){ const m = (txt || '').match(/[^.!?]+[.!?]+/g) || []; return m.slice(0, 2).join(' ').trim(); }
+    function dureeDepuisInfo(info){
+      const seg = (info || '').split(' · ').map(x => x.trim());
+      return seg.find(x => /^\d+\s*h\s*\d{2}$|^\d+\s*min$/.test(x)) || '';
+    }
+    function carteLecteur(o){
+      const card = mkA('div', 'aj-card');
+      if(o.secId) card.id = o.secId;
+      const body = mkA('div', 'aj-body');
+      const badgesDiv = mkA('div', 'aj-badges', null);
+      badgesDiv.appendChild(mkA('span', 'aj-badge' + (o.badgeAlt ? ' alt' : ''), o.badge));
+      if(o.manques >= 1) badgesDiv.appendChild(mkA('span', 'aj-manque', o.manques === 1 ? '1 épisode manqué' : (o.manques + ' épisodes manqués')));
+      body.appendChild(badgesDiv);
+      body.appendChild(mkA('h3', '', o.titre || ''));
+      if(o.sousTitre) body.appendChild(mkA('p', 'aj-sous-titre', o.sousTitre));
+      (o.lignes || []).forEach(lg => {
+        if(lg.label) body.appendChild(mkA('div', 'aj-mini-title', lg.label));
+        body.appendChild(mkA('p', '', lg.texte));
+      });
+      if(o.info) body.appendChild(mkA('p', 'aj-info', o.info));
+      card.appendChild(body);
+      host.appendChild(card);
+      if(o.secId && o.secLabel){
+        const chip = mkA('button', 'aj-chip', o.secLabel);
+        chip.type = 'button';
+        chip.addEventListener('click', () => {
+          navBar.querySelectorAll('.aj-chip').forEach(c => { c.classList.remove('active'); c.removeAttribute('aria-current'); });
+          chip.classList.add('active'); chip.setAttribute('aria-current', 'true');
+          const cible = document.getElementById(o.secId);
+          if(cible){
+            cible.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+            cible.classList.add('aj-focus');
+            setTimeout(() => cible.classList.remove('aj-focus'), 1600);
+          }
+        });
+        navBar.appendChild(chip);
+      }
+      if(o.vid){
+        const frame = mkA('div', 'aj-player');
+        const im = mkA('img', '', null); im.alt = ''; im.loading = 'lazy';
+        im.src = 'https://i.ytimg.com/vi/' + o.vid + '/maxresdefault.jpg';
+        im.addEventListener('error', () => im.remove());
+        frame.appendChild(im);
+        const play = mkA('a', 'aj-play', null);
+        play.href = o.ctaHref;
+        play.setAttribute('aria-label', o.ctaLabel);
+        play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+        play.addEventListener('click', marquerVuPlan);
+        frame.appendChild(play);
+        if(o.dureeTxt) frame.appendChild(mkA('span', 'aj-dur', o.dureeTxt));
+        if(o.progres){
+          const bar = mkA('div', 'aj-prog', null);
+          const fill = mkA('i', '', null);
+          fill.style.width = Math.min(95, Math.max(2, Math.round(o.progres))) + '%';
+          bar.appendChild(fill);
+          frame.appendChild(bar);
+        }
+        card.insertBefore(frame, body);
+      }
+      if(o.ecouteSrcs && o.ecouteSrcs.length) body.appendChild(boutonEcoute(o.ecouteSrcs));
+      if(o.choix && o.choix.length){
+        const rowCh = mkA('div', 'aj-choix', null);
+        o.choix.forEach(ch => {
+          const a = mkA('a', 'btn aj-choix-btn' + (ch.primaire ? ' primaire' : ''), ch.label);
+          a.href = ch.href;
+          a.addEventListener('click', marquerVuPlan);
+          rowCh.appendChild(a);
+        });
+        body.appendChild(rowCh);
+      } else if(o.ctaHref && o.ctaLabel){
+        const a = mkA('a', 'btn aj-btn', o.ctaLabel);
+        a.href = o.ctaHref;
+        a.addEventListener('click', marquerVuPlan);
+        body.appendChild(a);
+      }
+      if(o.lienSecondaire && !o.choix){
+        const a2 = mkA('a', 'aj-resume-link', o.lienSecondaire.label);
+        a2.href = o.lienSecondaire.href;
+        a2.addEventListener('click', marquerVuPlan);
+        body.appendChild(a2);
+      }
+      return card;
+    }
+    const nov = par['nouveaute'];
+    const rep = par['reprise'];
+    const fusion = !!(nov && nov.repriseInfo);
+    if(nov){
+      const ri = fusion ? nov.repriseInfo : null;
+      const lignes = [];
+      carteLecteur({
+        secId: 'aj-sec-nouveaute', secLabel: 'Nouveauté', badge: 'Nouvel épisode · ' + nov.episode, titre: nov.titre,
+        vid: nov.vid, lignes, sousTitre: ri ? (ri.texte || '') : '', ecouteSrcs: srcsEcouteAccueil(nov, ri, fusion), manques: fusion ? Math.max(0, nov.episode - ri.episode) : 0, choix: fusion ? [{label: 'Revenir à l\'épisode ' + ri.episode, href: '#/voir/' + ri.sid + '/' + ri.episode, primaire: false}, {label: "Regarder l'épisode " + nov.episode, href: nov.cta ? nov.cta.href : '#', primaire: true}] : null,
+        info: nov.info ? nov.info.split(' · ').slice(0, 2).join(' · ') : '',
+        dureeTxt: dureeDepuisInfo(nov.info),
+        progres: (fusion && ri.minute && ri.dureeSec) ? (ri.minute * 60 / ri.dureeSec * 100) : 0,
+        ctaHref: nov.cta ? nov.cta.href : '#', ctaLabel: "Regarder l'épisode " + nov.episode,
+        lienSecondaire: (fusion && ri.minute) ? {label: "Reprendre l'épisode " + ri.episode + ' à la ' + ri.minute + 'e minute', href: '#/voir/' + ri.sid + '/' + ri.episode} : null
+      });
+    }
+    if(rep){
+      const inf = rep.repriseInfo || {};
+      const lignes = [];
+      carteLecteur({
+        secId: 'aj-sec-reprise', secLabel: 'Reprise', badge: rep.badge || 'Ta reprise', badgeAlt: true, titre: inf.titre,
+        vid: inf.vid, lignes, sousTitre: rep.texte || inf.texte || '', ecouteSrcs: srcsEcouteAccueil(rep, inf, false), manques: inf.kind === 'decouverte' ? 0 : Math.max(0, (inf.dernierN || 0) - inf.episode + (inf.kind === 'entamee' ? 1 : 0)), info: '',
+        dureeTxt: inf.dureeTxt || '',
+        progres: (inf.minute && inf.dureeSec) ? (inf.minute * 60 / inf.dureeSec * 100) : 0,
+        ctaHref: rep.cta ? rep.cta.href : '#', ctaLabel: rep.cta ? rep.cta.label : 'Voir'
+      });
+    }
+    const autres = par['aussiNouveau'];
+    if(autres && autres.items && autres.items.length){
+      const {body} = carte('Aussi nouveau', true, 'aj-sec-aussi', 'Aussi');
+      autres.items.forEach(it => {
+        const row = mkA('div', 'aj-row');
+        if(it.vid){
+          const im = mkA('img', '', null); im.alt = ''; im.loading = 'lazy';
+          im.src = 'https://i.ytimg.com/vi/' + it.vid + '/maxresdefault.jpg';
+          im.addEventListener('error', () => im.remove());
+          row.appendChild(im);
+        }
+        const mid = mkA('div', 'aj-mid');
+        mid.appendChild(mkA('strong', '', it.titre));
+        mid.appendChild(mkA('span', 'aj-ep', 'Épisode ' + it.episode));
+        row.appendChild(mid);
+        const a = mkA('a', 'btn aj-mini', 'Voir');
+        a.href = '#/voir/' + it.sid + '/' + it.episode;
+        a.setAttribute('aria-label', 'Voir ' + it.titre + ', épisode ' + it.episode);
+        a.addEventListener('click', marquerVuPlan);
+        row.appendChild(a);
+        body.appendChild(row);
+      });
+    }
+    const idee = par['idee'];
+    if(idee){
+      const {body} = carte("Pour changer d'ambiance", true, 'aj-sec-idee', 'Idée');
+      body.appendChild(mkA('h3', '', idee.titre || ''));
+      if(idee.info) body.appendChild(mkA('p', 'aj-info', idee.info));
+      if(idee.cta) body.appendChild(ctaLien(idee.cta));
+    }
+    const bientot = par['bientot'];
+    if(bientot && bientot.items && bientot.items.length){
+      const {body} = carte('Bientôt à ne pas manquer', false, 'aj-sec-bientot', 'Bientôt');
+      bientot.items.forEach(it => {
+        const line = mkA('div', 'aj-line');
+        line.appendChild(mkA('strong', '', it.titre));
+        line.appendChild(mkA('span', '', (it.date || '') + ' · ' + (it.chaine || '')));
+        body.appendChild(line);
+      });
+    }
+    const msg = par['message'];
+    if(msg && msg.texte){
+      const {body} = carte('Un petit mot pour toi', true, 'aj-sec-message', 'Mot');
+      const h = mkA('div', 'aj-heart', null);
+      h.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>';
+      body.appendChild(h);
+      body.appendChild(mkA('p', 'aj-msg', msg.texte));
+    }
+    if(navBar.children.length < 2) navBar.remove();
+  }
+  try{ renderAccueilJour(); }catch(e){}
+  try{ window.addEventListener('hashchange', () => setTimeout(() => { try{ renderAccueilJour(); }catch(e){} }, 60)); }catch(e){}
   function reprisePourSlide(){
     try{
       const last = JSON.parse(localStorage.getItem('mm-last') || 'null');
@@ -2380,10 +2919,10 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         const tz = mk('div', 'intro-teaser', null);
         if(plan.vid){
           const bg = mk('img', 'intro-teaser-bg', null);
-          bg.alt = ''; bg.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/hqdefault.jpg';
+          bg.alt = ''; bg.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/maxresdefault.jpg';
           tz.appendChild(bg);
           const im = mk('img', 'intro-teaser-poster', null);
-          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/hqdefault.jpg';
+          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/maxresdefault.jpg';
           im.addEventListener('error', () => { im.style.display = 'none'; });
           tz.appendChild(im);
         }
@@ -2410,7 +2949,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         sl.appendChild(mk('span', 'intro-badge dark', plan.badge || 'Ta reprise'));
         if(info && info.vid){
           const im = mk('img', 'intro-cardimg', null);
-          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + info.vid + '/hqdefault.jpg';
+          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + info.vid + '/maxresdefault.jpg';
           im.addEventListener('error', () => { im.style.display = 'none'; });
           sl.appendChild(im);
         }
@@ -2424,7 +2963,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           const row = mk('div', 'intro-row', null);
           if(it.vid){
             const im = mk('img', '', null);
-            im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg';
+            im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + it.vid + '/maxresdefault.jpg';
             im.addEventListener('error', () => { im.style.display = 'none'; });
             row.appendChild(im);
           }
@@ -2438,7 +2977,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         sl.appendChild(mk('span', 'intro-badge dark', "Pour changer d'ambiance"));
         if(plan.vid){
           const im = mk('img', 'intro-cardimg', null);
-          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/hqdefault.jpg';
+          im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + (plan.teaserId || plan.vid) + '/maxresdefault.jpg';
           im.addEventListener('error', () => { im.style.display = 'none'; });
           sl.appendChild(im);
         }
@@ -2575,7 +3114,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
             const tEl = $('introRepriseTitle'), xEl = $('introRepriseText'), imEl = $('introRepriseImg');
             if(tEl) tEl.textContent = info.titre;
             if(xEl) xEl.textContent = info.texte;
-            if(imEl){ imEl.style.display = info.vid ? '' : 'none'; if(info.vid) imEl.src = 'https://i.ytimg.com/vi/' + info.vid + '/hqdefault.jpg'; }
+            if(imEl){ imEl.style.display = info.vid ? '' : 'none'; if(info.vid) imEl.src = 'https://i.ytimg.com/vi/' + info.vid + '/maxresdefault.jpg'; }
             if(ov) ov.hidden = false;
             speakText(info.texte);
           }
@@ -2655,6 +3194,443 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   });
 })();
 router();
+
+/* ===== Beta fusionnée (26/12/2026) : résumé auto + priorité audio, Sélecteur,
+   filtres, annotation lecteur. Additif : réutilise SERIES/byId/watched/progress/
+   lastWatch/storeGet/storeSet du site. Ne casse jamais le site si un module échoue. ===== */
+(function(){
+"use strict";
+try{
+var mmRootR=document.getElementById('mmResumeRoot');
+var mmRootS=document.getElementById('mmSelecteurRoot');
+var mmRootF=document.getElementById('mmFiltresRoot');
+if(!mmRootR||!mmRootS||!mmRootF) return;
+var reducedMM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mmPrefs=storeGet('mm-beta-prefs',{})||{};
+if(!mmPrefs.order)mmPrefs.order='resume';
+if(!mmPrefs.banned)mmPrefs.banned=[];
+if(!mmPrefs.snoozed)mmPrefs.snoozed={};
+if(!mmPrefs.filters)mmPrefs.filters={g:{},q:''};
+if(!mmPrefs.speed)mmPrefs.speed='6s';
+function mmSavePrefs(){storeSet('mm-beta-prefs',mmPrefs);}
+var mmAnnot=storeGet('mm-beta-annot',{})||{};
+function mmKey(sid,n){return sid+':'+n;}
+function mmIsStarted(sid){return !!((watched[sid]&&watched[sid].length)||(progress[sid]&&progress[sid].t>15));}
+function mmSeenCount(s){return (watched[s.id]||[]).length;}
+function mmNextUnwatched(s){var w=watched[s.id]||[];for(var i=0;i<s.episodes.length;i++){var e=s.episodes[i];var inProg=progress[s.id]&&progress[s.id].n===e.n&&progress[s.id].t>15;if(w.indexOf(e.n)===-1&&!inProg)return e;}return null;}
+function mmResumeTarget(){
+  if(lastWatch&&byId[lastWatch.sid]){
+    var s=byId[lastWatch.sid],p=progress[s.id];
+    if(p&&p.n===lastWatch.n&&p.t>15)return{s:s,n:p.n,pos:p.t};
+    var nu=mmNextUnwatched(s);
+    if(nu)return{s:s,n:nu.n,pos:(p&&p.n===nu.n?p.t:0)};
+  }
+  return null;
+}
+function mmNovelty(){
+  var cands=SERIES.filter(function(s){return mmPrefs.banned.indexOf(s.id)===-1;}).map(function(s){
+    var last=s.episodes[s.episodes.length-1];if(!last)return null;
+    if(mmPrefs.snoozed[mmKey(s.id,last.n)])return null;
+    var seenMax=0;(watched[s.id]||[]).forEach(function(n){if(n>seenMax)seenMax=n;});
+    if(progress[s.id]&&progress[s.id].n>seenMax)seenMax=progress[s.id].n;
+    var majTs=s.maj?new Date(s.maj+'T12:00:00').getTime():0;
+    return{s:s,ep:last,majTs:majTs,fresh:last.n>seenMax};
+  }).filter(Boolean).sort(function(a,b){return b.majTs-a.majTs;});
+  for(var i=0;i<cands.length;i++)if(cands[i].fresh)return cands[i];
+  return cands[0]||null;
+}
+function mmThumbUrl(sid,n){var s=byId[sid];if(!s)return'';var ep=s.episodes.find(function(e){return e.n===n;})||firstEmbed(s);return ep&&ep.id?('https://i.ytimg.com/vi/'+ep.id+'/maxresdefault.jpg'):'';}
+function mmReste(ep,pos){return ep&&ep.duree&&ep.duree>pos?('≈ '+fmtDur(ep.duree-pos)+' restantes'):'';}
+function mmEpOf(s,n){return s.episodes.find(function(e){return e.n===n;})||null;}
+
+function mmBuildLines(){
+  var lines=[],rt=mmResumeTarget();
+  if(rt){
+    var ep=mmEpOf(rt.s,rt.n),an=mmAnnot[mmKey(rt.s.id,rt.n)],reste=mmReste(ep,rt.pos);
+    var annotTxt=an&&an.text?(' · annotation : « '+an.text+' »'):'';
+    lines.push({label:'À reprendre',
+      html:'<strong>À reprendre :</strong> '+esc(rt.s.titre)+' — épisode '+rt.n+', arrêtée à '+fmtDur(rt.pos)+'.<span class="mm-rmeta">'+esc(reste)+esc(annotTxt)+'</span>',
+      say:'À reprendre : '+rt.s.titre+', épisode '+rt.n+', arrêtée à '+fmtDur(rt.pos)+(reste?', '+reste.replace('≈','environ '):'')+'.'});
+  }else{
+    var tot=0;SERIES.forEach(function(s){tot+=s.episodes.length;});
+    lines.push({label:'Découverte',
+      html:'<strong>Découverte :</strong> aucune série commencée sur cet appareil.<span class="mm-rmeta">'+SERIES.length+' séries · '+tot+' épisodes vous attendent</span>',
+      say:'Mode découverte : aucune série commencée sur cet appareil. '+SERIES.length+' séries et '+tot+' épisodes vous attendent.'});
+  }
+  var nov=mmNovelty();
+  if(nov){
+    lines.push({label:'Nouveauté',
+      html:'<strong>Nouveauté :</strong> '+esc(nov.s.titre)+' — épisode '+nov.ep.n+' prêt à regarder.<span class="mm-rmeta">'+(nov.ep.resume?'Résumé officiel disponible':'Le plus récent du catalogue')+'</span>',
+      say:'Nouveauté : '+nov.s.titre+', épisode '+nov.ep.n+', est prêt à regarder.'+(nov.ep.resume?' Résumé officiel disponible.':'')});
+  }else{
+    lines.push({label:'Nouveautés',html:'<strong>Nouveautés :</strong> aucun nouvel épisode à signaler pour le moment.',say:'Aucun nouvel épisode à signaler pour le moment.'});
+  }
+  var waiting=SERIES.filter(function(s){return mmIsStarted(s.id)&&(!rt||s.id!==rt.s.id);}).map(function(s){return{s:s,ep:mmNextUnwatched(s)};}).filter(function(w){return w.ep;});
+  if(waiting.length){
+    var noms=waiting.slice(0,2).map(function(w){return w.s.titre+' ép. '+w.ep.n;}).join(' · ');
+    lines.push({label:'Épisodes qui attendent',
+      html:'<strong>Ça attend :</strong> '+waiting.length+' épisode'+(waiting.length>1?'s':'')+' dans vos séries commencées.<span class="mm-rmeta">'+esc(noms)+'</span>',
+      say:'Dans vos séries commencées, '+waiting.length+' épisode'+(waiting.length>1?'s vous attendent':' vous attend')+' : '+noms+'.'});
+  }else{
+    lines.push({label:'Épisodes qui attendent',html:'<strong>Ça attend :</strong> rien en attente dans vos séries commencées.',say:'Rien en attente dans vos séries commencées.'});
+  }
+  var notStarted=SERIES.filter(function(s){return !mmIsStarted(s.id);});
+  var termC=notStarted.filter(function(s){return s.dispo_classe==='complet'&&s.statut!=='En cours';}).length;
+  lines.push({label:'Pas encore commencées',
+    html:'<strong>Pas encore commencées :</strong> '+notStarted.length+' série'+(notStarted.length>1?'s':'')+'.<span class="mm-rmeta">dont '+termC+' terminées et complètes, prêtes en entier</span>',
+    say:'Pas encore commencées : '+notStarted.length+' séries, dont '+termC+' terminées et complètes, prêtes en entier.'});
+  return lines;
+}
+function mmBuildDetail(){
+  var tot=0,res=0,lang=0;
+  SERIES.forEach(function(s){s.episodes.forEach(function(e){tot++;if(e.resume)res++;if(e.lang&&e.lang.fr)lang++;});});
+  function counts(fn){var o={};SERIES.forEach(function(s){fn(s).forEach(function(v){o[v]=(o[v]||0)+1;});});return o;}
+  var gc=counts(function(s){return s.genre||[];}),cc=counts(function(s){return[s.chaine];});
+  function tri(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a];}).map(function(k){return k+' '+o[k];}).join(' · ');}
+  var nC=SERIES.filter(function(s){return s.dispo_classe==='complet';}).length;
+  var nE=SERIES.filter(function(s){return s.dispo_classe==='encours';}).length;
+  var inc=SERIES.filter(function(s){return s.dispo_classe==='incomplet';}).map(function(s){return s.titre+(s.note?' ('+s.note+')':'');}).join(' ; ');
+  var started=SERIES.filter(function(s){return mmIsStarted(s.id);});
+  var mtxt=started.length?started.map(function(s){return s.titre+' : '+mmSeenCount(s)+'/'+s.episodes.length+' vus';}).join(' · '):'aucune série commencée sur cet appareil pour le moment';
+  return '<h3>Le compte rendu complet — même synthèse, tous les détails</h3><ul>'+
+    '<li><strong>Le catalogue aujourd’hui :</strong> '+SERIES.length+' séries, '+tot+' épisodes, '+res+' résumés FR officiels, sous-titres FR confirmés sur '+lang+' épisodes.</li>'+
+    '<li><strong>Catégories :</strong> '+esc(tri(gc))+'.</li>'+
+    '<li><strong>Chaînes :</strong> '+esc(tri(cc))+'.</li>'+
+    '<li><strong>Disponibilité :</strong> '+nC+' complètes · '+nE+' seulement complètes pour le moment · '+SERIES.filter(function(s){return s.dispo_classe==='incomplet';}).length+' incomplètes précisées : '+esc(inc)+'.</li>'+
+    '<li><strong>Votre mémoire (cet appareil) :</strong> '+esc(mtxt)+'.</li>'+
+    '<li><strong>Règle anti-spoiler :</strong> le résumé complet d’un épisode ne s’affiche que s’il n’est pas commencé ; pendant une reprise, seul votre arrêt et votre annotation sont montrés.</li></ul>';
+}
+
+/* voix automatique + priorité (un seul son à la fois) */
+var mmIdx=0,mmAuto=!reducedMM,mmSound=true,mmGesture=false,mmSpeaking=false,mmMedia=false,mmTouch=false,mmHold=false,mmToken=0,mmTimer=null,mmScrollTimer=null;
+var mmHasSpeech=('speechSynthesis' in window);
+function mmItems(){return Array.prototype.slice.call(mmRootR.querySelectorAll('.mm-rot-item'));}
+function mmSegs(){return Array.prototype.slice.call(mmRootR.querySelectorAll('.mm-seg'));}
+function mmDigestEl(){return mmRootR.querySelector('.mm-digest');}
+function mmRestartFill(seg){if(!seg)return;var b=seg.querySelector('b');if(!b)return;b.style.animation='none';void b.offsetWidth;b.style.animation='';}
+function mmShow(n){
+  var items=mmItems(),segs=mmSegs();if(!items.length)return;
+  mmIdx=((n%items.length)+items.length)%items.length;
+  items.forEach(function(it,i){it.classList.toggle('active',i===mmIdx);it.setAttribute('aria-hidden',i===mmIdx?'false':'true');});
+  segs.forEach(function(sg,i){sg.classList.toggle('done',i<mmIdx);sg.classList.toggle('active',i===mmIdx);if(i===mmIdx)sg.setAttribute('aria-current','true');else sg.removeAttribute('aria-current');});
+  if(!mmSpeaking&&mmAuto&&!reducedMM)mmRestartFill(segs[mmIdx]);
+  else if(!mmSpeaking&&segs[mmIdx]){var b=segs[mmIdx].querySelector('b');if(b)b.style.animation='none';}
+}
+function mmGo(n){mmShow(n);if(mmSpeaking)mmSpeak();}
+function mmCanVoice(){return mmSound&&mmGesture&&!mmMedia&&!mmTouch&&!document.hidden;}
+function mmUpdateBtn(){
+  var btn=mmRootR.querySelector('[data-mm-act="voice"]'),lbl=mmRootR.querySelector('#mmVoiceLabel');
+  if(!btn||!lbl)return;
+  lbl.textContent=!mmSound?'Son coupé':(mmSpeaking?'Arrêter le son':'Son auto');
+  btn.setAttribute('aria-pressed',mmSound?'true':'false');
+  btn.classList.toggle('mm-off',!mmSound);
+}
+function mmSpeak(){
+  var items=mmItems();if(!items.length)return;
+  if(!mmCanVoice()){mmSpeaking=false;mmUpdateBtn();if(mmAuto&&!reducedMM)mmRestartFill(mmSegs()[mmIdx]);return;}
+  mmSpeaking=true;var d=mmDigestEl();if(d)d.classList.add('voicing');mmUpdateBtn();
+  if(mmTimer){clearTimeout(mmTimer);mmTimer=null;}
+  if(!mmHasSpeech){mmTimer=setTimeout(mmAdvance,4200);return;}
+  var myToken=++mmToken;
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(items[mmIdx].getAttribute('data-say'));
+  u.lang='fr-FR';u.rate=1;
+  u.onend=function(){if(myToken===mmToken&&mmSpeaking)mmAdvance();};
+  u.onerror=function(){if(myToken===mmToken&&mmSpeaking)mmAdvance();};
+  window.speechSynthesis.speak(u);
+}
+function mmAdvance(){if(!mmSpeaking||mmMedia||!mmSound)return;mmShow(mmIdx+1);mmSpeak();}
+function mmStartVoice(){if(!mmSpeaking&&mmCanVoice())mmSpeak();}
+function mmStopVoice(){
+  mmSpeaking=false;mmToken++;
+  if(mmTimer){clearTimeout(mmTimer);mmTimer=null;}
+  var d=mmDigestEl();if(d)d.classList.remove('voicing');
+  if(mmHasSpeech)window.speechSynthesis.cancel();
+  mmUpdateBtn();
+  if(mmAuto&&!reducedMM)mmRestartFill(mmSegs()[mmIdx]);
+}
+function mmSetMedia(p){
+  mmMedia=!!p;
+  var chip=mmRootR.querySelector('#mmPrioChip');if(chip)chip.classList.toggle('hidden',!p);
+  if(p)mmStopVoice();
+  mmUpdateBtn();
+}
+window.MM_AUDIO={setMediaPlaying:mmSetMedia,isSpeaking:function(){return mmSpeaking;}};
+function mmPauseTouch(){if(mmSpeaking&&mmHasSpeech){try{window.speechSynthesis.pause();}catch(e){}}}
+function mmResumeTouch(){
+  if(mmSpeaking&&mmHasSpeech&&!mmMedia){try{window.speechSynthesis.resume();}catch(e){}}
+  if(mmSound&&mmGesture&&!mmMedia&&!mmSpeaking)mmStartVoice();
+}
+mmRootR.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var sp=e.target.closest('[data-mm-speed]');
+  if(sp){
+    mmRootR.querySelectorAll('[data-mm-speed]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    sp.setAttribute('aria-pressed','true');mmPrefs.speed=sp.getAttribute('data-mm-speed');mmSavePrefs();
+    mmRootR.querySelectorAll('.mm-seg b').forEach(function(f){f.style.animationDuration=mmPrefs.speed;});
+    return;
+  }
+  var seg=e.target.closest('.mm-seg');
+  if(seg){mmGo(mmSegs().indexOf(seg));return;}
+  var act=e.target.closest('[data-mm-act]');
+  if(act){
+    var a=act.getAttribute('data-mm-act');
+    if(a==='voice'){mmSound=!mmSound;if(!mmSound)mmStopVoice();else{mmGesture=true;mmStartVoice();}mmUpdateBtn();}
+    else if(a==='pause'){mmAuto=!mmAuto;var pl=mmRootR.querySelector('#mmPauseLabel');if(pl)pl.textContent=mmAuto?'Pause':'Reprise auto';act.setAttribute('aria-pressed',mmAuto?'false':'true');if(mmAuto&&!reducedMM&&!mmSpeaking)mmRestartFill(mmSegs()[mmIdx]);}
+    else if(a==='detail'){var det=mmRootR.querySelector('#mmDetail');if(det){det.hidden=!det.hidden;act.setAttribute('aria-expanded',det.hidden?'false':'true');}}
+    return;
+  }
+  var rot=e.target.closest('#mmRot');
+  if(rot){var r=rot.getBoundingClientRect();var x=(e.clientX-r.left)/r.width;if(x>0.62)mmGo(mmIdx+1);else if(x<0.38)mmGo(mmIdx-1);}
+});
+mmRootR.addEventListener('animationend',function(e){if(e.animationName==='mmsegfill'&&mmAuto&&!mmSpeaking&&!mmHold&&!reducedMM)mmShow(mmIdx+1);});
+mmRootR.addEventListener('pointerdown',function(){mmHold=true;mmTouch=true;var d=mmDigestEl();if(d)d.classList.add('paused');mmPauseTouch();});
+window.addEventListener('pointerup',function(){
+  mmHold=false;var d=mmDigestEl();if(d&&!document.hidden)d.classList.remove('paused');
+  if(mmTouch){mmTouch=false;setTimeout(mmResumeTouch,250);}
+});
+window.addEventListener('pointercancel',function(){mmHold=false;mmTouch=false;mmResumeTouch();});
+window.addEventListener('pointerdown',function(){
+  mmGesture=true;
+  if(current&&current.sid){/* déjà en visionnage : la priorité reste au lecteur */}
+  else if(mmSound&&!mmMedia&&!mmSpeaking&&!mmTouch)mmStartVoice();
+});
+window.addEventListener('keydown',function(){mmGesture=true;if(mmSound&&!mmMedia&&!mmSpeaking)mmStartVoice();});
+window.addEventListener('scroll',function(){
+  if(mmSpeaking)mmPauseTouch();
+  if(mmScrollTimer)clearTimeout(mmScrollTimer);
+  mmScrollTimer=setTimeout(mmResumeTouch,2000);
+},{passive:true});
+document.addEventListener('visibilitychange',function(){
+  var d=mmDigestEl();if(d)d.classList.toggle('paused',document.hidden||mmHold);
+  if(document.hidden)mmPauseTouch();else mmResumeTouch();
+});
+window.addEventListener('hashchange',function(){
+  var h=location.hash||'';
+  if(h.indexOf('#/voir')===0||h.indexOf('#/serie')===0)mmSetMedia(true);
+  else if(h==='#/'||h==='')mmSetMedia(false);
+});
+
+function mmRenderResume(){
+  var was=mmSpeaking;if(was)mmStopVoice();
+  var lines=mmBuildLines();
+  var segs=lines.map(function(l,i){return '<button type="button" class="mm-seg'+(i===0?' active':'')+'" aria-label="Information '+(i+1)+' sur '+lines.length+' : '+esc(l.label)+'"'+(i===0?' aria-current="true"':'')+'><i><b></b></i></button>';}).join('');
+  var items=lines.map(function(l,i){return '<div class="mm-rot-item'+(i===0?' active':'')+'" data-say="'+esc(l.say)+'"'+(i===0?'':' aria-hidden="true"')+'><p>'+l.html+'</p></div>';}).join('');
+  var speeds=['4s','6s','8s'].map(function(v){return '<button type="button" class="mm-spdbtn" data-mm-speed="'+v+'" aria-pressed="'+(mmPrefs.speed===v?'true':'false')+'">'+v.replace('s',' s')+'</button>';}).join('');
+  mmRootR.innerHTML='<section class="mm-digest" id="mmDigest" aria-roledescription="carousel" aria-label="Résumé automatique de la page">'+
+    '<div class="mm-dtop"><span class="mm-dkick">Résumé auto</span><div class="mm-segs" role="group" aria-label="Choisir une information">'+segs+'</div></div>'+
+    '<div class="mm-rot" id="mmRot">'+items+'</div>'+
+    '<div class="mm-dcontrols">'+
+    '<button type="button" class="mm-dbtn mm-primary" data-mm-act="voice" aria-pressed="true" aria-label="Voix du résumé automatique : marche ou arrêt"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="mmVoiceLabel">Son auto</span></button>'+
+    '<button type="button" class="mm-dbtn" data-mm-act="pause" aria-pressed="false"><span id="mmPauseLabel">'+(mmAuto?'Pause':'Reprise auto')+'</span></button>'+
+    '<button type="button" class="mm-dbtn" data-mm-act="detail" aria-expanded="false" aria-controls="mmDetail">Détail</button>'+
+    '</div>'+
+    '<p class="mm-prio-chip'+(mmMedia?'':' hidden')+'" id="mmPrioChip">Un autre son a la priorité : le résumé se tait tout seul.</p>'+
+    '<div class="mm-ddetail" id="mmDetail" hidden>'+mmBuildDetail()+'</div>'+
+    '<div class="mm-speedrow" role="group" aria-label="Vitesse du résumé"><span>Vitesse :</span>'+speeds+'</div>'+
+    '<p class="mm-dfoot">La voix démarre seule après votre premier toucher sur le site (règle du téléphone, hors de notre choix). Glissez ou maintenez le doigt ici : le son se met en pause pendant que vous manipulez, puis reprend. Dès qu’un épisode ou un autre son joue, le résumé se tait automatiquement — jamais deux sons en même temps.</p>'+
+    '</section>';
+  mmRootR.querySelectorAll('.mm-seg b').forEach(function(f){f.style.animationDuration=mmPrefs.speed;});
+  mmIdx=0;mmShow(0);
+  if(was)mmStartVoice();
+  mmUpdateBtn();
+}
+
+/* Sélecteur */
+function mmSelResumeCard(){
+  var rt=mmResumeTarget();
+  if(!rt){
+    var nov=mmNovelty(),s0=nov?nov.s:SERIES[0];if(!s0)return'';
+    var e0=nov?nov.ep:s0.episodes[s0.episodes.length-1];
+    return '<article class="mm-selcard"><div class="mm-selhero"><img src="'+esc(mmThumbUrl(s0.id,e0.n))+'" alt="" onerror="this.remove()"><span class="mm-tag">Pour commencer</span><span class="mm-when">'+s0.episodes.length+' épisodes · '+esc(s0.statut)+'</span></div>'+
+      '<div class="mm-selbody"><h2>'+esc(s0.titre)+'</h2><p class="mm-selmeta">Rien en reprise sur cet appareil pour le moment. Le plus récent : épisode '+e0.n+'.</p>'+
+      '<a class="btn" href="#/voir/'+s0.id+'/'+e0.n+'">Regarder l’épisode '+e0.n+'</a><div class="btnrow"><a class="btn dark" href="#/serie/'+s0.id+'">Voir la fiche</a></div></div></article>';
+  }
+  var s=rt.s,ep=mmEpOf(s,rt.n),pct=ep&&ep.duree?Math.min(100,Math.round(rt.pos/ep.duree*100)):0;
+  var an=mmAnnot[mmKey(s.id,rt.n)];
+  return '<article class="mm-selcard"><div class="mm-selhero"><img src="'+esc(mmThumbUrl(s.id,rt.n))+'" alt="" onerror="this.remove()"><span class="mm-tag">À reprendre</span><span class="mm-when">Arrêtée à '+fmtDur(rt.pos)+'</span></div>'+
+    '<div class="mm-selbody"><h2>'+esc(s.titre)+'</h2><p class="mm-selmeta">Épisode '+rt.n+(mmReste(ep,rt.pos)?' · '+esc(mmReste(ep,rt.pos)):'')+'</p>'+
+    '<div class="mm-progress" role="img" aria-label="'+pct+' pour cent vu"><b style="width:'+pct+'%"></b></div>'+
+    (an&&an.text?'<p class="mm-annotline">Annotation : « '+esc(an.text)+' »</p>':'')+
+    '<a class="btn" href="#/voir/'+s.id+'/'+rt.n+'">Reprendre à '+fmtDur(rt.pos)+'</a>'+
+    '<div class="btnrow"><button type="button" class="btn dark" data-mm-sact="restart" data-sid="'+s.id+'" data-n="'+rt.n+'">Recommencer</button>'+
+    '<button type="button" class="btn dark" data-mm-sact="retirer" data-sid="'+s.id+'" data-n="'+rt.n+'">Retirer</button></div></div></article>';
+}
+function mmSelNoveltyCard(){
+  var nov=mmNovelty();
+  if(!nov)return '<article class="mm-selcard"><div class="mm-selbody" style="padding-top:16px"><h2>Nouveautés</h2><p class="mm-selmeta">Aucune nouveauté à signaler pour le moment.</p></div></article>';
+  var s=nov.s,e=nov.ep;
+  return '<article class="mm-selcard"><div class="mm-selhero"><img src="'+esc(mmThumbUrl(s.id,e.n))+'" alt="" onerror="this.remove()"><span class="mm-tag">Nouveauté</span><span class="mm-when">Épisode '+e.n+' prêt</span></div>'+
+    '<div class="mm-selbody"><h2>'+esc(s.titre)+'</h2><p class="mm-selmeta">Épisode '+e.n+' · '+s.episodes.length+' épisodes · '+esc(s.statut)+(e.resume?' · résumé officiel disponible':'')+'</p>'+
+    '<a class="btn" href="#/voir/'+s.id+'/'+e.n+'">Regarder</a>'+
+    '<div class="btnrow"><button type="button" class="btn dark" data-mm-sact="snooze" data-sid="'+s.id+'" data-n="'+e.n+'">Plus tard</button>'+
+    '<button type="button" class="btn dark" data-mm-sact="ban" data-sid="'+s.id+'">Ne plus proposer</button></div></div></article>';
+}
+function mmRenderSelecteur(){
+  var head='<div class="mm-selhead"><h2>Sélecteur</h2><p>Là où vous en êtes, et ce qui vient de sortir.</p></div>'+
+    '<div class="mm-ordrow" role="group" aria-label="Ordre d’affichage">'+
+    '<button type="button" class="mm-dbtn" data-mm-sact="order-resume" aria-pressed="'+(mmPrefs.order==='resume'?'true':'false')+'">Reprise d’abord</button>'+
+    '<button type="button" class="mm-dbtn" data-mm-sact="order-nouv" aria-pressed="'+(mmPrefs.order==='nouv'?'true':'false')+'">Nouveautés d’abord</button></div>';
+  mmRootS.innerHTML=head+(mmPrefs.order==='resume'?mmSelResumeCard()+mmSelNoveltyCard():mmSelNoveltyCard()+mmSelResumeCard());
+}
+mmRootS.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var b=e.target.closest('[data-mm-sact]');if(!b)return;
+  var act=b.getAttribute('data-mm-sact'),sid=b.getAttribute('data-sid'),n=parseInt(b.getAttribute('data-n')||'0',10);
+  if(act==='order-resume'){mmPrefs.order='resume';mmSavePrefs();mmRenderSelecteur();return;}
+  if(act==='order-nouv'){mmPrefs.order='nouv';mmSavePrefs();mmRenderSelecteur();return;}
+  if(act==='retirer'){
+    if(progress[sid]&&progress[sid].n===n){delete progress[sid];storeSet('mm-progress',progress);}
+    if(lastWatch&&lastWatch.sid===sid&&lastWatch.n===n){lastWatch=null;storeSet('mm-last',null);}
+    renderHome();return;
+  }
+  if(act==='restart'){
+    if(progress[sid]&&progress[sid].n===n){delete progress[sid];storeSet('mm-progress',progress);}
+    var cible='#/voir/'+sid+'/'+n;
+    if(location.hash===cible){location.hash='#/serie/'+sid;setTimeout(function(){location.hash=cible;},80);}
+    else location.hash=cible;
+    return;
+  }
+  if(act==='snooze'){mmPrefs.snoozed[mmKey(sid,n)]=Date.now();mmSavePrefs();renderHome();return;}
+  if(act==='ban'){if(mmPrefs.banned.indexOf(sid)===-1)mmPrefs.banned.push(sid);mmSavePrefs();renderHome();return;}
+});
+
+/* Filtres */
+function mmGroupDefs(){
+  function counts(fn){var o={};SERIES.forEach(function(s){fn(s).forEach(function(v){o[v]=(o[v]||0)+1;});});return o;}
+  var gc=counts(function(s){return s.genre||[];}),cc=counts(function(s){return[s.chaine];}),sc=counts(function(s){return[s.statut];}),dc=counts(function(s){return[s.dispo_classe||''];});
+  function keys(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]||(a<b?-1:1);});}
+  var dispoLbl={complet:'Complète',encours:'Complète pour le moment',incomplet:'Incomplète'};
+  return [
+    {key:'mmgenre',label:'Genres',opts:keys(gc).map(function(v){return{v:v,label:v,cnt:gc[v]};})},
+    {key:'mmchaine',label:'Chaînes',opts:keys(cc).map(function(v){return{v:v,label:v,cnt:cc[v]};})},
+    {key:'mmstatut',label:'Statut',opts:['En cours','Terminée'].filter(function(v){return sc[v];}).map(function(v){return{v:v,label:v,cnt:sc[v]};})},
+    {key:'mmdispo',label:'Disponibilité',opts:['complet','encours','incomplet'].filter(function(v){return dc[v];}).map(function(v){return{v:v,label:dispoLbl[v]+' ('+dc[v]+')',cnt:null};})},
+    {key:'mmresume',label:'Résumés FR',opts:[{v:'oui',label:'Avec résumé FR ('+SERIES.filter(function(s){return s.episodes.some(function(e){return e.resume;});}).length+')',cnt:null}]}
+  ];
+}
+function mmRenderFiltresInit(){
+  if(mmRootF.dataset.built)return;mmRootF.dataset.built='1';
+  var groups=mmGroupDefs().map(function(g){
+    var chips=g.opts.map(function(o){
+      var on=(mmPrefs.filters.g[g.key]||[]).indexOf(o.v)>-1;
+      var inner=o.cnt!=null?esc(o.label)+' <span class="mm-cnt">('+o.cnt+')</span>':esc(o.label);
+      return '<button type="button" class="mm-chip" data-mm-chipg="'+g.key+'" data-mm-chipv="'+esc(o.v)+'" aria-pressed="'+(on?'true':'false')+'">'+inner+'</button>';
+    }).join('');
+    return '<div class="mm-fgroup"><h3>'+esc(g.label)+'</h3><div class="mm-chips">'+chips+'</div></div>';
+  }).join('');
+  mmRootF.innerHTML='<div class="mm-panel"><label for="mmSearchInput" style="font-weight:800;display:block;margin-bottom:8px">Rechercher une série</label>'+
+    '<input class="mm-searchbox" id="mmSearchInput" type="search" placeholder="Ex : Kara, Ömür, anne…" autocomplete="off" value="'+esc(mmPrefs.filters.q||'')+'">'+
+    groups+
+    '<p class="note" id="mmResCount"></p>'+
+    '<div class="mm-fbar"><button type="button" class="btn" data-mm-fact="voir" id="mmBtnVoir">Afficher les résultats</button><button type="button" class="btn dark" data-mm-fact="clear">Tout effacer</button></div>'+
+    '<p class="note hidden" id="mmAucun" style="color:#e8a7ae;font-weight:700">Aucun résultat avec ces filtres — touchez « Tout effacer » pour revenir au catalogue complet.</p></div>';
+}
+function mmPasse(card,onlyGroup,onlyVal){
+  var q=norm(mmPrefs.filters.q||'');
+  if(q&&(card.dataset.mmtitre||'').indexOf(q)===-1)return false;
+  var g=mmPrefs.filters.g;
+  for(var key in g){
+    if(!g[key].length)continue;
+    var vals=(card.dataset[key]||'').split('|');
+    if(key===onlyGroup){if(vals.indexOf(onlyVal)===-1)return false;continue;}
+    var ok=false;vals.forEach(function(v){if(g[key].indexOf(v)>-1)ok=true;});
+    if(!ok)return false;
+  }
+  return true;
+}
+function mmApplyFilters(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-mmsid]'));
+  var n=0;
+  cards.forEach(function(c){var ok=mmPasse(c,null,null);c.classList.toggle('hidden',!ok);if(ok)n++;});
+  var rc=mmRootF.querySelector('#mmResCount');if(rc)rc.textContent=n+' série'+(n>1?'s':'')+' affichée'+(n>1?'s':'')+' (accueil)';
+  var bv=mmRootF.querySelector('#mmBtnVoir');if(bv)bv.textContent='Afficher les '+n+' résultat'+(n>1?'s':'');
+  var au=mmRootF.querySelector('#mmAucun');if(au)au.classList.toggle('hidden',n!==0);
+  mmRootF.querySelectorAll('.mm-chip').forEach(function(ch){
+    var g=ch.getAttribute('data-mm-chipg'),v=ch.getAttribute('data-mm-chipv'),cnt=0;
+    cards.forEach(function(c){if(mmPasse(c,g,v))cnt++;});
+    var span=ch.querySelector('.mm-cnt');
+    if(span)span.textContent='('+cnt+')';
+  });
+}
+mmRootF.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='mmSearchInput'){mmPrefs.filters.q=e.target.value;mmSavePrefs();mmApplyFilters();}
+});
+mmRootF.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var chip=e.target.closest('[data-mm-chipg]');
+  if(chip){
+    var g=chip.getAttribute('data-mm-chipg'),v=chip.getAttribute('data-mm-chipv');
+    var arr=mmPrefs.filters.g[g]||[];var ix=arr.indexOf(v);
+    if(ix>-1)arr.splice(ix,1);else arr.push(v);
+    mmPrefs.filters.g[g]=arr;mmSavePrefs();
+    chip.setAttribute('aria-pressed',ix>-1?'false':'true');
+    mmApplyFilters();return;
+  }
+  var b=e.target.closest('[data-mm-fact]');if(!b)return;
+  if(b.getAttribute('data-mm-fact')==='clear'){
+    mmPrefs.filters={g:{},q:''};mmSavePrefs();
+    var inp=mmRootF.querySelector('#mmSearchInput');if(inp)inp.value='';
+    mmRootF.querySelectorAll('.mm-chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+    mmApplyFilters();
+  }else{
+    var hs=document.getElementById('homeSections');if(hs)hs.scrollIntoView({behavior:reducedMM?'auto':'smooth',block:'start'});
+  }
+});
+
+/* Annotation dans le lecteur (branchée sur la mémoire du site) */
+function mmInjectAnnot(s,ep){
+  var host=document.getElementById('view-watch');if(!host)return;
+  var old=document.getElementById('mmAnnotRow');if(old)old.remove();
+  var row=document.createElement('div');row.id='mmAnnotRow';row.className='mm-panel mm-annotrow';
+  var ex=mmAnnot[mmKey(s.id,ep.n)];
+  row.innerHTML='<p style="margin:0 0 4px;font-weight:800">Annotation <span id="mmAnnotShow" style="font-weight:400">'+(ex&&ex.text?'« '+esc(ex.text)+' »':'aucune pour le moment')+'</span></p>'+
+    '<div class="mm-annot-flex"><input id="mmAnnotInput" type="text" placeholder="Écrire une annotation (ex : la lettre dans le tiroir)" aria-label="Texte de l’annotation" autocomplete="off">'+
+    '<button type="button" class="btn dark" id="mmAnnotBtn">Noter à cet instant</button></div>'+
+    '<p class="note" id="mmAnnotMsg" style="margin:8px 0 0"></p>';
+  var pw=document.getElementById('playerWrap');
+  if(pw&&pw.parentNode)pw.parentNode.insertBefore(row,pw.nextSibling);else host.appendChild(row);
+  var btn=row.querySelector('#mmAnnotBtn'),inp=row.querySelector('#mmAnnotInput');
+  btn.addEventListener('click',function(){
+    var txt=(inp.value||'').trim();
+    if(!txt){inp.focus();inp.placeholder='Écrivez quelques mots avant de noter…';return;}
+    var t=0;
+    try{if(typeof ytPlayer!=='undefined'&&ytPlayer&&ytPlayer.getCurrentTime)t=Math.floor(ytPlayer.getCurrentTime());}catch(e){}
+    if(!t&&progress[s.id]&&progress[s.id].n===ep.n)t=progress[s.id].t||0;
+    mmAnnot[mmKey(s.id,ep.n)]={text:txt,t:t};storeSet('mm-beta-annot',mmAnnot);
+    if(t>5){progress[s.id]={n:ep.n,t:t,ts:Date.now()};storeSet('mm-progress',progress);}
+    row.querySelector('#mmAnnotShow').textContent='« '+txt+' »';
+    var msg=row.querySelector('#mmAnnotMsg');
+    if(msg)msg.textContent='Annotation enregistrée'+(t?' à '+fmtDur(t):'')+' — elle apparaîtra dans le Sélecteur et le résumé.';
+    inp.value='';
+  });
+}
+
+function mmRenderAll(){
+  mmRenderResume();
+  mmRenderSelecteur();
+  mmRenderFiltresInit();
+  mmApplyFilters();
+}
+if(typeof renderHome==='function'){
+  var mmOrigHome=renderHome;
+  renderHome=function(){mmOrigHome();try{mmRenderAll();}catch(e){}};
+}
+if(typeof onPlayerStateChange==='function'){
+  var mmOrigState=onPlayerStateChange;
+  onPlayerStateChange=function(ev){
+    try{var YT=window.YT;mmSetMedia(!!(YT&&ev&&ev.data===YT.PlayerState.PLAYING));}catch(e){}
+    return mmOrigState(ev);
+  };
+}
+if(typeof renderWatch==='function'){
+  var mmOrigWatch=renderWatch;
+  renderWatch=function(s,ep){mmOrigWatch(s,ep);try{mmInjectAnnot(s,ep);}catch(e){}};
+}
+try{mmRenderAll();}catch(e){}
+}catch(e){/* beta fusionnée : ne jamais casser le site si un module échoue */}
+})();
+
 </script>
 </body>
 </html>
@@ -2704,7 +3680,8 @@ try:
     _ep_res = json.load(open(os.path.join(BASE, 'resumes-episodes.json'), encoding='utf-8'))
     _ep_src = {'karakuyu': 'Kanal D', 'susuz-yaz': 'Kanal D', 'fatmagul': 'Kanal D',
                'askimemnu': 'Kanal D', 'vatanim-sensin': 'Kanal D', 'siyah-beyaz-ask': 'Kanal D',
-               'omur-usta': 'NOW', 'gunesin-dogdugu-yer': 'ATV', 'icerde': 'Show TV'}
+               'omur-usta': 'NOW', 'gunesin-dogdugu-yer': 'ATV', 'icerde': 'Show TV',
+               'alti-ustu-istanbul': 'ATV', 'guller-ve-gunahlar': 'Kanal D', 'sevdan-bir-ates': 'Show TV'}
     for _s in SERIES:
         _m = _ep_res.get(_s['id'], {})
         for _e in _s['episodes']:
@@ -2946,6 +3923,7 @@ def _textes_voix_intro(message_perso, intro_jour):
         'aujourdhui': "Aujourd'hui,",
         'tattend': "t'attend.",
         'et_nouvel_ep': "Et le nouvel épisode est sorti.",
+        'a_toi_decouvrir': "À toi de le découvrir.",
         'tu_as_commence': "Tu as commencé",
         'il_te_reste': "il te reste",
     }
@@ -2955,6 +3933,10 @@ def _textes_voix_intro(message_perso, intro_jour):
         _res = _premieres_phrases_fr(s['episodes'][-1].get('resume') or '', PARAMETRES_SITE['intro_resume_max_caracteres'], PARAMETRES_SITE['intro_resume_phrases'])
         if _res:
             fragments['res_' + s['id']] = _res + " Je ne te dis pas la suite : à toi de la découvrir."
+        for _ep in s['episodes']:
+            _vu = _premieres_phrases_fr(_ep.get('resume') or '', 220, 2)
+            if _vu:
+                fragments['vu_' + s['id'] + '_' + str(_ep['n'])] = _vu
     nmax = 0
     for s in SERIES:
         for e in s.get('episodes') or []:
@@ -2966,6 +3948,8 @@ def _textes_voix_intro(message_perso, intro_jour):
         fragments[f'ep_{n}'] = f"épisode {n}."
     for m in range(5, 121, 5):
         fragments[f'min_{m}'] = f"à la {m}e minute."
+    for m in range(1, 31):
+        fragments[f'manque_{m}'] = f"Tu as manqué {m} épisode" + ("s." if m > 1 else ".")
     return textes, fragments
 
 async def _syntheses_voix(manquant):
@@ -3115,11 +4099,38 @@ def main():
     mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     gen_date = f"{now.day} {mois[now.month-1]} {now.year}"
     html = html.replace('__GEN_DATE__', gen_date)
+    if ENVI_TEST:
+        html = html.replace('<body>', '<body class="env-test">', 1)
+        _bandeau = ('<div class="site-test-banner" role="note">SITE TEST — prototype en validation · '
+                    'Le vrai site est sur ma-minette-2.pages.dev</div>'
+                    '<style>body.env-test .site-test-banner{position:sticky;top:0;z-index:80;background:#b00610;color:#fff;'
+                    'text-align:center;font-weight:700;font-size:13px;line-height:1.25;padding:9px 12px;height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+                    'body.env-test header.top{top:38px}'
+                    'body.env-test .aj-card{scroll-margin-top:164px}</style>')
+        html = html.replace('<body class="env-test">', '<body class="env-test">' + _bandeau, 1)
+        html = html.replace('<title>Ma Minette — Séries turques</title>', '<title>Ma Minette TEST — Séries turques</title>', 1)
+        html = html.replace('content="Ma Minette">', 'content="Ma Minette TEST">', 1)
+        html = html.replace('<p class="logo-sub" aria-hidden="true">Mes séries turques</p>', '<p class="logo-sub" aria-hidden="true">Mes séries turques — TEST</p>', 1)
+        print("ENVIRONNEMENT TEST : bandeau SITE TEST + titres TEST appliqués")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     with open(SW_OUT, 'w', encoding='utf-8') as f:
         f.write(SW_CONTENT)
+    _man = {
+      "name": ("Ma Minette TEST — Séries turques" if ENVI_TEST else "Ma Minette — Séries turques"),
+      "short_name": ("Ma Minette TEST" if ENVI_TEST else "Ma Minette"),
+      "description": ("Site de test Ma Minette — prototype en validation, distinct du site réel." if ENVI_TEST else "Vos séries turques en lecture intégrée : en production, terminées et prochainement."),
+      "lang": "fr", "start_url": ".", "scope": ".", "display": "standalone",
+      "orientation": "any", "background_color": "#141414", "theme_color": "#141414",
+      "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+      ]
+    }
+    with open(os.path.join(os.path.dirname(OUT), 'manifest.webmanifest'), 'w', encoding='utf-8') as f:
+        json.dump(_man, f, ensure_ascii=False, indent=2)
     total = sum(len(s['episodes']) for s in SERIES)
     embed = sum(1 for s in SERIES for e in s['episodes'] if e['mode'] == 'embed')
     ext = total - embed
