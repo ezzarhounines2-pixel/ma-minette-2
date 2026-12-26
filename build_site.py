@@ -728,7 +728,7 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background-color:rgba(255,255,255,.14);background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/7 - 1px),rgba(255,255,255,.35) calc(100%/7 - 1px),rgba(255,255,255,.35) calc(100%/7));opacity:0;transition:opacity .4s ease}
 .entry-splash.intro-on .intro-progress{opacity:1}
 .intro-progress i{display:block;height:100%;width:0;background:#e50914}
-.intro-skip-btn{z-index:6;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:136px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(8,8,10,.72);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;opacity:0;transition:opacity .4s ease}
+.intro-skip-btn{z-index:6;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:224px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(8,8,10,.72);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;opacity:0;transition:opacity .4s ease}
 .intro-skip-btn svg{width:17px;height:17px;flex:none}
 .entry-splash.intro-on .intro-skip-btn{opacity:1}
 .intro-skip-btn:active{transform:translateX(-50%) scale(.97)}
@@ -764,7 +764,7 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-teaser-host{z-index:1;position:absolute;left:50%;top:36%;width:128%;aspect-ratio:16/9;transform:translate(-50%,-50%)}
 .intro-teaser-host iframe,.intro-teaser-host>div{width:100%!important;height:100%!important;border:0;display:block}
 .intro-teaser-shade{z-index:3;position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 30%,transparent 40%,rgba(0,0,0,.94) 86%)}
-.intro-teaser-txt{z-index:4;position:absolute;left:20px;right:20px;bottom:calc(78px + env(safe-area-inset-bottom));text-align:center}
+.intro-teaser-txt{z-index:4;position:absolute;left:20px;right:20px;bottom:calc(108px + env(safe-area-inset-bottom));text-align:center}
 .intro-teaser-txt p{color:#f2f2f5}
 .intro-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;text-align:left;width:min(88vw,340px)}
 .intro-row img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.18);flex:none;background:#111}
@@ -772,6 +772,11 @@ body.modal-open header.top{background:#0a0a0a}
 .intro-list{text-align:left}
 .intro-list p{color:#fff;font-size:19px;margin:0 0 8px}
 .intro-slide .intro-info{margin-top:10px;color:#8f8f99;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.intro-cta{pointer-events:auto;margin-top:16px;min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.65);background:rgba(8,8,10,.78);color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:inherit}
+.intro-cta:active{transform:scale(.98)}
+.intro-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.intro-row-btn{pointer-events:auto;flex:none;margin-left:auto;min-height:48px;min-width:72px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.intro-row-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .intro-badge{position:relative;overflow:hidden;display:inline-block;background:#b00610;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:6px;margin-bottom:12px}
 .intro-badge::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
 .intro-slide.active .intro-badge::after{animation:none}
@@ -1007,7 +1012,7 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
     <button type="button" class="btn entry-btn" id="enterBtn">Entrer <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
     <p class="entry-hint">La scène démarre quand vous touchez Entrer</p>
   </div>
-  <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro-resume.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Passer l'introduction">Passer <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="intro-layer" id="introLayer" aria-hidden="true"><video id="introVideo" playsinline preload="auto" src="intro-resume.mp4"></video><audio id="introMusic" preload="none" loop></audio><div class="intro-slides" id="introSlides" hidden></div><div class="intro-reprise" id="introReprise" hidden><img id="introRepriseImg" alt=""><div class="intro-reprise-txt"><span>Ta reprise</span><h3 id="introRepriseTitle"></h3><p id="introRepriseText"></p></div></div><div class="intro-progress"><i id="introProgressBar"></i></div><button type="button" id="introSkipBtn" class="intro-skip-btn" aria-label="Quitter le résumé">Quitter le résumé <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
 </div>
 <header class="top">
   <div class="top-in">
@@ -1882,9 +1887,24 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   let teaserDirect = false;
   let teaserTimer = null;
   let voixAudio = null;
+  let wakeLockSentinel = null;
+  function demandeWakeLock(){
+    try{
+      if(!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+      if(document.visibilityState && document.visibilityState !== 'visible') return;
+      navigator.wakeLock.request('screen').then(sw => {
+        wakeLockSentinel = sw;
+        try{ sw.addEventListener('release', () => { if(wakeLockSentinel === sw) wakeLockSentinel = null; }); }catch(e){}
+      }).catch(() => {});
+    }catch(e){}
+  }
+  function libereWakeLock(){
+    try{ if(wakeLockSentinel){ const sw = wakeLockSentinel; wakeLockSentinel = null; sw.release().catch(() => {}); } }catch(e){}
+  }
   function finishEntry(){
     if(introDone) return;
     introDone = true;
+    libereWakeLock();
     if(safetyTimer) clearTimeout(safetyTimer);
     planTimers.forEach(clearTimeout); planTimers.length = 0;
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -1970,18 +1990,24 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
      tard : ecrire un constructeur dans builders{} puis ajouter son nom dans
      INTRO_CONFIG.ordre. Rien d'autre a toucher dans le rendu. */
   const INTRO_CONFIG = {
-    ordre: ['accueil', 'nouveaute', 'aussiNouveau', 'reprise', 'idee', 'bientot', 'message'],
-    fenetreNouveauteJours: 14,
-    maxAutresNouveautes: 3,
-    maxBientot: 2,
-    eviterDejaAnnonces: true,
-    retourRapideHeures: 3,
+    ordre: __PARAM_INTRO_ORDRE__,
+    fenetreNouveauteJours: __PARAM_INTRO_FENETRE__,
+    maxAutresNouveautes: __PARAM_INTRO_MAX_AUTRES__,
+    maxBientot: __PARAM_INTRO_MAX_BIENTOT__,
+    eviterDejaAnnonces: __PARAM_INTRO_EVITER__,
+    retourRapideHeures: __PARAM_INTRO_RETOUR_RAPIDE__,
+    resumePhrases: __PARAM_RESUME_PHRASES__,
+    resumeMaxCaracteres: __PARAM_RESUME_MAX__,
+    dureeMessageMs: __PARAM_DUREE_MESSAGE__,
     dureeIntroMs: 4200,
     dureeListeMs: 6000,
     dureeRepriseMs: 5200,
     dureeIdeeMs: 5000,
     dureeBientotMs: 4200
   };
+  const INTRO_TAP_TERMINE = __PARAM_TAP_TERMINE__;
+  const INTRO_BOUTONS_ACTION = __PARAM_BOUTONS_ACTION__;
+  const ECRAN_TOUJOURS_ALLUME = __PARAM_ECRAN_ALLUME__;
   function introLireJSON(cle, defaut){
     try{ const v = JSON.parse(localStorage.getItem(cle) || 'null'); return v == null ? defaut : v; }catch(e){ return defaut; }
   }
@@ -2061,12 +2087,12 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     function planNouveautePour(serie, ctx, estNouveau){
       const ep = ctx.dernierEp(serie);
       if(!ep) return null;
-      const res = premieresPhrases(ep.resume || '', 3, 380);
+      const res = premieresPhrases(ep.resume || '', INTRO_CONFIG.resumePhrases, INTRO_CONFIG.resumeMaxCaracteres);
       const infos = [serie.chaine, (serie.genre || []).join(', '), dureeEp(ep.duree), (ep.lang && ep.lang.fr) ? 'Sous-titres FR auto' : ''].filter(Boolean);
       const annonce = estNouveau
         ? ("Le nouvel épisode de " + serie.titre + ", l'épisode " + ep.n + ", est sorti.")
         : ("Le dernier épisode de " + serie.titre + ", l'épisode " + ep.n + ", est disponible.");
-      const resVoix = premieresPhrases(ep.resume || '', 3, 380);
+      const resVoix = premieresPhrases(ep.resume || '', INTRO_CONFIG.resumePhrases, INTRO_CONFIG.resumeMaxCaracteres);
       const phrasesRes = resVoix ? (resVoix.match(/[^.!?]+[.!?]+/g) || [resVoix]).map(x => x.trim()).filter(Boolean) : [];
       const morceaux = [annonce].concat(phrasesRes).concat(["Je ne te dis pas la suite : à toi de la découvrir."]);
       const txt = morceaux.join(' ');
@@ -2075,7 +2101,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       const cuts = [];
       let accC = 0;
       morceaux.forEach((mo, ix) => { cuts.push({delai: Math.round(accC), t: debuts[Math.min(ix, debuts.length - 1)]}); accC += mo.length / 15 * 1000; });
-      return {type:'nouveaute', sid:serie.id, duree:dureeAudioPour(txt, Math.min(20000, Math.max(10000, txt.length / 14 * 1000 + 1500))), texte:txt, titre:serie.titre, episode:ep.n, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
+      return {type:'nouveaute', sid:serie.id, duree:dureeAudioPour(txt, Math.min(20000, Math.max(10000, txt.length / 14 * 1000 + 1500))), texte:txt, titre:serie.titre, episode:ep.n, cta:{label:'Voir l’épisode ' + ep.n, href:'#/voir/' + serie.id + '/' + ep.n}, vid:ep.id || '', teaserId: trailerId || (ep.id || ''), teaserDebut: debuts[0], teaserFin: trailerId ? 62 : 29, cuts: cuts, genres: (serie.genre || []), resume: res, info: infos.join(' · '), cle: ctx.cle(serie.id, ep.n)};
     }
     function infoReprise(ctx){
       if(ctx.last && ctx.last.sid){
@@ -2125,7 +2151,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         const items = ctx.enCours
           .filter(s => s.id !== ctx.mainId && ctx.nouveauPourVisiteur(s))
           .slice(0, INTRO_CONFIG.maxAutresNouveautes)
-          .map(s => { const ep = ctx.dernierEp(s); return {titre:s.titre, episode:ep.n, vid:ep.id || '', cle:ctx.cle(s.id, ep.n)}; });
+          .map(s => { const ep = ctx.dernierEp(s); return {titre:s.titre, sid:s.id, episode:ep.n, vid:ep.id || '', cle:ctx.cle(s.id, ep.n)}; });
         if(!items.length) return null;
         const txtA = "Aussi tout frais : " + items.map(o => o.titre + ", épisode " + o.episode).join(' ; ') + ".";
         return {type:'liste', duree:dureeAudioPour(txtA, INTRO_CONFIG.dureeListeMs), texte:txtA, items:items};
@@ -2144,7 +2170,10 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           audioFragments.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) totalFrag += f.dur; });
           if(totalFrag) dureeRep = Math.max(dureeRep, Math.round(totalFrag * 1000) + 900);
         }
-        return {type:'reprise', duree:dureeRep, texte:info.texte, badge:info.badge, repriseInfo:info, cle:ctx.cle(info.sid, info.episode), audioFragments:audioFragments};
+        const ctaRep = info.kind === 'arretee' ? {label:'Reprendre l’épisode ' + info.episode, href:'#/voir/' + info.sid + '/' + info.episode}
+          : info.kind === 'entamee' ? {label:'Voir le prochain épisode', href:'#/voir/' + info.sid + '/' + info.episode}
+          : {label:'Découvrir la série', href:'#/voir/' + info.sid + '/' + info.episode};
+        return {type:'reprise', duree:dureeRep, texte:info.texte, badge:info.badge, repriseInfo:info, cle:ctx.cle(info.sid, info.episode), audioFragments:audioFragments, cta:ctaRep};
       },
       idee(ctx){
         const cand = ctx.enCours
@@ -2156,7 +2185,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           })[0] || null;
         if(!cand) return null;
         const ep = ctx.prochainNonVu(cand);
-        return {type:'idee', duree:dureeAudioPour("Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", INTRO_CONFIG.dureeIdeeMs), texte:"Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", titre:cand.titre, vid:ep ? (ep.id || '') : '', info:((cand.chaine || '') + ' · ' + (cand.genre || []).join(', ')).trim()};
+        return {type:'idee', duree:dureeAudioPour("Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", INTRO_CONFIG.dureeIdeeMs), texte:"Une idée pour changer d'ambiance : « " + cand.titre + " » (" + (cand.genre || []).join(', ') + ").", titre:cand.titre, sid:cand.id, episode:ep ? ep.n : 0, vid:ep ? (ep.id || '') : '', cta:{label:'Découvrir cette série', href:'#/voir/' + cand.id + '/' + (ep ? ep.n : 1)}, info:((cand.chaine || '') + ' · ' + (cand.genre || []).join(', ')).trim()};
       },
       bientot(ctx){
         const items = ((typeof UPCOMING !== 'undefined' && UPCOMING) ? UPCOMING : [])
@@ -2173,7 +2202,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         try{ if(typeof MESSAGE_PERSO !== 'undefined' && MESSAGE_PERSO) perso = String(MESSAGE_PERSO).trim(); }catch(e){}
         if(!perso){ try{ if(INTRO_JOUR && INTRO_JOUR.plans){ const mp = INTRO_JOUR.plans.find(pp => pp.type === 'message'); if(mp && mp.texte) perso = mp.texte; } }catch(e){} }
         if(!perso) perso = "Ton canapé et ton pop-corn t'attendent. Belle soirée, Ma Minette.";
-        return {type:'message', duree:3800, texte:perso, muet:true};
+        return {type:'message', duree:INTRO_CONFIG.dureeMessageMs, texte:perso, muet:true};
       }
     };
     const ctx = introContexte();
@@ -2201,6 +2230,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
           novP.audioFragments = frags;
           novP.texte = ri.texte + " Et le nouvel épisode est sorti. " + (novP.resume || '') + " Je ne te dis pas la suite : à toi de la découvrir.";
           novP.info = (novP.info ? novP.info + ' · ' : '') + "Ta reprise : épisode " + ri.episode + (ri.minute ? ", " + ri.minute + "e minute" : "");
+          novP.cta = {label:'Continuer avec le nouvel épisode', href:'#/voir/' + ri.sid + '/' + novP.episode};
           let tot = 0; frags.forEach(k => { const f = INTRO_AUDIO.fragments[k]; if(f && f.dur) tot += f.dur; });
           if(tot) novP.duree = Math.max(novP.duree, Math.round(tot * 1000) + 900);
           plans.splice(plans.indexOf(repP), 1);
@@ -2326,6 +2356,19 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       h.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>';
       return h;
     }
+    function ctaBouton(cta){
+      const b = mk('button', 'intro-cta', cta.label);
+      b.type = 'button';
+      b.addEventListener('click', ev => { ev.stopPropagation(); const href = cta.href; finishEntry(); if(href) location.hash = href; });
+      return b;
+    }
+    function ctaLigne(it){
+      const b = mk('button', 'intro-row-btn', 'Voir');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Voir ' + it.titre + ', épisode ' + it.episode);
+      b.addEventListener('click', ev => { ev.stopPropagation(); const href = '#/voir/' + it.sid + '/' + it.episode; finishEntry(); location.hash = href; });
+      return b;
+    }
     const slides = plans.map(plan => {
       const sl = mk('section', 'intro-slide', null);
       if(plan.type === 'intro'){
@@ -2358,6 +2401,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         if(plan.resume) tx.appendChild(mk('p', '', plan.resume));
         if(plan.info) tx.appendChild(mk('p', 'intro-info', plan.info));
+        if(plan.cta && INTRO_BOUTONS_ACTION) tx.appendChild(ctaBouton(plan.cta));
         tz.appendChild(tx);
         sl.appendChild(tz);
       } else if(plan.type === 'reprise'){
@@ -2372,6 +2416,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         sl.appendChild(mk('h3', '', info ? info.titre : 'Ma Minette'));
         sl.appendChild(mk('p', '', plan.texte));
+        if(plan.cta && INTRO_BOUTONS_ACTION) sl.appendChild(ctaBouton(plan.cta));
       } else if(plan.type === 'liste'){
         sl.appendChild(mk('span', 'intro-badge', 'Aussi nouveau'));
         const lw = mk('div', 'intro-list', null);
@@ -2384,6 +2429,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
             row.appendChild(im);
           }
           row.appendChild(mk('span', '', it.titre + ' — épisode ' + it.episode));
+          if(it.sid && INTRO_BOUTONS_ACTION) row.appendChild(ctaLigne(it));
           lw.appendChild(row);
         });
         sl.appendChild(lw);
@@ -2398,6 +2444,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         }
         sl.appendChild(mk('h3', '', plan.titre));
         if(plan.info) sl.appendChild(mk('p', '', plan.info));
+        if(plan.cta && INTRO_BOUTONS_ACTION) sl.appendChild(ctaBouton(plan.cta));
       } else if(plan.type === 'bientot'){
         sl.appendChild(mk('span', 'intro-badge', 'Bientôt'));
         if(plan.items && plan.items.length){
@@ -2548,7 +2595,9 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       }
       return;
     }
-    finishEntry();
+    /* Pendant l'intro, toucher l'écran ne termine rien (consigne C9), sauf si le paramètre l'autorise. */
+    if(INTRO_TAP_TERMINE) finishEntry();
+    return;
   });
   if(enterBtn) enterBtn.addEventListener('click', () => {
     if(introStarted || introDone) return;
@@ -2560,6 +2609,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     if(!introVideo){ finishEntry(); return; }
     introStarted = true;
     clearTimeout(readyTimer);
+    try{ document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && introStarted && !introDone && ECRAN_TOUJOURS_ALLUME) demandeWakeLock(); }); }catch(e){}
+    if(ECRAN_TOUJOURS_ALLUME) demandeWakeLock();
     try{
       voixAudio = new Audio();
       const _a = (typeof INTRO_AUDIO !== 'undefined' && INTRO_AUDIO && INTRO_AUDIO.texts) ? INTRO_AUDIO.texts["Salam aleykoum. Je suis content de te revoir."] : null;
@@ -2748,6 +2799,24 @@ INTRO_HOMME = 'data:image/webp;base64,UklGRsBRAABXRUJQVlA4WAoAAAAQAAAAwgAALwIAQU
 # ===== Voix neuronale de l'intro (Gerard, fr-BE) : audio genere par le robot =====
 VOIX_INTRO = 'fr-BE-GerardNeural'
 _PITCH_INTRO = '-3Hz'
+
+# === PARAMETRES DU SITE : source unique issue des consignes (MEMOIRE-ARENA/02-CONSIGNES.md) ===
+# Modifier un réglage ici modifie le site entier (intro, voix, boutons, écran). Ne jamais retoucher les valeurs ailleurs.
+PARAMETRES_SITE = {
+    'intro_ordre': ['accueil', 'nouveaute', 'aussiNouveau', 'reprise', 'idee', 'bientot', 'message'],
+    'intro_fenetre_jours': 14,
+    'intro_max_autres': 3,
+    'intro_max_bientot': 2,
+    'intro_eviter_deja_annonces': True,
+    'intro_retour_rapide_heures': 3,
+    'intro_resume_phrases': 3,
+    'intro_resume_max_caracteres': 380,
+    'intro_duree_message_ms': 3800,
+    'intro_tap_termine': False,
+    'intro_boutons_action': True,
+    'ecran_toujours_allume': True,
+    'voix_rates': {'accueil': '-2%', 'nouveaute': '+2%', 'aussi': '+2%', 'idee': '+2%', 'bientot': '+0%', 'fragments': '+2%'},
+}
 _FF_INTRO = 'non cherche'
 
 def _trouver_ffmpeg():
@@ -2834,7 +2903,7 @@ def _textes_voix_intro(message_perso, intro_jour):
     def ajoute(texte, rate='-6%'):
         if texte:
             textes[texte] = rate
-    ajoute("Salam aleykoum. Je suis content de te revoir.", '-2%')
+    ajoute("Salam aleykoum. Je suis content de te revoir.", PARAMETRES_SITE['voix_rates']['accueil'])
     en_cours = [s for s in SERIES if s.get('statut') == 'En cours' and s.get('episodes')]
     en_cours = sorted(en_cours, key=lambda s: ((s.get('maj') or ''), (s.get('added') or '')), reverse=True)
     def frais(s):
@@ -2842,19 +2911,19 @@ def _textes_voix_intro(message_perso, intro_jour):
         return a is None or (-2 <= a <= 14)
     def texte_nouveaute(s, est_nouveau=True):
         ep = s['episodes'][-1]
-        res = _premieres_phrases_fr(ep.get('resume') or '', 380, 3)
+        res = _premieres_phrases_fr(ep.get('resume') or '', PARAMETRES_SITE['intro_resume_max_caracteres'], PARAMETRES_SITE['intro_resume_phrases'])
         phrases = [p.strip() for p in re.findall(r'[^.!?]+[.!?]+', res) if p.strip()]
         annonce = f"Le nouvel épisode de {s['titre']}, l'épisode {ep['n']}, est sorti." if est_nouveau else f"Le dernier épisode de {s['titre']}, l'épisode {ep['n']}, est disponible."
         return ' '.join([annonce] + phrases + ["Je ne te dis pas la suite : à toi de la découvrir."])
     for s in en_cours:
-        ajoute(texte_nouveaute(s, True), '+2%')
-        ajoute(texte_nouveaute(s, False), '+2%')
+        ajoute(texte_nouveaute(s, True), PARAMETRES_SITE['voix_rates']['nouveaute'])
+        ajoute(texte_nouveaute(s, False), PARAMETRES_SITE['voix_rates']['nouveaute'])
     for principal in en_cours:
         autres = [s for s in en_cours if s['id'] != principal['id'] and frais(s)][:3]
         if autres:
-            ajoute("Aussi tout frais : " + ' ; '.join(f"{s['titre']}, épisode {s['episodes'][-1]['n']}" for s in autres) + ".", '+2%')
+            ajoute("Aussi tout frais : " + ' ; '.join(f"{s['titre']}, épisode {s['episodes'][-1]['n']}" for s in autres) + ".", PARAMETRES_SITE['voix_rates']['aussi'])
     for s in en_cours:
-        ajoute(f"Une idée pour changer d'ambiance : « {s['titre']} » ({', '.join(s.get('genre') or [])}).", '+2%')
+        ajoute(f"Une idée pour changer d'ambiance : « {s['titre']} » ({', '.join(s.get('genre') or [])}).", PARAMETRES_SITE['voix_rates']['idee'])
     items = []
     for up in upcoming_series():
         a = _age_jours_intro(up.get('premiere') or '')
@@ -2862,7 +2931,7 @@ def _textes_voix_intro(message_perso, intro_jour):
             items.append(up)
     items = items[:2]
     if items:
-        ajoute("Bientôt sur Ma Minette : " + ' ; '.join(f"{u['titre']} ({_date_fr_intro(u.get('premiere') or '')}, {u.get('chaine') or ''})" for u in items) + ".", '+0%')
+        ajoute("Bientôt sur Ma Minette : " + ' ; '.join(f"{u['titre']} ({_date_fr_intro(u.get('premiere') or '')}, {u.get('chaine') or ''})" for u in items) + ".", PARAMETRES_SITE['voix_rates']['bientot'])
     perso = (message_perso or '').strip()
     if not perso and intro_jour:
         for pp in intro_jour.get('plans') or []:
@@ -2883,7 +2952,7 @@ def _textes_voix_intro(message_perso, intro_jour):
     for s in SERIES:
         fragments['titre_' + s['id']] = s['titre']
     for s in en_cours:
-        _res = _premieres_phrases_fr(s['episodes'][-1].get('resume') or '', 380, 3)
+        _res = _premieres_phrases_fr(s['episodes'][-1].get('resume') or '', PARAMETRES_SITE['intro_resume_max_caracteres'], PARAMETRES_SITE['intro_resume_phrases'])
         if _res:
             fragments['res_' + s['id']] = _res + " Je ne te dis pas la suite : à toi de la découvrir."
     nmax = 0
@@ -2962,7 +3031,7 @@ def genere_audio_intro(message_perso='', intro_jour=None):
     for texte_, rate_ in textes.items():
         prepare('texts', texte_, texte_, rate_)
     for cle_, texte_ in fragments.items():
-        prepare('fragments', cle_, texte_, '+2%')
+        prepare('fragments', cle_, texte_, PARAMETRES_SITE['voix_rates']['fragments'])
     if manquant:
         try:
             try:
@@ -3022,6 +3091,19 @@ def main():
         _message_perso = ''
     html = html.replace('__MESSAGE_PERSO_DATA__', json.dumps(_message_perso, ensure_ascii=False).replace('</', '<\\/'))
     _intro_audio = genere_audio_intro(_message_perso, _intro_jour)
+    _pp = PARAMETRES_SITE
+    html = html.replace('__PARAM_INTRO_ORDRE__', json.dumps(_pp['intro_ordre'], ensure_ascii=False))
+    html = html.replace('__PARAM_INTRO_FENETRE__', json.dumps(_pp['intro_fenetre_jours']))
+    html = html.replace('__PARAM_INTRO_MAX_AUTRES__', json.dumps(_pp['intro_max_autres']))
+    html = html.replace('__PARAM_INTRO_MAX_BIENTOT__', json.dumps(_pp['intro_max_bientot']))
+    html = html.replace('__PARAM_INTRO_EVITER__', json.dumps(_pp['intro_eviter_deja_annonces']))
+    html = html.replace('__PARAM_INTRO_RETOUR_RAPIDE__', json.dumps(_pp['intro_retour_rapide_heures']))
+    html = html.replace('__PARAM_RESUME_PHRASES__', json.dumps(_pp['intro_resume_phrases']))
+    html = html.replace('__PARAM_RESUME_MAX__', json.dumps(_pp['intro_resume_max_caracteres']))
+    html = html.replace('__PARAM_DUREE_MESSAGE__', json.dumps(_pp['intro_duree_message_ms']))
+    html = html.replace('__PARAM_TAP_TERMINE__', json.dumps(_pp['intro_tap_termine']))
+    html = html.replace('__PARAM_BOUTONS_ACTION__', json.dumps(_pp['intro_boutons_action']))
+    html = html.replace('__PARAM_ECRAN_ALLUME__', json.dumps(_pp['ecran_toujours_allume']))
     html = html.replace('__INTRO_AUDIO_DATA__', json.dumps(_intro_audio, ensure_ascii=False).replace('</', '<\\/'))
     html = html.replace('__INTRO_FEMME__', INTRO_FEMME)
     html = html.replace('__INTRO_HOMME__', INTRO_HOMME)
