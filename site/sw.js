@@ -1,8 +1,8 @@
 /* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
    Les vidéos YouTube (autre origine) ne sont jamais interceptées.
    v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
-const CACHE = 'ma-minette-v2';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const CACHE = 'ma-minette-v3';
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable-512.png', 'icon-maskable-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -33,8 +33,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit =>
       hit || fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
+        if(res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       })
     )
