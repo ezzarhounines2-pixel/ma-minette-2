@@ -1,0 +1,102 @@
+name: Robot lot test (Drive vers branche test)
+
+# Petit robot gratuit : toutes les heures, il regarde le dossier Drive du lot.
+# Si le lot a changé, il le dépose sur la branche TEST uniquement, puis fabrique
+# le site test. La branche main (vrai site) n'est jamais écrite par ce robot.
+# Déclenchement manuel possible via le bouton « Run workflow » (branche main).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "31 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot-drive-test
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      DRIVE_FOLDER_ID: "1DuGASJvXrjaKsoxNatLpC1eOwmOXHPMU"
+    steps:
+      - name: Récupérer la branche test
+        uses: actions/checkout@v4
+        with:
+          ref: test
+          fetch-depth: 0
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installer les outils (téléchargement Drive + fabrication du site)
+        run: |
+          python -m pip install --quiet gdown
+          python -m pip install --quiet -r requirements.txt
+
+      - name: Télécharger le lot depuis Drive
+        run: |
+          rm -rf /tmp/lotdrive
+          gdown --folder "https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}" -O /tmp/lotdrive
+          test -f /tmp/lotdrive/build_site.py
+          test -f /tmp/lotdrive/lot-a-deposer.zip
+
+      - name: Vérifier si le lot a changé
+        id: lot
+        run: |
+          LOT_HASH=$(sha256sum /tmp/lotdrive/lot-a-deposer.zip | cut -d' ' -f1)
+          BUILD_DRIVE=$(sha256sum /tmp/lotdrive/build_site.py | cut -d' ' -f1)
+          BUILD_REPO=$(sha256sum build_site.py | cut -d' ' -f1)
+          APPLIED=""
+          if [ -f donnees/.lot-applique ]; then APPLIED=$(cat donnees/.lot-applique); fi
+          if [ "$BUILD_DRIVE" != "$BUILD_REPO" ] || [ "$APPLIED" != "$LOT_HASH" ]; then
+            echo "change=true" >> "$GITHUB_OUTPUT"
+            echo "Nouveau lot détecté : dépôt et fabrication du site test."
+          else
+            echo "change=false" >> "$GITHUB_OUTPUT"
+            echo "Lot déjà en place : rien à faire."
+          fi
+
+      - name: Copier le lot dans le dépôt (branche test)
+        if: steps.lot.outputs.change == 'true'
+        run: |
+          cp /tmp/lotdrive/build_site.py ./build_site.py
+          cp /tmp/lotdrive/lot-a-deposer.zip ./lot-a-deposer.zip
+
+      - name: Fabriquer le site test (le robot dézippe le lot lui-même dans donnees/)
+        if: steps.lot.outputs.change == 'true'
+        env:
+          GITHUB_REF_NAME: test
+          MA_MINETTE_ENV: test
+          PYTHONUNBUFFERED: "1"
+        run: python build_site.py
+
+      - name: Préparer le dossier public (ce que Cloudflare Pages publiera)
+        if: steps.lot.outputs.change == 'true'
+        run: |
+          mkdir -p public
+          cp site/index.html site/manifest.webmanifest site/sw.js site/icon-180.png site/icon-192.png site/icon-512.png public/
+          if [ -d site/sous-titres ]; then cp -r site/sous-titres public/; fi
+          if [ -d site/audio-intro ]; then rm -rf public/audio-intro; cp -r site/audio-intro public/; fi
+
+      - name: Publier sur la branche test uniquement
+        if: steps.lot.outputs.change == 'true'
+        run: |
+          git config user.name "Ma Minette Auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add build_site.py donnees site public
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+            exit 0
+          fi
+          git commit -m "Robot Drive : lot test appliqué ($(date +%Y-%m-%d %H:%M UTC))"
+          git push origin HEAD:test
