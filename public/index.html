@@ -1037,6 +1037,43 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .entry-splash.intro-on .entry-stage-video{opacity:0;visibility:hidden}
 @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @media (prefers-reduced-motion: reduce){.logo-enter-btn .enter-logo-img{animation:none}}
+
+/* Ecrans separes v8 (26/12, choix auteur) : Accueil / Series / Reprendre / Memoire en transitions directes, plus de deroulement force entre zones */
+.mmscr-off{display:none!important}
+body[data-mmscr="home"] .search,body[data-mmscr="home"] .catnav,body[data-mmscr="messeries"] .search,body[data-mmscr="messeries"] .catnav{display:none!important}
+@keyframes mmscrIn{from{opacity:0}to{opacity:1}}
+#view-home.mmscr-fade{animation:mmscrIn .18s ease-out}
+@media (prefers-reduced-motion: reduce){#view-home.mmscr-fade{animation:none}}
+body[data-mmscr="series"] #heroZone,body[data-mmscr="series"] #dailyZone,body[data-mmscr="series"] #resumeZone,body[data-mmscr="messeries"] #heroZone,body[data-mmscr="messeries"] #dailyZone,body[data-mmscr="messeries"] #resumeZone{display:none!important}
+
+/* Mes series v10 (26/12, choix auteur) : bouton + discret À regarder, écran Mes séries En cours / À regarder */
+.card{position:relative}
+.mm-watch-btn{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:4;padding:0}
+.mm-watch-btn.on{background:#8e3b46;border-color:#fff}
+.mm-watch-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mm-watch-detail{margin-top:10px}
+.mm-ms-h{font-size:20px;margin:18px 2px 10px}
+.mm-ms-row{display:flex;gap:12px;align-items:center;background:#141414;border:1px solid #2b2b2b;border-radius:12px;padding:10px;margin-bottom:10px}
+.mm-ms-poster{flex:0 0 52px;width:52px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;display:block;background:#222}
+.mm-ms-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-ms-info{flex:1;min-width:0}
+.mm-ms-title{color:#fff;font-weight:800;font-size:16px;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-ms-sub{color:#b3b3b3;font-size:13px;margin-top:3px}
+.mm-ms-bar{height:4px;background:#333;border-radius:99px;margin-top:7px;overflow:hidden}
+.mm-ms-bar i{display:block;height:100%;background:#8e3b46}
+.mm-ms-play{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#8e3b46;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:18px}
+.mm-ms-play:focus-visible,.mm-ms-title:focus-visible,.mm-ms-poster:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mm-ms-car{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.mm-ms-cell{position:relative;flex:0 0 112px;scroll-snap-align:start}
+.mm-ms-item{display:block;text-decoration:none;color:#fff}
+.mm-ms-poster2{display:block;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#222}
+.mm-ms-poster2 img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-ms-name{display:block;font-size:13px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-ms-empty{color:#b3b3b3;font-size:14px;background:#111;border:1px dashed #333;border-radius:12px;padding:14px;margin-bottom:14px}
+.mm-ms-recap{color:#b3b3b3;font-size:14px;line-height:1.45;margin:6px 2px 12px}
+.mm-ms-recap b{color:#fff;font-weight:800}
+.mm-ms-pill{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#2b2b31,#141417);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:12px 16px;font-size:18px;line-height:1.25;margin:18px 0 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55),0 3px 7px rgba(0,0,0,.45)}
+body[data-mmscr="messeries"] #homeLead{display:none!important}
 </style>
 </head>
 <body>
@@ -1095,6 +1132,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <h1 id="homeTitle" tabindex="-1">Mes séries</h1>
     <p class="lead" id="homeLead"></p>
     <div id="mmFiltresRoot"></div>
+    <div id="mmMesSeriesRoot"></div>
     <div id="homeSections"></div>
   </section>
 
@@ -1163,8 +1201,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <div class="mm-bottomnav-row">
       <a href="#/" data-mm2-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M9.5 20v-6h5v6"/></svg><span>Accueil</span></a>
       <a href="#/" data-mm2-nav="series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Séries</span></a>
-      <a href="#/" data-mm2-nav="reprendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Reprendre</span></a>
-      <a href="#/" data-mm2-nav="memoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Mémoire</span></a>
+      <a href="#/" data-mm2-nav="messeries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Mes séries</span></a>
     </div>
   </nav>
 <noscript><p style="text-align:center;padding:20px">Ce site a besoin de JavaScript pour afficher les séries et le lecteur.</p></noscript>
@@ -3066,6 +3103,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
   });
   if(enterBtn) enterBtn.addEventListener('click', () => {
     if(introStarted || introDone) return;
+    /* v7 (26/12, demande de l'auteur) : plus de page intermédiaire « Salam aleykoum » (diapositives + voix INTRO_AUDIO) après Entrer — sortie directe vers l'accueil, comme le chemin reducedMotion. Le code d'intro ci-dessous reste présent mais n'est plus atteint. */
+    introStarted = true;
+    splash.classList.add('exit');
+    setTimeout(finishEntry, 460);
+    return;
     if(reducedMotion){
       splash.classList.add('exit');
       setTimeout(finishEntry, 460);
@@ -3620,6 +3662,24 @@ function mm2GoHomeThen(cb){
   if(h==='#/'||h===''){cb();}
   else{location.hash='#/';setTimeout(cb,140);}
 }
+function mmShowScreen(key){
+  var show={
+    home:['mmSelecteurRoot','mmRecosRoot','homeSections','accueilJour','heroZone','dailyZone','resumeZone'],
+    series:['mmFiltresRoot','homeSections'],
+    messeries:['mmMesSeriesRoot']
+  }[key]||['mmSelecteurRoot','mmRecosRoot','homeSections','accueilJour'];
+  ['mmResumeRoot','mmSelecteurRoot','mmRecosRoot','mmFiltresRoot','homeSections','accueilJour','mmMesSeriesRoot','heroZone','dailyZone','resumeZone'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    if(show.indexOf(id)>=0) el.classList.remove('mmscr-off'); else el.classList.add('mmscr-off');
+  });
+  document.body.setAttribute('data-mmscr',key);
+  var ht=document.getElementById('homeTitle'); if(ht) ht.textContent=(key==='messeries')?'Mes séries en cours':'Mes séries';
+  var vh=document.getElementById('view-home');
+  if(vh){ vh.classList.remove('mmscr-fade'); void vh.offsetWidth; vh.classList.add('mmscr-fade'); }
+  window.scrollTo(0,0);
+}
+var mmLogoBtn=document.getElementById('logoBtn');
+if(mmLogoBtn) mmLogoBtn.addEventListener('click',function(){ mm2GoHomeThen(function(){mmShowScreen('home');}); });
 document.addEventListener('click',function(e){
   if(!e.target.closest||!mm2Nav)return;
   var a=e.target.closest('a[data-mm2-nav]');if(!a||!mm2Nav.contains(a))return;
@@ -3627,32 +3687,149 @@ document.addEventListener('click',function(e){
   e.preventDefault();
   mm2SetActive(key);
   if(key==='home'){
-    mm2GoHomeThen(function(){window.scrollTo({top:0,behavior:mm2Reduced?'auto':'smooth'});});
+    mm2GoHomeThen(function(){mmShowScreen('home');});
   }else if(key==='series'){
-    mm2GoHomeThen(function(){mm2Scroll(document.getElementById('mmFiltresRoot')||document.getElementById('homeSections'));});
-  }else if(key==='reprendre'){
-    var rt=mm2ResumeTarget();
-    if(rt){location.hash='#/voir/'+rt.s.id+'/'+rt.n;}
-    else{mm2GoHomeThen(function(){mm2Scroll(document.getElementById('mmSelecteurRoot')||document.getElementById('mmResumeRoot'));});}
-  }else if(key==='memoire'){
-    mm2GoHomeThen(function(){
-      mm2Scroll(document.getElementById('mmResumeRoot'));
-      var det=document.getElementById('mmDetail');
-      var btn=document.querySelector('[data-mm-act="detail"]');
-      if(det&&det.hidden&&btn)btn.click();
-    });
+    mm2GoHomeThen(function(){mmShowScreen('series');});
+  }else if(key==='messeries'){
+    mm2GoHomeThen(function(){mmShowScreen('messeries');});
   }
 });
 window.addEventListener('hashchange',function(){
   var h=location.hash||'';
-  if(h.indexOf('#/voir')===0||h.indexOf('#/serie')===0)mm2SetActive('');
+  if(h.indexOf('#/voir')===0||h.indexOf('#/serie')===0){mm2SetActive('');document.body.removeAttribute('data-mmscr');}
   else mm2Nav&&mm2Nav.querySelectorAll('a[data-mm2-nav]').forEach(function(a){a.classList.remove('mm-nav-on');a.removeAttribute('aria-current');});
 });
 if(typeof renderHome==='function'){
   var mm2PrevHome=renderHome;
-  renderHome=function(){mm2PrevHome();try{mm2RenderRecos();}catch(e){}};
+  renderHome=function(){mm2PrevHome();try{mm2RenderRecos();}catch(e){}try{mmInjectWatchButtons(document.getElementById('homeSections'));}catch(e){}try{mmRenderMesSeries();}catch(e){}};
+}
+/* ===== Mes séries + À regarder (26/12, choix auteur) : écran personnel, critère « commencé », bouton + discret ===== */
+var mmWatchList=[];
+try{ mmWatchList=storeGet('mm-aliregarder',[])||[]; }catch(e){ mmWatchList=[]; }
+if(!Array.isArray(mmWatchList)) mmWatchList=[];
+function mmIsInWatch(sid){ return mmWatchList.indexOf(sid)>=0; }
+function mmSaveWatch(){ try{ storeSet('mm-aliregarder',mmWatchList); }catch(e){} }
+function mmToggleWatch(sid){
+  var i=mmWatchList.indexOf(sid);
+  if(i>=0) mmWatchList.splice(i,1); else mmWatchList.push(sid);
+  mmSaveWatch(); mmRefreshWatchButtons(); mmRenderMesSeries();
+}
+function mmWatchBtnHTML(s,extraCls){
+  var on=mmIsInWatch(s.id);
+  return '<button type="button" class="mm-watch-btn'+(on?' on':'')+(extraCls?' '+extraCls:'')+'" data-mm-watch="'+esc(s.id)+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc((on?'Retirer ':'Ajouter ')+s.titre+(on?' de À regarder':' à À regarder'))+'">'+(on?'✓':'+')+'</button>';
+}
+function mmRefreshWatchButtons(){
+  document.querySelectorAll('[data-mm-watch]').forEach(function(b){
+    var sid=b.getAttribute('data-mm-watch'); var on=mmIsInWatch(sid); var s=byId[sid];
+    b.textContent = (b.id==='mmWatchDetailBtn') ? (on?'✓ Dans À regarder':'+ À regarder') : (on?'✓':'+');
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+    if(s) b.setAttribute('aria-label',(on?'Retirer ':'Ajouter ')+s.titre+(on?' de À regarder':' à À regarder'));
+  });
+}
+function mmInjectWatchButtons(root){
+  if(!root||!root.querySelectorAll) return;
+  root.querySelectorAll('.card[data-mmsid]').forEach(function(card){
+    if(card.querySelector('.mm-watch-btn')) return;
+    var sid=card.getAttribute('data-mmsid'); var s=byId[sid]; if(!s) return;
+    var tmp=document.createElement('div'); tmp.innerHTML=mmWatchBtnHTML(s);
+    card.appendChild(tmp.firstChild);
+  });
+}
+function mmInjectDetailWatch(s){
+  var host=document.querySelector('#seriesDetail .series-actions'); if(!host) return;
+  if(host.querySelector('#mmWatchDetailBtn')){ mmRefreshWatchButtons(); return; }
+  var b=document.createElement('button');
+  b.type='button'; b.id='mmWatchDetailBtn'; b.className='btn ghost mm-watch-detail';
+  b.setAttribute('data-mm-watch',s.id);
+  host.appendChild(b); mmRefreshWatchButtons();
+}
+function mmFmtPos(t){ t=Math.max(0,Math.floor(t||0)); var m=Math.floor(t/60),sec=t%60; return m+':'+('0'+sec).slice(-2); }
+function mmRenderMesSeries(){
+  var root=document.getElementById('mmMesSeriesRoot'); if(!root) return;
+  var started=[],toWatch=[];
+  SERIES.forEach(function(s){
+    if(!s.episodes||!s.episodes.length) return;
+    if(mm2Started(s)) started.push(s);
+    else if(mmIsInWatch(s.id)) toWatch.push(s);
+  });
+  started.sort(function(a,b){
+    var ta=(progress[a.id]&&progress[a.id].ts)||0, tb=(progress[b.id]&&progress[b.id].ts)||0;
+    if(tb!==ta) return tb-ta;
+    return a.titre.localeCompare(b.titre);
+  });
+  var html='', rowsHtml='', firstInfo=null;
+  if(!started.length){
+    html+='<p class="mm-ms-recap">Vous n\'avez encore rien commencé. Quand vous regarderez un épisode, il apparaîtra ici pour reprendre là où vous étiez.</p>';
+  }else{
+    started.forEach(function(s){
+      var p=progress[s.id]; var w=watched[s.id]||[];
+      var embeds=s.episodes.filter(function(e){ return e.id; });
+      var allSeen=embeds.length&&embeds.every(function(e){ return w.indexOf(e.n)>=0; });
+      var ep=null,t=0;
+      if(p&&s.episodes.some(function(e){ return e.n===p.n; })){ ep=s.episodes.filter(function(e){ return e.n===p.n; })[0]; t=p.t||0; }
+      else if(w.length){ var ln=w[w.length-1]; ep=s.episodes.filter(function(e){ return e.n===ln; })[0]; }
+      if(!ep) ep=mm2FirstEp(s);
+      if(!ep) return;
+      if(allSeen){ ep=mm2FirstEp(s); t=0; }
+      if(!ep) return;
+      var pct=(t&&ep.duree)?Math.min(100,Math.round(t/ep.duree*100)):0;
+      if(!firstInfo) firstInfo={titre:s.titre,n:ep.n,t:t,allSeen:allSeen};
+      var sub=allSeen?'Série terminée · à revoir depuis le début':(t>15?'Épisode '+ep.n+' · arrêtée à '+mmFmtPos(t):'Épisode '+ep.n);
+      var playLabel=allSeen?('Revoir '+s.titre+' depuis le début'):('Reprendre '+s.titre+', épisode '+ep.n);
+      rowsHtml+='<div class="mm-ms-row">'
+        +'<a class="mm-ms-poster" href="#/serie/'+esc(s.id)+'" aria-label="'+esc(s.titre)+', voir la fiche">'+thumbImg(s)+'</a>'
+        +'<div class="mm-ms-info"><a class="mm-ms-title" href="#/serie/'+esc(s.id)+'">'+esc(s.titre)+'</a>'
+        +'<div class="mm-ms-sub">'+esc(sub)+'</div>'
+        +(pct?'<div class="mm-ms-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>':'')
+        +'</div>'
+        +'<a class="mm-ms-play" href="#/voir/'+esc(s.id)+'/'+ep.n+'" aria-label="'+esc(playLabel)+'">▶</a>'
+        +'</div>';
+    });
+  }
+  if(firstInfo){
+    var rec;
+    if(firstInfo.allSeen) rec='La dernière fois que vous nous avez quittés, vous aviez terminé <b>'+esc(firstInfo.titre)+'</b>.';
+    else if(firstInfo.t>15) rec='La dernière fois que vous nous avez quittés, vous regardiez <b>'+esc(firstInfo.titre)+'</b> — épisode '+firstInfo.n+', arrêté à '+mmFmtPos(firstInfo.t)+'.';
+    else rec='La dernière fois que vous nous avez quittés, vous regardiez <b>'+esc(firstInfo.titre)+'</b> (épisode '+firstInfo.n+').';
+    html='<p class="mm-ms-recap">'+rec+'</p>'+rowsHtml;
+  }
+  html+='<h2 class="mm-ms-pill">Pour regarder plus tard</h2>';
+  if(!toWatch.length){
+    html+='<p class="mm-ms-empty">Rien pour le moment. Ajoutez des séries avec le petit « + » sur les affiches pour les retrouver ici.</p>';
+  }else{
+    html+='<div class="mm-ms-car">';
+    toWatch.forEach(function(s){
+      html+='<div class="mm-ms-cell">'
+        +'<a class="mm-ms-item" href="#/serie/'+esc(s.id)+'"><span class="mm-ms-poster2">'+thumbImg(s)+'</span><span class="mm-ms-name">'+esc(s.titre)+'</span></a>'
+        +mmWatchBtnHTML(s,'mm-ms-remove')
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  root.innerHTML=html;
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest) return;
+  var b=e.target.closest('[data-mm-watch]');
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  mmToggleWatch(b.getAttribute('data-mm-watch'));
+},true);
+if(typeof renderSeries==='function'){
+  var mmPrevSeries=renderSeries;
+  renderSeries=function(s){ mmPrevSeries(s); try{ mmInjectDetailWatch(s); }catch(err){} };
+}
+if(typeof MutationObserver!=='undefined'){
+  var mmWatchObserver=new MutationObserver(function(){
+    ['homeSections','searchGrid'].forEach(function(id){ var el=document.getElementById(id); if(el) mmInjectWatchButtons(el); });
+  });
+  ['homeSections','searchGrid'].forEach(function(id){ var el=document.getElementById(id); if(el) mmWatchObserver.observe(el,{childList:true,subtree:true}); });
 }
 try{mm2RenderRecos();}catch(e){}
+try{mmRenderMesSeries();}catch(e){}
+try{mmInjectWatchButtons(document.getElementById('homeSections'));}catch(e){}
+try{if(!location.hash||location.hash==='#/')mmShowScreen('home');}catch(e){}
 }catch(e){/* beta v2 : ne jamais casser le site si un module échoue */}
 })();
 
