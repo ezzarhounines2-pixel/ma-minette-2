@@ -12,54 +12,68 @@ SW_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'sw.js
 # Sur main / en local : comportement production inchangé, aucun bandeau.
 ENVI_TEST = (os.environ.get('MA_MINETTE_ENV','').strip().lower() == 'test' or os.environ.get('GITHUB_REF_NAME','').strip().lower() == 'test')
 def _lot_dezip():
-    """Lot déposé en une fois : si lot-a-deposer.zip est à la racine du dépôt, le robot le dézippe
-    lui-même dans donnees/ (mêmes noms de fichiers = écrasement), une seule fois par version du lot
-    (marqueur donnees/.lot-applique, commité par le workflow avec donnees/). Sans ce fichier :
-    aucun effet, build inchangé. build_site.py dans le lot est ignoré (déjà déposé à la racine)."""
+    """Lot déposé en une fois : le robot dézippe lui-même le lot dans donnees/ (mêmes noms de fichiers =
+    écrasement), une seule fois par version du lot (marqueur donnees/.lot-applique = empreintes SHA-256 des
+    lots déjà appliqués, une par ligne, commité par le workflow avec donnees/). Sans nouveau lot : aucun
+    effet, build inchangé. build_site.py dans le lot est ignoré (déjà déposé à la racine).
+    v10.26 : tolère les noms créés par le téléphone — tout fichier « lot-a-deposer*.zip » à la racine
+    (lot-a-deposer.zip, « lot-a-deposer (1).zip », « lot-a-deposer (2).zip »…), SAUF « lot-a-deposer..zip »
+    (ancien lot incomplet, jamais appliqué). Si plusieurs lots sont présents, le premier dont l'empreinte
+    n'est pas dans le marqueur est dézippé (nom exact d'abord, puis les plus récents d'abord) ; un lot déjà
+    appliqué n'est jamais réappliqué, même si un autre lot plus ancien traîne encore à la racine."""
     try:
         racine = os.path.dirname(os.path.abspath(__file__))
-        lot = None
-        for _nomlot in ('lot-a-deposer.zip', 'lot-a-deposer..zip'):
-            _cand = os.path.join(racine, _nomlot)
-            if os.path.isfile(_cand):
-                lot = _cand
-                break
-        if not lot:
-            return
-        with open(lot, 'rb') as _f:
-            empreinte = hashlib.sha256(_f.read()).hexdigest()
         marqueur = os.path.join(racine, 'donnees', '.lot-applique')
+        _deja = []
         if os.path.isfile(marqueur):
             try:
                 with open(marqueur, encoding='utf-8') as _f:
-                    if _f.read().strip() == empreinte:
-                        print(f"Lot déjà appliqué ({empreinte[:12]}…) : données inchangées.")
-                        return
+                    _deja = [_l.strip() for _l in _f if _l.strip()]
             except Exception:
                 pass
-        import zipfile
-        applique = []
-        os.makedirs(os.path.join(racine, 'donnees'), exist_ok=True)
-        with zipfile.ZipFile(lot) as z:
-            for info in z.infolist():
-                if info.is_dir():
-                    continue
-                nom = info.filename.replace('\\', '/')
-                if nom == 'build_site.py':
-                    continue
-                if not (nom.startswith('donnees/') and nom.endswith('.json') and '/' not in nom[8:]):
-                    continue
-                dest = os.path.join(racine, 'donnees', os.path.basename(nom))
-                with z.open(info) as src, open(dest, 'wb') as dst:
-                    shutil.copyfileobj(src, dst)
-                applique.append(os.path.basename(nom))
-        with open(marqueur, 'w', encoding='utf-8') as _f:
-            _f.write(empreinte + '\n')
-        try:
-            os.remove(lot)
-        except OSError:
-            pass
-        print(f"Lot appliqué ({empreinte[:12]}…) : {', '.join(applique)}")
+        _cands = []
+        for _nom in os.listdir(racine):
+            if _nom == 'lot-a-deposer..zip':
+                continue
+            if _nom.startswith('lot-a-deposer') and _nom.endswith('.zip'):
+                _cands.append(_nom)
+        def _clef(_n):
+            return (0 if _n == 'lot-a-deposer.zip' else 1,
+                    -os.path.getmtime(os.path.join(racine, _n)))
+        _cands.sort(key=_clef)
+        for _nomlot in _cands:
+            lot = os.path.join(racine, _nomlot)
+            with open(lot, 'rb') as _f:
+                empreinte = hashlib.sha256(_f.read()).hexdigest()
+            if empreinte in _deja:
+                print(f"Lot déjà appliqué ({_nomlot}, {empreinte[:12]}…) : on cherche un lot plus récent.")
+                continue
+            import zipfile
+            applique = []
+            os.makedirs(os.path.join(racine, 'donnees'), exist_ok=True)
+            with zipfile.ZipFile(lot) as z:
+                for info in z.infolist():
+                    if info.is_dir():
+                        continue
+                    nom = info.filename.replace('\\', '/')
+                    if nom == 'build_site.py':
+                        continue
+                    if not (nom.startswith('donnees/') and nom.endswith('.json') and '/' not in nom[8:]):
+                        continue
+                    dest = os.path.join(racine, 'donnees', os.path.basename(nom))
+                    with z.open(info) as src_f, open(dest, 'wb') as dst:
+                        shutil.copyfileobj(src_f, dst)
+                    applique.append(os.path.basename(nom))
+            with open(marqueur, 'w', encoding='utf-8') as _f:
+                _f.write('\n'.join(_deja + [empreinte]) + '\n')
+            try:
+                os.remove(lot)
+            except OSError:
+                pass
+            print(f"Lot appliqué ({_nomlot}, {empreinte[:12]}…) : {', '.join(applique)}")
+            return
+        if _cands:
+            print("Aucun nouveau lot à appliquer (données inchangées).")
     except Exception as _e:
         print(f"Avertissement lot : {_e} (build continue avec les données actuelles)")
 _lot_dezip()
