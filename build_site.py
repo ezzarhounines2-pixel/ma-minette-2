@@ -1716,16 +1716,30 @@ html[data-theme="light"] .fiche-glass{background:linear-gradient(115deg,rgba(255
 
 .tag.annulee,.pi.annulee{color:var(--muted)!important}
 .mm-sg-r{display:block;font-size:12px;font-weight:800;color:#d93a2b;margin-top:2px}
-.jpills-top{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
-.jpill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
+.jpills-top{display:flex;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:7px;margin:0}
+.jpills-top .jpill{font-size:10.5px;padding:6px 9px;white-space:nowrap}
+.jpill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:6px;font-size:12px;font-weight:700;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
 .jpill .pillab{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d74;font-weight:800}
 .jpill .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-.titlepill-wrap{display:flex;justify-content:center;position:relative;z-index:3;margin-top:-20px;padding:0 16px}
-.titlepill{display:inline-flex;max-width:100%;text-align:center;margin:0;padding:11px 24px;border-radius:999px;font-family:Georgia,'Liberation Serif',serif;font-style:italic;font-weight:700;font-size:21px;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.18)!important}
-.jpills-genres{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.jpill .dot.blink{animation:mmblink 1.1s ease-in-out infinite}
+@keyframes mmblink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.jpill .dot.blink{animation:none}}
+.jpills-genres .jpill{padding:6px 10px;color:#fff!important;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.20) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(42,44,52,.92),rgba(17,18,20,.90))!important;border-color:rgba(255,255,255,.35)!important;outline:1px solid rgba(17,18,20,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 14px rgba(23,23,38,.30)!important}
+.titlepill-wrap{display:flex;flex:1 1 100%;justify-content:center;position:relative;z-index:3;margin-top:-20px;padding:0 16px}
+.titlepill{display:inline-flex;max-width:100%;text-align:center;margin:0;padding:6px 20px;border-radius:10px;font-family:Georgia,'Liberation Serif',serif;font-style:italic;font-weight:700;font-size:19px;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.85) 48%,rgba(255,255,255,.15) 56%,rgba(255,255,255,0) 70%),linear-gradient(rgba(238,242,247,.72),rgba(255,255,255,.38))!important;backdrop-filter:blur(16px) saturate(1.9)!important;-webkit-backdrop-filter:blur(16px) saturate(1.9)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(120,130,150,.12),0 12px 26px rgba(17,18,20,.30)!important}
+.jpills-genres{display:flex;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
+.series-head{gap:0;margin-top:12px}
+.series-poster{margin-top:12px}
+.titlepill-wrap{margin-top:-18px}
+.fiche-glass{margin:16px 0 0;padding:14px 16px;border-radius:12px}
+.series-actions{margin-top:12px}
+.series-info{margin-top:8px}
+.series-info .note{margin:8px 0 0}
+.eps-head{margin:24px 0 12px}
+#seriesBack{border-radius:8px!important;padding:9px 14px!important;min-height:42px!important;font-size:15px}
 html[data-theme="dark"] .jpill,html[data-theme="dark"] .titlepill{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(44,45,51,.62),rgba(23,24,26,.48))!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
 html[data-theme="dark"] .jpill .pillab{color:#b8b8bc}
-.pillinfo{display:inline-flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:650;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
+.pillinfo{display:inline-flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:8px;font-size:13.5px;font-weight:650;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
 .pillinfo .pillab{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d74;font-weight:800}
 .pillinfo.wide{display:flex}
 html[data-theme="dark"] .pillinfo{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(44,45,51,.62),rgba(23,24,26,.48))!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
@@ -2232,15 +2246,16 @@ function renderSeries(s){
   const startLabel = prog ? (IC.play + ' Reprendre l’épisode ' + prog.n) : (IC.play + ' Commencer l’épisode 1');
   const dotColor = s.annulee ? '#6b7280' : (s.dispo_classe === 'complet' ? '#15803d' : (s.dispo_classe === 'encours' ? '#d97706' : '#dc2626'));
   const nbManq = s.dispo_nb_manquants || 0;
-  const statutTxt = s.annulee ? 'Annulée' : (s.dispo_classe === 'encours' ? 'En cours de production' : (s.dispo_classe === 'complet' ? 'Complète' : 'Incomplète · ' + nbManq + (nbManq > 1 ? ' épisodes manquants' : ' épisode manquant')));
-  const anneesTxt = esc(s.annees).replace(/[-–—]+\s*$/, '') + (s.annees && /[-–—]\s*$/.test(s.annees) ? ' — en cours' : '');
+  const statutTxt = s.annulee ? 'Annulée' : (s.dispo_classe === 'encours' ? 'En cours de production' : (s.dispo_classe === 'complet' ? 'Complète' : 'Incomplète'));
+  const totalReel = s.dispo_total || (s.episodes.length + nbManq);
+  const statutFull = statutTxt + ' (' + s.episodes.length + '/' + totalReel + ')';
+  const dotCls = (!s.annulee && (s.dispo_classe === 'encours' || s.dispo_classe === 'incomplet')) ? ' blink' : '';
+  const anneesTxt = esc(s.annees).replace(/[-–—]+\s*$/, '');
   $('seriesDetail').innerHTML = `
     <div class="series-head">
       <div class="jpills-top" aria-label="Informations essentielles">
-        <span class="jpill"><span class="dot" style="background:${dotColor}"></span>${statutTxt}</span>
-        <span class="jpill">${s.episodes.length} épisode${s.episodes.length > 1 ? 's' : ''}</span>
-        <span class="jpill"><span class="pillab">Chaîne</span>${esc(s.chaine)}</span>
-        <span class="jpill"><span class="pillab">Années</span>${anneesTxt}</span>
+        <span class="jpill"><span class="dot${dotCls}" style="background:${dotColor}"></span>${statutFull}</span>
+        <span class="jpill">${esc(s.chaine)} · ${anneesTxt}</span>
       </div>
       <div class="series-poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
         <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
@@ -5976,6 +5991,11 @@ for _s in SERIES:
             _s['statut'] = 'Annulée'
     if _stv.get('manquants'):
         _s['_manquants_tv'] = list(_stv['manquants'])
+    if _stv.get('tv_diffuses') and not _stv.get('suspect'):
+        try:
+            _s['_tv_diffuses'] = int(_stv['tv_diffuses'])
+        except Exception:
+            pass
 if os.environ.get('CI') == 'true' or os.environ.get('MM_VEILLE') == '1':
     try:
         import urllib.request as _uvreq, urllib.parse as _uvparse, time as _uvtime
@@ -6010,6 +6030,8 @@ if os.environ.get('CI') == 'true' or os.environ.get('MM_VEILLE') == '1':
                 _byv = {e['n'] for e in _s['episodes']}
                 if _aired > 0 and len(_byv) >= 10 and _aired < len(_byv) * 0.5:
                     continue  # correspondance TVMaze douteuse : on ne touche à rien
+                if _aired > 0:
+                    _s['_tv_diffuses'] = _aired
                 if _sh.get('status') == 'Running':
                     _s['statut'] = 'En cours'
                 elif _s.get('annulee'):
@@ -6051,6 +6073,9 @@ for _s in SERIES:
     if _byN:
         _missN |= {n for n in range(1, max(_byN) + 1) if n not in _byN}
     _s['dispo_nb_manquants'] = len(_missN)
+    _total_fallback = max([len(_byN), max(_byN) if _byN else 0, max(_missN) if _missN else 0])
+    _tv_total = _s.get('_tv_diffuses')
+    _s['dispo_total'] = max(_total_fallback, int(_tv_total)) if _tv_total else _total_fallback
 
 def upcoming_series():
     """Séries annoncées/à venir (donnees/veille.json) pas encore diffusées ni sur le site :
