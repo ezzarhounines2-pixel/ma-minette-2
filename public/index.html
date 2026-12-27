@@ -3365,7 +3365,7 @@ function mmUpdateBtn(){
   btn.setAttribute('aria-pressed',mmSound?'true':'false');
   btn.classList.toggle('mm-off',!mmSound);
 }
-function mmSpeak(){
+function mmSpeak(){return;/* v10.23 (27/12, demande auteur : « on entend un audio… l'enlever celui qui fait le résumé ») : le moteur vocal du résumé ne parle plus — ni automatiquement à l'arrivée sur l'accueil, ni par bouton. Code dormant conservé (même méthode que v7/v10.3). */
   var items=mmItems();if(!items.length)return;
   if(!mmCanVoice()){mmSpeaking=false;mmUpdateBtn();if(mmAuto&&!reducedMM)mmRestartFill(mmSegs()[mmIdx]);return;}
   mmSpeaking=true;var d=mmDigestEl();if(d)d.classList.add('voicing');mmUpdateBtn();
