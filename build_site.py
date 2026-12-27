@@ -327,6 +327,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Ma Minette — Séries turques</title>
+<script>(function(){try{var t=localStorage.getItem('mm-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 :root{
   --bg:#141414; --card:#1f1f1f; --ink:#ffffff; --muted:#b3b3b3;
@@ -1484,6 +1485,71 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
 .mm-t2{display:-webkit-box;font-size:13.5px;font-weight:700;line-height:1.25;margin-top:8px;height:34px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mm-m2{display:block;font-size:11px;color:#9a9a9a;margin-top:2px}
 .mm-tag{display:block;font-size:10px;font-weight:800;letter-spacing:.03em;color:#e5536b;text-transform:uppercase;margin-top:3px}
+
+/* Theme clair (27/12, choix auteur : clair/sombre au choix) — le sombre reste le defaut historique */
+.mm-theme-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.25)}
+html[data-theme="dark"] .mm-ic-moon{display:none}
+html[data-theme="light"] .mm-ic-sun{display:none}
+html[data-theme="light"]{
+  --bg:#f5f5f7; --card:#ffffff; --ink:#17171c; --muted:#5b5f66;
+  --accent-soft:#f3dde1; --border:#dcdce1; --shadow:0 8px 26px rgba(23,23,38,.12);
+}
+html[data-theme="light"] header.top{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .mm-theme-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(23,23,38,.12)}
+html[data-theme="light"] .mm-bottomnav{background:rgba(255,255,255,.96);border-top-color:#e3e3e9;box-shadow:0 -6px 18px rgba(23,23,38,.14)}
+html[data-theme="light"] .mm-bottomnav a{color:#5b5f66}
+html[data-theme="light"] .mm-bottomnav a.mm-nav-on{color:#17171c}
+html[data-theme="light"] .mm-bottomnav a.mm-nav-on svg{color:#8e3b46}
+html[data-theme="light"] .mm-bottomnav a:focus-visible{outline-color:#8e3b46}
+html[data-theme="light"] #mmSeriesFilters{background:rgba(255,255,255,.96);border-top-color:#e3e3e9;box-shadow:0 -6px 18px rgba(23,23,38,.14)}
+html[data-theme="light"] .mm-sf-chip{background:linear-gradient(180deg,#ffffff,#ececf0);border-color:#c6c6cf;color:#17171c;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(23,23,38,.14)}
+html[data-theme="light"] .mm-sg-poster,html[data-theme="light"] .mm-ms-poster,html[data-theme="light"] .mm-ms-poster2{background:#e7e7ec}
+html[data-theme="light"] .mm-sg-card{color:#17171c}
+html[data-theme="light"] .mm-ms-title,html[data-theme="light"] .mm-ms-name{color:#17171c}
+html[data-theme="light"] .catbtn,html[data-theme="light"] .card .meta,html[data-theme="light"] .seeall,
+html[data-theme="light"] .mm-sg-sub,html[data-theme="light"] .mm-sg-m,html[data-theme="light"] .mm-rmeta,
+html[data-theme="light"] .mm-speedrow,html[data-theme="light"] .aj-ep,html[data-theme="light"] .search-ic{color:#5b5f66}
+html[data-theme="light"] #accueilJour .aj-info{color:#5b5f66!important}
+html[data-theme="light"] .card .dispo.complet{color:#17171c}
+html[data-theme="light"] .card .dispo.encours{color:#8e3b46}
+html[data-theme="light"] .card .dispo.incomplet{color:#5b5f66}
+html[data-theme="light"] .search input{background:#fff;border-color:#c9c9d1;color:#17171c}
+html[data-theme="light"] .search input::placeholder{color:#8a8f98}
+html[data-theme="light"] #mmTopSearchInput{background:#fff;border-color:#c9c9d1;color:#17171c}
+html[data-theme="light"] #mmSearchScr{background:#f5f5f7}
+html[data-theme="light"] #prevBtn:disabled,html[data-theme="light"] #nextBtn:disabled{background:#ececf0;border-color:#d9d9de;color:#8a8f98}
+html[data-theme="light"] #view-series,html[data-theme="light"] #view-watch{background:#f5f5f7}
+html[data-theme="light"]{background:#f5f5f7}
+html[data-theme="light"] body{background:radial-gradient(1200px 520px at 50% -140px,#fbe9f1 0%,#f5f5f7 58%)}
+html[data-theme="light"] .logo{color:#17171c}
+html[data-theme="light"] .mm-search-btn{color:#17171c;border-color:#dcdce1;background:#fff}
+html[data-theme="light"] .logo b{color:#17171c;-webkit-text-fill-color:#17171c;background:none}
+html[data-theme="light"] header.top{box-shadow:0 4px 16px rgba(23,23,38,.10)}
+/* === 27/12 verre dépoli + boutons bordeaux relief (auteur : "c'est parti pour tout") === */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+header.top{background:rgba(18,18,22,.45)!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
+.mm-bottomnav{background:rgba(18,18,22,.48)!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
+#mmSeriesFilters{background:rgba(18,18,22,.45)!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
+html[data-theme="light"] header.top{background:rgba(255,255,255,.55)!important}
+html[data-theme="light"] .mm-bottomnav{background:rgba(255,255,255,.58)!important}
+html[data-theme="light"] #mmSeriesFilters{background:rgba(255,255,255,.52)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+header.top,.mm-bottomnav,#mmSeriesFilters{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+.mm-sf-chip{background:linear-gradient(180deg,#35353e,#1f1f26)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -2px 4px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.45)}
+.mm-sf-chip.is-on{background:linear-gradient(180deg,#b4505f,#8e3b46 55%,#6f2b35)!important;border-color:rgba(255,255,255,.22)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 5px rgba(0,0,0,.30),0 3px 12px rgba(142,59,70,.5)}
+.mm-sf-chip:active,.btn:active{transform:translateY(1px)}
+.mm-search-btn,.mm-theme-btn{background:linear-gradient(180deg,#35353e,#1f1f26)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:6px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 8px rgba(0,0,0,.4)}
+.mm-ms-play,.mm-resume-play,.resume .play,.mm-facade-play{background:linear-gradient(180deg,#b4505f,#8e3b46 60%,#6f2b35)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 10px rgba(142,59,70,.5)}
+.btn{background:linear-gradient(180deg,#b4505f,#8e3b46 60%,#6f2b35)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(142,59,70,.5)}
+.btn:disabled,#prevBtn:disabled,#nextBtn:disabled{background:#2a2a2f!important;color:#7a7a82!important;box-shadow:none}
+html[data-theme="light"] .mm-sf-chip{background:linear-gradient(180deg,#ffffff,#e9e9ef)!important;border:1px solid #c6c6cf!important;color:#17171c;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 4px rgba(23,23,38,.08),0 3px 8px rgba(23,23,38,.14)}
+html[data-theme="light"] .mm-sf-chip.is-on{background:linear-gradient(180deg,#b4505f,#8e3b46 55%,#6f2b35)!important;border-color:rgba(142,59,70,.5)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 5px rgba(0,0,0,.25),0 3px 12px rgba(142,59,70,.45)}
+html[data-theme="light"] .mm-search-btn,html[data-theme="light"] .mm-theme-btn{background:linear-gradient(180deg,#ffffff,#e9e9ef)!important;border:1px solid #c9c9d1!important;color:#17171c;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(23,23,38,.14)}
+html[data-theme="light"] .btn:disabled,html[data-theme="light"] #prevBtn:disabled,html[data-theme="light"] #nextBtn:disabled{background:#ececf0!important;color:#8a8f98!important}
+html[data-theme="light"] .btn:focus-visible{outline-color:#8e3b46}
+
 </style>
 </head>
 <body>
@@ -1502,6 +1568,7 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
       <span><b>Ma Minette</b><small>Mes séries turques préférées</small></span>
     </button>
     <button type="button" id="mmSearchBtn" class="mm-search-btn" aria-label="Rechercher une série ou un épisode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.8 4.8"/></svg></button>
+    <button type="button" id="mmThemeBtn" class="mm-theme-btn" aria-label="Passer en thème clair"><svg class="mm-ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mm-ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
   </div>
 </header>
 <div id="mmSearchScr" class="mm-search-scr hidden" role="dialog" aria-modal="true" aria-label="Recherche">
@@ -4473,6 +4540,27 @@ mmRenderNouveautesProchainement();
     });
     window.scrollTo(0,0);
   });
+})();
+
+/* Theme clair/sombre : bouton soleil/lune (choix auteur) */
+(function(){
+  var btn=document.getElementById('mmThemeBtn'); if(!btn) return;
+  function appliquer(t){
+    document.documentElement.setAttribute('data-theme',t);
+    btn.setAttribute('aria-label', t==='light' ? 'Passer en thème sombre' : 'Passer en thème clair');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='light' ? '#f5f5f7' : '#141414');
+  }
+  btn.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+    try{ localStorage.setItem('mm-theme',t); }catch(e){}
+    appliquer(t);
+  });
+  appliquer(document.documentElement.getAttribute('data-theme')||'dark');
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: light)');
+    var onCh=function(e){ try{ if(!localStorage.getItem('mm-theme')) appliquer(e.matches?'light':'dark'); }catch(err){} };
+    if(mq.addEventListener) mq.addEventListener('change',onCh);
+  }
 })();
 </script>
 </body>
