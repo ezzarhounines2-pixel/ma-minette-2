@@ -1167,7 +1167,7 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
 .mm-sub{padding:0 16px;margin:-6px 0 14px;font-size:12px;color:#9a9a9a}
 .mm-rail{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 12px;scroll-snap-type:x proximity;scrollbar-width:none}
 .mm-rail::-webkit-scrollbar{display:none}
-.mm-cardA{flex:0 0 86%;max-width:520px;scroll-snap-align:start;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1c1c1c;display:block;text-decoration:none;color:#fff}
+.mm-cardA{flex:0 0 100%;max-width:520px;scroll-snap-align:start;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1c1c1c;display:block;text-decoration:none;color:#fff}
 .mm-cardA img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mm-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%)}
 .mm-badgeA{position:absolute;top:10px;left:10px;background:#c20811;color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;padding:4px 8px;border-radius:6px;text-transform:uppercase}
@@ -1179,7 +1179,7 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
 .mm-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mm-t2{display:-webkit-box;font-size:13.5px;font-weight:700;line-height:1.25;margin-top:8px;height:34px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mm-m2{display:block;font-size:11px;color:#9a9a9a;margin-top:2px}
-.mm-tag{display:block;font-size:10px;font-weight:800;letter-spacing:.03em;color:#e5536b;text-transform:uppercase;margin-top:3px}
+.mm-tag{display:block;font-size:10.5px;line-height:1.4;font-weight:800;letter-spacing:.03em;color:#e5536b;text-transform:uppercase;margin-top:3px}
 
 /* Theme clair (27/12, choix auteur : clair/sombre au choix) — le sombre reste le defaut historique */
 .mm-theme-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.25)}
@@ -4191,10 +4191,7 @@ function mmDateLabel(iso){
     var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
     var diff=Math.round((new Date(p.getFullYear(),p.getMonth(),p.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
     var hm=('0'+p.getHours()).slice(-2)+':'+('0'+p.getMinutes()).slice(-2);
-    var base;
-    if(diff===0) base="Aujourd'hui"; else if(diff===1) base='Demain';
-    else if(diff>1&&diff<=6) base=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(p.getDay()+6)%7];
-    else base=p.getDate()+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][p.getMonth()];
+    var base=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][p.getDay()]+' '+p.getDate()+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][p.getMonth()];
     return base+' · '+hm;
   }catch(e){ return ''; }
 }
