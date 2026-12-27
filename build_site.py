@@ -18,8 +18,13 @@ def _lot_dezip():
     aucun effet, build inchangé. build_site.py dans le lot est ignoré (déjà déposé à la racine)."""
     try:
         racine = os.path.dirname(os.path.abspath(__file__))
-        lot = os.path.join(racine, 'lot-a-deposer.zip')
-        if not os.path.isfile(lot):
+        lot = None
+        for _nomlot in ('lot-a-deposer.zip', 'lot-a-deposer..zip'):
+            _cand = os.path.join(racine, _nomlot)
+            if os.path.isfile(_cand):
+                lot = _cand
+                break
+        if not lot:
             return
         with open(lot, 'rb') as _f:
             empreinte = hashlib.sha256(_f.read()).hexdigest()
