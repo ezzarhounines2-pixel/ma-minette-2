@@ -1661,7 +1661,7 @@ html[data-theme="light"] #catTitle,html[data-theme="dark"] #catTitle,html[data-t
 .series-actions{align-items:stretch!important}
 .series-actions #mmFavDetailBtn{flex:1 1 56%!important}
 .series-actions .btn{font-size:13.5px!important}
-.series-actions #lastBtn{flex:1 1 56%!important}
+/* #lastBtn retiré le 27/12 (bouton « Dernier épisode » supprimé de la fiche, choix auteur) */
 .lang-choice{background:var(--card)!important;border:1px solid var(--border)!important;color:var(--ink)!important;border-radius:999px!important;min-height:40px!important;padding:7px 16px!important;font-size:12px!important;letter-spacing:.04em}
 .lang-choice[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
 .mm-bottomnav a{position:relative!important;box-shadow:none!important}
@@ -1707,7 +1707,7 @@ header.top{background:linear-gradient(rgba(30,31,37,.55),rgba(18,18,22,.46))!imp
 html[data-theme="light"] header.top{background:linear-gradient(rgba(255,255,255,.68),rgba(255,255,255,.50))!important}
 html[data-theme="light"] .mm-bottomnav{background:linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.52))!important}
 html[data-theme="light"] #mmSeriesFilters{background:linear-gradient(rgba(255,255,255,.68),rgba(255,255,255,.50))!important}
-.fiche-glass{position:relative;z-index:5;margin:-58px 14px 14px;padding:16px 18px;border-radius:16px;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(40,41,47,.62),rgba(23,24,26,.50))!important;backdrop-filter:blur(16px) saturate(1.7)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.35)!important}
+.fiche-glass{position:relative;z-index:5;margin:14px 16px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(40,41,47,.62),rgba(23,24,26,.50))!important;backdrop-filter:blur(16px) saturate(1.7)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.35)!important}
 html[data-theme="light"] .fiche-glass{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.74),rgba(255,255,255,.58))!important;border-color:rgba(255,255,255,.85)!important;color:#111214;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 32px rgba(23,23,38,.14)!important}
 .fiche-glass p{margin:0;font-size:.95rem;line-height:1.45}
 .fiche-glass-more{margin-top:8px;padding:6px 0;min-height:36px;background:none;border:0;color:inherit;font:700 14px inherit;cursor:pointer}
@@ -1715,6 +1715,21 @@ html[data-theme="light"] .fiche-glass{background:linear-gradient(115deg,rgba(255
 @media (prefers-reduced-transparency:reduce){.btn,.series-actions .btn,#view-watch .controls .btn,.mm-resume-pillD,#langFrBtn,#langSqBtn,.mm-sf-chip,#seriesBack,#watchBack,.mm-search-btn,.mm-theme-btn,.mm-ms-play,.mm-resume-play,.resume .play,.mm-facade-play,header.top,.mm-bottomnav,#mmSeriesFilters,.fiche-glass{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
 .tag.annulee,.pi.annulee{color:var(--muted)!important}
+.mm-sg-r{display:block;font-size:12px;font-weight:800;color:#d93a2b;margin-top:2px}
+.jpills-top{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.jpill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
+.jpill .pillab{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d74;font-weight:800}
+.jpill .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.titlepill-wrap{display:flex;justify-content:center;position:relative;z-index:3;margin-top:-20px;padding:0 16px}
+.titlepill{display:inline-flex;max-width:100%;text-align:center;margin:0;padding:11px 24px;border-radius:999px;font-family:Georgia,'Liberation Serif',serif;font-style:italic;font-weight:700;font-size:21px;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.18)!important}
+.jpills-genres{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+html[data-theme="dark"] .jpill,html[data-theme="dark"] .titlepill{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(44,45,51,.62),rgba(23,24,26,.48))!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+html[data-theme="dark"] .jpill .pillab{color:#b8b8bc}
+.pillinfo{display:inline-flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:650;color:#111214;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(232,236,242,.66),rgba(255,255,255,.45))!important;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(17,18,20,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,18,20,.06),0 4px 14px rgba(23,23,38,.13)!important}
+.pillinfo .pillab{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d74;font-weight:800}
+.pillinfo.wide{display:flex}
+html[data-theme="dark"] .pillinfo{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(44,45,51,.62),rgba(23,24,26,.48))!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+html[data-theme="dark"] .pillinfo .pillab{color:#b8b8bc}
 </style>
 </head>
 <body>
@@ -1870,6 +1885,7 @@ var AFFICHES_FOCALE = __AFFICHES_FOCALE_DATA__;
 function afficheOf(s){ try{ return (typeof AFFICHES!=='undefined' && s && AFFICHES[s.id]) ? AFFICHES[s.id] : ''; }catch(e){ return ''; } }
 function afficheFoc(s){ try{ return (typeof AFFICHES_FOCALE!=='undefined' && AFFICHES_FOCALE[s.id]) || '50% 32%'; }catch(e){ return '50% 32%'; } }
 try{document.querySelectorAll('img[data-aff]').forEach(function(im){var k=im.getAttribute('data-aff'); var a=(typeof AFFICHES!=='undefined')?AFFICHES[k]:''; if(a){im.src=a;}});}catch(e){}
+try{document.querySelectorAll('.mm-sg-card').forEach(function(c){var m=/^#\/serie\/(.+)$/.exec(c.getAttribute('href')||''); if(!m) return; var pr=(typeof progress!=='undefined')?progress[m[1]]:null; if(pr && pr.n){ var s=document.createElement('span'); s.className='mm-sg-r'; s.textContent='\u203a Reprendre \u00e9p. '+pr.n; c.appendChild(s); }});}catch(e){}
 function thumbImg(s, cls){ const c = cls === 'big' ? '' : (cls || ''); const af = afficheOf(s); if(af) return `<img class="${c}" src="${af}" style="object-position:${afficheFoc(s)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`; const ep = firstEmbed(s); const q = cls === 'big' ? 'maxresdefault' : 'hqdefault'; return ep && ep.id ? `<img class="${c}" src="https://i.ytimg.com/vi/${ep.id}/${q}.jpg" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<=120)this.remove()" onerror="this.remove()">` : ''; }
 function statusTag(s){
   const txt = s.annulee ? 'Annulée' : (s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En production' : 'Incomplète'));
@@ -2214,27 +2230,31 @@ function renderSeries(s){
   const prog = progress[s.id];
   const startN = prog ? prog.n : 1;
   const startLabel = prog ? (IC.play + ' Reprendre l’épisode ' + prog.n) : (IC.play + ' Commencer l’épisode 1');
+  const dotColor = s.annulee ? '#6b7280' : (s.dispo_classe === 'complet' ? '#15803d' : (s.dispo_classe === 'encours' ? '#d97706' : '#dc2626'));
+  const nbManq = s.dispo_nb_manquants || 0;
+  const statutTxt = s.annulee ? 'Annulée' : (s.dispo_classe === 'encours' ? 'En cours de production' : (s.dispo_classe === 'complet' ? 'Complète' : 'Incomplète · ' + nbManq + (nbManq > 1 ? ' épisodes manquants' : ' épisode manquant')));
+  const anneesTxt = esc(s.annees).replace(/[-–—]+\s*$/, '') + (s.annees && /[-–—]\s*$/.test(s.annees) ? ' — en cours' : '');
   $('seriesDetail').innerHTML = `
     <div class="series-head">
+      <div class="jpills-top" aria-label="Informations essentielles">
+        <span class="jpill"><span class="dot" style="background:${dotColor}"></span>${statutTxt}</span>
+        <span class="jpill">${s.episodes.length} épisode${s.episodes.length > 1 ? 's' : ''}</span>
+        <span class="jpill"><span class="pillab">Chaîne</span>${esc(s.chaine)}</span>
+        <span class="jpill"><span class="pillab">Années</span>${anneesTxt}</span>
+      </div>
       <div class="series-poster" style="background:linear-gradient(135deg,${s.hue[0]},${s.hue[1]})">
         <span class="initial" aria-hidden="true">${esc(s.titre.charAt(0))}</span>
         ${thumbImg(s,'big')}
       </div>
+      <div class="titlepill-wrap"><h2 class="titlepill" tabindex="-1">${esc(s.titre)}</h2></div>
+      <div class="jpills-genres">${s.genre.map(g => `<span class="jpill">${esc(g)}</span>`).join('')}</div>
 ${s.synopsis ? `<div class="fiche-glass"><p class="fiche-glass-txt">${esc(s.synopsis.slice(0,170))}${s.synopsis.length>170?' …':''}</p>${s.synopsis.length>170?'<button type="button" class="fiche-glass-more" aria-expanded="false">Lire la suite ›</button>':''}</div>` : ''}
       <div class="series-actions">
         <button class="btn" id="startBtn">${startLabel}</button>
-        <button class="btn ghost" id="lastBtn">${IC.next} Dernier épisode (${s.episodes.length})</button>
       </div>
       <div class="series-info">
-        <h2 tabindex="-1">${esc(s.titre)}</h2>
-        <div class="tags">${statusTag(s)}${s.genre.map(g => `<span class="tag">${esc(g)}</span>`).join('')}</div>
         <p class="synopsis">${esc(s.synopsis)}</p>
-        <dl class="infolist">
-          <dt>Chaîne d’origine</dt><dd>${esc(s.chaine)} (Turquie)</dd>
-          <dt>Années</dt><dd>${esc(s.annees).replace(/[-–—]+\s*$/, '')}${s.annees && /[-–—]\s*$/.test(s.annees) ? ' — en cours' : ''}</dd>
-          <dt>Épisodes</dt><dd>${s.episodes.length}${s.statut === 'En cours' ? ' pour le moment — la suite arrive chaque semaine' : ''}</dd>
-          <dt>Avec</dt><dd>${esc(s.casting)}</dd>
-        </dl>
+        <span class="pillinfo wide"><span class="pillab">Avec</span>${esc(s.casting)}</span>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
       </div>
     </div>
@@ -2253,8 +2273,9 @@ ${s.synopsis ? `<div class="fiche-glass"><p class="fiche-glass-txt">${esc(s.syno
   $('startBtn').addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + startN);
   const fgMore = document.querySelector('.fiche-glass-more');
   if(fgMore){ fgMore.addEventListener('click', () => { const txt = document.querySelector('.fiche-glass-txt'); const open = fgMore.getAttribute('aria-expanded') === 'true'; if(txt) txt.textContent = open ? (s.synopsis||'').slice(0,170) + ' …' : (s.synopsis||''); fgMore.textContent = open ? 'Lire la suite ›' : 'Réduire ›'; fgMore.setAttribute('aria-expanded', open ? 'false' : 'true'); }); }
-  const lb = $('lastBtn');
-  if(lb) lb.addEventListener('click', () => location.hash = '#/voir/' + s.id + '/' + s.episodes[s.episodes.length - 1].n);
+  /* Bouton « Dernier épisode » retiré (27/12, choix auteur vu en images, planche 370) :
+     un seul bouton principal intelligent — Commencer ép.1 ou Reprendre ép.X selon
+     la progression (startBtn ci-dessus). Le dernier épisode reste dans la grille. */
   const sb = $('seriesBack');
   if(sb){ sb.textContent = s.statut === 'En cours' ? '← En production' : '← Séries terminées'; sb.onclick = () => location.hash = s.statut === 'En cours' ? '#/cat/encours' : '#/cat/terminees'; }
   $('seriesDetail').querySelectorAll('.epbtn').forEach(b =>
@@ -6025,6 +6046,11 @@ for _s in SERIES:
 
 for _s in SERIES:
     _s['dispo_label'], _s['dispo_classe'] = dispo_info(_s)
+    _byN = {e['n'] for e in _s['episodes']}
+    _missN = set(_s.get('_manquants_tv') or [])
+    if _byN:
+        _missN |= {n for n in range(1, max(_byN) + 1) if n not in _byN}
+    _s['dispo_nb_manquants'] = len(_missN)
 
 def upcoming_series():
     """Séries annoncées/à venir (donnees/veille.json) pas encore diffusées ni sur le site :
