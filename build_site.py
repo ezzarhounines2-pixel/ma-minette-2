@@ -6404,7 +6404,13 @@ def main():
         _sg_img = ''
         _sg_img = ''
         if _sg_s['id'] in _affiches_data:
-            _sg_img = f'<img data-aff="{_sg_s["id"]}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="object-position:{_affiches_focale.get(_sg_s["id"], "50% 32%")}" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+            # Affiche en src DIRECT (27/12, retour auteur : page Séries blanche sur son
+            # téléphone alors que l'Accueil affiche bien les affiches). Avant : vignette
+            # gif 1px remplacée ensuite par JS (data-aff) — sur son Chrome le remplacement
+            # ne se faisait pas et les cartes restaient vides. Le src direct supprime
+            # cette dépendance au script (data-aff conservé : le swap JS reste inoffensif).
+            _sg_aff = _affiches_data[_sg_s['id']]
+            _sg_img = f'<img data-aff="{_sg_s["id"]}" src="{_sg_aff}" style="object-position:{_affiches_focale.get(_sg_s["id"], "50% 32%")}" alt="" decoding="async" onerror="this.remove()">'
         elif _sg_ep and _sg_ep.get('id'):
             _sg_img = f'<img src="https://i.ytimg.com/vi/{_sg_ep["id"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
         _sg_t = _sg_s['titre'].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
