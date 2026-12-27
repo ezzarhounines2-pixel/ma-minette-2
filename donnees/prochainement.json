@@ -1,0 +1,34 @@
+[
+ {
+  "slug": "omur-usta",
+  "titre": "Ömür Usta",
+  "chaine": "NOW",
+  "ep_global": 14,
+  "ep_tvmaze": "S1E14",
+  "date": "2026-12-27T17:00:00+00:00"
+ },
+ {
+  "slug": "alti-ustu-istanbul",
+  "titre": "Altı Üstü İstanbul",
+  "chaine": "ATV",
+  "ep_global": 27,
+  "ep_tvmaze": "S1E27",
+  "date": "2026-12-28T17:00:00+00:00"
+ },
+ {
+  "slug": "uzak-sehir",
+  "titre": "Uzak Şehir",
+  "chaine": "Kanal D",
+  "ep_global": 79,
+  "ep_tvmaze": "S3E16",
+  "date": "2026-12-28T17:00:00+00:00"
+ },
+ {
+  "slug": "susuz-yaz",
+  "titre": "Susuz Yaz",
+  "chaine": "Kanal D",
+  "ep_global": 5,
+  "ep_tvmaze": "S1E5",
+  "date": "2026-12-29T17:00:00+00:00"
+ }
+]
