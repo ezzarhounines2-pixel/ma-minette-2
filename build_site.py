@@ -220,18 +220,37 @@ AUTO_FILE = os.path.join(BASE, 'auto-series.json')
 if os.path.exists(AUTO_FILE):
     try:
         _auto = json.load(open(AUTO_FILE, encoding='utf-8'))
+        try:
+            _statuts_pre = json.load(open(os.path.join(BASE, 'statuts.json'), encoding='utf-8'))
+        except Exception:
+            _statuts_pre = {}
         _new = []
         for _a in _auto:
             _eps = eps_from_dict(load(_a['file']))
             _note = _a.get('note')
+            # Nettoyage anciennes alertes trompeuses (règles auteur 27/12) :
+            # un épisode présent via YouTube n'est PAS manquant.
+            if _note and 'incomplète' in _note.lower():
+                _note = re.sub(r'⚠️\s*Série incomplète[^.]*\.\s*', '', _note).strip() or None
             if _eps:
                 _by = {e['n']: e for e in _eps}
-                _manq = [n for n in range(1, max(_by) + 1)
-                         if n not in _by or _by[n]['mode'] != 'embed']
-                if _manq and not (_note and 'incomplète' in _note):
-                    _stip = ("⚠️ Attention : série incomplète — épisode(s) "
-                             + ', '.join(map(str, _manq))
-                             + " non disponible(s) dans le lecteur intégré.")
+                _absents = [n for n in range(1, max(_by) + 1) if n not in _by]
+                _tv_miss = (_statuts_pre.get(_a['slug']) or {}).get('manquants') or []
+                _manquants_vrais = sorted(set(_absents) | {int(x) for x in _tv_miss})
+                _ext = sorted(n for n, e in _by.items() if e['mode'] != 'embed')
+                if _manquants_vrais:
+                    if _a.get('statut') == 'En cours':
+                        _stip = ("⚠️ En production — épisode(s) "
+                                 + ', '.join(map(str, _manquants_vrais))
+                                 + " pas encore disponible(s), en récupération. "
+                                 + "Tous les autres épisodes diffusés sont bien là.")
+                    else:
+                        _stip = ("⚠️ Série incomplète — épisode(s) "
+                                 + ', '.join(map(str, _manquants_vrais))
+                                 + " absent(s) du catalogue.")
+                    _note = _stip + (' ' + _note if _note else '')
+                elif _ext and not (_note and 'YouTube' in _note):
+                    _stip = "Disponible sur YouTube (version turque originale)."
                     _note = _stip + (' ' + _note if _note else '')
             _new.append(S(_a['slug'], _a['titre'], _a['annees'], _a['chaine'], _a['genre'],
                           _a['casting'], _a['synopsis'], _a['statut'], _a['hue'][0], _a['hue'][1],
@@ -1695,6 +1714,7 @@ html[data-theme="light"] .fiche-glass{background:linear-gradient(115deg,rgba(255
 .series-info p.synopsis{display:none}
 @media (prefers-reduced-transparency:reduce){.btn,.series-actions .btn,#view-watch .controls .btn,.mm-resume-pillD,#langFrBtn,#langSqBtn,.mm-sf-chip,#seriesBack,#watchBack,.mm-search-btn,.mm-theme-btn,.mm-ms-play,.mm-resume-play,.resume .play,.mm-facade-play,header.top,.mm-bottomnav,#mmSeriesFilters,.fiche-glass{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
+.tag.annulee,.pi.annulee{color:var(--muted)!important}
 </style>
 </head>
 <body>
@@ -1852,8 +1872,8 @@ function afficheFoc(s){ try{ return (typeof AFFICHES_FOCALE!=='undefined' && AFF
 try{document.querySelectorAll('img[data-aff]').forEach(function(im){var k=im.getAttribute('data-aff'); var a=(typeof AFFICHES!=='undefined')?AFFICHES[k]:''; if(a){im.src=a;}});}catch(e){}
 function thumbImg(s, cls){ const c = cls === 'big' ? '' : (cls || ''); const af = afficheOf(s); if(af) return `<img class="${c}" src="${af}" style="object-position:${afficheFoc(s)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`; const ep = firstEmbed(s); const q = cls === 'big' ? 'maxresdefault' : 'hqdefault'; return ep && ep.id ? `<img class="${c}" src="https://i.ytimg.com/vi/${ep.id}/${q}.jpg" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<=120)this.remove()" onerror="this.remove()">` : ''; }
 function statusTag(s){
-  const txt = s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète');
-  return `<span class="tag st ${esc(s.dispo_classe)}"><i class="dot" aria-hidden="true"></i>${txt}</span>`;
+  const txt = s.annulee ? 'Annulée' : (s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En production' : 'Incomplète'));
+  return `<span class="tag st ${esc(s.dispo_classe)}${s.annulee ? ' annulee' : ''}"><i class="dot" aria-hidden="true"></i>${txt}</span>`;
 }
 function fmtMaj(iso){
   if(!iso) return '';
@@ -1924,7 +1944,7 @@ function cardHTML(s){
       <span class="poster-caption" aria-hidden="true"><span class="poster-title">${esc(s.titre)}</span></span>
       ${pct ? `<span class="progbar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}
     </div>
-    <div class="poster-infos"><span class="pi num">${s.episodes.length}</span><span class="pi st ${s.dispo_classe === 'complet' ? 'complet' : (s.dispo_classe === 'encours' ? 'encours' : 'incomplet')}"><i class="dot" aria-hidden="true"></i>${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')}</span>${frN ? '<span class="pi fr">FR : ' + frN + ' ép.</span>' : ''}${resumed ? `<span class="pi red">${IC.play} Reprendre ép. ${prog.n}</span>` : ''}</div>
+    <div class="poster-infos"><span class="pi num">${s.episodes.length}</span><span class="pi st ${s.dispo_classe === 'complet' ? 'complet' : (s.dispo_classe === 'encours' ? 'encours' : 'incomplet')}${s.annulee ? ' annulee' : ''}"><i class="dot" aria-hidden="true"></i>${s.annulee ? 'Annulée' : (s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En production' : 'Incomplète'))}</span>${frN ? '<span class="pi fr">FR : ' + frN + ' ép.</span>' : ''}${resumed ? `<span class="pi red">${IC.play} Reprendre ép. ${prog.n}</span>` : ''}</div>
     </button>
   </div>`;
 }
@@ -1937,7 +1957,7 @@ function heroBox(s, ep, kicker, isResume){
     <div class="hero-in">
       <p class="hero-kicker">${kicker}</p>
       <h2 class="hero-title">${esc(s.titre)}</h2>
-      <p class="hero-meta">${s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En cours' : 'Incomplète')} • ${where}</p>
+      <p class="hero-meta">${s.annulee ? 'Annulée' : (s.dispo_classe === 'complet' ? 'Complète' : (s.dispo_classe === 'encours' ? 'En production' : 'Incomplète'))} • ${where}</p>
       <div class="hero-btns">
         <button class="nbtn primary" id="heroPlay" data-sid="${s.id}" data-n="${ep.n}">${playLbl}</button>
         <button class="nbtn ghost" id="heroInfo" data-sid="${s.id}">${IC.info} Plus d’infos</button>
@@ -4102,11 +4122,11 @@ function mmGroupDefs(){
   function counts(fn){var o={};SERIES.forEach(function(s){fn(s).forEach(function(v){o[v]=(o[v]||0)+1;});});return o;}
   var gc=counts(function(s){return s.genre||[];}),cc=counts(function(s){return[s.chaine];}),sc=counts(function(s){return[s.statut];}),dc=counts(function(s){return[s.dispo_classe||''];});
   function keys(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]||(a<b?-1:1);});}
-  var dispoLbl={complet:'Complète',encours:'Complète pour le moment',incomplet:'Incomplète'};
+  var dispoLbl={complet:'Complète',encours:'En production',incomplet:'Incomplète'};
   return [
     {key:'mmgenre',label:'Genres',opts:keys(gc).map(function(v){return{v:v,label:v,cnt:gc[v]};})},
     {key:'mmchaine',label:'Chaînes',opts:keys(cc).map(function(v){return{v:v,label:v,cnt:cc[v]};})},
-    {key:'mmstatut',label:'Statut',opts:['En cours','Terminée'].filter(function(v){return sc[v];}).map(function(v){return{v:v,label:v,cnt:sc[v]};})},
+    {key:'mmstatut',label:'Statut',opts:['En cours','Terminée','Annulée'].filter(function(v){return sc[v];}).map(function(v){return{v:v,label:v,cnt:sc[v]};})},
     {key:'mmdispo',label:'Disponibilité',opts:['complet','encours','incomplet'].filter(function(v){return dc[v];}).map(function(v){return{v:v,label:dispoLbl[v]+' ('+dc[v]+')',cnt:null};})},
     {key:'mmresume',label:'Résumés FR',opts:[{v:'oui',label:'Avec résumé FR ('+SERIES.filter(function(s){return s.episodes.some(function(e){return e.resume;});}).length+')',cnt:null}]}
   ];
@@ -4714,24 +4734,36 @@ mmRenderNouveautesProchainement();
 """
 
 def dispo_info(s):
-    """État affiché sur la fiche d'en-tête : diffusion (terminée / en cours de réalisation)
-    + disponibilité dans le lecteur (complète / incomplète avec les épisodes concernés)."""
+    """Catégorie visiteur (règles auteur 27/12/2026) :
+    - En production (statut « En cours ») : jamais « complète » ; les manquants
+      éventuels sont signalés mais la série reste dans « En production ».
+    - Terminée ou Annulée : « Complète » dès que tous les épisodes produits
+      sont au catalogue — les épisodes servis via YouTube (mode externe) ne
+      rendent PAS la série incomplète (simple redirection du lecteur).
+    - « Incomplète » uniquement si des épisodes produits manquent vraiment
+      (trous de numérotation ou écart constaté par la veille TVMaze)."""
     by = {e['n']: e for e in s['episodes']}
     en_cours = s.get('statut') == 'En cours'
-    diffusion = 'En cours de réalisation' if en_cours else 'Terminée'
+    annulee = bool(s.get('annulee')) or s.get('statut') == 'Annulée'
+    if en_cours:
+        diffusion = 'En cours de réalisation'
+    elif annulee:
+        diffusion = 'Annulée'
+    else:
+        diffusion = 'Terminée'
     if not by:
         return f"{diffusion} · Incomplète (aucun épisode)", 'incomplet'
     absents = [n for n in range(1, max(by) + 1) if n not in by]
+    manquants = sorted(set(absents) | set(s.get('_manquants_tv') or []))
     externes = sorted(n for n, e in by.items() if e['mode'] != 'embed')
-    if absents or externes:
-        det = []
-        if externes:
-            det.append(f"épisode(s) {', '.join(map(str, externes))} sur YouTube")
-        if absents:
-            det.append(f"épisode(s) {', '.join(map(str, absents))} absent(s)")
-        return f"{diffusion} · Incomplète ({'; '.join(det)})", 'incomplet'
     if en_cours:
-        return f"{diffusion} · Complète pour le moment", 'encours'
+        if manquants:
+            return f"{diffusion} · Épisode(s) {', '.join(map(str, manquants))} en récupération", 'encours'
+        return f"{diffusion} · Tous les épisodes diffusés disponibles", 'encours'
+    if manquants:
+        return f"{diffusion} · Incomplète (épisode(s) {', '.join(map(str, manquants))} absent(s))", 'incomplet'
+    if externes:
+        return f"{diffusion} · Complète (dont {len(externes)} via YouTube)", 'complet'
     return f"{diffusion} · Complète", 'complet'
 
 # Résumés rédigés en français (donnees/resumes.json) : prioritaires sur les synopsis par défaut
@@ -5901,6 +5933,96 @@ try:
 except Exception:
     pass
 
+# Veille des statuts : donnees/statuts.json (robot_veille.py) + donnees/annulees.json.
+# En CI (GitHub Actions), les séries automatiques sont re-contrôlées sur TVMaze
+# à chaque build (statut + épisodes diffusés vs catalogue) — repli silencieux
+# sur les fichiers locaux en cas d'échec réseau. Ne fait jamais échouer le build.
+try:
+    _statuts_veille = json.load(open(os.path.join(BASE, 'statuts.json'), encoding='utf-8'))
+except Exception:
+    _statuts_veille = {}
+try:
+    _annulees_veille = set(json.load(open(os.path.join(BASE, 'annulees.json'), encoding='utf-8')))
+except Exception:
+    _annulees_veille = set()
+for _s in SERIES:
+    _stv = _statuts_veille.get(_s['id']) or {}
+    if _stv.get('statut'):
+        _s['statut'] = _stv['statut']
+    if _stv.get('annulee') or _s['id'] in _annulees_veille:
+        _s['annulee'] = True
+        if _s.get('statut') != 'En cours':
+            _s['statut'] = 'Annulée'
+    if _stv.get('manquants'):
+        _s['_manquants_tv'] = list(_stv['manquants'])
+if os.environ.get('CI') == 'true' or os.environ.get('MM_VEILLE') == '1':
+    try:
+        import urllib.request as _uvreq, urllib.parse as _uvparse, time as _uvtime
+        import datetime as _dtmod
+        def _veille_get(_u):
+            _r = _uvreq.Request(_u, headers={'User-Agent': 'MaMinetteVeille/1.0'})
+            return json.load(_uvreq.urlopen(_r, timeout=30))
+        _nowv = _dtmod.datetime.now(_dtmod.timezone.utc)
+        for _a in globals().get('_auto', []) or []:
+            _s = next((x for x in SERIES if x['id'] == _a.get('slug')), None)
+            if _s is None:
+                continue
+            try:
+                _sh = _veille_get('https://api.tvmaze.com/singlesearch/shows?' + _uvparse.urlencode({'q': _a.get('titre', '')}))
+                _uvtime.sleep(1.1)
+                _epsv = _veille_get(f"https://api.tvmaze.com/shows/{_sh['id']}/episodes")
+                _uvtime.sleep(1.1)
+            except Exception:
+                continue
+            try:
+                _aired = 0
+                for _e in _epsv:
+                    if _e.get('season') in (None, 0) or _e.get('number') is None or _e.get('type') == 'specials':
+                        continue
+                    _ts = _e.get('airstamp')
+                    try:
+                        _ok = (_dtmod.datetime.fromisoformat(_ts.replace('Z', '+00:00')) <= _nowv) if _ts else (str(_e.get('airdate') or '9999') <= date.today().isoformat())
+                    except Exception:
+                        _ok = False
+                    if _ok:
+                        _aired += 1
+                _byv = {e['n'] for e in _s['episodes']}
+                if _aired > 0 and len(_byv) >= 10 and _aired < len(_byv) * 0.5:
+                    continue  # correspondance TVMaze douteuse : on ne touche à rien
+                if _sh.get('status') == 'Running':
+                    _s['statut'] = 'En cours'
+                elif _s.get('annulee'):
+                    _s['statut'] = 'Annulée'
+                else:
+                    _s['statut'] = 'Terminée'
+                _miss = [g for g in range(1, _aired + 1) if g not in _byv]
+                if _miss:
+                    _s['_manquants_tv'] = _miss
+                elif '_manquants_tv' in _s:
+                    del _s['_manquants_tv']
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+# Alerte « vrai manquant » garantie sur la fiche (absents TVMaze détectés par la
+# veille locale ou par le contrôle CI, après la construction initiale des notes).
+# Les épisodes simplement externes (YouTube) ne déclenchent jamais cette alerte.
+for _s in SERIES:
+    _miss = _s.get('_manquants_tv') or []
+    _note0 = _s.get('note') or ''
+    if _miss and 'en récupération' not in _note0 and 'absent(s) du catalogue' not in _note0:
+        if _s.get('statut') == 'En cours':
+            _stip = ("⚠️ En production — épisode(s) "
+                     + ', '.join(map(str, sorted(_miss)))
+                     + " pas encore disponible(s), en récupération. "
+                     + "Tous les autres épisodes diffusés sont bien là.")
+        else:
+            _stip = ("⚠️ Série incomplète — épisode(s) "
+                     + ', '.join(map(str, sorted(_miss)))
+                     + " absent(s) du catalogue.")
+        _s['note'] = _stip + ((' ' + _note0) if _note0 else '')
+
 for _s in SERIES:
     _s['dispo_label'], _s['dispo_classe'] = dispo_info(_s)
 
@@ -6289,11 +6411,11 @@ def main():
         _sg_n = len(_sg_eps)
         _sg_classe = dispo_info(_sg_s)[1]
         _sg_counts[_sg_classe] = _sg_counts.get(_sg_classe, 0) + 1
-        _sg_cards.append(f'<a class="mm-sg-card" data-mmdispo="{_sg_classe}" href="#/serie/{_sg_s["id"]}"><span class="mm-sg-poster">{_sg_img}</span><span class="mm-sg-t">{_sg_t}</span><span class="mm-sg-m">{_sg_n} épisode{"s" if _sg_n > 1 else ""}</span></a>')
+        _sg_cards.append(f'<a class="mm-sg-card" data-mmdispo="{_sg_classe}" href="#/serie/{_sg_s["id"]}"><span class="mm-sg-poster">{_sg_img}</span><span class="mm-sg-t">{_sg_t}</span><span class="mm-sg-m">{_sg_n} épisode{"s" if _sg_n > 1 else ""}{" · Annulée" if _sg_s.get("annulee") else ""}</span></a>')
     _sg_filters = ('<div id="mmSeriesFilters" role="group" aria-label="Filtrer les séries">'
         f'<button type="button" class="mm-sf-chip is-on" data-mmfilter="all">Toutes ({len(SERIES)})</button>'
         f'<button type="button" class="mm-sf-chip" data-mmfilter="complet">Complètes ({_sg_counts.get("complet", 0)})</button>'
-        f'<button type="button" class="mm-sf-chip" data-mmfilter="encours">En cours ({_sg_counts.get("encours", 0)})</button>'
+        f'<button type="button" class="mm-sf-chip" data-mmfilter="encours">En production ({_sg_counts.get("encours", 0)})</button>'
         f'<button type="button" class="mm-sf-chip" data-mmfilter="incomplet">Incomplètes ({_sg_counts.get("incomplet", 0)})</button>'
         '</div>')
     _mm_series_grid_html = ('<div class="mm-sg-head"><h2>Séries</h2></div><p class="mm-sg-sub">' + str(len(SERIES)) + ' séries turques — touche une affiche pour ouvrir la fiche</p>' + _sg_filters + '<div class="mm-sgrid">' + ''.join(_sg_cards) + '</div>')
