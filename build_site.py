@@ -1355,19 +1355,17 @@ body[data-mmscr="series"] #heroZone,body[data-mmscr="series"] #dailyZone,body[da
 #mmPlayerFacade{position:absolute;inset:0;z-index:5;pointer-events:none;background:#000}
 #mmPlayerFacade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
 .mm-facade-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(142,59,70,.92);color:#fff;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+/* v10.21 (27/12, demande auteur) : accueil epure — grande affiche hero, Bonsoir Ma Minette (dailyZone) et bloc Aujourd'hui sur Ma Minette (accueilJour) retires de la page d'accueil ; restent reprise, catalogue et menu. */
+#accueilJour,#heroZone,#dailyZone{display:none!important}
+html,body{overflow-anchor:none} /* anti-saut de defilement au chargement quand les blocs retires etaient remplis avant masquage */
+/* v10.22 (27/12, demande auteur) : pages Accueil et Series videes de tout leur contenu — seuls le bandeau haut (logo, titre, loupe) et le menu horizontal du bas restent. Ecran Mes series inchange. */
+body[data-mmscr="home"] #mmResumeRoot,body[data-mmscr="home"] #resumeZone,body[data-mmscr="home"] #mmSelecteurRoot,body[data-mmscr="home"] #mmRecosRoot,body[data-mmscr="home"] #homeTitle,body[data-mmscr="home"] #homeLead,body[data-mmscr="home"] #homeSections,body[data-mmscr="home"] footer,body[data-mmscr="series"] #homeTitle,body[data-mmscr="series"] #homeLead,body[data-mmscr="series"] #homeSections,body[data-mmscr="series"] footer{display:none!important}
 body[data-mmscr="messeries"] #homeLead{display:none!important}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
 <div id="entrySplash" class="entry-splash" role="dialog" aria-modal="true" aria-label="Bienvenue sur Ma Minette">
-  <div class="entry-in">
-    <div class="entry-stage-logo" id="entryStageLogo">
-      <div class="entry-logo-wrap" id="entryLogoWrap"><video id="logoIntroVideo" muted playsinline preload="auto" poster="logo-carreA-poster.jpg" aria-label="Logo animé Ma Minette"><source src="logo-carreA-animation-courte.webm" type="video/webm"><source src="logo-carreA-animation-courte.mp4" type="video/mp4"></video></div>
-      <button type="button" class="logo-enter-btn entry-hidden" id="enterBtn" aria-label="Entrer sur Ma Minette"><span class="enter-logo-img"><img src="logo-carreA-poster.jpg" alt="Logo Ma Minette"></span><span class="enter-label">Entrer</span></button>
-      <p class="entry-hint entry-hidden" id="entryLogoHint">Touchez le logo pour entrer</p>
-    </div>
-  </div>
   <div class="entry-stage-video" id="entryStageVideo" aria-label="Vidéo d’introduction">
     <video id="entryIntroVideo" playsinline preload="none" src="intro.mp4"></video>
     <button type="button" class="entry-skip" id="entrySkipBtn" aria-label="Passer l’introduction">Passer&nbsp;›</button>
@@ -2276,6 +2274,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     if(entryLogoHint) entryLogoHint.classList.remove('entry-hidden');
     if(enterBtn) enterBtn.focus({preventScroll:true});
   }
+  /* v10.20 (demande auteur) : apres la video, acces direct au site, sans ecran logo + Entrer. */
+  function directHome(){
+    splash.classList.add('exit');
+    setTimeout(finishEntry, 350);
+  }
   function showLogoStage(){
     if(logoStageShown) return;
     logoStageShown = true;
@@ -2298,8 +2301,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
     if(!logoBtnShown && e.target !== enterBtn && !(enterBtn && enterBtn.contains(e.target))) showLogoButton();
   });
   if(entryVid){
-    entryVid.addEventListener('ended', showLogoStage);
-    entryVid.addEventListener('error', showLogoStage);
+    entryVid.addEventListener('ended', directHome);
+    entryVid.addEventListener('error', directHome);
     entryVid.addEventListener('timeupdate', ()=>{
       if(entryProgBar && entryVid.duration) entryProgBar.style.width = Math.round(100 * entryVid.currentTime / entryVid.duration) + '%';
     });
@@ -2321,7 +2324,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
         } else entryArmTapSound();
       });
     };
-    if(entrySkipBtn) entrySkipBtn.addEventListener('click', showLogoStage);
+    if(entrySkipBtn) entrySkipBtn.addEventListener('click', directHome);
     if(entrySoundBtn) entrySoundBtn.addEventListener('click', ()=>{
       entryVid.muted = !entryVid.muted;
       entrySoundBtn.textContent = entryVid.muted ? 'Activer le son' : 'Couper le son';
@@ -2329,7 +2332,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
       if(!entryVid.muted){ const pr2 = entryVid.play(); if(pr2 && pr2.catch) pr2.catch(()=>{}); }
     });
     if(entryTapBtn) entryTapBtn.addEventListener('click', ()=>{ entryTapBtn.classList.add('entry-hidden'); entryPlay(true); });
-    if(reducedMotion) showLogoStage();
+    if(reducedMotion) directHome();
     else entryPlay(true);
   } else if(entryStageLogo){ showLogoButton(); }
 
