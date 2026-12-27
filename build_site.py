@@ -241,6 +241,69 @@ if os.path.exists(AUTO_FILE):
     except Exception as _e:
         print('(auto-series ignoré :', _e, ')')
 
+# --- v10.25 (27/12, choix auteur) : Nouveautés (maj/added ≤ 10 j, comme les badges du site) + Prochainement (robot TVMaze intégré) ---
+def _mm_pd(_s):
+    try: return date.fromisoformat(_s) if _s else None
+    except Exception: return None
+_mm_nouv_data = []
+try:
+    _today = date.today()
+    for _s in SERIES:
+        _add = _mm_pd(_s.get('added')); _maj = _mm_pd(_s.get('maj'))
+        _cands = [d for d in (_add, _maj) if d]
+        if not _cands or not _s.get('episodes'): continue
+        _rec = max(_cands); _age = (_today - _rec).days
+        if _age < -1 or _age >= 10: continue
+        _e = _s['episodes'][-1]
+        _isnew = bool(_add and -1 <= (_today - _add).days < 10)
+        _mm_nouv_data.append({'id': _s['id'], 'titre': _s['titre'], 'chaine': _s.get('chaine', ''),
+            'n': _e['n'], 'vid': _e.get('id'), 'badge': 'Nouvelle série' if _isnew else 'Nouvel épisode', '_rec': _rec})
+    _mm_nouv_data.sort(key=lambda r: (r['_rec'], r['id']), reverse=True)
+    _mm_nouv_data = [{k: v for k, v in r.items() if k != '_rec'} for r in _mm_nouv_data[:10]]
+except Exception as _e:
+    print('(nouveautés ignorées :', _e, ')'); _mm_nouv_data = []
+def _mm_prochainement_data():
+    try:
+        import urllib.request as _ur, urllib.parse as _up, time as _t
+        from datetime import datetime as _dt, timezone as _tz
+        _now = _dt.now(_tz.utc); _deb = _t.time(); _out = []
+        def _pts(_x):
+            try: return _dt.fromisoformat(_x.replace('Z', '+00:00')) if _x else None
+            except Exception: return None
+        for _a in globals().get('_auto', []) or []:
+            if _t.time() - _deb > 55: break
+            try:
+                _req = _ur.Request('https://api.tvmaze.com/singlesearch/shows?' + _up.urlencode({'q': _a.get('titre', '')}), headers={'User-Agent': 'MaMinetteBuild/1.0'})
+                _sh = json.load(_ur.urlopen(_req, timeout=8)); _t.sleep(1)
+                _req2 = _ur.Request(f"https://api.tvmaze.com/shows/{_sh['id']}/episodes", headers={'User-Agent': 'MaMinetteBuild/1.0'})
+                _eps = json.load(_ur.urlopen(_req2, timeout=8))
+            except Exception:
+                _t.sleep(1); continue
+            _t.sleep(1)
+            _futs = [(_pts(_e.get('airstamp')), _e) for _e in _eps]
+            _futs = [(d, e) for d, e in _futs if d and d > _now]
+            if not _futs: continue
+            _futs.sort(key=lambda x: x[0]); _d, _e = _futs[0]
+            _ord = sorted(_eps, key=lambda x: ((x.get('season') or 0), (x.get('number') or 0)))
+            _idx = _ord.index(_e) + 1
+            _aired = sum(1 for _x in _eps if (_pts(_x.get('airstamp')) or _now) <= _now)
+            _known = None
+            try: _known = len(load(_a.get('file', '')))
+            except Exception: pass
+            _out.append({'slug': _a.get('slug'), 'titre': _a.get('titre', ''), 'chaine': _a.get('chaine', ''),
+                         'ep_global': _idx if (_known is not None and _aired == _known) else None,
+                         'ep_tvmaze': f"S{_e.get('season')}E{_e.get('number')}", 'date': _d.isoformat()})
+        if _out:
+            _out.sort(key=lambda r: r['date'])
+            try: json.dump(_out, open(os.path.join(BASE, 'prochainement.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            except Exception: pass
+            return _out
+    except Exception as _e:
+        print('(prochainement TVMaze ignoré :', _e, ')')
+    try: return json.load(open(os.path.join(BASE, 'prochainement.json'), encoding='utf-8'))
+    except Exception: return []
+_mm_proch_data = _mm_prochainement_data()
+
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -714,8 +777,28 @@ body.modal-open header.top{background:#0a0a0a}
 .lang-choice[aria-pressed="true"]{background:#8e3b46;border-color:#8e3b46}
 .lang-choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .player-wrap{position:relative}
-.cc-overlay{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;max-width:88%;z-index:6;pointer-events:none;text-align:center;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(15px,2.6vw,22px);line-height:1.35;font-weight:600;padding:6px 14px;border-radius:8px;white-space:pre-line}
+.cc-overlay{position:absolute;left:50%;transform:translateX(-50%);bottom:max(34px,8%);max-width:88%;z-index:6;pointer-events:none;text-align:center;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(15px,2.6vw,22px);line-height:1.35;font-weight:600;padding:6px 14px;border-radius:8px;white-space:pre-line}
 .cc-overlay:empty{display:none}
+/* Page Séries (27/12, choix auteur) : grille d’affiches */
+.mm-sg-head{padding:16px 16px 0}
+.mm-sg-head h2{font-size:19px;font-weight:800;margin:0}
+.mm-sg-sub{padding:0 16px;margin:4px 0 14px;font-size:12px;color:#9a9a9a}
+.mm-sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:0 16px 24px}
+.mm-sg-card{display:block;text-decoration:none;color:#f5f5f5;min-width:0;border-radius:12px}
+.mm-sg-card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mm-sg-poster{display:block;position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#1c1c1c}
+.mm-sg-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mm-sg-t{display:-webkit-box;font-size:13px;font-weight:700;line-height:1.25;margin-top:7px;height:34px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mm-sg-m{display:block;font-size:11px;color:#9a9a9a;margin-top:2px}
+/* Page Séries : menu de filtres en bas (choix auteur 27/12) */
+#mmSeriesFilters{position:fixed;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom));z-index:89;display:flex;gap:8px;overflow-x:auto;padding:6px 12px;background:rgba(17,17,17,.97);border-top:1px solid #2c2c2c;box-shadow:0 -6px 18px rgba(0,0,0,.45);scrollbar-width:none}
+#mmSeriesFilters::-webkit-scrollbar{display:none}
+body:not([data-mmscr="series"]) #mmSeriesFilters{display:none!important}
+.mm-sf-chip{flex:0 0 auto;position:relative;min-height:38px;padding:7px 13px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#262626,#191919);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 6px rgba(0,0,0,.35);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.mm-sf-chip.is-on{background:linear-gradient(180deg,#a04553,#8e3b46);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.4)}
+.mm-sf-chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mm-sf-chip::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+#mmSeriesGrid{padding-bottom:118px}
 /* Lot A : rangée Reprendre + badge Nouveau */
 .resume-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:none}
 .resume-row::-webkit-scrollbar{display:none}
@@ -1222,13 +1305,13 @@ html.reveal-on .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,
 
 /* ===== Beta validée — validation globale auteur 26/12/2026 : barre du bas figée,
    voile affiches, recommandations locales, peaufinage R1. Additif : n'enlève rien. ===== */
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #view-series:not(.hidden),#view-watch:not(.hidden){padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 #view-home{scroll-padding-top:150px}
 #mmResumeRoot,#mmSelecteurRoot,#mmRecosRoot,#mmFiltresRoot,#homeSections{scroll-margin-top:150px}
-.mm-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,11,11,.97);border-top:1px solid #333333;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.mm-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,11,11,.97);border-top:1px solid #2c2c2c;box-shadow:0 -6px 18px rgba(0,0,0,.45);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .mm-bottomnav-row{max-width:680px;margin:0 auto;display:flex}
-.mm-bottomnav a{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b3b3b3;text-decoration:none;font-size:.78rem;font-weight:700;border-radius:12px;padding:6px 2px}
+.mm-bottomnav a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#b3b3b3;text-decoration:none;font-size:.78rem;font-weight:700;border-radius:12px;padding:4px 2px}
 .mm-bottomnav a svg{width:23px;height:23px;flex:none}
 .mm-bottomnav a:focus-visible{outline:3px solid #ffffff;outline-offset:-3px}
 .mm-bottomnav a.mm-nav-on{color:#ffffff;box-shadow:inset 0 -3px 0 #8e3b46}
@@ -1380,6 +1463,27 @@ html,body{overflow-anchor:none} /* anti-saut de defilement au chargement quand l
 /* v10.22 (27/12, demande auteur) : pages Accueil et Series videes de tout leur contenu — seuls le bandeau haut (logo, titre, loupe) et le menu horizontal du bas restent. Ecran Mes series inchange. */
 body[data-mmscr="home"] #mmResumeRoot,body[data-mmscr="home"] #resumeZone,body[data-mmscr="home"] #mmSelecteurRoot,body[data-mmscr="home"] #mmRecosRoot,body[data-mmscr="home"] #homeTitle,body[data-mmscr="home"] #homeLead,body[data-mmscr="home"] #homeSections,body[data-mmscr="home"] footer,body[data-mmscr="series"] #homeTitle,body[data-mmscr="series"] #homeLead,body[data-mmscr="series"] #homeSections,body[data-mmscr="series"] footer{display:none!important}
 body[data-mmscr="messeries"] #homeLead{display:none!important}
+
+/* v10.25 (27/12, choix auteur) : modules Nouveautés (grandes cartes) + Prochainement (affiches verticales) */
+#mmNouveautes,#mmProchainement{padding-top:16px}
+.mm-mod-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px;margin-bottom:12px}
+.mm-mod-head h2{margin:0;font-size:19px;font-weight:800}
+.mm-sub{padding:0 16px;margin:-6px 0 14px;font-size:12px;color:#9a9a9a}
+.mm-rail{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 12px;scroll-snap-type:x proximity;scrollbar-width:none}
+.mm-rail::-webkit-scrollbar{display:none}
+.mm-cardA{flex:0 0 86%;max-width:520px;scroll-snap-align:start;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1c1c1c;display:block;text-decoration:none;color:#fff}
+.mm-cardA img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%)}
+.mm-badgeA{position:absolute;top:10px;left:10px;background:#c20811;color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;padding:4px 8px;border-radius:6px;text-transform:uppercase}
+.mm-txt{position:absolute;left:14px;right:14px;bottom:12px}
+.mm-t{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.mm-m{display:block;font-size:12px;color:#d9d9d9;margin-top:3px}
+.mm-cardB{flex:0 0 118px;scroll-snap-align:start;display:block;text-decoration:none;color:#f5f5f5}
+.mm-poster{position:relative;display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#1c1c1c}
+.mm-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-t2{display:-webkit-box;font-size:13.5px;font-weight:700;line-height:1.25;margin-top:8px;height:34px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mm-m2{display:block;font-size:11px;color:#9a9a9a;margin-top:2px}
+.mm-tag{display:block;font-size:10px;font-weight:800;letter-spacing:.03em;color:#e5536b;text-transform:uppercase;margin-top:3px}
 </style>
 </head>
 <body>
@@ -1412,6 +1516,8 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
 <main>
   <!-- Accueil -->
   <section id="view-home">
+    <section id="mmNouveautes" aria-label="Nouveautés"></section>
+    <section id="mmProchainement" aria-label="Prochainement"></section>
     <div id="mmResumeRoot"></div>
     <div id="resumeZone"></div>
     <section id="accueilJour" aria-label="Page d'accueil — le résumé de ta visite"></section>
@@ -1423,6 +1529,7 @@ body[data-mmscr="messeries"] #homeLead{display:none!important}
     <p class="lead" id="homeLead"></p>
     <div id="mmFiltresRoot"></div>
     <div id="mmMesSeriesRoot"></div>
+    <div id="mmSeriesGrid">__MM_SERIES_GRID__</div>
     <div id="homeSections"></div>
   </section>
 
@@ -3983,11 +4090,11 @@ function mm2GoHomeThen(cb){
 }
 function mmShowScreen(key){
   var show={
-    home:['mmSelecteurRoot','mmRecosRoot','homeSections','accueilJour','heroZone','dailyZone','resumeZone'],
-    series:['homeSections'],
+    home:['mmNouveautes','mmProchainement','mmSelecteurRoot','mmRecosRoot','homeSections','accueilJour','heroZone','dailyZone','resumeZone'],
+    series:['mmSeriesGrid','mmSeriesFilters'],
     messeries:['mmMesSeriesRoot']
   }[key]||['mmSelecteurRoot','mmRecosRoot','homeSections','accueilJour'];
-  ['mmResumeRoot','mmSelecteurRoot','mmRecosRoot','mmFiltresRoot','homeSections','accueilJour','mmMesSeriesRoot','heroZone','dailyZone','resumeZone'].forEach(function(id){
+  ['mmNouveautes','mmProchainement','mmResumeRoot','mmSelecteurRoot','mmRecosRoot','mmFiltresRoot','homeSections','accueilJour','mmMesSeriesRoot','mmSeriesGrid','mmSeriesFilters','heroZone','dailyZone','resumeZone'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
     if(show.indexOf(id)>=0) el.classList.remove('mmscr-off'); else el.classList.add('mmscr-off');
   });
@@ -4299,6 +4406,74 @@ try{if(!location.hash||location.hash==='#/')mmShowScreen('home');}catch(e){}
 }catch(e){/* beta v2 : ne jamais casser le site si un module échoue */}
 })();
 
+
+/* v10.25 (27/12, choix auteur) : Nouveautés (grandes cartes) + Prochainement (affiches verticales) en tête de l'accueil. */
+var MM_NOUVEAUTES = __MM_NOUVEAUTES_DATA__;
+var MM_PROCHAINEMENT = __MM_PROCHAINEMENT_DATA__;
+function mmThumbFor(slug, vid){
+  try{
+    if(vid) return 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg';
+    var s = null; for(var i=0;i<SERIES.length;i++){ if(SERIES[i].id===slug){ s=SERIES[i]; break; } }
+    if(s && s.episodes && s.episodes.length){ var e=s.episodes[s.episodes.length-1]; if(e && e.id) return 'https://i.ytimg.com/vi/' + e.id + '/hqdefault.jpg'; }
+  }catch(err){}
+  return '';
+}
+function mmDateLabel(iso){
+  try{
+    var d=new Date(iso); if(isNaN(d)) return '';
+    var p=new Date(d.toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    var diff=Math.round((new Date(p.getFullYear(),p.getMonth(),p.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+    var hm=('0'+p.getHours()).slice(-2)+':'+('0'+p.getMinutes()).slice(-2);
+    var base;
+    if(diff===0) base="Aujourd'hui"; else if(diff===1) base='Demain';
+    else if(diff>1&&diff<=6) base=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(p.getDay()+6)%7];
+    else base=p.getDate()+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][p.getMonth()];
+    return base+' · '+hm;
+  }catch(e){ return ''; }
+}
+function mmRenderNouveautesProchainement(){
+  try{
+    var hostN=document.getElementById('mmNouveautes');
+    if(hostN){
+      if(window.MM_NOUVEAUTES && MM_NOUVEAUTES.length){
+        var html='<div class="mm-mod-head"><h2>Nouveautés</h2></div><div class="mm-sub">Derniers épisodes et nouveautés du site</div><div class="mm-rail">';
+        MM_NOUVEAUTES.forEach(function(r){
+          html+='<a class="mm-cardA" href="#/serie/'+encodeURIComponent(r.id)+'"><img loading="lazy" src="'+mmThumbFor(r.id,r.vid)+'" alt=""><span class="mm-grad"></span><span class="mm-badgeA">'+esc(r.badge)+'</span><span class="mm-txt"><span class="mm-t">'+esc(r.titre)+'</span><span class="mm-m">Épisode '+r.n+' · '+esc(r.chaine||'')+'</span></span></a>';
+        });
+        hostN.innerHTML=html+'</div>';
+      } else { hostN.style.display='none'; }
+    }
+    var hostP=document.getElementById('mmProchainement');
+    if(hostP){
+      if(window.MM_PROCHAINEMENT && MM_PROCHAINEMENT.length){
+        var html2='<div class="mm-mod-head"><h2>Prochainement</h2></div><div class="mm-sub">Dates officielles des chaînes</div><div class="mm-rail">';
+        MM_PROCHAINEMENT.forEach(function(r){
+          var epTxt=r.ep_global?('Ép. '+r.ep_global):r.ep_tvmaze;
+          html2+='<a class="mm-cardB" href="#/serie/'+encodeURIComponent(r.slug)+'"><span class="mm-poster"><img loading="lazy" src="'+mmThumbFor(r.slug,'')+'" alt=""></span><span class="mm-t2">'+esc(r.titre)+'</span><span class="mm-m2">'+epTxt+' · '+esc(r.chaine||'')+'</span><span class="mm-tag">'+esc(mmDateLabel(r.date))+'</span></a>';
+        });
+        hostP.innerHTML=html2+'</div>';
+      } else { hostP.style.display='none'; }
+    }
+  }catch(e){}
+}
+mmRenderNouveautesProchainement();
+
+
+/* Page Séries : menu de filtres du bas (choix auteur) */
+(function(){
+  var bar=document.getElementById('mmSeriesFilters'); if(!bar) return;
+  if(bar.parentNode!==document.body) document.body.appendChild(bar);
+  bar.addEventListener('click',function(e){
+    var b=(e.target.closest?e.target.closest('[data-mmfilter]'):null); if(!b) return;
+    bar.querySelectorAll('.mm-sf-chip').forEach(function(c){ c.classList.toggle('is-on',c===b); });
+    var f=b.getAttribute('data-mmfilter');
+    document.querySelectorAll('#mmSeriesGrid .mm-sg-card').forEach(function(card){
+      card.style.display=(f==='all'||card.getAttribute('data-mmdispo')===f)?'':'none';
+    });
+    window.scrollTo(0,0);
+  });
+})();
 </script>
 </body>
 </html>
@@ -5859,6 +6034,29 @@ def main():
     html = html.replace('__PARAM_BOUTONS_ACTION__', json.dumps(_pp['intro_boutons_action']))
     html = html.replace('__PARAM_ECRAN_ALLUME__', json.dumps(_pp['ecran_toujours_allume']))
     html = html.replace('__INTRO_AUDIO_DATA__', json.dumps(_intro_audio, ensure_ascii=False).replace('</', '<\\/'))
+    html = html.replace('__MM_NOUVEAUTES_DATA__', json.dumps(_mm_nouv_data, ensure_ascii=False).replace('</', '<\\/'))
+    html = html.replace('__MM_PROCHAINEMENT_DATA__', json.dumps(_mm_proch_data, ensure_ascii=False).replace('</', '<\\/'))
+    _sg_cards = []
+    _sg_counts = {'complet': 0, 'encours': 0, 'incomplet': 0}
+    for _sg_s in sorted(SERIES, key=lambda _x: _x['titre'].lower()):
+        _sg_eps = _sg_s.get('episodes') or []
+        _sg_ep = next((_e for _e in _sg_eps if _e.get('mode') == 'embed'), _sg_eps[0] if _sg_eps else None)
+        _sg_img = ''
+        if _sg_ep and _sg_ep.get('id'):
+            _sg_img = f'<img src="https://i.ytimg.com/vi/{_sg_ep["id"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+        _sg_t = _sg_s['titre'].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        _sg_n = len(_sg_eps)
+        _sg_classe = dispo_info(_sg_s)[1]
+        _sg_counts[_sg_classe] = _sg_counts.get(_sg_classe, 0) + 1
+        _sg_cards.append(f'<a class="mm-sg-card" data-mmdispo="{_sg_classe}" href="#/serie/{_sg_s["id"]}"><span class="mm-sg-poster">{_sg_img}</span><span class="mm-sg-t">{_sg_t}</span><span class="mm-sg-m">{_sg_n} épisode{"s" if _sg_n > 1 else ""}</span></a>')
+    _sg_filters = ('<div id="mmSeriesFilters" role="group" aria-label="Filtrer les séries">'
+        f'<button type="button" class="mm-sf-chip is-on" data-mmfilter="all">Toutes ({len(SERIES)})</button>'
+        f'<button type="button" class="mm-sf-chip" data-mmfilter="complet">Complètes ({_sg_counts.get("complet", 0)})</button>'
+        f'<button type="button" class="mm-sf-chip" data-mmfilter="encours">En cours ({_sg_counts.get("encours", 0)})</button>'
+        f'<button type="button" class="mm-sf-chip" data-mmfilter="incomplet">Incomplètes ({_sg_counts.get("incomplet", 0)})</button>'
+        '</div>')
+    _mm_series_grid_html = ('<div class="mm-sg-head"><h2>Séries</h2></div><p class="mm-sg-sub">' + str(len(SERIES)) + ' séries turques — touche une affiche pour ouvrir la fiche</p><div class="mm-sgrid">' + ''.join(_sg_cards) + '</div>' + _sg_filters)
+    html = html.replace('__MM_SERIES_GRID__', _mm_series_grid_html)
     html = html.replace('__INTRO_FEMME__', INTRO_FEMME)
     html = html.replace('__INTRO_HOMME__', INTRO_HOMME)
     try:
