@@ -10,7 +10,7 @@
    "Romance"
   ],
   "casting": "Nurgül Yeşilçay, Bülent Inal, Gonca Vuslateri",
-  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. Ömür is a strong woman who lost her youth when she was forced to marry at fifteen, only to be abandoned with three children. Determined to rebuild her life, she starts her own business and earns respect in her neighborhood as \"Ömür the Mech",
+  "synopsis": "Mariée de force à quinze ans, Ömür a perdu sa jeunesse avant d’être abandonnée avec ses trois enfants. Déterminée à reconstruire sa vie, elle ouvre son propre atelier de mécanique et gagne, à force de courage, le respect de tout son quartier — où on la surnomme « Ömür la mécanicienne ». Mais élever seule sa famille réserve bien des épreuves : son fils aîné élève seul son enfant tout en luttant contre son addiction au jeu, sa fille cache une grossesse inattendue après une douloureuse trahison, et son cadet, brillant étudiant en médecine, dissimule la pauvreté des siens pour fréquenter une jeune fille riche. Quand Ömür retrouve un ami d’enfance et rouvre son cœur à l’amour, un brusque revers de fortune vient menacer tout ce qu’elle a construit. Nurgül Yeşilçay incarne cette femme battante dans un drame familial de NOW, entre résilience, secrets et seconde chance.",
   "statut": "En cours",
   "hue": [
    "#7f1d1d",
@@ -19,7 +19,7 @@
   "file": "omur-usta-episodes.json",
   "badge": "Nouveau",
   "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
-  "tvmaze_id": "93852",
+  "maj": "2026-12-24",
   "added": "2026-12-24"
  },
  {
@@ -31,7 +31,7 @@
    "Drame"
   ],
   "casting": "Batuhan Bozkurt Yüzgüleç, Mert Ramazan Demir, Lizge Cömert",
-  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. In the 1970s, in the village of Çarlak in Adana, Osman and his older brother Hasan work the land to make ends meet, but Osman's deep love for Bahar upsets the balance between the two brothers.",
+  "synopsis": "Adana, années 1970. Dans le village de Çarlak, Osman et son frère aîné Hasan travaillent la terre pour joindre les deux bouts, sous un soleil écrasant, dans une région où l’eau est précieuse. Mais l’amour profond d’Osman pour Bahar vient bousculer l’équilibre entre les deux frères — et transformer une rivalité fraternelle en affrontement aux conséquences irréversibles. Drame rural intense de Kanal D, cette série d’époque plonge dans la Çukurova des années 70, entre terres arides, traditions familiales et passions dévastatrices.",
   "statut": "En cours",
   "hue": [
    "#881337",
@@ -40,12 +40,7 @@
   "file": "susuz-yaz-episodes.json",
   "badge": "Nouveau",
   "note": "⚠️ Série incomplète pour le moment : 3 épisode(s) sur 4 diffusés sont disponibles dans le lecteur intégré ; épisode(s) manquant(s) : 1. Les nouveaux épisodes officiels seront ajoutés au fur et à mesure.",
-  "complet": false,
-  "episodes_manquants": [
-   1
-  ],
-  "diffuses": 4,
-  "tvmaze_id": "95725",
+  "maj": "2026-12-24",
   "added": "2026-12-24"
  },
  {
@@ -57,7 +52,7 @@
    "Drame"
   ],
   "casting": "Burak Özçivit, Beyza Gümülcine, Sibel Taşçıoğlu",
-  "synopsis": "Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. The story revolves around the life of Kenan, the son of the Kozan family—one of Çukurova's long-established families—and how his life changes after he meets the love of his life. The story begins in Germany and continues in the world of Ada",
+  "synopsis": "Kenan est le fils des Kozan, l’une des familles les plus établies de Çukurova, dans le sud de la Turquie. Son destin bascule le jour où il rencontre l’amour de sa vie. Débutée en Allemagne avant de revenir aux sources, à Adana, cette saga tisse une intrigue de liens familiaux forts, de traditions tenaces et de choix impossibles entre l’honneur des siens et les sentiments. Burak Özçivit incarne cet héritier partagé entre son rang et son cœur, dans la grande tradition des drames familiaux d’ATV.",
   "statut": "En cours",
   "hue": [
    "#1e3a5f",
@@ -66,10 +61,7 @@
   "file": "gunesin-dogdugu-yer-episodes.json",
   "badge": "Nouveau",
   "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
-  "complet": true,
-  "episodes_manquants": [],
-  "diffuses": 14,
-  "tvmaze_id": "93903",
+  "maj": "2026-12-24",
   "added": "2026-12-24"
  },
  {
@@ -92,12 +84,8 @@
   "file": "alti-ustu-istanbul-episodes.json",
   "badge": "Nouveau",
   "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
-  "complet": true,
-  "episodes_manquants": [],
-  "diffuses": 26,
-  "tvmaze_id": "92070",
-  "added": "2026-12-24",
-  "maj": "2026-12-24"
+  "maj": "2026-12-24",
+  "added": "2026-12-24"
  },
  {
   "slug": "guller-ve-gunahlar",
@@ -118,12 +106,8 @@
   "file": "guller-ve-gunahlar-episodes.json",
   "badge": "Nouveau",
   "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
-  "complet": true,
-  "episodes_manquants": [],
-  "diffuses": 32,
-  "tvmaze_id": "87157",
-  "added": "2026-12-24",
-  "maj": "2026-12-24"
+  "maj": "2026-12-24",
+  "added": "2026-12-24"
  },
  {
   "slug": "sevdan-bir-ates",
@@ -141,10 +125,204 @@
    "#991b1b",
    "#ea580c"
   ],
-  "file": "sevdan-episodes.json",
+  "file": "sevdan-bir-ates-episodes.json",
   "badge": "Nouveau",
   "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
-  "tvmaze_id": "93729",
+  "maj": "2026-12-24",
   "added": "2026-12-24"
+ },
+ {
+  "slug": "tasacak-bu-deniz",
+  "titre": "Taşacak Bu Deniz",
+  "annees": "2025–",
+  "chaine": "TRT 1",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Ulaş Tuna Astepe, Deniz Baysal",
+  "synopsis": "Sur la côte de la mer Noire, deux villages que la haine oppose depuis des générations. Adil Koçari et Esme Furtuna s'étaient aimés adolescents, avant que la rivalité entre leurs familles ne les sépare. Le retour d'Esme rallume les anciennes blessures — et tout ce que le passé avait enterré.",
+  "statut": "En cours",
+  "hue": [
+   "#0c4a6e",
+   "#0369a1"
+  ],
+  "file": "tasacak-bu-deniz-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Taşacak Bu Deniz / TRT 1 — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "kizil-goncalar",
+  "titre": "Kızıl Goncalar",
+  "annees": "2023–2025",
+  "chaine": "NOW",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Özcan Deniz, Özgü Namal, Mert Yazıcıoğlu",
+  "synopsis": "Les chemins de Meryem et de Levent, médecin idéaliste, se croisent à cause de leur fille. Deux mondes que tout oppose vont devoir se côtoyer.",
+  "statut": "Terminée",
+  "hue": [
+   "#9a3412",
+   "#ea580c"
+  ],
+  "file": "kizil-goncalar-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Kızıl Goncalar / NOW — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "yali-capkini",
+  "titre": "Yalı Çapkını",
+  "annees": "2022–2025",
+  "chaine": "Star TV",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Afra Saraçoğlu, Mert Ramazan Demir, Çetin Tekindor",
+  "synopsis": "Ferit, le fils d'une riche famille, est un coureur de jupons. Pour le sevrer de ses fredaines, son grand-père Halis Ağa décide de le marier à la fille d'une famille amie de Gaziantep.",
+  "statut": "Terminée",
+  "hue": [
+   "#862e9c",
+   "#9333ea"
+  ],
+  "file": "yali-capkini-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Yalı Çapkını / Star TV — épisodes complets en version turque originale.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "kizilcik-serbeti",
+  "titre": "Kızılcık Şerbeti",
+  "annees": "2022–",
+  "chaine": "Show TV",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Barış Kılıç, Evrim Alasya, Sıla Türkoğlu",
+  "synopsis": "Le mariage éclair de Doğa et Fatih réunit deux familles aux cultures opposées — l'une pieuse, l'autre séculière — et déclenche une série d'événements qui bouleverse tout le monde.",
+  "statut": "En cours",
+  "hue": [
+   "#991b1b",
+   "#dc2626"
+  ],
+  "file": "kizilcik-serbeti-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Kızılcık Şerbeti / Show TV — épisodes complets en version turque originale.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "sevdigim-sensin",
+  "titre": "Sevdiğim Sensin",
+  "annees": "2026",
+  "chaine": "Star TV",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Hüseyin Avni Danyal, Esra Ronabar, Deniz Işın",
+  "synopsis": "Dicle, jeune fille de village, est sauvée par Erkan, un Istanbulite qui l'épouse pendant son service militaire pour la soustraire à ses frères cruels. Leur parcours la mène jusqu'à Istanbul, où elle découvre le monde brillant mais impitoyable de la grande ville — sans se douter du mariage arrangé que la famille d'Erkan lui destine.",
+  "statut": "Terminée",
+  "hue": [
+   "#831843",
+   "#db2777"
+  ],
+  "file": "sevdigim-sensin-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Sevdiğim Sensin / Star TV — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "uzak-sehir",
+  "titre": "Uzak Şehir",
+  "annees": "2024–",
+  "chaine": "Kanal D",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Ozan Akbaba, Sinem Ünsal, Gonca Cilasun",
+  "synopsis": "Alya Albora arrive de Canada sur les terres des Albora, à Mardin, accompagnée du corps de son mari décédé et de leur fils de cinq ans, pour réaliser son dernier souhait. Mais impossible de repartir : Cihan, le chef de famille, refuse de la laisser partir avec son enfant. Alya affronte le passé sombre, les secrets et les réalités des Albora.",
+  "statut": "En cours",
+  "hue": [
+   "#713f12",
+   "#d97706"
+  ],
+  "file": "uzak-sehir-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Uzak Şehir / Kanal D — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "yeralti",
+  "titre": "Yeraltı",
+  "annees": "2026–",
+  "chaine": "NOW",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Deniz Can Aktaş, Devrim Özkan, Uraz Kaygılaroğlu",
+  "synopsis": "Après avoir vengé le meurtre de sa famille, Haydar Ali se retrouve en prison, au cœur de l'un des cartels clandestins les plus dangereux de Turquie. Trois ans plus tard, libre, il apprend que la femme qu'il n'a jamais pu oublier est devenue l'épouse de son plus proche ami.",
+  "statut": "En cours",
+  "hue": [
+   "#1f2937",
+   "#6b7280"
+  ],
+  "file": "yeralti-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Yeraltı / NOW — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "tuzlu-kahve",
+  "titre": "Tuzlu Kahve",
+  "annees": "2026–",
+  "chaine": "Star TV",
+  "genre": [
+   "Comédie",
+   "Famille"
+  ],
+  "casting": "Nebahat Çehre, Eda Ece, Buğra Gülsoy",
+  "synopsis": "Gözde, fille d'une riche famille d'Istanbul, et Mehmet, héritier d'un holding de retour d'Amérique, se rencontrent et tombent amoureux. Le jeune couple, désireux de se marier, met face à face deux familles apparemment incompatibles.",
+  "statut": "En cours",
+  "hue": [
+   "#78350f",
+   "#b45309"
+  ],
+  "file": "tuzlu-kahve-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Tuzlu Kahve / Star TV — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
+ },
+ {
+  "slug": "halef",
+  "titre": "Halef : Köklerin Çağrısı",
+  "annees": "2025–2026",
+  "chaine": "NOW",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Veda Yurtsever, Hakan Salınmış, Onur Bilge",
+  "synopsis": "Serhat, chirurgien reconnu, a troqué le destin que lui réservait sa terre natale contre une toute autre vie à Istanbul. Il y tombe amoureux de Melek, qu'il épouse en secret, à l'insu de sa famille. Mais le destin le rattrape : contraint de retourner à Urfa, il se retrouve plongé dans le passé qu'il fuyait depuis des années, à l'ombre de deux familles rivales. Poussé à accepter les valeurs qu'il avait rejetées, tout se complique lorsque sa famille lui demande d'épouser Yıldız pour mettre fin à la vendetta. L'arrivée de Melek bouleverse à son tour l'équilibre du manoir.",
+  "statut": "Terminée",
+  "hue": [
+   "#134e4a",
+   "#0d9488"
+  ],
+  "file": "halef-episodes.json",
+  "badge": "Nouveau",
+  "note": "Source officielle : chaîne Halef / NOW — les épisodes complets (version turque originale) s'ouvrent sur YouTube.",
+  "maj": "2026-12-27",
+  "added": "2026-12-27"
  }
 ]
