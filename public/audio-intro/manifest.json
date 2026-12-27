@@ -116,16 +116,6 @@
    "rate": "+2%",
    "dur": 9.38
   },
-  "Le nouvel épisode de Güller ve Günahlar, l'épisode 32, est sorti. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/413a874ac5f5e27bffe0.mp3",
-   "rate": "+2%",
-   "dur": 8.92
-  },
-  "Le dernier épisode de Güller ve Günahlar, l'épisode 32, est disponible. Je ne te dis pas la suite : à toi de la découvrir.": {
-   "src": "audio-intro/64e536f7f2d7dc17a71e.mp3",
-   "rate": "+2%",
-   "dur": 9.38
-  },
   "Le nouvel épisode de Sevdan Bir Ateş, l'épisode 16, est sorti. Je ne te dis pas la suite : à toi de la découvrir.": {
    "src": "audio-intro/5aab5edbd3729c990bcd.mp3",
    "rate": "+2%",
@@ -210,6 +200,16 @@
    "src": "audio-intro/847efd1a3dd6bde74172.mp3",
    "rate": "+2%",
    "dur": 5.54
+  },
+  "Le nouvel épisode de Güller ve Günahlar, l'épisode 47, est sorti. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/01bc5c08ffae9039359c.mp3",
+   "rate": "+2%",
+   "dur": 8.92
+  },
+  "Le dernier épisode de Güller ve Günahlar, l'épisode 47, est disponible. Je ne te dis pas la suite : à toi de la découvrir.": {
+   "src": "audio-intro/dea1fbd737d9a295fca9.mp3",
+   "rate": "+2%",
+   "dur": 9.38
   }
  },
  "fragments": {

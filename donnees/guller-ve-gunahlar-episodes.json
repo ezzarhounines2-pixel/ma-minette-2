@@ -1,1 +1,284 @@
-{"1": {"id": "jpMmM0brbQc", "titre": "Güller ve Günahlar 1. Bölüm - Full Bölüm", "duree": 8085, "oembed": 200}, "2": {"id": "qfLC9a22PMo", "titre": "Güller ve Günahlar 2. Bölüm - Full Bölüm", "duree": 8738, "oembed": 200}, "3": {"id": "ANZula-Stgs", "titre": "Güller ve Günahlar 3. Bölüm - Full Bölüm", "duree": 7950, "oembed": 200}, "4": {"id": "T4B8xMvp1RI", "titre": "Güller ve Günahlar 4. Bölüm - Full Bölüm", "duree": 7852, "oembed": 200}, "5": {"id": "yhc_ebyGcm8", "titre": "Güller ve Günahlar 5. Bölüm - Full Bölüm", "duree": 8179, "oembed": 200}, "6": {"id": "ELSE-L0pFbw", "titre": "Güller ve Günahlar 6. Bölüm - Full Bölüm", "duree": 8440, "oembed": 200}, "7": {"id": "g7DzgMOQR6I", "titre": "Güller ve Günahlar 7. Bölüm - Full Bölüm", "duree": 8651, "oembed": 200}, "8": {"id": "8pTsVSOxIG0", "titre": "Güller ve Günahlar 8. Bölüm - Full Bölüm", "duree": 8389, "oembed": 200}, "9": {"id": "z3E8nsActQE", "titre": "Güller ve Günahlar 9. Bölüm - Full Bölüm", "duree": 9043, "oembed": 200}, "10": {"id": "NLhbpPuOmKM", "titre": "Güller ve Günahlar 10. Bölüm - Full Bölüm", "duree": 8788, "oembed": 200}, "11": {"id": "3bh62_ghYtw", "titre": "Güller ve Günahlar 11. Bölüm - Full Bölüm", "duree": 8142, "oembed": 200}, "12": {"id": "7-V3av0FQ9U", "titre": "Güller ve Günahlar 12. Bölüm - Full Bölüm", "duree": 8846, "oembed": 200}, "13": {"id": "i7rVsPMDUNU", "titre": "Güller ve Günahlar 13. Bölüm - Full Bölüm", "duree": 8788, "oembed": 200}, "14": {"id": "W7wXfMkYijI", "titre": "Güller ve Günahlar 14. Bölüm - Full Bölüm", "duree": 8458, "oembed": 200}, "15": {"id": "n0X2a6iGwa8", "titre": "Güller ve Günahlar 15. Bölüm - Full Bölüm", "duree": 8400, "oembed": 200}, "16": {"id": "lVG0oQct08g", "titre": "Güller ve Günahlar 16. Bölüm - Full Bölüm", "duree": 7976, "oembed": 200}, "17": {"id": "Rg8Usq0gKQg", "titre": "Güller ve Günahlar 17. Bölüm - Full Bölüm", "duree": 8283, "oembed": 200}, "18": {"id": "zM79W3gE_H0", "titre": "Güller ve Günahlar 18. Bölüm - Full Bölüm", "duree": 7947, "oembed": 200}, "19": {"id": "H8E69JZzWc4", "titre": "Güller ve Günahlar 19. Bölüm - Full Bölüm", "duree": 7635, "oembed": 200}, "20": {"id": "KVXS3xYyijk", "titre": "Güller ve Günahlar 20. Bölüm - Full Bölüm", "duree": 8243, "oembed": 200}, "21": {"id": "1-fyBLVOg-w", "titre": "Güller ve Günahlar 21. Bölüm - Full Bölüm", "duree": 8136, "oembed": 200}, "22": {"id": "QXDpkOHU1-w", "titre": "Güller ve Günahlar 22. Bölüm - Full Bölüm", "duree": 9289, "oembed": 200}, "23": {"id": "SSo0tNXA8iU", "titre": "Güller ve Günahlar 23. Bölüm - Full Bölüm", "duree": 8589, "oembed": 200}, "24": {"id": "ueg1JXXDhwI", "titre": "Güller ve Günahlar 24. Bölüm - Full Bölüm", "duree": 8661, "oembed": 200}, "25": {"id": "Voo2rvIVbsA", "titre": "Güller ve Günahlar 25. Bölüm - Full Bölüm", "duree": 7983, "oembed": 200}, "26": {"id": "HcUrxSj8QYQ", "titre": "Güller ve Günahlar 26. Bölüm - Full Bölüm", "duree": 8525, "oembed": 200}, "27": {"id": "P0ltp1uFAW0", "titre": "Güller ve Günahlar 27. Bölüm - Full Bölüm", "duree": 8252, "oembed": 200}, "28": {"id": "vRx6NJK5iP8", "titre": "Güller ve Günahlar 28. Bölüm - Full Bölüm", "duree": 8193, "oembed": 200}, "29": {"id": "22SbbArPViY", "titre": "Güller ve Günahlar 29. Bölüm - Full Bölüm", "duree": 8728, "oembed": 200}, "30": {"id": "wELNy08cWyA", "titre": "Güller ve Günahlar 30. Bölüm - Full Bölüm", "duree": 8109, "oembed": 200}, "31": {"id": "9VZkOZPM5-M", "titre": "Güller ve Günahlar 31. Bölüm - Full Bölüm", "duree": 7792, "oembed": 200}, "32": {"id": "3t8rHBCzP8Y", "titre": "Güller ve Günahlar 32. Bölüm SEZON FİNALİ - Full Bölüm", "duree": 8933, "oembed": 200}}
+{
+ "1": {
+  "duree": 8085,
+  "id": "jpMmM0brbQc",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 1. Bölüm - Full Bölüm"
+ },
+ "10": {
+  "duree": 8788,
+  "id": "NLhbpPuOmKM",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 10. Bölüm - Full Bölüm"
+ },
+ "11": {
+  "duree": 8142,
+  "id": "3bh62_ghYtw",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 11. Bölüm - Full Bölüm"
+ },
+ "12": {
+  "duree": 8846,
+  "id": "7-V3av0FQ9U",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 12. Bölüm - Full Bölüm"
+ },
+ "13": {
+  "duree": 8788,
+  "id": "i7rVsPMDUNU",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 13. Bölüm - Full Bölüm"
+ },
+ "14": {
+  "duree": 8458,
+  "id": "W7wXfMkYijI",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 14. Bölüm - Full Bölüm"
+ },
+ "15": {
+  "duree": 8400,
+  "id": "n0X2a6iGwa8",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 15. Bölüm - Full Bölüm"
+ },
+ "16": {
+  "duree": 7976,
+  "id": "lVG0oQct08g",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 16. Bölüm - Full Bölüm"
+ },
+ "17": {
+  "duree": 8283,
+  "id": "Rg8Usq0gKQg",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 17. Bölüm - Full Bölüm"
+ },
+ "18": {
+  "duree": 7947,
+  "id": "zM79W3gE_H0",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 18. Bölüm - Full Bölüm"
+ },
+ "19": {
+  "duree": 7635,
+  "id": "H8E69JZzWc4",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 19. Bölüm - Full Bölüm"
+ },
+ "2": {
+  "duree": 8738,
+  "id": "qfLC9a22PMo",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 2. Bölüm - Full Bölüm"
+ },
+ "20": {
+  "duree": 8243,
+  "id": "KVXS3xYyijk",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 20. Bölüm - Full Bölüm"
+ },
+ "21": {
+  "duree": 8136,
+  "id": "1-fyBLVOg-w",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 21. Bölüm - Full Bölüm"
+ },
+ "22": {
+  "duree": 9289,
+  "id": "QXDpkOHU1-w",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 22. Bölüm - Full Bölüm"
+ },
+ "23": {
+  "duree": 8589,
+  "id": "SSo0tNXA8iU",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 23. Bölüm - Full Bölüm"
+ },
+ "24": {
+  "duree": 8661,
+  "id": "ueg1JXXDhwI",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 24. Bölüm - Full Bölüm"
+ },
+ "25": {
+  "duree": 7983,
+  "id": "Voo2rvIVbsA",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 25. Bölüm - Full Bölüm"
+ },
+ "26": {
+  "duree": 8525,
+  "id": "HcUrxSj8QYQ",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 26. Bölüm - Full Bölüm"
+ },
+ "27": {
+  "duree": 8252,
+  "id": "P0ltp1uFAW0",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 27. Bölüm - Full Bölüm"
+ },
+ "28": {
+  "duree": 8193,
+  "id": "vRx6NJK5iP8",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 28. Bölüm - Full Bölüm"
+ },
+ "29": {
+  "duree": 8728,
+  "id": "22SbbArPViY",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 29. Bölüm - Full Bölüm"
+ },
+ "3": {
+  "duree": 7950,
+  "id": "ANZula-Stgs",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 3. Bölüm - Full Bölüm"
+ },
+ "30": {
+  "duree": 8109,
+  "id": "wELNy08cWyA",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 30. Bölüm - Full Bölüm"
+ },
+ "31": {
+  "duree": 7792,
+  "id": "9VZkOZPM5-M",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 31. Bölüm - Full Bölüm"
+ },
+ "32": {
+  "duree": 8933,
+  "id": "3t8rHBCzP8Y",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 32. Bölüm SEZON FİNALİ - Full Bölüm"
+ },
+ "33": {
+  "duree": 8635,
+  "id": "2xeWFr3cbSU",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 33. Bölüm - Full Bölüm"
+ },
+ "34": {
+  "duree": 8491,
+  "id": "oQa5_dPUBfM",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 34. Bölüm - Full Bölüm"
+ },
+ "35": {
+  "duree": 8508,
+  "id": "v2xQaaBcxaU",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 35. Bölüm - Full Bölüm"
+ },
+ "36": {
+  "duree": 8292,
+  "id": "AM1IveHs5A0",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 36. Bölüm - Full Bölüm"
+ },
+ "37": {
+  "duree": 9181,
+  "id": "HwLZsexXux4",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 37. Bölüm - Full Bölüm"
+ },
+ "38": {
+  "duree": 8734,
+  "id": "Zomn2cdGHII",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 38. Bölüm - Full Bölüm"
+ },
+ "39": {
+  "duree": 8527,
+  "id": "aof2pVUyy90",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 39. Bölüm - Full Bölüm"
+ },
+ "4": {
+  "duree": 7852,
+  "id": "T4B8xMvp1RI",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 4. Bölüm - Full Bölüm"
+ },
+ "40": {
+  "duree": 8734,
+  "id": "rCcH06x-mpU",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 40. Bölüm - Full Bölüm"
+ },
+ "41": {
+  "duree": 8289,
+  "id": "77t4jhJ9DyM",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 41. Bölüm - Full Bölüm"
+ },
+ "42": {
+  "duree": 8246,
+  "id": "dePIHBvGM8o",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 42. Bölüm - Full Bölüm"
+ },
+ "43": {
+  "duree": 8244,
+  "id": "LLn7Z-m0ryM",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 43. Bölüm - Full Bölüm"
+ },
+ "44": {
+  "duree": 8354,
+  "id": "aUMnZjiNXu4",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 44. Bölüm - Full Bölüm"
+ },
+ "45": {
+  "duree": 8286,
+  "id": "kjIZvCyMrJ0",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 45. Bölüm - Full Bölüm"
+ },
+ "46": {
+  "duree": 8686,
+  "id": "gGhSNRSsaCI",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 46. Bölüm - Full Bölüm"
+ },
+ "47": {
+  "duree": 8698,
+  "id": "5GMOzuyNUbw",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 47. Bölüm - Full Bölüm"
+ },
+ "5": {
+  "duree": 8179,
+  "id": "yhc_ebyGcm8",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 5. Bölüm - Full Bölüm"
+ },
+ "6": {
+  "duree": 8440,
+  "id": "ELSE-L0pFbw",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 6. Bölüm - Full Bölüm"
+ },
+ "7": {
+  "duree": 8651,
+  "id": "g7DzgMOQR6I",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 7. Bölüm - Full Bölüm"
+ },
+ "8": {
+  "duree": 8389,
+  "id": "8pTsVSOxIG0",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 8. Bölüm - Full Bölüm"
+ },
+ "9": {
+  "duree": 9043,
+  "id": "z3E8nsActQE",
+  "oembed": 200,
+  "titre": "Güller ve Günahlar 9. Bölüm - Full Bölüm"
+ }
+}
