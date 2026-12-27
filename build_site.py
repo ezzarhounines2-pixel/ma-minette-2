@@ -1652,6 +1652,21 @@ html[data-theme="dark"] .entry-splash{background:#0a0a0b!important;color:#ffffff
 .daily-txt>span{color:var(--muted)!important}
 #accueilJour .aj-card p{color:var(--muted)!important}
 
+
+/* 27/12 filtres Series : etat selectionne monochrome explicite (le degrade bordeaux !important plus specifique survivait en clair) */
+html[data-theme="light"] .mm-sf-chip.is-on{background:#111214!important;background-image:none!important;border-color:#111214!important;color:#ffffff!important;box-shadow:none!important}
+html[data-theme="dark"] .mm-sf-chip.is-on{background:#ffffff!important;background-image:none!important;border-color:#ffffff!important;color:#111214!important;box-shadow:none!important}
+html[data-theme="light"] .card .dispo.encours{color:#111214!important}
+html[data-theme="light"] .btn:focus-visible,html[data-theme="light"] .mm-bottomnav a:focus-visible{outline-color:#111214!important}
+
+
+/* 27/12 filtres Series en haut + rapetissés (choix auteur) : barre collee sous le bandeau haut, chips 30px (zone tactile 48px conservee via ::after) */
+#mmSeriesFilters{position:sticky!important;top:var(--mmhh,69px);bottom:auto!important;left:auto!important;right:auto!important;z-index:89;margin:0 0 10px;padding:5px 12px;gap:6px;border-top:none!important;border-bottom:1px solid var(--border)!important;box-shadow:0 6px 14px rgba(0,0,0,.16)!important}
+html[data-theme="light"] #mmSeriesFilters{box-shadow:0 6px 14px rgba(17,18,20,.10)!important}
+.mm-sf-chip{min-height:30px!important;padding:5px 10px!important;font-size:12px!important}
+.mm-sf-chip::after{top:-9px!important;bottom:-9px!important}
+#mmSeriesGrid{padding-bottom:84px!important}
+
 </style>
 </head>
 <body>
@@ -4626,10 +4641,13 @@ function mmRenderNouveautesProchainement(){
 mmRenderNouveautesProchainement();
 
 
-/* Page Séries : menu de filtres du bas (choix auteur) */
+/* Page Séries : menu de filtres en haut, colle sous le bandeau (choix auteur 27/12) */
 (function(){
   var bar=document.getElementById('mmSeriesFilters'); if(!bar) return;
-  if(bar.parentNode!==document.body) document.body.appendChild(bar);
+  var host=document.getElementById('mmSeriesGrid'); var grid=host?host.querySelector('.mm-sgrid'):null;
+  if(host&&grid&&bar.parentNode!==host) host.insertBefore(bar,grid);
+  function mmBarTop(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--mmhh',h.offsetHeight+'px');}
+  mmBarTop();window.addEventListener('resize',mmBarTop);window.addEventListener('load',mmBarTop);
   bar.addEventListener('click',function(e){
     var b=(e.target.closest?e.target.closest('[data-mmfilter]'):null); if(!b) return;
     bar.querySelectorAll('.mm-sf-chip').forEach(function(c){ c.classList.toggle('is-on',c===b); });
@@ -6242,7 +6260,7 @@ def main():
         f'<button type="button" class="mm-sf-chip" data-mmfilter="encours">En cours ({_sg_counts.get("encours", 0)})</button>'
         f'<button type="button" class="mm-sf-chip" data-mmfilter="incomplet">Incomplètes ({_sg_counts.get("incomplet", 0)})</button>'
         '</div>')
-    _mm_series_grid_html = ('<div class="mm-sg-head"><h2>Séries</h2></div><p class="mm-sg-sub">' + str(len(SERIES)) + ' séries turques — touche une affiche pour ouvrir la fiche</p><div class="mm-sgrid">' + ''.join(_sg_cards) + '</div>' + _sg_filters)
+    _mm_series_grid_html = ('<div class="mm-sg-head"><h2>Séries</h2></div><p class="mm-sg-sub">' + str(len(SERIES)) + ' séries turques — touche une affiche pour ouvrir la fiche</p>' + _sg_filters + '<div class="mm-sgrid">' + ''.join(_sg_cards) + '</div>')
     html = html.replace('__MM_SERIES_GRID__', _mm_series_grid_html)
     html = html.replace('__INTRO_FEMME__', INTRO_FEMME)
     html = html.replace('__INTRO_HOMME__', INTRO_HOMME)
