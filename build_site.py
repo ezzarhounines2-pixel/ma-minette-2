@@ -5479,7 +5479,7 @@ for _s in SERIES:
 
 def upcoming_series():
     """Séries annoncées/à venir (donnees/veille.json) pas encore diffusées ni sur le site :
-    affichées dans la catégorie « Prochainement » de l'accueil."""
+    affichées dans la catégorie « Bientôt en production » de l'accueil."""
     try:
         veille = json.load(open(os.path.join(BASE, 'veille.json'), encoding='utf-8'))
     except Exception:
@@ -5521,9 +5521,25 @@ def upcoming_series():
         if not (_affiche.startswith('https://') or _affiche.startswith('data:image/')):
             _affiche = ''
         _synopsis = str(v.get('synopsis') or '').strip()[:600]
+        _casting = [{'nom': str(c.get('nom') or '').strip()[:60],
+                     'personnage': str(c.get('personnage') or '').strip()[:60]}
+                    for c in (v.get('casting') or [])[:8]
+                    if isinstance(c, dict) and str(c.get('nom') or '').strip()]
+        _actu = []
+        for _a in (v.get('actu') or [])[:20]:
+            if not isinstance(_a, dict) or not str(_a.get('titre') or '').strip():
+                continue
+            _url = str(_a.get('url') or '').strip()
+            _actu.append({'date': str(_a.get('date') or '')[:30],
+                          'titre': str(_a.get('titre') or '').strip()[:160],
+                          'texte': str(_a.get('texte') or '').strip()[:300],
+                          'source': str(_a.get('source') or '').strip()[:60],
+                          'url': _url if _url.startswith('https://') else ''})
         out.append({'titre': titre, 'chaine': v.get('chaine') or 'Chaîne turque',
                     'premiere': prem, 'genres': genres, 'hue': [hue[0], hue[1]],
-                    'affiche': _affiche, 'synopsis': _synopsis})
+                    'affiche': _affiche, 'synopsis': _synopsis,
+                    'production': str(v.get('production') or '').strip()[:80],
+                    'casting': _casting, 'actu': _actu})
     _vues = {}
     for _u in out:
         _k = _u['titre'].strip().lower()

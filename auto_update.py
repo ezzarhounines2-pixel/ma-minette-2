@@ -1036,6 +1036,47 @@ def _traduit_fr(texte):
     return ''
 
 
+
+def _actu_ajoute(v, date_iso, titre, texte='', source='', url=''):
+    """Ajoute une entrée au fil d'actualité de la fiche (dédupliqué par titre)."""
+    titre = ' '.join(str(titre or '').split()).strip()[:160]
+    if not titre:
+        return False
+    actu = v.get('actu') if isinstance(v.get('actu'), list) else []
+    cle = _nom_normalise(titre)
+    for a in actu:
+        if isinstance(a, dict) and _nom_normalise(a.get('titre')) == cle:
+            return False
+    _url = str(url or '').strip()[:300]
+    actu.append({'date': str(date_iso or '')[:10], 'titre': titre,
+                 'texte': ' '.join(str(texte or '').split()).strip()[:300],
+                 'source': str(source or '').strip()[:60],
+                 'url': _url if _url.startswith('https://') else ''})
+    actu.sort(key=lambda a: str(a.get('date') or ''), reverse=True)
+    v['actu'] = actu[:30]
+    return True
+
+
+def _actu_fusionne(v, autres):
+    """Fusionne un fil d'actualité dans l'entrée v (sans doublons)."""
+    n = 0
+    for a in autres or []:
+        if isinstance(a, dict) and _actu_ajoute(v, a.get('date'), a.get('titre'), a.get('texte'), a.get('source'), a.get('url')):
+            n += 1
+    return n
+
+
+def _tvmaze_cast(tid):
+    """Casting TVMaze ([{person, character}]) d'une série, [] si échec."""
+    try:
+        req = urllib.request.Request('https://api.tvmaze.com/shows/%s/cast' % tid,
+                                       headers={'User-Agent': 'Mozilla/5.0'})
+        d = json.load(urllib.request.urlopen(req, timeout=20))
+        return d if isinstance(d, list) else []
+    except Exception:
+        return []
+
+
 def enrichit_veille():
     """Complète veille.json (affiche, résumé FR, première) via TVMaze.
 
@@ -1064,12 +1105,14 @@ def enrichit_veille():
             cle = str(v_seed.get('titre') or '').strip().lower()
             if cle and cle in titres_connus:
                 existante = titres_connus[cle]
-                for champ in ('affiche', 'synopsis', 'premiere', 'chaine', 'tvmaze_id'):
+                for champ in ('affiche', 'synopsis', 'premiere', 'chaine', 'tvmaze_id', 'production', 'casting'):
                     if not existante.get(champ) and v_seed.get(champ):
                         existante[champ] = v_seed[champ]
                         changes += 1
                 if not existante.get('genres') and v_seed.get('genres'):
                     existante['genres'] = v_seed['genres']
+                    changes += 1
+                if v_seed.get('actu') and _actu_fusionne(existante, v_seed['actu']):
                     changes += 1
             elif sid_seed not in veille:
                 veille[sid_seed] = v_seed
@@ -1082,13 +1125,15 @@ def enrichit_veille():
             continue
         cle = str(v.get('titre') or '').strip().lower()
         if cle and cle in vus:
-            riche = vus[cle]
-            if (v.get('affiche') and not riche.get('affiche')) or (v.get('synopsis') and not riche.get('synopsis')):
+            ancien_sid, ancien_v = vus[cle]
+            if (v.get('affiche') and not ancien_v.get('affiche')) or (v.get('synopsis') and not ancien_v.get('synopsis')):
+                _actu_fusionne(v, ancien_v.get('actu'))
                 veille[cle] = v
-                del veille[riche[0]]
+                del veille[ancien_sid]
                 vus[cle] = (sid, v)
                 changes += 1
             else:
+                _actu_fusionne(ancien_v, v.get('actu'))
                 del veille[sid]
                 changes += 1
         elif cle:
@@ -1098,6 +1143,21 @@ def enrichit_veille():
         if not isinstance(v, dict):
             continue
         tid = v.get('tvmaze_id') or (sid if str(sid).isdigit() else None)
+        if not tid and v.get('_tv_le') != aujourdhui and v.get('titre'):
+            # Pas encore de fiche TVMaze (série découverte dans les médias) :
+            # un essai par jour de la retrouver par recherche de titre.
+            v['_tv_le'] = aujourdhui
+            try:
+                _req = urllib.request.Request('https://api.tvmaze.com/search/shows?q=' + urllib.parse.quote(v['titre']), headers={'User-Agent': 'Mozilla/5.0'})
+                for _item in json.load(urllib.request.urlopen(_req, timeout=20)) or []:
+                    _sh = (_item or {}).get('show') or {}
+                    if _nom_normalise(_sh.get('name')) == _nom_normalise(v.get('titre')) and _sh.get('id'):
+                        v['tvmaze_id'] = _sh.get('id')
+                        tid = _sh.get('id')
+                        changes += 1
+                        break
+            except Exception:
+                pass
         show = _tvmaze_show(tid) if tid else None
         if not show:
             continue
@@ -1106,9 +1166,11 @@ def enrichit_veille():
             if img:
                 v['affiche'] = img
                 changes += 1
+                _actu_ajoute(v, aujourdhui, "L'affiche officielle est dévoilée", '', 'TVMaze', '')
         if not v.get('premiere') and show.get('premiered'):
             v['premiere'] = show.get('premiered')
             changes += 1
+            _actu_ajoute(v, aujourdhui, 'Première prévue annoncée', 'Date prévue : %s (confirmation officielle attendue).' % show.get('premiered'), 'TVMaze', '')
         if not v.get('synopsis') and v.get('_synopsis_le') != aujourdhui:
             resume = re.sub('<[^>]+>', '', show.get('summary') or '').strip()
             resume = ' '.join(resume.split())
@@ -1118,11 +1180,250 @@ def enrichit_veille():
                 if fr:
                     v['synopsis'] = fr[:600]
                     changes += 1
+        # Casting TVMaze : noms + personnages ; les nouveaux visages
+        # (par rapport à l'historique) deviennent une entrée du fil d'actualité.
+        if tid and v.get('_cast_le') != aujourdhui:
+            v['_cast_le'] = aujourdhui
+            _noms = []
+            for _c in _tvmaze_cast(tid)[:8]:
+                _nom = ((_c.get('person') or {}).get('name') or '').strip()
+                _pers = ((_c.get('character') or {}).get('name') or '').strip()
+                if _nom:
+                    _noms.append({'nom': _nom[:60], 'personnage': _pers[:60]})
+            if _noms:
+                _anciens = {c.get('nom') for c in (v.get('casting') or []) if isinstance(c, dict)}
+                _nouveaux = [c['nom'] for c in _noms if c['nom'] not in _anciens]
+                v['casting'] = _noms
+                changes += 1
+                if _anciens and _nouveaux:
+                    _actu_ajoute(v, aujourdhui, "Nouveau au casting : %s" % ', '.join(_nouveaux[:3]), '', 'TVMaze', '')
     if changes:
         with open(VEILLE_FILE, 'w', encoding='utf-8') as f:
             json.dump(veille, f, ensure_ascii=False, indent=1)
         log("Veille enrichie : %d complément(s) (affiches/résumés Prochainement)." % changes)
     return changes
+
+
+def decouvre_series_media(max_ajouts=2):
+    """Découverte de nouvelles séries en production via les médias :
+    les titres repérés dans les actualités (Birsen Altuntaş) sont validés
+    sur TVMaze (nom exact, chaîne turque, pas encore diffusée), puis
+    ajoutés à la veille — ils apparaissent dans « Bientôt en production »
+    et leur fil d'actualité démarre aussitôt (enrichi ensuite par
+    enrichit_veille + enrichit_actu, au même passage).
+    Retourne le nombre de séries ajoutées (plafond par passage)."""
+    from datetime import date as _date, timedelta as _td
+    import html as _html
+    try:
+        veille = json.load(open(VEILLE_FILE, encoding='utf-8'))
+        if not isinstance(veille, dict):
+            return 0
+    except Exception:
+        return 0
+    titres_veille = {_nom_normalise(v.get('titre')) for v in veille.values() if isinstance(v, dict)}
+    try:
+        _auto = json.load(open(os.path.join(BASE, 'donnees', 'auto-series.json'), encoding='utf-8'))
+        titres_veille |= {_nom_normalise(a.get('titre')) for a in _auto if isinstance(a, dict)}
+    except Exception:
+        pass
+    try:
+        titres_veille |= {_nom_normalise(t) for t in re.findall(r'"titre":\s*"([^"]+)"', _texte_modele() or '')}
+    except Exception:
+        pass
+    candidats = {}
+    _pages_b = []
+    for _u in ('https://www.birsenaltuntas.com/dizi/', 'https://www.birsenaltuntas.com/'):
+        try:
+            req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
+            _pages_b.append(urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace'))
+        except Exception:
+            pass
+    try:
+        html_b = '\n'.join(_pages_b)
+        for m in re.finditer(r'<a[^>]+href="(https://www\.birsenaltuntas\.com/dizi/[^"]+)"[^>]*>(.*?)</a>', html_b, re.S):
+            txt = _html.unescape(' '.join(re.sub('<[^>]+>', ' ', m.group(2)).split()))
+            for pat in (r'“([^”]{2,40})”\s+dizisi', r'^([^“”:,;()]{2,45}?)\s+dizisinin\b', r'^([^“”:,;()]{2,45}?)\s+dizisi\b'):
+                mm = re.search(pat, txt)
+                if not mm:
+                    continue
+                cand = ' '.join(mm.group(1).split()).strip(' “”"\'')
+                mots = cand.split()
+                if not (1 <= len(mots) <= 5) or len(cand) < 3 or 'dizi' in cand.lower():
+                    continue
+                if cand.lower().startswith(('yeni ', 'bir ', 'bu ', 'şu ')):
+                    continue
+                cle = _nom_normalise(cand)
+                if cle and cle not in titres_veille and cle not in candidats:
+                    candidats[cle] = (cand, txt, m.group(1))
+                break
+            if len(candidats) >= 12:
+                break
+    except Exception:
+        return 0
+    if not candidats:
+        return 0
+    aujourdhui = now_paris().date().isoformat()
+    ajouts = 0
+    for cle, (cand, titre_actu, lien) in candidats.items():
+        if ajouts >= max_ajouts:
+            break
+        try:
+            req = urllib.request.Request('https://api.tvmaze.com/search/shows?q=' + urllib.parse.quote(cand), headers={'User-Agent': 'Mozilla/5.0'})
+            res = json.load(urllib.request.urlopen(req, timeout=20))
+        except Exception:
+            continue
+        show = None
+        for item in res or []:
+            sh = (item or {}).get('show') or {}
+            if _nom_normalise(sh.get('name')) != cle:
+                continue
+            pays = (((sh.get('network') or {}).get('country') or {}).get('code')
+                    or (((sh.get('webChannel') or {}).get('country') or {}).get('code')))
+            if pays and pays != 'TR':
+                continue
+            if sh.get('status') == 'Ended':
+                continue
+            prem = sh.get('premiered') or ''
+            if prem:
+                try:
+                    if _date.fromisoformat(prem) < _date.fromisoformat(aujourdhui) - _td(days=2):
+                        continue
+                except Exception:
+                    continue
+            show = sh
+            break
+        if not show:
+            # Pas (encore) sur TVMaze : entrée « médias seulement » si l'article
+            # signale un démarrage concret (lecture du scénario, tournage,
+            # date annoncée…). enrichit_veille retrouvera la fiche TVMaze
+            # dès qu'elle existera.
+            _signaux = ('okuma provası', 'çekimlerine başlandı', 'yayın tarihi belli oldu',
+                        'kadroya katıldı', 'kadrosuna katıldı', 'başrol')
+            if not any(_sg in titre_actu.lower() for _sg in _signaux):
+                continue
+            _cm = re.search(r'\b(TRT\s?1|ATV|NOW|Kanal D|Show TV|Star TV|TV8|tabii|Netflix|Prime Video)\b', titre_actu, re.I)
+            _chaine = (_cm.group(1) if _cm else '')
+            if _chaine.lower().replace(' ', '') == 'trt1':
+                _chaine = 'TRT 1'
+            _cle_media = 'media-' + cle.replace(' ', '-')[:40]
+            if _cle_media in veille:
+                continue
+            veille[_cle_media] = {'titre': cand, 'chaine': _chaine, 'premiere': '',
+                                   'genres': [], 'affiche': '', 'synopsis': '',
+                                   '_decouvert_le': aujourdhui, '_media_seul': aujourdhui,
+                                   'actu': []}
+            _actu_ajoute(veille[_cle_media], aujourdhui, titre_actu, '', 'Birsen Altuntaş', lien)
+            ajouts += 1
+            log("Nouvelle série en production repérée dans les médias (en attente TVMaze) : %s." % cand)
+            continue
+        sid = str(show.get('id'))
+        veille[sid] = {'titre': show.get('name') or cand, 'tvmaze_id': show.get('id'),
+                       'chaine': ((show.get('network') or {}).get('name')
+                                  or (show.get('webChannel') or {}).get('name') or ''),
+                       'premiere': show.get('premiered') or '', 'genres': [],
+                       'affiche': '', 'synopsis': '', '_decouvert_le': aujourdhui,
+                       'actu': []}
+        _actu_ajoute(veille[sid], aujourdhui, titre_actu, '', 'Birsen Altuntaş', lien)
+        ajouts += 1
+        log("Nouvelle série en production découverte dans les médias : %s (TVMaze #%s)." % (veille[sid]['titre'], sid))
+    if ajouts:
+        os.makedirs(os.path.dirname(VEILLE_FILE), exist_ok=True)
+        with open(VEILLE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(veille, f, ensure_ascii=False, indent=1)
+    return ajouts
+
+
+def enrichit_actu():
+    """Fil d'actualité des séries annoncées : les pages d'actualité (Dizilah,
+    Birsen Altuntaş) sont relues à chaque passage ; les nouveautés sont
+    ajoutées au fil de chaque série (dédupliqué par titre), datées, avec
+    leur source. Retourne le nombre d'entrées ajoutées."""
+    import html as _html
+    try:
+        veille = json.load(open(VEILLE_FILE, encoding='utf-8'))
+        if not isinstance(veille, dict):
+            return 0
+    except Exception:
+        return 0
+    ajouts = 0
+    aujourdhui = now_paris().date().isoformat()
+    _mois = {'january': 1, 'february': 2, 'march': 3, 'april': 4, 'may': 5,
+             'june': 6, 'july': 7, 'august': 8, 'september': 9, 'october': 10,
+             'november': 11, 'december': 12, 'jan': 1, 'feb': 2, 'mar': 3,
+             'apr': 4, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10,
+             'nov': 11, 'dec': 12}
+
+    def _date_en(txt):
+        txt = txt or ''
+        m = re.search(r'(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s+(\d{4})', txt, re.I)
+        if m:
+            mm = _mois.get(m.group(1).lower().rstrip('.'))
+            if mm:
+                return '%04d-%02d-%02d' % (int(m.group(3)), mm, int(m.group(2)))
+        _mois_tr = {'ocak': 1, 'şubat': 2, 'mart': 3, 'nisan': 4, 'mayıs': 5,
+                    'haziran': 6, 'temmuz': 7, 'ağustos': 8, 'eylül': 9,
+                    'ekim': 10, 'kasım': 11, 'aralık': 12}
+        m = re.search(r'(\d{1,2})\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+(\d{4})', txt, re.I)
+        if m:
+            return '%04d-%02d-%02d' % (int(m.group(3)), _mois_tr[m.group(2).lower()], int(m.group(1)))
+        return None
+
+    dizilah_html = ''
+    try:
+        req = urllib.request.Request('https://dizilah.com/news', headers={'User-Agent': 'Mozilla/5.0'})
+        dizilah_html = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace')
+    except Exception:
+        dizilah_html = ''
+    for sid, v in veille.items():
+        if not isinstance(v, dict):
+            continue
+        titre = str(v.get('titre') or '').strip()
+        if not titre:
+            continue
+        cle = _nom_normalise(titre)
+        trouvees = []
+        if dizilah_html:
+            for m in re.finditer(r'<a[^>]+href="(https://dizilah\.com/article/[^"]+)"[^>]*>(.*?)</a>', dizilah_html, re.S):
+                txt = _html.unescape(' '.join(re.sub('<[^>]+>', ' ', m.group(2)).split()))
+                if len(txt) < 8 or cle not in _nom_normalise(txt):
+                    continue
+                date_iso = (_date_en(dizilah_html[max(0, m.start() - 200):m.end() + 400])
+                            or aujourdhui)
+                trouvees.append((date_iso, txt, 'Dizilah', m.group(1)))
+                if len(trouvees) >= 5:
+                    break
+        try:
+            url_b = 'https://www.birsenaltuntas.com/?s=' + urllib.parse.quote(titre)
+            req = urllib.request.Request(url_b, headers={'User-Agent': 'Mozilla/5.0'})
+            html_b = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace')
+            _vus_url = set()
+            for m in re.finditer(r'<a[^>]+href="(https://www\.birsenaltuntas\.com/dizi/[^"]+)"[^>]*>(.*?)</a>', html_b, re.S):
+                if m.group(1) in _vus_url:
+                    continue
+                txt = _html.unescape(' '.join(re.sub('<[^>]+>', ' ', m.group(2)).split()))
+                if len(txt) < 8 or cle not in _nom_normalise(txt):
+                    continue
+                _vus_url.add(m.group(1))
+                _fen = html_b[max(0, m.start() - 200):m.end() + 500]
+                date_iso = _date_en(_fen)
+                if not date_iso:
+                    _dm = re.search(r'(\d{4}-\d{2}-\d{2})', _fen)
+                    date_iso = _dm.group(1) if _dm else aujourdhui
+                trouvees.append((date_iso, txt, 'Birsen Altuntaş', m.group(1)))
+                if len(trouvees) >= 8:
+                    break
+        except Exception:
+            pass
+        for date_iso, txt, source, lien in trouvees[:8]:
+            if _actu_ajoute(v, date_iso, txt, '', source, lien):
+                ajouts += 1
+    if ajouts:
+        os.makedirs(os.path.dirname(VEILLE_FILE), exist_ok=True)
+        with open(VEILLE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(veille, f, ensure_ascii=False, indent=1)
+        log("Fil d'actualité : %d entrée(s) ajoutée(s) (séries annoncées)." % ajouts)
+    return ajouts
+
 
 
 # ---------------------------------------------------------------------------
@@ -1313,12 +1614,26 @@ def main():
             log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
     except Exception as e:
         log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
-    # Prochainement : affiches + résumés FR des séries annoncées (auto).
+    # Nouvelles séries en production repérées dans les médias (auto) :
+    # validées sur TVMaze puis ajoutées à la veille avant enrichissement.
+    try:
+        if decouvre_series_media():
+            changed = True
+    except Exception as e:
+        log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Bientôt en production : affiches + résumés FR des séries annoncées (auto).
     try:
         if enrichit_veille():
             changed = True
     except Exception as e:
         log("Enrichissement de la veille interrompu (%s) — nouvel essai au prochain passage." % e)
+    # Fil d'actualité des séries annoncées : TVMaze (casting/affiche/première)
+    # + pages d'actualité (Dizilah, Birsen Altuntaş), dédupliqué, à chaque passage.
+    try:
+        if enrichit_actu():
+            changed = True
+    except Exception as e:
+        log("Fil d'actualité interrompu (%s) — nouvel essai au prochain passage." % e)
     # Reconstruire à chaque passage : un changement de build_site.py doit être
     # publié même sans nouvel épisode (sinon le site en ligne reste figé).
     # Le modèle complet est photographié AVANT régénération : le générateur ne
