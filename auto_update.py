@@ -120,6 +120,65 @@ def aired_numbers(today_iso, show_id, now_utc=None):
             out.add(num)
     return sorted(out)
 
+def episode_queries(title, n, channel=None):
+    """Requêtes YouTube pour l'épisode n, de la plus précise (chaîne officielle)
+    à la plus large. La recherche s'élargit une requête à la fois."""
+    title = (title or '').strip()
+    channel = (channel or '').strip()
+    out = []
+    def add(q):
+        q = ' '.join(str(q).split())
+        if q and q not in out:
+            out.append(q)
+    if channel:
+        add(f'{channel} {title} {n}. Bölüm')
+        add(f'{title} {n}. Bölüm {channel}')
+        add(f'{channel} {title} {n} Bölüm')
+    add(f'{title} {n}. Bölüm')
+    add(f'{title} {n} Bölüm')
+    add(f'{title} Bölüm {n}')
+    add(f'{title} bolum {n}')
+    add(f'{title} episode {n}')
+    if channel:
+        add(f'{title} {channel} {n}')
+    add(f'{title} {n}')
+    return out
+
+def _candidate_rank(d, title, n):
+    """Classe un résultat YouTube pour l'épisode n de la série title.
+    Retourne (pénalité de correspondance, pénalité de durée, -durée, résultat),
+    ou None si le résultat ne concerne manifestement pas cet épisode.
+    Tri croissant : correspondance au numéro d'abord, puis durée proche d'un
+    épisode complet turc (70 à 180 min), puis la plus longue durée."""
+    ct = norm(d.get('title') or '')
+    tt = norm(title or '')
+    if not tt or tt not in ct:
+        return None
+    n = int(n)
+    if re.search(r'(?<!\d)%d\.\s*bolum' % n, ct) or re.search(r'bolum\s*%d(?!\d)' % n, ct):
+        off = 0
+    elif re.search(r'(?:episode|ep\.?)\s*%d(?!\d)' % n, ct):
+        off = 1
+    elif re.search(r'(?<![\d.])%d(?!\d)' % n, ct):
+        off = 2
+    else:
+        return None
+    if 'fragman' in ct or 'teaser' in ct or 'trailer' in ct:
+        off += 3
+    try:
+        dur = int(d.get('duration') or 0)
+    except Exception:
+        dur = 0
+    if 0 < dur < 300:
+        return None
+    if 70 * 60 <= dur <= 180 * 60:
+        ideal = 0
+    elif dur:
+        ideal = abs(dur - 135 * 60) // 60
+    else:
+        ideal = 9999
+    return (off, ideal, -dur, d)
+
 def find_episode(n, env, title, channel=None):
     """Cherche l'épisode n complet. Retourne (version intégrable ou None,
     meilleure version officielle mais non intégrable ou None).
