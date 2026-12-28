@@ -28,6 +28,17 @@ LOG = os.path.join(BASE, 'auto_update.log')
 DEPLOY_LOG = os.path.join(BASE, 'deployments.jsonl')
 STAMP = os.path.join(DATA, 'last-discovery.txt')
 CI_MODE = os.environ.get('MA_MINETTE_CI') == '1'  # mode GitHub Actions : pas de ship.page
+# Budget de temps pour les recherches d'épisodes par passage (correctif 28/12) :
+# un passage ne doit JAMAIS durer des heures sans publier. Passé ce délai, on
+# arrête les recherches, on publie ce qui a été trouvé, et la suite est cherchée
+# au prochain passage (les épisodes vraiment absents d'abord ; les liens
+# externes re-tentés au plus une fois par jour chacun).
+SEARCH_BUDGET_SECONDS = 600
+SEARCH_DEADLINE = None  # limite (time.time()) fixée par main() à chaque passage
+
+def _budget_depasse():
+    """True si le budget de recherche du passage est épuisé."""
+    return SEARCH_DEADLINE is not None and time.time() > SEARCH_DEADLINE
 
 def now_paris():
     try:
@@ -93,16 +104,49 @@ def _parse_stamp(stamp):
         return None
 
 def episode_schedule(show_id):
-    """[(numéro, datetime de diffusion UTC ou None, date de diffusion)] pour une série TVMaze."""
+    """[(numéro global, datetime de diffusion UTC ou None, date de diffusion)] pour une série TVMaze.
+
+    Numéro global = celui suivi sur Ma Minette (les titres « N. Bölüm ») :
+    mono-saison, c'est le numéro TVMaze tel quel ; si TVMaze renumérote chaque
+    saison à partir de 1, on décale des épisodes des saisons précédentes ; si au
+    contraire la numérotation TVMaze est déjà globale (elle continue d'une saison
+    à l'autre), on la garde telle quelle. Les spéciaux (saison 0) sont ignorés."""
     url = f'https://api.tvmaze.com/shows/{show_id}/episodes'
     req = urllib.request.Request(url, headers={'User-Agent': 'MaMinetteAutoUpdate/1.0'})
     with urllib.request.urlopen(req, timeout=60) as r:
         eps = json.load(r)
+    par_saison = {}
+    lignes = []
+    for e in eps or []:
+        try:
+            _saison_raw = e.get('season')
+            saison = 1 if _saison_raw is None else int(_saison_raw)
+            numero = int(e.get('number'))
+        except Exception:
+            continue
+        if saison <= 0:
+            continue
+        par_saison.setdefault(saison, []).append(numero)
+        lignes.append((saison, numero, e))
+    decalages = {}
+    cumul = 0
+    premiere = True
+    for saison in sorted(par_saison):
+        numeros = par_saison[saison]
+        if premiere:
+            decalages[saison] = 0
+            cumul = max(numeros) if numeros else 0
+            premiere = False
+        elif min(numeros) == 1:
+            decalages[saison] = cumul
+            cumul += max(numeros) if numeros else 0
+        else:
+            decalages[saison] = 0
+            cumul = max(cumul, max(numeros) if numeros else 0)
     out = []
-    for e in eps:
-        if e.get('number'):
-            out.append((int(e['number']), _parse_stamp(e.get('airstamp')),
-                        e.get('airdate') or ''))
+    for saison, numero, e in lignes:
+        out.append((numero + decalages[saison], _parse_stamp(e.get('airstamp')),
+                    e.get('airdate') or ''))
     return out
 
 def aired_numbers(today_iso, show_id, now_utc=None):
@@ -187,6 +231,9 @@ def find_episode(n, env, title, channel=None):
     seen = {}
     external = None
     for q in episode_queries(title, n, channel):
+        if _budget_depasse():
+            log(f"  budget temps du passage épuisé — recherche de « {title} » épisode {n} interrompue, suite au prochain passage.")
+            return (None, external)
         try:
             results = ytsearch(q, env, 10)
         except Exception:
@@ -254,8 +301,16 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
             return True
         return isinstance(e, dict) and e.get('oembed') not in (None, 200)
     missing = [n for n in aired if _a_completer(n)]
+    # Priorité : d'abord les épisodes vraiment absents, ensuite les externes
+    # non intégrables à re-tenter (au plus une fois par jour chacun).
+    missing.sort(key=lambda n: (0 if known.get(str(n)) is None else 1, n))
     changed = False
     for n in missing:
+        if known.get(str(n)) is not None and (retry.get(f"{slug}-{n}") or {}).get('dernier') == today_iso:
+            continue  # externe déjà re-tenté aujourd'hui : nouvel essai demain
+        if _budget_depasse():
+            log(f"  « {title} » : budget temps du passage atteint — les épisodes suivants seront cherchés au prochain passage.")
+            break
         key = f"{slug}-{n}"
         st = retry.get(key, {})
         tentatives = int(st.get('tentatives', 0)) + 1
@@ -264,7 +319,11 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
         deja_present = known.get(str(n))
         log(f"  « {title} » épisode {n} détecté (tentative n°{tentatives}) : "
             f"recherche de la vidéo officielle" + (f" sur {channel}…" if channel else "…"))
-        embed, external = find_episode(n, env, title, channel)
+        try:
+            embed, external = find_episode(n, env, title, channel)
+        except Exception as e:
+            log(f"  épisode {n} : erreur pendant la recherche ({e}) — on passe au suivant, nouvel essai au prochain passage.")
+            continue
         if embed:
             known[str(n)] = embed
             changed = True
@@ -283,7 +342,7 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
             changed = True
             log(f"  épisode {n} : version officielle trouvée mais non intégrable "
                 f"(oEmbed {external.get('oembed')}) — ajout en lien YouTube externe ; "
-                f"la recherche de la version intégrable continue à chaque passage.")
+                f"la recherche de la version intégrable sera retentée au plus une fois par jour.")
         else:
             log(f"  épisode {n} : toujours indisponible — nouvel essai automatique "
                 f"au prochain passage, recherches élargies.")
@@ -1618,9 +1677,18 @@ def main():
     today_iso = now_paris().date().isoformat()
     tracked = _tracked_list()
     changed = False
+    global SEARCH_DEADLINE
+    SEARCH_DEADLINE = time.time() + SEARCH_BUDGET_SECONDS
+    log(f"Budget recherches du passage : {SEARCH_BUDGET_SECONDS // 60} minutes — passé ce délai, on publie le travail fait et la suite est cherchée au prochain passage.")
     for title, show_id, path, channel in tracked:
-        if track_one(title, show_id, path, today_iso, env, channel):
-            changed = True
+        if _budget_depasse():
+            log("Budget temps du passage atteint : on arrête les recherches et on publie le travail fait.")
+            break
+        try:
+            if track_one(title, show_id, path, today_iso, env, channel):
+                changed = True
+        except Exception as e:
+            log(f"« {title} » : erreur inattendue ({e}) — on passe à la série suivante, nouvel essai au prochain passage.")
     # Résumés officiels (turc) des séries suivies : récupération légère réessayée
     # à chaque passage tant que la page de l'épisode n'est pas encore en ligne.
     try:
