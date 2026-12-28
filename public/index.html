@@ -22,6 +22,9 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Ma Minette — Séries turques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('mm-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',t==='light'?'#ffffff':'#0a0a0b');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 :root{
@@ -1343,11 +1346,21 @@ html[data-theme="light"] #mmSeriesFilters{box-shadow:0 6px 14px rgba(17,18,20,.1
 
 
 
-/* 27/12 page video : resume masque derriere une pastille verre D centree (choix auteur D), fermee par defaut */
-.mm-resume-pillD{display:flex!important;width:fit-content!important;max-width:100%;margin:14px auto 0!important;align-items:center;justify-content:center;font-size:13px!important;cursor:pointer!important;font-family:inherit}
-.mm-resume-pillD.hidden{display:none!important}
-.mm-resume-pillD:focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px}
-#epResume h3{display:none!important}
+/* 28/12 page video : resume TOUJOURS visible sous la video, carte douce style du site (choix utilisateur) */
+.ep-resume.mm-resume-polished{position:relative;overflow:hidden;background-color:var(--card)!important;background-image:radial-gradient(130% 100% at 90% -20%,color-mix(in srgb,var(--ink) 8%,transparent),transparent 55%),linear-gradient(180deg,color-mix(in srgb,var(--ink) 4%,transparent),transparent 45%)!important;border:1px solid var(--border)!important;border-left:1px solid var(--border)!important;border-radius:16px!important;padding:22px 22px 16px!important;margin-top:18px!important;box-shadow:var(--shadow),inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent)!important}
+.ep-resume.mm-resume-polished::before{content:"";position:absolute;top:0;left:22px;width:64px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--ink),transparent);opacity:.5;pointer-events:none}
+.ep-resume.mm-resume-polished h3{display:flex!important;align-items:center;gap:10px;color:var(--ink)!important;font-size:18px!important;font-weight:800!important;margin:0 0 12px!important;text-align:left!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;position:relative;z-index:1}
+.ep-resume.mm-resume-polished h3 svg{flex:none;margin-right:0!important;width:17px;height:17px;padding:7px;box-sizing:content-box;border-radius:10px;background:var(--accent-soft);color:var(--ink)}
+.ep-resume .mm-resume-body{position:relative;z-index:1}
+.ep-resume .mm-resume-body::before{content:"“";position:absolute;top:-14px;right:2px;font-family:Georgia,'Times New Roman',serif;font-size:72px;line-height:1;color:var(--ink);opacity:.07;pointer-events:none}
+.ep-resume .mm-resume-body p{margin:0 0 12px!important;font-size:17px!important;line-height:1.7!important;color:var(--ink)!important;text-align:left!important}
+.ep-resume .mm-resume-body p:first-child::first-letter{font-size:1.3em;font-weight:800}
+.ep-resume .mm-resume-body p:last-child{margin-bottom:0!important}
+.ep-resume.mm-resume-polished .src{margin-top:14px!important;padding-top:10px!important;border-top:1px solid var(--border)!important;font-size:13.5px!important;color:var(--muted)!important;position:relative;z-index:1}
+.ep-resume.mm-resume-polished.sans-resume{background-image:none!important}
+.ep-resume.mm-resume-polished.sans-resume::before{opacity:.2}
+.ep-resume.mm-resume-polished.sans-resume .mm-resume-body::before{display:none}
+.ep-resume.mm-resume-polished.sans-resume .mm-resume-body p{color:var(--muted)!important}
 #epResume.mm-res-open{animation:mmResIn .45s ease both}
 @keyframes mmResIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){#epResume.mm-res-open{animation:none!important}}
@@ -1453,6 +1466,16 @@ html[data-theme="dark"] .jpill .pillab{color:#b8b8bc}
 html[data-theme="dark"] .pillinfo{background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 68%),linear-gradient(rgba(44,45,51,.62),rgba(23,24,26,.48))!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
 html[data-theme="dark"] .pillinfo .pillab{color:#b8b8bc}
 
+
+/* 28/12 polices harmonisées : Fraunces (titres élégants) + Inter (texte lisible) — public plutôt féminin */
+:root{--font-display:"Fraunces",Georgia,"Times New Roman",serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{font-family:var(--font-body)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{font-family:var(--font-display)!important}
+#catTitle,#homeTitle,#searchTitle{font-family:var(--font-display)!important;font-size:27px!important;font-weight:700!important;line-height:1.18!important;letter-spacing:.005em}
+.section-title,.homesec h2,.nrow-head h2,.mm-coll-sec h2{font-family:var(--font-display)!important;font-size:22px!important;font-weight:700!important;line-height:1.25!important}
+.series-info h2,.watch-title{font-family:var(--font-display)!important;font-size:25px!important;font-weight:700!important;line-height:1.22!important}
+.eps-head h3{font-family:var(--font-display)!important;font-size:21px!important;font-weight:700!important;line-height:1.3!important}
+.ep-resume.mm-resume-polished h3{font-family:var(--font-display)!important;font-size:20px!important;font-style:italic!important;font-weight:600!important;line-height:1.3!important}
 </style>
 </head>
 <body>
@@ -1556,10 +1579,9 @@ html[data-theme="dark"] .pillinfo .pillab{color:#b8b8bc}
       <button class="btn ghost" id="prevBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5.5v13L9.5 12Z"/><rect x="4.9" y="5.5" width="2.7" height="13" rx="1.1"/></svg> Précédent</button>
       <button class="btn" id="nextBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13l8.5-6.5Z"/><rect x="16.4" y="5.5" width="2.7" height="13" rx="1.1"/></svg> Suivant</button>
     </div>
-    <button type="button" class="mm-resume-pillD hidden" id="epResumeBtn" aria-expanded="false" aria-controls="epResume">Résumé</button>
-    <div class="ep-resume hidden" id="epResume">
+        <div class="ep-resume mm-resume-polished" id="epResume">
       <h3><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M7 3.5h6.8L18.5 8v12.5H7Z"/><path d="M13.7 3.7v4.5h4.5"/><path d="M9.6 13h4.8M9.6 16.4h4.8" stroke-linecap="round"/></svg>Résumé de cet épisode</h3>
-      <p id="epResumeText"></p>
+      <div id="epResumeText" class="mm-resume-body"></div>
       <p class="src" id="epResumeSrc"></p>
     </div>
   </section>
@@ -2376,16 +2398,26 @@ function renderWatch(s, ep){
     if(selectCaptionLang('fr')){ frBtn.setAttribute('aria-pressed', 'true'); sqBtn.setAttribute('aria-pressed', 'false'); }
   };
   sqBtn.onclick = () => { if(selectCaptionLang('sq')){ sqBtn.setAttribute('aria-pressed', 'true'); frBtn.setAttribute('aria-pressed', 'false'); } };
-  const resBox = $('epResume'), resTxt = $('epResumeText'), resSrc = $('epResumeSrc'), resBtn = $('epResumeBtn');
+  const resBox = $('epResume'), resTxt = $('epResumeText'), resSrc = $('epResumeSrc');
   if(ep.resume){
-    resTxt.textContent = ep.resume;
+    resBox.classList.remove('hidden','sans-resume');
+    resBox.classList.remove('mm-res-open'); void resBox.offsetWidth; resBox.classList.add('mm-res-open');
+    var phrases = ep.resume.match(/[^.!?]+[.!?]+["»”)]?\s*/g) || [ep.resume];
+    resTxt.innerHTML = '';
+    for(var i=0;i<phrases.length;i+=3){
+      var pp = document.createElement('p');
+      pp.textContent = phrases.slice(i,i+3).join('').trim();
+      if(pp.textContent) resTxt.appendChild(pp);
+    }
+    if(!resTxt.children.length) resTxt.textContent = ep.resume;
     resSrc.textContent = ep.resume_src ? ('Source : ' + ep.resume_src + ' — résumé officiel, traduit en français.') : 'Résumé officiel, traduit en français.';
-    resBox.classList.add('hidden');
-    resBox.classList.remove('mm-res-open');
-    if(resBtn){ resBtn.classList.remove('hidden'); resBtn.setAttribute('aria-expanded','false'); resBtn.onclick = () => { const ouvre = resBox.classList.contains('hidden'); if(ouvre){ resBox.classList.remove('hidden'); resBox.classList.add('mm-res-open'); } else { resBox.classList.add('hidden'); resBox.classList.remove('mm-res-open'); } resBtn.setAttribute('aria-expanded', ouvre ? 'true' : 'false'); }; }
   } else {
-    resBox.classList.add('hidden'); resBox.classList.remove('mm-res-open'); resTxt.textContent = ''; resSrc.textContent = '';
-    if(resBtn){ resBtn.classList.add('hidden'); resBtn.setAttribute('aria-expanded','false'); resBtn.onclick = null; }
+    resBox.classList.remove('hidden'); resBox.classList.add('sans-resume'); resBox.classList.remove('mm-res-open');
+    resTxt.innerHTML = '';
+    var p2 = document.createElement('p');
+    p2.textContent = "Le résumé officiel de cet épisode n’est pas encore disponible. Il sera ajouté automatiquement dès que la chaîne officielle le publie — tu n’as rien à faire.";
+    resTxt.appendChild(p2);
+    resSrc.textContent = '';
   }
   $('watchBack').onclick = () => location.hash = '#/serie/' + s.id;
   const idx = s.episodes.findIndex(e => e.n === ep.n);
