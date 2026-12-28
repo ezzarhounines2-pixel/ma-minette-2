@@ -28,6 +28,8 @@
 - Téléphone : après re-téléchargement, il peut y avoir des doublons « (1) »,
   « (2) ». On prend toujours le fichier au nom exact, sans suffixe.
 
+- **Proposer spontanément les améliorations** (28/12) : quand une chose peut aller plus vite ou mieux (déclenchement immédiat au dépôt, parallélisation, etc.), le proposer d'initiative, sans attendre qu'elle le demande.
+
 ## 2. Le site (à ne jamais casser)
 
 - Site mobile, public surtout féminin : séries turques, épisodes complets.
@@ -46,8 +48,10 @@
   pilule soulignée actuelle — ne jamais y toucher.
 - Ne jamais écraser le modèle complet (`site/index.html`) par une version nue :
   le robot recoud les données fraîches dans le modèle (affiches, page Séries,
-  badges). Déposer les fichiers aux bons endroits : robots + données à la
-  racine du dépôt, modèle dans `site/`.
+  badges). Déposer les fichiers aux bons endroits : robots à la
+  racine du dépôt, modèle dans `site/`, et fichiers de données lus par
+  le robot (`veille.json`, `langues-episodes.json`) dans `donnees/`
+  (une amorce à la racine est fusionnée automatiquement dans `donnees/`).
 
 ## 3. Sous-titres : objectif « tous les épisodes, automatiquement »
 

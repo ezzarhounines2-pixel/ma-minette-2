@@ -600,7 +600,8 @@ def inject_affiches():
 # Les résultats vont dans langues-episodes.json (lu par build_site.py) ;
 # le positif est aussi recopié dans le modèle du site, donc jamais perdu.
 # ---------------------------------------------------------------------------
-LANGUES_FILE = os.path.join(BASE, 'langues-episodes.json')
+LANGUES_FILE = os.path.join(BASE, 'donnees', 'langues-episodes.json')
+LANGUES_SEED = os.path.join(BASE, 'langues-episodes.json')  # amorce éventuelle à la racine
 PROBE_MAX = int(os.environ.get('MA_MINETTE_PROBE_MAX', '40') or '40')
 
 
@@ -650,6 +651,36 @@ def _sonde_episode(vid, env):
         return None
 
 
+def _diag_charge():
+    """Diagnostic des sous-titres (donnees/langues-episodes.json).
+
+    Fusionne au passage l'amorce éventuelle déposée à la racine
+    (langues-episodes.json racine) dans le fichier réel de donnees/,
+    pour qu'un dépôt à la racine ne soit jamais perdu.
+    """
+    os.makedirs(os.path.dirname(LANGUES_FILE), exist_ok=True)
+    diag = {}
+    try:
+        d = json.load(open(LANGUES_FILE, encoding='utf-8'))
+        if isinstance(d, dict):
+            diag = d
+    except Exception:
+        pass
+    try:
+        amorce = json.load(open(LANGUES_SEED, encoding='utf-8'))
+    except Exception:
+        amorce = {}
+    if isinstance(amorce, dict):
+        for sid, eps in amorce.items():
+            if not isinstance(eps, dict):
+                continue
+            cible = diag.setdefault(sid, {})
+            for n, entree in eps.items():
+                if n not in cible:
+                    cible[n] = entree
+    return diag
+
+
 def sonde_langues(env, max_n=None):
     """Sonde un lot d'épisodes sans diagnostic de sous-titres encore.
 
@@ -673,12 +704,7 @@ def sonde_langues(env, max_n=None):
         series = json.loads(lg.split(' = ', 1)[1][:-1])
     except Exception:
         return 0
-    try:
-        existant = json.load(open(LANGUES_FILE, encoding='utf-8'))
-        if not isinstance(existant, dict):
-            existant = {}
-    except Exception:
-        existant = {}
+    existant = _diag_charge()
     a_faire = []
     for sr in series:
         if not isinstance(sr, dict):
@@ -877,12 +903,7 @@ def genere_sous_titres(env, max_n=None):
         series = json.loads(lg.split(' = ', 1)[1][:-1])
     except Exception:
         return 0
-    try:
-        diag_global = json.load(open(LANGUES_FILE, encoding='utf-8'))
-        if not isinstance(diag_global, dict):
-            diag_global = {}
-    except Exception:
-        diag_global = {}
+    diag_global = _diag_charge()
     il_y_a_30j = (now_paris().date() - timedelta(days=30)).isoformat()
     a_faire = []
     for sr in series:
@@ -953,7 +974,8 @@ def genere_sous_titres(env, max_n=None):
 # Les futures séries annoncées par la veille sont enrichies de la même
 # façon, automatiquement, sans aucune action manuelle.
 # ---------------------------------------------------------------------------
-VEILLE_FILE = os.path.join(BASE, 'veille.json')
+VEILLE_FILE = os.path.join(BASE, 'donnees', 'veille.json')
+VEILLE_SEED = os.path.join(BASE, 'veille.json')  # amorce éventuelle à la racine
 
 
 def _tvmaze_show(sid):
@@ -993,6 +1015,33 @@ def enrichit_veille():
     except Exception:
         return 0
     changes = 0
+    # Fusion de l'amorce éventuelle déposée à la racine (veille.json racine)
+    # dans le vrai fichier de donnees/ : les titres nouveaux sont ajoutés,
+    # les champs manquants (affiche, résumé...) sont complétés.
+    try:
+        amorce = json.load(open(VEILLE_SEED, encoding='utf-8'))
+    except Exception:
+        amorce = {}
+    if isinstance(amorce, dict):
+        titres_connus = {str(v.get('titre') or '').strip().lower(): v
+                         for v in veille.values() if isinstance(v, dict)}
+        for sid_seed, v_seed in amorce.items():
+            if not isinstance(v_seed, dict):
+                continue
+            cle = str(v_seed.get('titre') or '').strip().lower()
+            if cle and cle in titres_connus:
+                existante = titres_connus[cle]
+                for champ in ('affiche', 'synopsis', 'premiere', 'chaine', 'tvmaze_id'):
+                    if not existante.get(champ) and v_seed.get(champ):
+                        existante[champ] = v_seed[champ]
+                        changes += 1
+                if not existante.get('genres') and v_seed.get('genres'):
+                    existante['genres'] = v_seed['genres']
+                    changes += 1
+            elif sid_seed not in veille:
+                veille[sid_seed] = v_seed
+                changes += 1
+    os.makedirs(os.path.dirname(VEILLE_FILE), exist_ok=True)
     # Déduplication par titre : garder l'entrée la plus riche.
     vus = {}
     for sid, v in list(veille.items()):
