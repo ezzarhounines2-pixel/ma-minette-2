@@ -1602,6 +1602,236 @@
    "src": "audio-intro/8d48520a012396f7886b.mp3",
    "rate": "+2%",
    "dur": 1.0
+  },
+  "titre_yargi": {
+   "src": "audio-intro/78d81651b077228c5e01.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_cukur": {
+   "src": "audio-intro/d31617f735ca51940d90.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_sen-cal-kapimi": {
+   "src": "audio-intro/559ae96655704e387c0d.mp3",
+   "rate": "+2%",
+   "dur": 1.08
+  },
+  "titre_kurulus-osman": {
+   "src": "audio-intro/7b96e15f88f001765116.mp3",
+   "rate": "+2%",
+   "dur": 1.08
+  },
+  "ep_153": {
+   "src": "audio-intro/3a257d7cbb2edffb611b.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_154": {
+   "src": "audio-intro/08a11f96ffc4ffd38f94.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_155": {
+   "src": "audio-intro/5175ce17c750f74f067f.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_156": {
+   "src": "audio-intro/6071c87da647c8243d0e.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_157": {
+   "src": "audio-intro/5c6093e015ba57c3c875.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_158": {
+   "src": "audio-intro/88a2623c38e3f088ea8f.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_159": {
+   "src": "audio-intro/1a41b1011268ba77b143.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_160": {
+   "src": "audio-intro/f89c0f936d590e5ecf28.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_161": {
+   "src": "audio-intro/5c928491800a3de2521b.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_162": {
+   "src": "audio-intro/be2a897eeb0fc968553d.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_163": {
+   "src": "audio-intro/ffd5945f8d2d7a375540.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_164": {
+   "src": "audio-intro/12640843ae9a106a8e6f.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_165": {
+   "src": "audio-intro/b33b24b9844e62a87fef.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_166": {
+   "src": "audio-intro/9ff0ede08c55af4dfcfc.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_167": {
+   "src": "audio-intro/897307121b81f171edd7.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_168": {
+   "src": "audio-intro/015717fdd22fa5779967.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_169": {
+   "src": "audio-intro/58e0114852d4b5547742.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_170": {
+   "src": "audio-intro/76bbcf0c00c4713694ad.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_171": {
+   "src": "audio-intro/d66daa609bf39a658f18.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_172": {
+   "src": "audio-intro/408d67c6ae04435406b9.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_173": {
+   "src": "audio-intro/93fdcb0deeab9c3b0dd7.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_174": {
+   "src": "audio-intro/98e548e44853b2922d00.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_175": {
+   "src": "audio-intro/b37f0a18aa7769a79046.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_176": {
+   "src": "audio-intro/b424a4164fc16080bce9.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_177": {
+   "src": "audio-intro/fd58c3822838fdec6ef1.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_178": {
+   "src": "audio-intro/2864649b48dff09ed876.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_179": {
+   "src": "audio-intro/d7416d408c61164bfb19.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_180": {
+   "src": "audio-intro/71152ea0bd62f1281508.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_181": {
+   "src": "audio-intro/b9eb380544606b78161f.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_182": {
+   "src": "audio-intro/f173436e7e5b702b132a.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_183": {
+   "src": "audio-intro/a62d713bd3b3f1daf804.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_184": {
+   "src": "audio-intro/ba7c4efcf78f26ca004f.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_185": {
+   "src": "audio-intro/6eceb09efec874874ae0.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_186": {
+   "src": "audio-intro/6813a04145db3dddc049.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_187": {
+   "src": "audio-intro/f25bdef498afd4c97960.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_188": {
+   "src": "audio-intro/17c9c44a614bcd30e115.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_189": {
+   "src": "audio-intro/ab0041f2c13597fbd6c7.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_190": {
+   "src": "audio-intro/892dbbd85c256e589404.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_191": {
+   "src": "audio-intro/752fd8c87c6dd11f2f43.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_192": {
+   "src": "audio-intro/913ddb99349d0715554c.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_193": {
+   "src": "audio-intro/913e7079bfacee1113e7.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "ep_194": {
+   "src": "audio-intro/aa79916e1e52f8d3ff07.mp3",
+   "rate": "+2%",
+   "dur": 1.0
   }
  }
 }
