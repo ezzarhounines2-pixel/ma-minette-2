@@ -1,0 +1,31 @@
+# Déclenchement immédiat après un dépôt manuel sur GitHub.
+# Quand la propriétaire dépose des fichiers du site (dans le dossier site/,
+# ou des .py / .json à la racine), ce workflow démarre aussitôt le workflow
+# existant « Ma Minette — mises à jour automatiques » au lieu d'attendre
+# le prochain passage prévu (toutes les 30 minutes).
+# Les commits faits par le robot lui-même (avec le jeton GitHub) ne
+# déclenchent pas ce workflow : aucune boucle possible.
+name: Déclenchement après dépôt
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '*.py'
+      - '*.json'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: ma-minette-declenchement
+  cancel-in-progress: false
+jobs:
+  lance:
+    name: Lancer les mises à jour automatiques
+    runs-on: ubuntu-latest
+    steps:
+      - name: Démarrer « Ma Minette — mises à jour automatiques »
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run "Ma Minette — mises à jour automatiques" --repo "${{ github.repository }}" --ref main
