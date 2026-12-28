@@ -1489,7 +1489,7 @@ h1{font-family:var(--font-display)!important}
 .mm-cc-group{display:flex;gap:5px;flex:none}
 .mm-cc-group .lang-choice{flex:none;justify-content:center;min-height:30px;padding:0 9px;font-size:12px}
 .mm-cc-hint{flex-basis:100%;margin:1px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.4}
-</style>
+.upcard .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.up-resume{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:8px}</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -2121,11 +2121,12 @@ function setActiveCat(key){
 function upcardHTML(u){
   return `<div class="upcard">
     <div class="poster" style="background:linear-gradient(135deg,${u.hue[0]},${u.hue[1]})">
+      ${u.affiche ? '<img src="'+esc(u.affiche)+'" alt="" loading="lazy">' : ''}
       <span class="badge">Bientôt</span>
       <span class="initial" aria-hidden="true">${esc(u.titre.charAt(0))}</span>
       <span class="poster-caption" aria-hidden="true"><span class="poster-title">${esc(u.titre)}</span></span>
     </div>
-    <div class="poster-infos"><span class="pi">${IC.cal} Première : ${u.premiere ? fmtMaj(u.premiere) : 'date à confirmer'}</span><span class="pi">${esc(u.chaine)}${u.genres && u.genres.length ? ' • ' + esc(u.genres.join(', ')) : ''}</span></div>
+    <div class="poster-infos"><span class="pi">${IC.cal} Première : ${u.premiere ? fmtMaj(u.premiere) : 'date à confirmer'}</span><span class="pi">${esc(u.chaine)}${u.genres && u.genres.length ? ' • ' + esc(u.genres.join(', ')) : ''}</span>${u.synopsis ? '<div class="up-resume">'+esc(u.synopsis)+'</div>' : ''}</div>
 </div>`;
 }
 function renderCat(cat){
