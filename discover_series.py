@@ -6,13 +6,13 @@
 1. Repère les séries turques en cours sur les diffuseurs principaux (grille TVMaze pays TR, hier–aujourd'hui) ET les nouveautés annoncées (grille des 30 prochains jours : premières à venir suivies dans donnees/veille.json jusqu'à leur éligibilité).
 2. Pour les candidates jamais évaluées : cherche la chaîne YouTube officielle/distributeur,
    cartographie les épisodes complets et teste leur intégrabilité (oEmbed).
-3. Ajoute au site si : numérotation continue depuis l'épisode 1 et >= 75 % des épisodes cartographiés
-   intégrables. **Exception nouvelle série** : si la série vient de sortir (≤ 4 épisodes diffusés
-   ou première diffusion ≤ 60 jours), le seuil est abaissé à 50 % (avec au moins 1 épisode intégrable)
-   pour ne pas la manquer à ses débuts ; elle est suivie automatiquement et complétée au fur et à mesure.
-   Une série partielle (ex. 3 épisodes sur 4, épisode 1 bloqué) est acceptée mais
-   signalée « incomplète » sur le site, avec la liste des épisodes manquants. Sinon : exclusions motivées,
-   réévaluées sous 3 jours.
+3. **Règle utilisateur (27/12/2026) : on met TOUT.** Une série en cours est ajoutée dès qu'au moins
+   un épisode officiel est cartographié — même si elle vient de sortir avec 1 seul épisode, même si
+   des épisodes manquent ou ne sont que en lien externe. Plus aucun seuil de pourcentage ni de
+   cartographie minimale ne refuse une série. Les épisodes manquants ou hors lecteur sont signalés
+   « incomplets » sur le site (liste dans la fiche) et leur recherche est relancée sans relâche par
+   auto_update.py à chaque passage. Une candidate sans chaîne officielle ni cartographie n'est pas
+   abandonnée : elle est réévaluée à chaque passage.
 4. Régénère le site et le redéploie (ship.page) si au moins une série est ajoutée.
 
 Les séries déjà terminées ne sont pas découvertes ici (elles restent validées au cas par cas).
@@ -22,7 +22,7 @@ from datetime import date, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
-from auto_update import log, ensure_env, oembed_code, ytsearch, deploy  # noqa: E402
+from auto_update import log, ensure_env, oembed_code, ytsearch, deploy, inject_affiches  # noqa: E402
 
 DATA = os.path.join(BASE, 'donnees')
 AUTO_FILE = os.path.join(DATA, 'auto-series.json')
@@ -30,14 +30,11 @@ EXCL_FILE = os.path.join(DATA, 'discovery-exclusions.json')
 VEILLE_FILE = os.path.join(DATA, 'veille.json')
 MAX_PER_RUN = 4
 MIN_PREMIERE = '2025-01-01'
-# Exception « nouvelle série » (depuis le 25/12/2026) : une série qui vient de sortir
-# (≤ 4 épisodes diffusés ou première ≤ 60 jours) ne doit pas être écartée parce qu'un
-# seul épisode manquant la ferait passer sous les 75 % : seuil abaissé à 50 % et
-# cartographie minimale de la moitié des épisodes diffusés. Elle est alors suivie
-# automatiquement et complétée au fur et à mesure de la diffusion.
+# « Nouvelle série » (≤ 4 épisodes diffusés ou première ≤ 60 jours) : sert seulement
+# à signaler la série comme nouvelle sur le site ; ce n'est plus un seuil d'acceptation
+# (règle utilisateur du 27/12/2026 : on met tout, voir la docstring).
 NEW_MAX_EPISODES = 4
 NEW_MAX_DAYS = 60
-NEW_MIN_RATIO = 0.50
 NETWORKS = {'kanal d', 'star tv', 'show tv', 'atv', 'now', 'trt 1', 'trt', 'kanal 7', 'tv8', 'trt 1'}
 GENRE_EXCLU = {'reality', 'talk', 'news', 'sport', 'game show', 'variety', 'music', 'documentary'}
 GENRE_FR = {'Drama': 'Drame', 'Romance': 'Romance', 'Comedy': 'Comédie', 'Thriller': 'Thriller',
@@ -102,7 +99,13 @@ def epnum(t):
 
 def find_official_channel(title, env):
     """Première chaîne (officielle présumée) ayant un épisode complet intégrable.
-    Plusieurs formulations de recherche (la recherche YouTube échoue parfois à vide)."""
+    Plusieurs formulations de recherche (la recherche YouTube échoue parfois à vide).
+    Repli « on met tout » (27/12/2026) : si aucun épisode intégrable n'est trouvé,
+    retourne quand même la meilleure chaîne candidate (score ≥ 2 : le nom de la
+    chaîne rappelle la série ou un diffuseur principal), pour cartographier les
+    épisodes en lien externe ; auto_update.py cherchera ensuite la version
+    intégrable à chaque passage."""
+    fallback = None
     for q in (f'{title} 1. Bölüm', f'{title} Bölüm 1', f'{title} dizisi'):
         scored = []
         for d in ytsearch(q, env, n=6):
@@ -122,10 +125,12 @@ def find_official_channel(title, env):
                 score += 1
             scored.append((-score, d))
         scored.sort(key=lambda x: x[0])
-        for _, d in scored:
+        for negscore, d in scored:
             if d.get('channel_id') and oembed_code(d['id']) == 200:
                 return d['channel_id'], d.get('channel') or ''
-    return None, ''
+            if fallback is None and d.get('channel_id') and -negscore >= 2:
+                fallback = (d['channel_id'], d.get('channel') or '')
+    return fallback if fallback else (None, '')
 
 def cartography(cid, env, max_ep):
     items = enum_channel(cid, env)
@@ -140,12 +145,10 @@ def cartography(cid, env, max_ep):
         n = epnum(t)
         if n and 1 <= n <= max_ep:
             cand.setdefault(n, []).append(d)
-    # extension continue depuis l'épisode 1
-    mapped = []
-    n = 1
-    while n in cand:
-        mapped.append(n)
-        n += 1
+    # Règle utilisateur (27/12/2026) : on prend tous les épisodes trouvés, même
+    # avec des trous (ex. épisode 1 introuvable pour l'instant) ; les absents
+    # seront signalés manquants sur le site et recherchés sans relâche.
+    mapped = sorted(cand.keys())
     chosen = {}
     embeddable = 0
     for n in mapped:
@@ -266,12 +269,9 @@ def main():
         if norm(title) in known_norm:
             continue
         if sid in excl:
-            try:
-                if (today - date.fromisoformat(excl[sid].get('date', ''))).days < 3:
-                    continue
-                del excl[sid]  # exclusion expirée (>3 jours) : réévaluer
-            except Exception:
-                continue
+            # Jamais abandonnée : une candidate sans chaîne ni cartographie
+            # est réévaluée à chaque passage (règle utilisateur, 27/12/2026).
+            del excl[sid]
         evaluated += 1
         log(f"Évaluation de « {title} » ({c['network']}, {len(c['aired'])} épisode(s) diffusés)…")
         cid, chname = find_official_channel(title, env)
@@ -283,25 +283,24 @@ def main():
         ratio = (emb / len(mapped)) if mapped else 0
         manquants = [n for n in c['aired'] if chosen.get(str(n), {}).get('oembed') != 200]
         complet = not manquants
-        # Exception « nouvelle série » : peu d'épisodes diffusés et/ou première récente.
+        # « Nouvelle série » : uniquement pour signaler la série comme nouvelle
+        # (note/badge sur le site), plus comme seuil d'acceptation.
         try:
             age_jours = (today - date.fromisoformat(show.get('premiered') or '')).days
         except Exception:
             age_jours = 9999
         is_new = len(c['aired']) <= NEW_MAX_EPISODES or age_jours <= NEW_MAX_DAYS
-        seuil = NEW_MIN_RATIO if is_new else 0.75
-        min_mapped = ((len(c['aired']) + 1) // 2) if is_new else (len(c['aired']) - 2)
-        reasons = []
+        # Règle utilisateur (27/12/2026) : on met TOUT. Dès qu'au moins un épisode
+        # officiel est cartographié (même 1 seul, même incomplet ou seulement en
+        # lien externe), la série est ajoutée ; les manquants sont signalés sur
+        # sa page (complet/episodes_manquants ci-dessous) et auto_update.py
+        # relancera leur recherche à chaque passage, indéfiniment.
         if not mapped:
-            reasons.append('aucun épisode cartographié')
-        if len(mapped) < min_mapped:
-            reasons.append(f"cartographie incomplète ({len(mapped)}/{len(c['aired'])} diffusés)")
-        if ratio < seuil or (is_new and emb < 1):
-            tag = ' (nouvelle série : seuil abaissé à 50 %)' if is_new else ''
-            reasons.append(f"couverture intégrable insuffisante ({emb}/{len(mapped)}){tag}")
-        if reasons:
-            excl[sid] = {'titre': title, 'motif': '; '.join(reasons), 'date': today.isoformat()}
-            log(f"  ✗ « {title} » écartée : {'; '.join(reasons)}.")
+            excl[sid] = {'titre': title,
+                         'motif': 'aucun épisode officiel cartographié pour le moment',
+                         'date': today.isoformat()}
+            log(f"  ✗ « {title} » pas encore ajoutée : aucun épisode officiel cartographié "
+                f"— réévaluée au prochain passage.")
             continue
         slug = slugify(title, f"serie-{sid}")
         save_json(os.path.join(DATA, f'{slug}-episodes.json'), chosen)
@@ -329,6 +328,11 @@ def main():
                          + (summary[:240] if summary else '')),
             'statut': 'En cours', 'hue': list(hue), 'file': f'{slug}-episodes.json',
             'badge': 'Nouveau',
+            # Affiche officielle (grande image portrait TVMaze) : injectee dans
+            # le site par auto_update.inject_affiches() apres chaque regeneration,
+            # pour que la serie ait sa belle affiche partout, visages bien places.
+            'affiche': ((show.get('image') or {}).get('original') or (show.get('image') or {}).get('medium') or ''),
+            'affiche_focale': '50% 25%',
             'note': note,
             'complet': complet, 'nouvelle': bool(is_new), 'episodes_manquants': manquants, 'diffuses': len(c['aired']),
             'tvmaze_id': sid, 'added': today.isoformat(), 'maj': today.isoformat(),
@@ -337,7 +341,7 @@ def main():
         known_norm.add(norm(title))
         added += 1
         extra = '' if complet else f" (INCOMPLÈTE : épisode(s) manquant(s) {', '.join(map(str, manquants))})"
-        tag_new = ' [nouvelle série : exception 50 %]' if (is_new and not complet) else ''
+        tag_new = ' [nouvelle série]' if (is_new and not complet) else ''
         log(f"  ✓ « {title} » AJOUTÉE au site : {len(mapped)} épisodes cartographiés, {emb} intégrables{extra}{tag_new} (chaîne : {chname}).")
     save_json(AUTO_FILE, auto)
     save_json(EXCL_FILE, excl)
@@ -347,6 +351,10 @@ def main():
                            capture_output=True, text=True, cwd=BASE, timeout=300)
         log('Site régénéré : ' + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
         if b.returncode == 0:
+            try:
+                inject_affiches()
+            except Exception as e:
+                log(f"Injection des affiches ignorée ({e})")
             rec = deploy()
             if rec and rec.get('url'):
                 log(f"Site redéployé automatiquement : {rec['url']} (expire le {rec.get('expires_at')})")
