@@ -1786,6 +1786,23 @@ h1{font-family:var(--font-display)!important}
 #mmComBtn{position:absolute;right:10px;bottom:10px;z-index:5;background:rgba(16,16,20,.85);border:1px solid #3d3d48;color:#f3f1ec;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px}
 #mmComBtn .nb{background:#f3f1ec;color:#141414;border-radius:999px;padding:1px 7px;margin-left:5px;font-size:11px}
 </style>
+<style id="mmModuleProchainsCss">
+/* ===== Module Prochains épisodes (accueil, sous Nouveautés) — validé le 28/12 ===== */
+.mm-titlerowB{display:block;margin-top:7px;text-align:center}
+.mm-titlerowB .mm-t2{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:700;line-height:1.2;height:auto;-webkit-line-clamp:3}
+.mm-metaB{display:block;text-align:center;font-size:12.5px;color:#9a9a9a;margin-top:4px}
+.mm-metaB b{color:#f3f1ec;font-weight:700}
+.mm-metaB .d{color:#e06c78;font-weight:700}
+.mm-bell.mm-bell-lowB{top:auto!important;bottom:8px;width:34px;height:34px;background:rgba(10,10,11,.55)}
+.mm-bell.mm-bell-lowB svg{width:17px;height:17px}
+.upcard .poster{position:relative}
+.up-title-rowB{display:block;width:100%;text-align:center;padding:4px 8px 2px}
+.up-titleB{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700;color:var(--ink,#f3f1ec);line-height:1.15}
+.mm-soon-badge2{display:inline-block;background:#f3f1ec;color:#141414;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:99px;text-transform:uppercase}
+.mm-soon-title2{font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.05;margin-top:10px}
+.mm-soon-metaB{color:var(--muted,#9a958c);font-size:13px;margin-top:6px}
+.mm-soon-sec.mm-soon-headB{padding-top:16px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -2418,12 +2435,11 @@ function upcardHTML(u){
   return `<div class="upcard">
     <div class="poster" style="background:linear-gradient(135deg,${u.hue[0]},${u.hue[1]})">
       ${u.affiche ? '<img src="'+esc(u.affiche)+'" alt="" loading="lazy">' : ''}
-      <span class="badge">Bientôt</span>
       <span class="initial" aria-hidden="true">${esc(u.titre.charAt(0))}</span>
-      <span class="poster-caption" aria-hidden="true"><span class="poster-title">${esc(u.titre)}</span></span>
+      <span class="mm-bell mm-bell-lowB${mmRappelActif(u.titre)?' actif':''}" data-bell="${esc(u.titre)}" role="button" tabindex="0" aria-pressed="${mmRappelActif(u.titre)?'true':'false'}" aria-label="Me prévenir à la sortie de ${esc(u.titre)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
     </div>
-    <div class="poster-infos"><span class="pi">${IC.cal} Première : ${u.premiere ? fmtMaj(u.premiere) : 'date à confirmer'}</span><span class="pi">${esc(u.chaine)}${u.genres && u.genres.length ? ' • ' + esc(u.genres.join(', ')) : ''}</span>${u.synopsis ? '<div class="up-resume">'+esc(u.synopsis)+'</div>' : ''}</div>
-</div>`;
+    <div class="poster-infos"><span class="up-title-rowB"><span class="poster-title up-titleB">${esc(u.titre)}</span></span><span class="pi">${IC.cal} Première : ${u.premiere ? fmtMaj(u.premiere) : 'date à confirmer'}</span><span class="pi">${esc(u.chaine)}${u.genres && u.genres.length ? ' • ' + esc(u.genres.join(', ')) : ''}</span>${u.synopsis ? '<div class="up-resume">'+esc(u.synopsis)+'</div>' : ''}</div>
+  </div>`;
 }
 function renderCat(cat){
   const grid = $('catGrid');
@@ -5009,10 +5025,10 @@ function mmRenderNouveautesProchainement(){
     var hostP=document.getElementById('mmProchainement');
     if(hostP){
       if(window.MM_PROCHAINEMENT && MM_PROCHAINEMENT.length){
-        var html2='<div class="mm-mod-head"><h2>Bientôt en production</h2></div><div class="mm-sub">Dates officielles des chaînes</div><div class="mm-rail">';
+        var html2='<div class="mm-mod-head"><h2>Prochains épisodes</h2></div><div class="mm-sub">Horaires des prochaines diffusions</div><div class="mm-rail">';
         MM_PROCHAINEMENT.forEach(function(r){
-          var epTxt=r.ep_global?('Ép. '+r.ep_global):r.ep_tvmaze;
-          html2+='<a class="mm-cardB" href="#/serie/'+encodeURIComponent(r.slug)+'"><span class="mm-bell'+(mmRappelActif(r.titre)?' actif':'')+'" data-bell="'+esc(r.titre)+'" role="button" tabindex="0" aria-pressed="'+(mmRappelActif(r.titre)?'true':'false')+'" aria-label="Me prévenir à la sortie de '+esc(r.titre)+'">'+MM_BELL_SVG+'</span><span class="mm-poster"><img loading="lazy" src="'+mmThumbFor(r.slug,'')+'" alt=""></span><span class="mm-t2">'+esc(r.titre)+'</span><span class="mm-m2">'+epTxt+' · '+esc(r.chaine||'')+'</span><span class="mm-tag">'+esc(mmDateLabel(r.date))+'</span></a>';
+          var epTxt=r.ep_global?('Épisode '+r.ep_global):r.ep_tvmaze;
+          html2+='<a class="mm-cardB" href="#/serie/'+encodeURIComponent(r.slug)+'"><span class="mm-poster"><img loading="lazy" src="'+mmThumbFor(r.slug,'')+'" alt=""><span class="mm-bell mm-bell-lowB'+(mmRappelActif(r.titre)?' actif':'')+'" data-bell="'+esc(r.titre)+'" role="button" tabindex="0" aria-pressed="'+(mmRappelActif(r.titre)?'true':'false')+'" aria-label="Me prévenir à la sortie de '+esc(r.titre)+'">'+MM_BELL_SVG+'</span></span><span class="mm-titlerowB"><span class="mm-t2">'+esc(r.titre)+'</span></span><span class="mm-metaB"><b>'+esc(epTxt)+'</b> · <span class="d">'+esc(mmDateLabel(r.date))+'</span></span></a>';
         });
         hostP.innerHTML=html2+'</div>';
       } else { hostP.style.display='none'; }
@@ -5092,10 +5108,10 @@ function soonOpen(titre){
   infos+='<div class="mm-soon-fi"><div class="k">Première</div><div class="v">'+esc(u.premiere?soonFmt(u.premiere):"date à confirmer")+'</div></div>';
   ov.innerHTML='<div class="mm-soon-sheet" role="dialog" aria-label="Fiche série">'
     +'<div class="mm-soon-top"><button type="button" class="mm-soon-back" id="mmSoonBack">‹ Retour</button><span class="mm-soon-top-t">Fiche série</span><button type="button" class="mm-soon-bell" id="mmSoonBellTop" aria-label="Me prévenir à la première diffusion">🔔</button></div>'
-    +'<div class="mm-soon-hero" style="background:linear-gradient(160deg,'+hue[0]+','+hue[1]+')">'+(u.affiche?'<img src="'+esc(u.affiche)+'" alt="">':'')+'<span class="mm-soon-badge">BIENTÔT EN PRODUCTION</span><span class="mm-soon-title">'+esc(u.titre)+'</span></div>'
-    +'<div class="mm-soon-infos">'+infos+'</div>'
+    +'<div class="mm-soon-hero" style="background:linear-gradient(160deg,'+hue[0]+','+hue[1]+')">'+(u.affiche?'<img src="'+esc(u.affiche)+'" alt="">':'')+'</div>'
+    +'<div class="mm-soon-sec mm-soon-headB"><span class="mm-soon-badge2">Bientôt en production</span><div class="mm-soon-title2">'+esc(u.titre)+'</div><div class="mm-soon-metaB">'+(u.genres&&u.genres.length?esc(u.genres.join(", ")):esc(u.chaine||"Chaîne turque"))+'</div></div>'+'<div class="mm-soon-infos">'+infos+'</div>'
     +'<div class="mm-soon-sec">'
-    +(u.genres&&u.genres.length?'<div class="mm-soon-genres">'+esc(u.genres.join(", "))+'</div>':'')
+    +''
     +(u.synopsis?'<h3>Le résumé</h3><p class="mm-soon-resume">'+esc(u.synopsis)+'</p>':'')
     +(casting?'<h3>Casting principal</h3><div class="mm-soon-casting">'+casting+'</div>':'')
     +'<h3>Fil d’actualité</h3><p class="mm-soon-maj">✦ Mis à jour automatiquement dès qu’une annonce tombe.</p>'
@@ -5115,6 +5131,7 @@ document.addEventListener("click",function(e){
   if(e.target&&e.target.id==="mmSoonOverlay"){soonClose();return;}
   var card=(e.target&&e.target.closest)?e.target.closest(".upcard"):null;
   if(!card)return;
+  if(e.target.closest&&e.target.closest(".mm-bell"))return;
   var t=card.querySelector(".poster-title");
   if(t&&soonByTitre(t.textContent)){e.preventDefault();e.stopPropagation();soonOpen(t.textContent);}
 },true);
