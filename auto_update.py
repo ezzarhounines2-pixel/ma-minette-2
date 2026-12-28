@@ -591,6 +591,361 @@ def inject_affiches():
     return changed
 
 
+# ---------------------------------------------------------------------------
+# Sous-titres : sonde progressive des pistes YouTube de chaque épisode.
+# Règle utilisateur (28/12/2026) : chercher les sous-titres de TOUS les
+# épisodes, par tous les moyens raisonnables. À chaque passage, un lot
+# d'épisodes encore non sondés est interrogé via yt-dlp (pistes manuelles
+# et automatiques de YouTube) : français d'abord, albanais en secours.
+# Les résultats vont dans langues-episodes.json (lu par build_site.py) ;
+# le positif est aussi recopié dans le modèle du site, donc jamais perdu.
+# ---------------------------------------------------------------------------
+LANGUES_FILE = os.path.join(BASE, 'langues-episodes.json')
+PROBE_MAX = int(os.environ.get('MA_MINETTE_PROBE_MAX', '40') or '40')
+
+
+def _detecte_langues(info):
+    """Pistes FR/SQ d'une vidéo d'après le JSON yt-dlp (manuelles + auto)."""
+    subs = info.get('subtitles') or {}
+    auto = info.get('automatic_captions') or {}
+
+    def present(d, *codes):
+        return any(k in codes or any(k.startswith(c + '-') for c in codes) for k in d)
+
+    manuel_fr = present(subs, 'fr')
+    auto_fr = present(auto, 'fr')
+    manuel_sq = present(subs, 'sq', 'aln')
+    auto_sq = present(auto, 'sq', 'aln')
+    return {
+        'fr': manuel_fr or auto_fr,
+        'fr_kind': 'cc' if manuel_fr else ('auto' if auto_fr else ''),
+        'fr_label': ('Sous-titres français disponibles' if manuel_fr else
+                     'Sous-titres français automatiques disponibles' if auto_fr else ''),
+        'fr_note': '',
+        'sq': manuel_sq or auto_sq,
+        'sq_kind': 'cc' if manuel_sq else ('auto' if auto_sq else ''),
+        'sq_label': ('Sous-titres albanais disponibles' if manuel_sq else
+                     'Sous-titres albanais automatiques disponibles' if auto_sq else ''),
+        'sq_note': '',
+    }
+
+
+def _sonde_episode(vid, env):
+    """Interroge YouTube (yt-dlp JSON) pour un épisode ; None si échec."""
+    try:
+        r = subprocess.run([sys.executable, '-m', 'yt_dlp', '-j', '--no-warnings',
+                            '--skip-download', '--no-playlist',
+                            'https://www.youtube.com/watch?v=' + str(vid)],
+                           capture_output=True, text=True, timeout=45, env=env)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return None
+    lignes = [ln for ln in r.stdout.splitlines() if ln.strip().startswith('{')]
+    if not lignes:
+        return None
+    try:
+        return _detecte_langues(json.loads(lignes[-1]))
+    except Exception:
+        return None
+
+
+def sonde_langues(env, max_n=None):
+    """Sonde un lot d'épisodes sans diagnostic de sous-titres encore.
+
+    Retourne le nombre de nouvelles pistes FR/SQ positives détectées.
+    Le lot tourne dans la liste des épisodes en attente (rotation selon
+    l'heure), pour ne jamais bloquer toujours sur les mêmes épisodes
+    si le fichier de diagnostic ne peut pas être conservé d'un passage
+    à l'autre.
+    """
+    if max_n is None:
+        max_n = PROBE_MAX
+    if max_n <= 0:
+        return 0
+    txt = _texte_modele()
+    if not txt:
+        return 0
+    lg = _ligne_bloc(txt, 'SERIES')
+    if not lg:
+        return 0
+    try:
+        series = json.loads(lg.split(' = ', 1)[1][:-1])
+    except Exception:
+        return 0
+    try:
+        existant = json.load(open(LANGUES_FILE, encoding='utf-8'))
+        if not isinstance(existant, dict):
+            existant = {}
+    except Exception:
+        existant = {}
+    a_faire = []
+    for sr in series:
+        if not isinstance(sr, dict):
+            continue
+        sid = sr.get('id')
+        deja = existant.get(sid) or {}
+        for e in sr.get('episodes', []) or []:
+            if not isinstance(e, dict) or not e.get('id'):
+                continue
+            diag = deja.get(str(e.get('n')))
+            if diag and diag.get('_vu'):
+                continue
+            a_faire.append((sid, e.get('n'), e.get('id'), diag))
+    if not a_faire:
+        log("Sous-titres : tous les épisodes ont déjà été sondés.")
+        return 0
+    if len(a_faire) > max_n:
+        now = now_paris()
+        dec = ((now.toordinal() * 48 + now.hour * 2 + now.minute // 30) * max_n) % len(a_faire)
+        tournante = a_faire[dec:] + a_faire[:dec]
+        a_faire = tournante[:max_n]
+    else:
+        a_faire = a_faire[:max_n]
+    nouvelles = 0
+    sondes = 0
+    aujourdhui = now_paris().date().isoformat()
+    for sid, n, vid, diag in a_faire:
+        entree = _sonde_episode(vid, env)
+        if entree is None:
+            continue
+        entree['_vu'] = True
+        entree['_sonde'] = aujourdhui
+        existant.setdefault(sid, {})[str(n)] = entree
+        sondes += 1
+        if (entree.get('fr') or entree.get('sq')) and not (diag and (diag.get('fr') or diag.get('sq'))):
+            nouvelles += 1
+        log("  [sous-titres] %s ép.%s : FR=%s SQ=%s" % (sid, n, bool(entree.get('fr')), bool(entree.get('sq'))))
+    if sondes:
+        with open(LANGUES_FILE, 'w', encoding='utf-8') as f:
+            json.dump(existant, f, ensure_ascii=False, indent=1)
+        log("Sonde sous-titres : %d épisode(s) interrogé(s), %d nouvelle(s) piste(s) FR/SQ." % (sondes, nouvelles))
+    return nouvelles
+
+
+# ---------------------------------------------------------------------------
+# Sous-titres maison : génération automatique des fichiers FR pour chaque
+# épisode (présents ET futurs). À chaque passage, un lot d'épisodes sans
+# fichier est traité : la piste française automatique de YouTube est
+# téléchargée (yt-dlp) puis convertie au format léger du site
+# (site/sous-titres/<serie>-<n>.json = {"cues": [[debut, fin, texte], ...]}),
+# que build_site.py relie ensuite à l'épisode (champ subfr). Les nouveaux
+# épisodes ajoutés par track_one la veille entrent automatiquement dans
+# la file au passage suivant, sans aucune action manuelle. En cas d'échec
+# (YouTube refuse, pas de piste FR...), l'épisode reste dans la file et
+# sera réessayé aux passages suivants.
+# ---------------------------------------------------------------------------
+GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '25') or '25')
+_SOUS_DIR = os.path.join(BASE, 'site', 'sous-titres')
+_EMBARQUES_ST = ('karakuyu-1', 'karakuyu-2')  # déjà écrits par build_site.py
+
+
+def _nettoie_texte_st(txt):
+    txt = re.sub(r'<[^>]+>', '', txt or '')
+    return ' '.join(txt.split())
+
+
+def _cues_depuis_json3(data):
+    cues = []
+    for ev in (data or {}).get('events', []) or []:
+        txt = _nettoie_texte_st(''.join(sg.get('utf8', '') for sg in (ev.get('segs') or [])))
+        if not txt:
+            continue
+        debut = (ev.get('tStartMs') or 0) / 1000.0
+        fin = debut + (ev.get('dDurationMs') or 0) / 1000.0
+        cues.append([round(debut, 2), round(fin, 2), txt])
+    return _cues_triees(cues)
+
+
+def _parse_temps_vtt(vol):
+    parties = []
+    for morceau in vol.strip().split(':'):
+        try:
+            parties.append(float(morceau))
+        except Exception:
+            return None
+    if len(parties) == 2:
+        return parties[0] * 60 + parties[1]
+    if len(parties) == 3:
+        return parties[0] * 3600 + parties[1] * 60 + parties[2]
+    return None
+
+
+def _cues_depuis_vtt(txt):
+    cues = []
+    for bloc in re.split(r'\n\s*\n', txt or ''):
+        lignes = bloc.strip().splitlines()
+        hor = None
+        for i, ligne in enumerate(lignes):
+            if '-->' in ligne:
+                hor = i
+                morceaux = ligne.split('-->')
+                debut = _parse_temps_vtt(morceaux[0])
+                fin = _parse_temps_vtt(morceaux[1].strip().split()[0]) if len(morceaux) > 1 else None
+                texte = _nettoie_texte_st(' '.join(lignes[i + 1:]))
+                if debut is not None and fin is not None and texte:
+                    cues.append([round(debut, 2), round(fin, 2), texte])
+                break
+    return _cues_triees(cues)
+
+
+def _cues_triees(cues):
+    cues = [c for c in cues if c[1] > c[0]]
+    cues.sort(key=lambda c: (c[0], c[1]))
+    sortie = []
+    for debut, fin, txt in cues:
+        if sortie and debut < sortie[-1][1]:
+            debut = sortie[-1][1]
+        if fin <= debut:
+            fin = debut + 0.5
+        sortie.append([round(debut, 2), round(fin, 2), txt])
+    return sortie
+
+
+def _genere_fichier_fr(vid, env, dest):
+    """Télécharge la piste FR (auto ou manuelle) et écrit le fichier maison.
+
+    Retourne (etat, nb_cues) : etat = 'ok', 'absent' (pas de piste FR,
+    à réessayer plus tard) ou 'echec' (YouTube a refusé la requête).
+    """
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix='mmst_')
+    try:
+        gabarit = os.path.join(tmp, 'cap.%(ext)s')
+        url = 'https://www.youtube.com/watch?v=' + str(vid)
+        dernier_rc = 1
+        for fmt in ('json3', 'vtt'):
+            try:
+                r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--skip-download',
+                                    '--no-warnings', '--no-playlist',
+                                    '--write-auto-subs', '--write-subs',
+                                    '--sub-format', fmt, '--sub-langs', 'fr',
+                                    '-o', gabarit, url],
+                                   capture_output=True, text=True, timeout=120, env=env)
+            except Exception:
+                return ('echec', 0)
+            dernier_rc = r.returncode
+            err = (r.stderr or '')
+            if r.returncode != 0 and ('Sign in to confirm' in err or 'not a bot' in err):
+                return ('echec', 0)
+            trouves = [os.path.join(tmp, f) for f in os.listdir(tmp)
+                       if f.startswith('cap.') and f.endswith('.' + fmt)]
+            if not trouves:
+                continue
+            try:
+                if fmt == 'json3':
+                    cues = _cues_depuis_json3(json.load(open(trouves[0], encoding='utf-8')))
+                else:
+                    cues = _cues_depuis_vtt(open(trouves[0], encoding='utf-8').read())
+            except Exception:
+                return ('absent', 0)
+            if len(cues) < 5:
+                return ('absent', 0)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, 'w', encoding='utf-8') as f:
+                json.dump({'cues': cues}, f, ensure_ascii=False, separators=(',', ':'))
+            dest_pub = dest.replace(os.path.join(BASE, 'site'), os.path.join(BASE, 'public'), 1)
+            if os.path.isdir(os.path.join(BASE, 'public', 'sous-titres')) and dest_pub != dest:
+                try:
+                    os.makedirs(os.path.dirname(dest_pub), exist_ok=True)
+                    shutil.copyfile(dest, dest_pub)
+                except Exception:
+                    pass
+            return ('ok', len(cues))
+        return ('absent', 0) if dernier_rc == 0 else ('echec', 0)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def genere_sous_titres(env, max_n=None):
+    """Génère les fichiers FR maison manquants, par lot, à chaque passage.
+
+    Couvre tous les épisodes du site (intégrés) et, automatiquement, les
+    épisodes ajoutés ensuite. Retourne le nombre de fichiers générés.
+    """
+    if max_n is None:
+        max_n = GEN_MAX
+    if max_n <= 0:
+        return 0
+    txt = _texte_modele()
+    if not txt:
+        return 0
+    lg = _ligne_bloc(txt, 'SERIES')
+    if not lg:
+        return 0
+    try:
+        series = json.loads(lg.split(' = ', 1)[1][:-1])
+    except Exception:
+        return 0
+    try:
+        diag_global = json.load(open(LANGUES_FILE, encoding='utf-8'))
+        if not isinstance(diag_global, dict):
+            diag_global = {}
+    except Exception:
+        diag_global = {}
+    il_y_a_30j = (now_paris().date() - timedelta(days=30)).isoformat()
+    a_faire = []
+    for sr in series:
+        if not isinstance(sr, dict):
+            continue
+        sid = sr.get('id')
+        diag_s = diag_global.get(sid) or {}
+        for e in sr.get('episodes', []) or []:
+            if not isinstance(e, dict) or not e.get('id') or e.get('subfr'):
+                continue
+            if e.get('mode') == 'external':
+                continue  # lecture sur YouTube : le fichier maison n'y sert pas
+            cle = '%s-%s' % (sid, e.get('n'))
+            if cle in _EMBARQUES_ST:
+                continue
+            if os.path.exists(os.path.join(_SOUS_DIR, cle + '.json')):
+                continue
+            diag = diag_s.get(str(e.get('n')))
+            if diag is None:
+                priorite = 0       # jamais diagnostiqué (nouvel épisode...)
+            elif diag.get('fr'):
+                priorite = 1       # piste FR connue, fichier à générer
+            elif not diag.get('_sonde') or str(diag.get('_sonde')) < il_y_a_30j:
+                priorite = 2       # négatif ancien : réessayer doucement
+            else:
+                continue
+            a_faire.append((priorite, sid, e.get('n'), e.get('id'), diag))
+    if not a_faire:
+        log("Sous-titres maison : aucun fichier à générer (file vide).")
+        return 0
+    a_faire.sort(key=lambda x: x[0])
+    selection = a_faire[:max_n]
+    fichiers = 0
+    modifies = False
+    aujourdhui = now_paris().date().isoformat()
+    for _prio, sid, n, vid, diag in selection:
+        dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
+        etat, nb = _genere_fichier_fr(vid, env, dest)
+        if etat == 'echec':
+            log("  [sous-titres maison] %s ép.%s : YouTube a refusé — réessai au prochain passage." % (sid, n))
+            continue
+        entree = dict(diag or {})
+        entree['_vu'] = True
+        entree['_sonde'] = aujourdhui
+        if etat == 'ok':
+            entree.update({'fr': True, 'fr_kind': 'auto',
+                           'fr_label': 'Sous-titres français automatiques disponibles',
+                           'fr_note': '', '_fichier': True})
+            fichiers += 1
+            log("  [sous-titres maison] %s ép.%s : fichier FR généré (%d cues)." % (sid, n, nb))
+        else:
+            entree['_fichier'] = False
+            log("  [sous-titres maison] %s ép.%s : pas de piste FR pour l'instant." % (sid, n))
+        diag_global.setdefault(sid, {})[str(n)] = entree
+        modifies = True
+    if modifies:
+        with open(LANGUES_FILE, 'w', encoding='utf-8') as f:
+            json.dump(diag_global, f, ensure_ascii=False, indent=1)
+    if fichiers:
+        log("Sous-titres maison : %d fichier(s) FR généré(s) ce passage." % fichiers)
+    return fichiers
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -634,6 +989,24 @@ def main():
             _run_resumes(slugs_nouvelles)
     except Exception as e:
         log(f"Récupération des résumés TR interrompue ({e}) — nouvel essai au prochain passage.")
+    # Sous-titres : sonde progressive des pistes YouTube (fr d'abord, sq
+    # en secours) pour les épisodes pas encore diagnostiqués.
+    try:
+        _nouvelles_pistes = sonde_langues(env)
+        if _nouvelles_pistes:
+            changed = True
+            log("Sous-titres : %d nouvelle(s) piste(s) détectée(s) — le site sera mis à jour." % _nouvelles_pistes)
+    except Exception as e:
+        log("Sonde sous-titres interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Sous-titres maison : génération des fichiers FR pour les épisodes
+    # qui n'en ont pas encore — présents et futurs, automatiquement.
+    try:
+        _fichiers_st = genere_sous_titres(env)
+        if _fichiers_st:
+            changed = True
+            log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
+    except Exception as e:
+        log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
     # Reconstruire à chaque passage : un changement de build_site.py doit être
     # publié même sans nouvel épisode (sinon le site en ligne reste figé).
     # Le modèle complet est photographié AVANT régénération : le générateur ne
