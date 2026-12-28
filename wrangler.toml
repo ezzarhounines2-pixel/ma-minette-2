@@ -1,14 +1,10 @@
-# Déploiement alternatif en ligne de commande (optionnel — le guide dashboard suffit)
-name = "ma-minette-relais"
+name = "ma-minette-relais-2"
 main = "worker.js"
 compatibility_date = "2026-09-01"
 
-# Remplir après création du namespace KV (wrangler kv namespace create DB)
-# [[kv_namespaces]]
-# binding = "DB"
-# id = "..."
+[[kv_namespaces]]
+binding = "DB"
+id = "b2d3d885460c4f199b3d9c1e27586246"
 
 [triggers]
 crons = ["12 5 * * *", "0 9 * * 1"]
-
-# Secrets à poser avec : wrangler secret put ADMIN_PASSWORD / OWNER_EMAIL / RESEND_API_KEY
