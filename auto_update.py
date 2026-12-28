@@ -6,6 +6,11 @@
 1. Pour chaque série en cours suivie (Karakuyu + séries ajoutées automatiquement) :
    détecte les épisodes diffusés (TVMaze), retrouve les vidéos officielles YouTube
    manquantes (intégrabilité vérifiée par oEmbed) et complète les données.
+   Règle utilisateur (27/12/2026) : on met TOUT sur le site. Un épisode diffusé
+   absent des données, ou présent seulement en lien externe non intégrable,
+   reste signalé comme manquant/incomplet sur la page de la série, et sa
+   recherche est relancée à chaque passage, indéfiniment, jusqu'à la version
+   intégrable. Aucun épisode n'est abandonné.
 2. Si quelque chose a changé : régénère le site et le redéploie (ship.page ; en mode CI, commit GitHub -> Cloudflare Pages).
 3. À chaque passage (≈ toutes les 6 h) : veille quasi continue et découverte de
    nouvelles séries turques (discover_series.py, 4 évaluations max par passage,
@@ -162,9 +167,12 @@ def _save_retry(state):
 
 def track_one(title, show_id, path, today_iso, env, channel=None):
     """Complète les épisodes manquants d'une série suivie. Retourne True si modifié.
-    Si un épisode diffusé est indisponible (aucune version officielle intégrable),
-    la recherche est réessayée à chaque passage avec des requêtes élargies ;
-    le nombre de tentatives est suivi dans donnees/retry-state.json."""
+    Règle utilisateur (27/12/2026) : on met tout sur le site. Tant qu'un épisode
+    diffusé n'est pas lisible dans le lecteur (absent des données, ou seulement
+    en lien externe non intégrable), la recherche est relancée à chaque passage,
+    indéfiniment, avec des requêtes élargies ; en attendant, le site le signale
+    dans la liste des épisodes manquants/hors lecteur de la série. Le nombre de
+    tentatives est suivi dans donnees/retry-state.json et n'est jamais plafonné."""
     try:
         known = json.load(open(path, encoding='utf-8'))
     except Exception:
@@ -178,7 +186,15 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
     log(f"« {title} » : diffusés selon TVMaze = {aired} ; déjà sur le site = {known_nums}")
     slug = os.path.basename(path).replace('-episodes.json', '')
     retry = _load_retry()
-    missing = [n for n in aired if n not in known_nums]
+    # Épisodes à (re)chercher : absents des données, ou présents seulement en
+    # lien externe non intégrable (oEmbed ni absent ni 200). Ils restent
+    # relancés à chaque passage, sans limite de tentatives.
+    def _a_completer(n):
+        e = known.get(str(n))
+        if e is None:
+            return True
+        return isinstance(e, dict) and e.get('oembed') not in (None, 200)
+    missing = [n for n in aired if _a_completer(n)]
     changed = False
     for n in missing:
         key = f"{slug}-{n}"
@@ -186,22 +202,32 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
         tentatives = int(st.get('tentatives', 0)) + 1
         retry[key] = {'tentatives': tentatives, 'dernier': today_iso}
         _save_retry(retry)
+        deja_present = known.get(str(n))
         log(f"  « {title} » épisode {n} détecté (tentative n°{tentatives}) : "
             f"recherche de la vidéo officielle" + (f" sur {channel}…" if channel else "…"))
         embed, external = find_episode(n, env, title, channel)
-        entry = embed
-        if not entry and external and tentatives >= 2:
-            entry = external
-            log(f"  épisode {n} : version officielle trouvée mais non intégrable "
-                f"(oEmbed {external.get('oembed')}) — ajout en lien YouTube externe.")
-        if entry:
-            known[str(n)] = entry
+        if embed:
+            known[str(n)] = embed
             changed = True
             retry.pop(key, None); _save_retry(retry)
-            log(f"  épisode {n} ajouté : {entry['titre']} ({entry['id']})")
+            log(f"  épisode {n} ajouté : {embed['titre']} ({embed['id']})")
+        elif deja_present is not None:
+            # Déjà sur le site en lien externe : l'entrée est conservée (la page
+            # continue de le signaler hors lecteur) et la recherche repartira
+            # au prochain passage pour tenter la version intégrable.
+            log(f"  épisode {n} : toujours seulement en lien externe — "
+                f"nouvelle recherche de la version intégrable au prochain passage.")
+        elif external:
+            # On met tout de suite la version officielle sur le site, même en
+            # lien externe, et on continue de chercher la version intégrable.
+            known[str(n)] = external
+            changed = True
+            log(f"  épisode {n} : version officielle trouvée mais non intégrable "
+                f"(oEmbed {external.get('oembed')}) — ajout en lien YouTube externe ; "
+                f"la recherche de la version intégrable continue à chaque passage.")
         else:
             log(f"  épisode {n} : toujours indisponible — nouvel essai automatique "
-                f"au prochain passage (dans 6 h), recherches élargies.")
+                f"au prochain passage, recherches élargies.")
     if changed:
         ordered = {str(n): known[str(n)] for n in sorted(known, key=lambda x: int(x))}
         with open(path, 'w', encoding='utf-8') as f:
@@ -388,6 +414,179 @@ def compute_sleep_seconds(tracked, now_utc=None):
             return delai, f"prochain épisode : {next_future[1]} ép.{next_future[2]} le {quand} (fuseau d'Istanbul)"
     return 21600, "rythme normal (6 h), prochain épisode plus tard"
 
+_BLOCS_DONNEES = ('SERIES', 'INTRO_AUDIO', 'UPCOMING', 'INTRO_JOUR', 'MESSAGE_PERSO')
+
+
+def _texte_modele():
+    """Texte du modèle complet du site (affiches + page Séries), à protéger.
+
+    Le générateur build_site.py ne produit que la base du site : les affiches
+    embarquées, la page Séries en grille et les badges d'épisodes manquants
+    n'existent que dans le modèle déposé dans le dépôt (site/index.html).
+    On le photographie AVANT chaque régénération, puis on y recolle les
+    données fraîches du générateur (voir applique_modele)."""
+    for rel in (os.path.join('site', 'index.html'), 'modele.html', 'index.html'):
+        try:
+            t = open(os.path.join(BASE, rel), encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'function afficheOf' in t and 'mm-sgrid' in t:
+            return t
+    return None
+
+
+def _ligne_bloc(txt, nom):
+    trouves = re.findall(r'^const ' + nom + r' = .*;$', txt, re.M)
+    return trouves[0] if len(trouves) == 1 else None
+
+
+def _fusionne_series(frais_json, ancien_json):
+    """Données fraîches du générateur + clés ajoutées à la main dans le modèle
+    (_tv_diffuses, _manquants_tv, dispo_nb_manquants, dispo_total, annulee)
+    préservées série par série et épisode par épisode quand elles manquent."""
+    try:
+        neuf = json.loads(frais_json)
+        vieux = json.loads(ancien_json)
+    except Exception:
+        return frais_json
+    by_id = {s.get('id'): s for s in vieux if isinstance(s, dict)}
+    for s in neuf:
+        if not isinstance(s, dict):
+            continue
+        o = by_id.get(s.get('id'))
+        if not o:
+            continue
+        for k, v in o.items():
+            if k not in s:
+                s[k] = v
+        anciens_eps = {e.get('n'): e for e in o.get('episodes', []) if isinstance(e, dict)}
+        for e in s.get('episodes', []):
+            if isinstance(e, dict) and e.get('n') in anciens_eps:
+                for k, v in anciens_eps[e['n']].items():
+                    if k not in e:
+                        e[k] = v
+    return json.dumps(neuf, ensure_ascii=False).replace('</', '<\\/')
+
+
+def applique_modele(modele_txt):
+    """Recoud les données fraîches (sortie de build_site.py) dans le modèle complet.
+
+    modele_txt : texte photographié avant régénération (voir _texte_modele).
+    Retourne True si le site a été réécrit avec le modèle + données fraîches.
+    Sans modèle détecté, ne touche à rien (le site reste tel que régénéré)."""
+    if not modele_txt:
+        log("Modèle complet introuvable — le site régénéré est laissé tel quel.")
+        return False
+    site = os.path.join(BASE, 'site', 'index.html')
+    try:
+        frais = open(site, encoding='utf-8').read()
+    except Exception:
+        return False
+    sortie = modele_txt
+    faits = []
+    for nom in _BLOCS_DONNEES:
+        lg = _ligne_bloc(sortie, nom)
+        lf = _ligne_bloc(frais, nom)
+        if not lg or not lf:
+            continue
+        if nom == 'SERIES':
+            prefixe = lg.split(' = ', 1)[0] + ' = '
+            neuf = prefixe + _fusionne_series(lf.split(' = ', 1)[1][:-1],
+                                              lg.split(' = ', 1)[1][:-1]) + ';'
+        else:
+            neuf = lf
+        if neuf != lg:
+            sortie = sortie.replace(lg, neuf, 1)
+            faits.append(nom)
+    if sortie != modele_txt:
+        with open(site, 'w', encoding='utf-8') as f:
+            f.write(sortie)
+        log("Modèle complet restauré avec les données fraîches (" + ", ".join(faits) + ").")
+        return True
+    return False
+
+
+def _affiches_auto():
+    """Affiches des séries ajoutées automatiquement : slug -> URL (champ 'affiche')."""
+    urls = {}
+    try:
+        auto = json.load(open(os.path.join(DATA, 'auto-series.json'), encoding='utf-8'))
+    except Exception:
+        return urls
+    for a in auto:
+        slug, url = a.get('slug'), a.get('affiche')
+        if slug and url and url.startswith('http'):
+            urls[slug] = url
+    return urls
+
+
+def inject_affiches():
+    """Injecte les affiches dans site/index.html régénéré.
+
+    Conserve le bloc AFFICHES existant (affiches embarquées des séries actuelles,
+    avec leurs focales pour les visages) et y ajoute les affiches des séries
+    automatiques qui n'y figurent pas encore. Ajoute une focale par défaut
+    ("50% 25%") aux séries qui n'en ont pas. Sans effet (retour False) si le
+    modèle du site n'a pas de fonction afficheOf — le site reste inchangé.
+    Retourne True si le fichier a été modifié."""
+    site = os.path.join(BASE, 'site', 'index.html')
+    try:
+        txt = open(site, encoding='utf-8').read()
+    except Exception:
+        return False
+    if 'function afficheOf' not in txt:
+        log("Affiches auto : modèle sans afficheOf — injection sautée (rien de cassé).")
+        return False
+    changed = False
+    # --- AFFICHES : bloc existant préservé, ajouts automatiques insérés ---
+    m = re.search(r'var AFFICHES = \{.*?\};', txt, re.S)
+    anciennes = set(re.findall(r'"([^"]+)":', m.group(0))) if m else set()
+    ajout_urls = {k: v for k, v in _affiches_auto().items() if k not in anciennes}
+    toutes_cles = anciennes | set(ajout_urls)
+    if m and ajout_urls:
+        bloc = m.group(0)
+        ins = ','.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False)
+                       for k, v in sorted(ajout_urls.items()))
+        if '={};' in bloc:
+            nouveau = bloc.replace('={}', '={' + ins + '}')
+        else:
+            nouveau = bloc.replace('{', '{' + ins + ',', 1)
+        txt = txt[:m.start()] + nouveau + txt[m.end():]
+        changed = True
+    elif not m and ajout_urls:
+        ins = ','.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False)
+                       for k, v in sorted(ajout_urls.items()))
+        bloc = 'var AFFICHES = {' + ins + '};\n'
+        i = txt.index('function afficheOf')
+        txt = txt[:i] + bloc + txt[i:]
+        toutes_cles = set(ajout_urls)
+        changed = True
+    # --- AFFICHES_FOCALE : une focale visage par défaut pour chaque série sans ---
+    mf = re.search(r'var AFFICHES_FOCALE = \{.*?\};', txt, re.S)
+    if mf:
+        fcles = set(re.findall(r'"([^"]+)":', mf.group(0)))
+        manquantes = sorted(toutes_cles - fcles)
+        if manquantes:
+            bloc = mf.group(0)
+            ins = ','.join(json.dumps(k) + ':"50% 25%"' for k in manquantes)
+            if '={};' in bloc:
+                nouveau = bloc.replace('={}', '={' + ins + '}')
+            else:
+                nouveau = bloc.replace('{', '{' + ins + ',', 1)
+            txt = txt[:mf.start()] + nouveau + txt[mf.end():]
+            changed = True
+    elif toutes_cles:
+        ins = ','.join(json.dumps(k) + ':"50% 25%"' for k in sorted(toutes_cles))
+        bloc = 'var AFFICHES_FOCALE = {' + ins + '};\n'
+        i = txt.index('function afficheOf')
+        txt = txt[:i] + bloc + txt[i:]
+        changed = True
+    if changed:
+        with open(site, 'w', encoding='utf-8') as f:
+            f.write(txt)
+    return changed
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -406,27 +605,57 @@ def main():
             _allowed = set(_fr.SERIES_SRC)
         except Exception:
             _allowed = {'karakuyu', 'susuz-yaz', 'omur-usta', 'gunesin-dogdugu-yer'}
-        slugs = []
+        slugs_connues = []
+        slugs_toutes = []
         for _t, _sid, _path, _ch in tracked:
             _slug = os.path.basename(_path).replace('-episodes.json', '')
+            slugs_toutes.append(_slug)
             if _slug in _allowed:
-                slugs.append(_slug)
-        if slugs:
-            r = subprocess.run([sys.executable, os.path.join(BASE, 'fetch_resumes.py'), *slugs],
+                slugs_connues.append(_slug)
+        def _run_resumes(sl):
+            r = subprocess.run([sys.executable, os.path.join(BASE, 'fetch_resumes.py'), *sl],
                                capture_output=True, text=True, timeout=900, cwd=BASE)
             for line in (r.stdout + r.stderr).splitlines():
                 if 'résumés TR' in line:
                     log("  [résumés TR] " + line.strip())
+        if slugs_connues:
+            _run_resumes(slugs_connues)
+        # Règle utilisateur (27/12/2026) : chercher les résumés de TOUTES les
+        # séries suivies, et de chaque nouvel épisode — y compris les séries
+        # ajoutées automatiquement après coup. fetch_resumes.py ignore les
+        # slugs qu'il ne connaît pas encore ; l'appel reste sans danger.
+        slugs_nouvelles = [x for x in slugs_toutes if x not in slugs_connues]
+        if slugs_nouvelles:
+            log("Résumés TR étendus aux autres séries suivies : " + ", ".join(slugs_nouvelles))
+            _run_resumes(slugs_nouvelles)
     except Exception as e:
         log(f"Récupération des résumés TR interrompue ({e}) — nouvel essai au prochain passage.")
     # Reconstruire à chaque passage : un changement de build_site.py doit être
     # publié même sans nouvel épisode (sinon le site en ligne reste figé).
+    # Le modèle complet est photographié AVANT régénération : le générateur ne
+    # produit que la base du site, le modèle réinjecte affiches + page Séries.
+    modele_txt = _texte_modele()
     b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
                        capture_output=True, text=True, cwd=BASE, timeout=300)
     log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
     if b.returncode != 0:
         log(f"ERREUR build_site.py : {b.stderr[:400]}")
         return 1
+    # Modèle complet : recoudre les données fraîches dans le modèle (affiches,
+    # page Séries, badges manquants) pour ne jamais les perdre.
+    try:
+        applique_modele(modele_txt)
+    except Exception as e:
+        log(f"Restauration du modèle ignorée ({e}) — le site reste tel que régénéré.")
+    # Affiches : préserver celles du site précédent et ajouter celles des
+    # séries automatiques (champ 'affiche'), pour que chaque série garde sa
+    # belle affiche, bien placée, partout sur le site, passage après passage.
+    try:
+        if inject_affiches():
+            changed = True
+            log("Affiches automatiques injectées dans le site régénéré.")
+    except Exception as e:
+        log(f"Injection des affiches ignorée ({e}) — le site reste tel que régénéré.")
     if changed:
         rec = deploy()
         if rec and rec.get('url'):

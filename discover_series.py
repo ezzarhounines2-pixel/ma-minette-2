@@ -22,7 +22,7 @@ from datetime import date, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
-from auto_update import log, ensure_env, oembed_code, ytsearch, deploy, inject_affiches  # noqa: E402
+from auto_update import log, ensure_env, oembed_code, ytsearch, deploy, inject_affiches, _texte_modele, applique_modele  # noqa: E402
 
 DATA = os.path.join(BASE, 'donnees')
 AUTO_FILE = os.path.join(DATA, 'auto-series.json')
@@ -347,10 +347,15 @@ def main():
     save_json(EXCL_FILE, excl)
     log(f"Découverte terminée : {evaluated} évaluée(s), {added} ajoutée(s).")
     if added:
+        modele_txt = _texte_modele()
         b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
                            capture_output=True, text=True, cwd=BASE, timeout=300)
         log('Site régénéré : ' + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
         if b.returncode == 0:
+            try:
+                applique_modele(modele_txt)
+            except Exception as e:
+                log(f"Restauration du modèle ignorée ({e})")
             try:
                 inject_affiches()
             except Exception as e:
