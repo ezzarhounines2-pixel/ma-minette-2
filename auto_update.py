@@ -946,6 +946,103 @@ def genere_sous_titres(env, max_n=None):
     return fichiers
 
 
+# ---------------------------------------------------------------------------
+# Prochainement automatique : pour chaque série annoncée (veille.json) sans
+# affiche ou sans résumé, récupération depuis TVMaze (affiche + résumé),
+# résumé traduit en français (MyMemory, un essai par jour et par série).
+# Les futures séries annoncées par la veille sont enrichies de la même
+# façon, automatiquement, sans aucune action manuelle.
+# ---------------------------------------------------------------------------
+VEILLE_FILE = os.path.join(BASE, 'veille.json')
+
+
+def _tvmaze_show(sid):
+    try:
+        req = urllib.request.Request('https://api.tvmaze.com/shows/%s' % sid,
+                                       headers={'User-Agent': 'Mozilla/5.0'})
+        return json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception:
+        return None
+
+
+def _traduit_fr(texte):
+    """Traduit un résumé TVMaze (EN ou TR) en français ; '' si échec."""
+    src = 'tr' if any(c in texte for c in 'şğışİ') else 'en'
+    try:
+        url = ('https://api.mymemory.translated.net/get?q='
+               + urllib.parse.quote(texte[:480]) + '&langpair=%s|fr' % src)
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        d = json.load(urllib.request.urlopen(req, timeout=25))
+        trad = str((d.get('responseData') or {}).get('translatedText') or '').strip()
+        if trad and 'MYMEMORY WARNING' not in trad and 'INVALID' not in trad and len(trad) >= 15:
+            return trad
+    except Exception:
+        pass
+    return ''
+
+
+def enrichit_veille():
+    """Complète veille.json (affiche, résumé FR, première) via TVMaze.
+
+    Retourne le nombre d'enrichissements effectués.
+    """
+    try:
+        veille = json.load(open(VEILLE_FILE, encoding='utf-8'))
+        if not isinstance(veille, dict):
+            return 0
+    except Exception:
+        return 0
+    changes = 0
+    # Déduplication par titre : garder l'entrée la plus riche.
+    vus = {}
+    for sid, v in list(veille.items()):
+        if not isinstance(v, dict):
+            continue
+        cle = str(v.get('titre') or '').strip().lower()
+        if cle and cle in vus:
+            riche = vus[cle]
+            if (v.get('affiche') and not riche.get('affiche')) or (v.get('synopsis') and not riche.get('synopsis')):
+                veille[cle] = v
+                del veille[riche[0]]
+                vus[cle] = (sid, v)
+                changes += 1
+            else:
+                del veille[sid]
+                changes += 1
+        elif cle:
+            vus[cle] = (sid, v)
+    aujourdhui = now_paris().date().isoformat()
+    for sid, v in veille.items():
+        if not isinstance(v, dict):
+            continue
+        tid = v.get('tvmaze_id') or (sid if str(sid).isdigit() else None)
+        show = _tvmaze_show(tid) if tid else None
+        if not show:
+            continue
+        if not v.get('affiche'):
+            img = (show.get('image') or {}).get('original')
+            if img:
+                v['affiche'] = img
+                changes += 1
+        if not v.get('premiere') and show.get('premiered'):
+            v['premiere'] = show.get('premiered')
+            changes += 1
+        if not v.get('synopsis') and v.get('_synopsis_le') != aujourdhui:
+            resume = re.sub('<[^>]+>', '', show.get('summary') or '').strip()
+            resume = ' '.join(resume.split())
+            v['_synopsis_le'] = aujourdhui  # un essai par jour, puis on retente demain
+            if resume:
+                fr = _traduit_fr(resume)
+                if fr:
+                    v['synopsis'] = fr[:600]
+                    changes += 1
+    if changes:
+        with open(VEILLE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(veille, f, ensure_ascii=False, indent=1)
+        log("Veille enrichie : %d complément(s) (affiches/résumés Prochainement)." % changes)
+    return changes
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -1007,6 +1104,12 @@ def main():
             log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
     except Exception as e:
         log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Prochainement : affiches + résumés FR des séries annoncées (auto).
+    try:
+        if enrichit_veille():
+            changed = True
+    except Exception as e:
+        log("Enrichissement de la veille interrompu (%s) — nouvel essai au prochain passage." % e)
     # Reconstruire à chaque passage : un changement de build_site.py doit être
     # publié même sans nouvel épisode (sinon le site en ligne reste figé).
     # Le modèle complet est photographié AVANT régénération : le générateur ne
