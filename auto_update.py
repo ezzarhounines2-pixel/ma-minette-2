@@ -40,6 +40,29 @@ def _budget_depasse():
     """True si le budget de recherche du passage est épuisé."""
     return SEARCH_DEADLINE is not None and time.time() > SEARCH_DEADLINE
 
+# Budget GLOBAL du passage (correctif du 28/12 soir, après diagnostic) : le
+# budget de 600 s ci-dessus ne couvrait que les recherches d'épisodes. Les
+# étapes suivantes — résumés TR (2 appels, timeout 900 s chacun), sonde
+# sous-titres (lot de 40, 45 s chacun), génération de sous-titres maison,
+# découverte de séries (timeout 1700 s), veille et fil d'actualité — pouvaient
+# ensemble dépasser le temps imparti du job AVANT la publication : le run
+# mourait sans jamais committer le site régénéré (site en ligne figé).
+# Ici : une seule deadline globale pour TOUT le passage ; chaque étape
+# optionnelle vérifie le temps restant, plafonne ses sous-processus, et lève
+# le pied proprement pour laisser la publication passer à temps.
+PASS_BUDGET_SECONDS = 1500
+PASS_DEADLINE = None  # limite (time.time()) fixée par main() à chaque passage
+
+def _pass_depasse():
+    """True si le budget global du passage est épuisé."""
+    return PASS_DEADLINE is not None and time.time() > PASS_DEADLINE
+
+def _reste_pass():
+    """Secondes restantes du budget global (0 si aucun budget armé)."""
+    if PASS_DEADLINE is None:
+        return 0
+    return max(0, int(PASS_DEADLINE - time.time()))
+
 def now_paris():
     try:
         from zoneinfo import ZoneInfo
@@ -452,10 +475,13 @@ def maybe_run_discovery():
         due = True
     if not due:
         return
+    if _pass_depasse():
+        log("Budget global du passage atteint : découverte sautée ce passage (elle ne doit jamais retarder la publication).")
+        return
     log("Passage de découverte de nouvelles séries turques…")
     try:
         r = subprocess.run([sys.executable, os.path.join(BASE, 'discover_series.py')],
-                           capture_output=True, text=True, timeout=1700, cwd=BASE)
+                           capture_output=True, text=True, timeout=min(600, _reste_pass() or 600), cwd=BASE)
         for line in (r.stdout + r.stderr).splitlines()[-6:]:
             log("  [découverte] " + line)
     except Exception as e:
@@ -841,6 +867,9 @@ def sonde_langues(env, max_n=None):
     si le fichier de diagnostic ne peut pas être conservé d'un passage
     à l'autre.
     """
+    if _pass_depasse():
+        log("Budget global du passage atteint : sonde sous-titres sautée ce passage.")
+        return 0
     if max_n is None:
         max_n = PROBE_MAX
     if max_n <= 0:
@@ -883,6 +912,9 @@ def sonde_langues(env, max_n=None):
     sondes = 0
     aujourdhui = now_paris().date().isoformat()
     for sid, n, vid, diag in a_faire:
+        if _pass_depasse():
+            log("Budget global atteint en cours de sonde : arrêt propre, le reste au prochain passage.")
+            break
         entree = _sonde_episode(vid, env)
         if entree is None:
             continue
@@ -1040,6 +1072,9 @@ def genere_sous_titres(env, max_n=None):
     Couvre tous les épisodes du site (intégrés) et, automatiquement, les
     épisodes ajoutés ensuite. Retourne le nombre de fichiers générés.
     """
+    if _pass_depasse():
+        log("Budget global du passage atteint : génération de sous-titres sautée ce passage.")
+        return 0
     if max_n is None:
         max_n = GEN_MAX
     if max_n <= 0:
@@ -1091,6 +1126,9 @@ def genere_sous_titres(env, max_n=None):
     modifies = False
     aujourdhui = now_paris().date().isoformat()
     for _prio, sid, n, vid, diag in selection:
+        if _pass_depasse():
+            log("Budget global atteint en cours de génération ST : arrêt propre, le reste au prochain passage.")
+            break
         dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
         etat, nb = _genere_fichier_fr(vid, env, dest)
         if etat == 'echec':
@@ -1200,6 +1238,8 @@ def enrichit_veille():
 
     Retourne le nombre d'enrichissements effectués.
     """
+    if _pass_depasse():
+        return 0
     try:
         veille = json.load(open(VEILLE_FILE, encoding='utf-8'))
         if not isinstance(veille, dict):
@@ -1330,6 +1370,8 @@ def decouvre_series_media(max_ajouts=2):
     et leur fil d'actualité démarre aussitôt (enrichi ensuite par
     enrichit_veille + enrichit_actu, au même passage).
     Retourne le nombre de séries ajoutées (plafond par passage)."""
+    if _pass_depasse():
+        return 0
     from datetime import date as _date, timedelta as _td
     import html as _html
     try:
@@ -1456,6 +1498,8 @@ def enrichit_actu():
     Birsen Altuntaş) sont relues à chaque passage ; les nouveautés sont
     ajoutées au fil de chaque série (dédupliqué par titre), datées, avec
     leur source. Retourne le nombre d'entrées ajoutées."""
+    if _pass_depasse():
+        return 0
     import html as _html
     try:
         veille = json.load(open(VEILLE_FILE, encoding='utf-8'))
@@ -1677,9 +1721,11 @@ def main():
     today_iso = now_paris().date().isoformat()
     tracked = _tracked_list()
     changed = False
-    global SEARCH_DEADLINE
+    global SEARCH_DEADLINE, PASS_DEADLINE
     SEARCH_DEADLINE = time.time() + SEARCH_BUDGET_SECONDS
+    PASS_DEADLINE = time.time() + PASS_BUDGET_SECONDS
     log(f"Budget recherches du passage : {SEARCH_BUDGET_SECONDS // 60} minutes — passé ce délai, on publie le travail fait et la suite est cherchée au prochain passage.")
+    log(f"Budget global du passage : {PASS_BUDGET_SECONDS // 60} minutes au total — les enrichissements optionnels (résumés, sous-titres, découverte, veille, actu) sont sautés passé ce délai pour toujours publier à temps.")
     for title, show_id, path, channel in tracked:
         if _budget_depasse():
             log("Budget temps du passage atteint : on arrête les recherches et on publie le travail fait.")
@@ -1706,8 +1752,12 @@ def main():
             if _slug in _allowed:
                 slugs_connues.append(_slug)
         def _run_resumes(sl):
+            reste = _reste_pass()
+            if reste < 60:
+                log("  [résumés TR] budget global épuisé — résumés sautés ce passage.")
+                return
             r = subprocess.run([sys.executable, os.path.join(BASE, 'fetch_resumes.py'), *sl],
-                               capture_output=True, text=True, timeout=900, cwd=BASE)
+                               capture_output=True, text=True, timeout=min(300, reste), cwd=BASE)
             for line in (r.stdout + r.stderr).splitlines():
                 if 'résumés TR' in line:
                     log("  [résumés TR] " + line.strip())
@@ -1770,7 +1820,7 @@ def main():
                        capture_output=True, text=True, cwd=BASE, timeout=300)
     log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
     if b.returncode != 0:
-        log(f"ERREUR build_site.py : {b.stderr[:400]}")
+        log(f"ERREUR build_site.py : {b.stderr[-2000:]}")
         return 1
     # Modèle complet : recoudre les données fraîches dans le modèle (affiches,
     # page Séries, badges manquants) pour ne jamais les perdre.
