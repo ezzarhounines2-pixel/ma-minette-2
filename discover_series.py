@@ -35,7 +35,7 @@ MIN_PREMIERE = '2025-01-01'
 # (règle utilisateur du 27/12/2026 : on met tout, voir la docstring).
 NEW_MAX_EPISODES = 4
 NEW_MAX_DAYS = 60
-NETWORKS = {'kanal d', 'star tv', 'show tv', 'atv', 'now', 'trt 1', 'trt', 'kanal 7', 'tv8', 'trt 1'}
+NETWORKS = {'kanal d', 'star tv', 'show tv', 'atv', 'now', 'trt 1', 'trt', 'kanal 7', 'tv8', 'trt1'}
 GENRE_EXCLU = {'reality', 'talk', 'news', 'sport', 'game show', 'variety', 'music', 'documentary'}
 GENRE_FR = {'Drama': 'Drame', 'Romance': 'Romance', 'Comedy': 'Comédie', 'Thriller': 'Thriller',
             'Crime': 'Policier', 'Action': 'Action', 'Horror': 'Horreur', 'Fantasy': 'Fantaisie',
@@ -46,7 +46,50 @@ HUES = [('#7f1d1d', '#b45309'), ('#881337', '#be185d'), ('#1e3a5f', '#0369a1'),
         ('#7c2d12', '#c2410c'), ('#164e63', '#0e7490')]
 KNOWN_TITLES = ['Karakuyu', 'Fatmagül’ün Suçu Ne ?', 'Aşk-ı Memnu', 'Kara Sevda', 'Erkenci Kuş',
                 'Kiralık Aşk', 'İstanbullu Gelin', 'Ezel', 'Vatanım Sensin', 'Anne',
-                'Siyah Beyaz Aşk', 'İçerde', 'Dolunay', 'Uzak Şehir', 'Teşkilat']
+                'Siyah Beyaz Aşk', 'İçerde', 'Dolunay', 'Uzak Şehir']
+# Catalogue « contenu » (28/12/2026, demande utilisateur : plus de séries à regarder) :
+# grandes séries turques célèbres, y compris terminées/anciennes, que la découverte
+# par grille (séries en cours depuis MIN_PREMIERE) ne voyait jamais. Évaluées en
+# priorité, avec la même règle « on met tout » (au moins 1 épisode officiel cartographié).
+CATALOGUE = ['Yargı', 'Çukur', 'Sen Çal Kapımı', 'Kuruluş: Osman', 'Teşkilat', 'Gönül Dağı',
+             'Hercai', 'Camdaki Kız', 'Sadakatsiz', 'Üç Kız Kardeş', 'Aile', 'Kadın',
+             'Mucize Doktor', 'Muhteşem Yüzyıl', 'Diriliş Ertuğrul', 'Arka Sokaklar']
+
+def catalogue_candidates(today):
+    """Séries du catalogue ci-dessus, retrouvées sur TVMaze (nom exact), même terminées."""
+    from urllib.parse import quote as urlquote
+    out = []
+    for title in CATALOGUE:
+        try:
+            res = fetch_json('https://api.tvmaze.com/search/shows?q=' + urlquote(title))
+        except Exception:
+            continue
+        show = None
+        for r in res or []:
+            s = r.get('show') or {}
+            if norm(s.get('name') or '') == norm(title):
+                show = s
+                break
+        if not show or show.get('language') != 'Turkish':
+            continue
+        net = ((show.get('network') or show.get('webChannel') or {}).get('name') or '')
+        if norm(net) not in NETWORKS:
+            continue
+        genres = show.get('genres') or []
+        if any(norm(g) in GENRE_EXCLU for g in genres):
+            continue
+        try:
+            eps = fetch_json(f"https://api.tvmaze.com/shows/{show['id']}/episodes")
+        except Exception:
+            continue
+        _aired_eps = [e for e in eps if e.get('airdate') and e['airdate'] <= today.isoformat() and (e.get('season') or 0) >= 1]
+        _aired_eps.sort(key=lambda e: (e.get('airdate') or '', e.get('season') or 0, e.get('number') or 0))
+        aired = list(range(1, len(_aired_eps) + 1))
+        if not aired:
+            continue
+        out.append({'show': show, 'aired': aired, 'network': net, 'catalogue': True})
+    return out
+
 EXCL_KW = ('Fragman', 'Özet', 'Tanıtım', 'Trailer', 'Tüm Bölümler', 'Saatte', 'Filmi',
            'Maraton', 'Komple', 'Sahnesi', 'Sahne', 'Özel Bölüm')
 
@@ -240,6 +283,15 @@ def main():
     excl = load_json(EXCL_FILE, {})
     known_norm = {norm(t) for t in KNOWN_TITLES} | {norm(a.get('titre', '')) for a in auto}
     cands, veille = discover_candidates(today)
+    try:
+        catalogue = catalogue_candidates(today)
+    except Exception as e:
+        catalogue = []
+        log(f"Catalogue contenu : recherche ignorée ({e})")
+    if catalogue:
+        ids_cat = {str(c['show'].get('id')) for c in catalogue}
+        cands = catalogue + [c for c in cands if str(c['show'].get('id')) not in ids_cat]
+        log(f"Catalogue contenu : {len(catalogue)} grande(s) série(s) célèbre(s) proposée(s) en priorité (terminées comprises).")
     # Carnet de veille : nouveautés annoncées pas encore répertoriées, suivies jusqu'à éligibilité
     existing_veille = load_json(VEILLE_FILE, {})
     auto_ids = {str(a.get('tvmaze_id')) for a in auto}
@@ -266,7 +318,9 @@ def main():
         show = c['show']
         sid = str(show['id'])
         title = show.get('name') or ''
-        if norm(title) in known_norm:
+        if norm(title) in known_norm and not c.get('catalogue'):
+            continue
+        if c.get('catalogue') and norm(title) in {norm(a.get('titre', '')) for a in auto}:
             continue
         if sid in excl:
             # Jamais abandonnée : une candidate sans chaîne ni cartographie
@@ -321,12 +375,12 @@ def main():
         else:
             note = 'Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.'
         entry = {
-            'slug': slug, 'titre': title, 'annees': f"{(show.get('premiered') or '')[:4]}–",
+            'slug': slug, 'titre': title, 'annees': ((show.get('premiered') or '')[:4] + ('–' + (show.get('ended') or '')[:4] if show.get('status') == 'Ended' and show.get('ended') else '–')),
             'chaine': c['network'], 'genre': genres_fr,
             'casting': casting or 'Casting en cours de référencement',
             'synopsis': ('Nouvelle série turque ajoutée automatiquement dès ses premiers épisodes officiels. '
                          + (summary[:240] if summary else '')),
-            'statut': 'En cours', 'hue': list(hue), 'file': f'{slug}-episodes.json',
+            'statut': ('Terminée' if show.get('status') == 'Ended' else 'En cours'), 'hue': list(hue), 'file': f'{slug}-episodes.json',
             'badge': 'Nouveau',
             # Affiche officielle (grande image portrait TVMaze) : injectee dans
             # le site par auto_update.inject_affiches() apres chaque regeneration,

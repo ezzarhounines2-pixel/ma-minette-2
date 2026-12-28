@@ -465,6 +465,10 @@ def _fusionne_series(frais_json, ancien_json):
                 for k, v in anciens_eps[e['n']].items():
                     if k not in e:
                         e[k] = v
+    ids_neuf = {s.get('id') for s in neuf if isinstance(s, dict)}
+    for o in vieux:
+        if isinstance(o, dict) and o.get('id') and o.get('id') not in ids_neuf:
+            neuf.append(o)
     return json.dumps(neuf, ensure_ascii=False).replace('</', '<\\/')
 
 
