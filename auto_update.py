@@ -465,6 +465,39 @@ def _fusionne_series(frais_json, ancien_json):
                 for k, v in anciens_eps[e['n']].items():
                     if k not in e:
                         e[k] = v
+
+        # Sécurité anti-troncature : les épisodes présents seulement dans
+        # le modèle sont réinjectés — une régénération fraîche incomplète
+        # ne doit jamais faire disparaître des épisodes du site.
+        presents = {e.get('n') for e in (s.get('episodes') or []) if isinstance(e, dict)}
+        rajoutes = [e for n, e in anciens_eps.items() if n not in presents]
+        if rajoutes:
+            s['episodes'] = sorted(list(s.get('episodes') or []) + rajoutes,
+                                    key=lambda e: e.get('n') or 0)
+        # Cohérence de l'étiquette de disponibilité avec les épisodes réels
+        eps_reels = [e for e in (s.get('episodes') or []) if isinstance(e, dict)]
+        if eps_reels:
+            ns = {e.get('n') for e in eps_reels if isinstance(e.get('n'), int)}
+            absents = [n for n in range(1, max(ns) + 1) if n not in ns] if ns else []
+            externes = sorted(e.get('n') for e in eps_reels if e.get('mode') != 'embed')
+            diffusion = 'En cours de réalisation' if s.get('statut') == 'En cours' else 'Terminée'
+            if absents or externes:
+                det = []
+                if externes:
+                    det.append('épisode(s) ' + ', '.join(str(x) for x in externes) + ' sur YouTube')
+                if absents:
+                    det.append('épisode(s) ' + ', '.join(str(x) for x in absents) + ' absent(s)')
+                s['dispo_label'] = f"{diffusion} · Incomplète ({'; '.join(det)})"
+                s['dispo_classe'] = 'incomplet'
+            elif s.get('statut') == 'En cours':
+                s['dispo_label'] = f"{diffusion} · Complète pour le moment"
+                s['dispo_classe'] = 'encours'
+            else:
+                s['dispo_label'] = f"{diffusion} · Complète"
+                s['dispo_classe'] = 'complet'
+            s['dispo_total'] = len(eps_reels)
+            s['dispo_nb_manquants'] = len(absents)
+
     ids_neuf = {s.get('id') for s in neuf if isinstance(s, dict)}
     for o in vieux:
         if isinstance(o, dict) and o.get('id') and o.get('id') not in ids_neuf:
@@ -1092,6 +1125,133 @@ def enrichit_veille():
     return changes
 
 
+# ---------------------------------------------------------------------------
+# Modules de la page d'accueil synchronisés à chaque passage.
+# Nouveautés : les séries les plus récemment mises à jour/ajoutées au site
+# (dernier épisode). Prochainement : prochain épisode des séries en cours,
+# d'après le programme TVMaze (Turquie). Sans ce bloc, les modules restaient
+# figés dans le modèle alors que le catalogue, lui, évoluait.
+# ---------------------------------------------------------------------------
+_TR_TABLE = str.maketrans({'ı': 'i', 'İ': 'I', 'ş': 's', 'ğ': 'g', 'ç': 'c', 'ö': 'o', 'ü': 'u'})
+
+
+def _nom_normalise(t):
+    t = str(t or '').translate(_TR_TABLE)
+    t = unicodedata.normalize('NFKD', t)
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r'[^a-z0-9]+', ' ', t)
+    return ' '.join(t.split())
+
+
+def _prochain_dates(max_jours=10):
+    """Prochaines diffusions TVMaze : nom normalisé -> (airstamp, S1E27)."""
+    propres = {}
+    aujourdhui = now_paris().date()
+    for decal in range(max_jours):
+        jour = (aujourdhui + timedelta(days=decal)).isoformat()
+        try:
+            req = urllib.request.Request(
+                'https://api.tvmaze.com/schedule?country=TR&date=' + jour,
+                headers={'User-Agent': 'Mozilla/5.0'})
+            entrees = json.load(urllib.request.urlopen(req, timeout=25))
+        except Exception:
+            continue
+        for e in entrees or []:
+            show = (e.get('_embedded') or {}).get('show') or {}
+            nom = _nom_normalise(show.get('name'))
+            if not nom or nom in propres:
+                continue
+            s_num, e_num = e.get('season'), e.get('number')
+            ep_tvm = ('S%sE%s' % (s_num, e_num)) if s_num and e_num else ''
+            propres[nom] = (e.get('airstamp') or '', ep_tvm)
+    return propres
+
+
+def maj_modules_accueil():
+    """Régénère MM_NOUVEAUTES et MM_PROCHAINEMENT dans la page du site."""
+    page = os.path.join(BASE, 'site', 'index.html')
+    try:
+        txt = open(page, encoding='utf-8').read()
+    except Exception:
+        return 0
+    m = re.search(r'^const SERIES = (.*);$', txt, re.M)
+    if not m:
+        return 0
+    try:
+        series = json.loads(m.group(1))
+    except Exception:
+        return 0
+    aujourdhui = now_paris().date()
+
+    def recence(s):
+        return max(str(s.get('maj') or ''), str(s.get('added') or ''))
+
+    def ajoute_recemment(s):
+        try:
+            return (aujourdhui - datetime.fromisoformat(str(s.get('added') or '')[:10]).date()).days <= 30
+        except Exception:
+            return False
+
+    candidats = []
+    for s in series:
+        if not isinstance(s, dict):
+            continue
+        eps = [e for e in (s.get('episodes') or []) if isinstance(e, dict) and e.get('id')]
+        if not eps:
+            continue
+        dernier = max(eps, key=lambda e: e.get('n') or 0)
+        candidats.append((recence(s), s, dernier))
+    candidats.sort(key=lambda x: x[0], reverse=True)
+    nouveautes = []
+    for _d, s, dernier in candidats[:10]:
+        entree = {'id': s.get('id'), 'titre': s.get('titre'), 'chaine': s.get('chaine'),
+                  'n': dernier.get('n'), 'vid': dernier.get('id')}
+        if ajoute_recemment(s):
+            entree['badge'] = 'Nouvelle série'
+        nouveautes.append(entree)
+
+    prochainement = []
+    try:
+        dates = _prochain_dates()
+    except Exception:
+        dates = {}
+    if dates:
+        for s in series:
+            if not isinstance(s, dict) or s.get('statut') != 'En cours':
+                continue
+            cle = _nom_normalise(s.get('titre'))
+            if cle not in dates:
+                continue
+            airstamp, ep_tvm = dates[cle]
+            if not airstamp:
+                continue
+            max_n = max([e.get('n') or 0 for e in (s.get('episodes') or []) if isinstance(e, dict)] or [0])
+            prochainement.append({'slug': s.get('id'), 'titre': s.get('titre'),
+                                   'chaine': s.get('chaine'), 'ep_global': max_n + 1,
+                                   'ep_tvmaze': ep_tvm, 'date': airstamp})
+        prochainement.sort(key=lambda x: x['date'])
+        prochainement = prochainement[:6]
+
+    changes = 0
+    for nom, donnees in (('MM_NOUVEAUTES', nouveautes), ('MM_PROCHAINEMENT', prochainement)):
+        if not donnees:
+            continue
+        motif = re.compile(r'^((?:const|let|var)\s+' + nom + r'\s*=\s*)(\[.*\]);\s*$', re.M)
+        trouves = list(motif.finditer(txt))
+        if len(trouves) != 1:
+            continue
+        nouvelle = json.dumps(donnees, ensure_ascii=False)
+        if trouves[0].group(2) == nouvelle:
+            continue
+        txt = txt[:trouves[0].start(2)] + nouvelle + txt[trouves[0].end(2):]
+        changes += 1
+    if changes:
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write(txt)
+        log("Modules d'accueil synchronisés : %d bloc(s) régénéré(s)." % changes)
+    return changes
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -1185,6 +1345,13 @@ def main():
             log("Affiches automatiques injectées dans le site régénéré.")
     except Exception as e:
         log(f"Injection des affiches ignorée ({e}) — le site reste tel que régénéré.")
+    # Modules d'accueil (Nouveautés / Prochainement) synchronisés avec
+    # les données fraîches du site, à chaque passage.
+    try:
+        if maj_modules_accueil():
+            changed = True
+    except Exception as e:
+        log("Synchronisation des modules d'accueil interrompue (%s) — nouvel essai au prochain passage." % e)
     if changed:
         rec = deploy()
         if rec and rec.get('url'):

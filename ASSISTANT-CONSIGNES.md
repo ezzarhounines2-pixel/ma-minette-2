@@ -53,6 +53,8 @@
   le robot (`veille.json`, `langues-episodes.json`) dans `donnees/`
   (une amorce à la racine est fusionnée automatiquement dans `donnees/`).
 
+- **Protection anti-troncature** : la recouture du modèle réinjecte toujours les épisodes présents seulement dans le modèle et recalcule l'étiquette de disponibilité depuis les épisodes réels — une régénération incomplète ne doit jamais faire disparaître d'épisodes ni laisser une étiquette fausse.
+
 ## 3. Sous-titres : objectif « tous les épisodes, automatiquement »
 
 - Le site doit chercher et **générer** les sous-titres de **tous les épisodes
@@ -75,6 +77,8 @@
   automatiquement (TVMaze + traduction), y compris pour les futures annonces.
 - Affiches : toujours installer la vraie affiche quand elle existe
   (chaîne, YouTube, TVMaze) plutôt qu'un dégradé.
+
+- **Modules de l'accueil synchronisés** : « Nouveautés » et « Prochainement » sont régénérés à chaque passage du robot depuis les données fraîches (nouvelle série ajoutée = elle apparaît dans les modules, prochain épisode daté via TVMaze).
 
 ## 5. Envois et dépôts
 
