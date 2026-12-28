@@ -12,6 +12,14 @@ Sources couvertes :
 Hors couverture pour l'instant : Star TV (403 Cloudflare), Show TV / İçerde (identifiants
 d'épisodes non découverts), Ezel (voir ci-dessus).
 
+Complément (règle utilisateur 28/12/2026) : pour toute série suivie absente de
+SERIES_SRC — notamment les séries ajoutées automatiquement — la source est déduite
+de la chaîne déclarée dans donnees/auto-series.json, et les adresses usuelles du
+diffuseur sont essayées (Kanal D : /{slug}/bolumler/{slug}-{n}-bolum etc. ;
+ATV : /{slug}/{n}-bolum/izle ; NOW : /{Titre}/bolum/{n}). Ezel reste exclu
+(numérotation ATV ≠ catalogue). Les résumés sont ainsi cherchés pour toutes les
+séries suivies et pour chaque nouvel épisode, au fur et à mesure des ajouts.
+
 Relancer après l'ajout d'épisodes : python3 fetch_resumes.py [slug ...]
 Les résumés français (traduits/rédigés) vivent dans donnees/resumes-episodes.json ;
 ce script ne produit que la matière première turque.
@@ -90,6 +98,14 @@ def kanald_urls(slug, n, mx):
         if n == mx:
             out.append(f'{b}/siyah-beyaz-ask/bolumler/siyah-beyaz-ask-final-bolumu')
         out.append(f'{b}/siyah-beyaz-ask/bolumler/siyah-beyaz-ask-{n}-bolum')
+    else:
+        # Série Kanal D hors liste (ex. ajoutée automatiquement) : adresses usuelles.
+        if n == 1:
+            out.append(f'{b}/{slug}/bolumler/{slug}-ilk-bolum')
+        out.append(f'{b}/{slug}/bolumler/{slug}-{n}-bolum')
+        out.append(f'{b}/{slug}-{n}-bolum')
+        if n == mx:
+            out.append(f'{b}/{slug}/bolumler/{slug}-son-bolum')
     return out
 
 
@@ -155,10 +171,44 @@ def candidates(slug, kind, n, mx):
     if kind == 'kanald':
         return kanald_urls(slug, n, mx)
     if kind == 'now':
-        return [f'https://www.nowtv.com.tr/Omur-Usta/bolum/{n}']
+        titre = '-'.join(p[:1].upper() + p[1:] for p in slug.split('-'))
+        return [f'https://www.nowtv.com.tr/{titre}/bolum/{n}']
     if kind == 'atv':
         return [f'https://www.atv.com.tr/{slug}/{n}-bolum/izle']
     return []
+
+
+def _chaine_de(slug):
+    """Chaîne déclarée d'une série suivie automatiquement (auto-series.json)."""
+    try:
+        auto = json.load(open(os.path.join(BASE, 'auto-series.json'), encoding='utf-8'))
+    except Exception:
+        return ''
+    for a in auto:
+        if a.get('slug') == slug:
+            return (a.get('chaine') or '').strip().lower()
+    return ''
+
+
+def _resoudre_source(slug):
+    """Source de résumés pour une série hors SERIES_SRC, déduite de sa chaîne.
+
+    Retourne (fichier, type) ou None si la chaîne n'est pas couverte.
+    Règle utilisateur (28/12/2026) : chercher les résumés de toutes les séries
+    suivies, y compris les séries ajoutées automatiquement."""
+    if slug == 'ezel':
+        return None  # numérotation ATV ≠ catalogue : ne pas risquer de mauvais résumés
+    fname = slug + '-episodes.json'
+    if not os.path.exists(os.path.join(BASE, fname)):
+        return None
+    chaine = _chaine_de(slug)
+    if 'kanal d' in chaine:
+        return (fname, 'kanald')
+    if chaine == 'atv' or chaine.startswith('atv'):
+        return (fname, 'atv')
+    if chaine == 'now':
+        return (fname, 'now')
+    return None
 
 
 def main():
@@ -171,9 +221,19 @@ def main():
             result = {}
     for slug in wanted:
         if slug not in SERIES_SRC:
-            print('slug inconnu:', slug); continue
+            src = _resoudre_source(slug)
+            if src:
+                SERIES_SRC[slug] = src
+                print(f"{slug} : source déduite ({src[1]}) — résumés cherchés aussi pour cette série")
+            else:
+                print('slug sans source couverte (ignoré):', slug); continue
         fname, kind = SERIES_SRC[slug]
-        nums = episode_numbers(fname)
+        try:
+            nums = episode_numbers(fname)
+        except Exception as e:
+            print(f"{slug} : fichier d'épisodes illisible ({e}) — ignoré"); continue
+        if not nums:
+            print(f"{slug} : aucun épisode — ignoré"); continue
         mx = max(nums)
         got = result.setdefault(slug, {})
         missing = []
