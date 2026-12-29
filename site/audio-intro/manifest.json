@@ -1832,6 +1832,26 @@
    "src": "audio-intro/aa79916e1e52f8d3ff07.mp3",
    "rate": "+2%",
    "dur": 1.0
+  },
+  "titre_yabani": {
+   "src": "audio-intro/32d3521424c896c76245.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_bana-sevmeyi-anlat": {
+   "src": "audio-intro/37202b452520ff1ee2ba.mp3",
+   "rate": "+2%",
+   "dur": 1.38
+  },
+  "titre_adim-farah": {
+   "src": "audio-intro/0c6ef68051ffd76fe976.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_bu-sehir-arkandan-gelecek": {
+   "src": "audio-intro/73a7b8ff66c18990c2ba.mp3",
+   "rate": "+2%",
+   "dur": 1.92
   }
  }
 }

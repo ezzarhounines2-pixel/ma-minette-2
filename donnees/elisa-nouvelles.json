@@ -1,1 +1,100 @@
-[]
+[
+ {
+  "slug": "muhteşemi-kili",
+  "titre": "Muhteşem İkili",
+  "titre_fr": "Le Superbe Duo",
+  "nb_episodes_annonces": 12,
+  "url": "https://www.elisasaddictions.fr/muhte%C5%9Femi-kili"
+ },
+ {
+  "slug": "tatliintikam",
+  "titre": "Tatlı İntikam",
+  "titre_fr": "Douce Vengeance",
+  "nb_episodes_annonces": 30,
+  "url": "https://www.elisasaddictions.fr/tatliintikam"
+ },
+ {
+  "slug": "bayyanlış",
+  "titre": "Bay Yanlış",
+  "titre_fr": "Mr Mauvais",
+  "nb_episodes_annonces": 14,
+  "url": "https://www.elisasaddictions.fr/bayyanl%C4%B1%C5%9F"
+ },
+ {
+  "slug": "guvercin",
+  "titre": "Güvercin",
+  "titre_fr": "Güvercin",
+  "nb_episodes_annonces": 16,
+  "url": "https://www.elisasaddictions.fr/guvercin"
+ },
+ {
+  "slug": "alevalev",
+  "titre": "Alev Alev",
+  "titre_fr": "En Feu",
+  "nb_episodes_annonces": 28,
+  "url": "https://www.elisasaddictions.fr/alevalev"
+ },
+ {
+  "slug": "siyahinci",
+  "titre": "Siyah İnci",
+  "titre_fr": "La Perle Noire",
+  "nb_episodes_annonces": 20,
+  "url": "https://www.elisasaddictions.fr/siyahinci"
+ },
+ {
+  "slug": "uyanısbuyukselcuklu",
+  "titre": "Uyanış: Büyük Selçuklu",
+  "titre_fr": "Les Grands Seljuks: Les Gardiens de la Justice L'Éveil: Les Grands Seljuks",
+  "nb_episodes_annonces": null,
+  "url": "https://www.elisasaddictions.fr/uyan%C4%B1sbuyukselcuklu"
+ },
+ {
+  "slug": "birküçükgünişığı",
+  "titre": "Bir Küçük Gün Işığı",
+  "titre_fr": "Un Petit Rayon de Soleil / Un Peu de Lumière du Jour",
+  "nb_episodes_annonces": 36,
+  "url": "https://www.elisasaddictions.fr/birk%C3%BC%C3%A7%C3%BCkg%C3%BCni%C5%9F%C4%B1%C4%9F%C4%B1"
+ },
+ {
+  "slug": "aşklaftananlamaz",
+  "titre": "Aşk Laftan Anlamaz",
+  "titre_fr": "L'amour ne peut s'exprimer par des mots",
+  "nb_episodes_annonces": 31,
+  "url": "https://www.elisasaddictions.fr/a%C5%9Fklaftananlamaz"
+ },
+ {
+  "slug": "aslanailem",
+  "titre": "Aslan Ailem",
+  "titre_fr": "La Famille Aslan (lion)",
+  "nb_episodes_annonces": 31,
+  "url": "https://www.elisasaddictions.fr/aslanailem"
+ },
+ {
+  "slug": "zümrüdüanka",
+  "titre": "Zümrüdüanka",
+  "titre_fr": "Le Phénix",
+  "nb_episodes_annonces": null,
+  "url": "https://www.elisasaddictions.fr/z%C3%BCmr%C3%BCd%C3%BCanka"
+ },
+ {
+  "slug": "askmantikintikam",
+  "titre": "Aşk Mantık İntikam",
+  "titre_fr": "Amour Logique Vengence",
+  "nb_episodes_annonces": 42,
+  "url": "https://www.elisasaddictions.fr/askmantikintikam"
+ },
+ {
+  "slug": "carpisma",
+  "titre": "Çarpışma",
+  "titre_fr": "Collision",
+  "nb_episodes_annonces": 24,
+  "url": "https://www.elisasaddictions.fr/carpisma"
+ },
+ {
+  "slug": "ateşböceği",
+  "titre": "Ateşböceği",
+  "titre_fr": "La Luciole",
+  "nb_episodes_annonces": 17,
+  "url": "https://www.elisasaddictions.fr/ate%C5%9Fb%C3%B6ce%C4%9Fi"
+ }
+]
