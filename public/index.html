@@ -1584,6 +1584,70 @@ h1{font-family:var(--font-display)!important}
 .poster-infos .st.annulee .dot{background:#8a8a92}
 .mm-sf-lab{align-self:center;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#9a958c);padding:0 2px;white-space:nowrap}
 </style>
+
+<style id="mmWowRealCss">
+/* ===== WOW réel v15 (test réel 29/12) : couche additive, ne supprime rien ===== */
+body{background-image:radial-gradient(120% 45% at 50% -8%,rgba(227,185,89,.10),transparent 60%)}
+header.top{transition:background .3s,box-shadow .3s}
+header.top.plein{box-shadow:0 12px 30px rgba(0,0,0,.38)!important}
+.mm-mod-head h2,.mm-sg-head h2{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.mm-sg-t{font-family:Fraunces,Georgia,serif;font-weight:600;text-align:center}
+.mm-sg-card,.mm-cardA{transition:transform .15s ease}
+.mm-sg-card:active{transform:scale(.97)}
+.mm-cardA:active{transform:scale(.99)}
+.mm-sg-poster{border-radius:15px;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.mm-cardA{border-radius:18px;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.mm-badgeA{background:#e3b959;color:#241703}
+.card:active{transform:scale(.985)}
+.epbtn{transition:border-color .18s,transform .12s}
+html[data-theme="dark"] .epbtn:hover{border-color:rgba(227,185,89,.55)}
+.epbtn:active{transform:scale(.985)}
+.series-poster{border-radius:18px;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+#mmPlayerFacade .mm-facade-play{background:#e3b959;color:#241703;box-shadow:0 10px 26px rgba(227,185,89,.35)}
+.mm-bell{transition:background .2s,color .2s,transform .12s}
+.mm-bell:active{transform:scale(.9)}
+.mm-bell.actif{background:#e3b959!important;color:#241703!important;border-color:#e3b959!important}
+.hero{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.hero-title{font-family:Fraunces,Georgia,serif;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.t10-rank{font-size:64px;font-style:italic;color:transparent;-webkit-text-stroke:2px rgba(246,243,236,.92)}
+@supports not (-webkit-text-stroke:1px black){.t10-rank{color:rgba(246,243,236,.85)}}
+html[data-theme="dark"] :focus-visible{outline-color:#e3b959}
+.animok .wow-rev{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.animok .wow-rev.vu{opacity:1;transform:none}
+/* --- Barre Séries fine collante (remplace visuellement l'ancienne rangée de chips) --- */
+#fbSentinel{height:1px}
+.wow-fbar{position:sticky;top:var(--mmhh,var(--hh,69px));z-index:89;display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:6px 12px;background:linear-gradient(rgba(10,9,8,.88),rgba(10,9,8,.82));-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--border);transition:background .25s,box-shadow .25s}
+html[data-theme="light"] .wow-fbar{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.80))}
+.wow-fbar.collee{box-shadow:0 16px 30px rgba(0,0,0,.35)!important}
+body:not([data-mmscr="series"]) .wow-fbar{display:none!important}
+.wow-fbtn{display:inline-flex;align-items:center;gap:7px;padding:0 14px;min-height:44px;font-size:14px;font-weight:800;border-radius:999px;border:1px solid var(--border);background:rgba(127,127,127,.16);color:var(--ink);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .12s,background .2s}
+.wow-fbtn:active{transform:scale(.97)}
+.wow-fbtn svg{width:15px;height:15px;flex:none}
+.wow-fbadge{background:#e3b959;color:#241703;min-width:22px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;border-radius:999px;font-size:11.5px}
+.wow-fbadge[hidden]{display:none!important}
+.wow-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:0;min-width:0;scrollbar-width:none}
+.wow-chips::-webkit-scrollbar{display:none}
+.wow-achip{flex:none;display:inline-flex;align-items:center;gap:6px;background:#f6f3ec;color:#16130e;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 7px 5px 11px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);min-height:32px;cursor:pointer}
+html[data-theme="light"] .wow-achip{background:#16130e;color:#f6f3ec;border-color:#16130e}
+.wow-count{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+/* --- Feuille du bas des filtres (les chips existants y sont déplacés tels quels) --- */
+.wow-sheet{position:fixed;inset:0;z-index:3000;background:rgba(4,3,2,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none}
+.wow-sheet.open{display:block}
+.wow-sheetcard{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow-y:auto;background:linear-gradient(#1c1b19,#151413);color:#f5f5f5;border-top:1px solid rgba(255,255,255,.10);border-radius:24px 24px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6);padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
+html[data-theme="light"] .wow-sheetcard{background:#fff;color:#16130e;border-top-color:#e3e3e9}
+.wow-sheet-head{display:flex;align-items:center;gap:10px}
+.wow-sheet-title{flex:1;font-size:17px;font-weight:800;margin:0}
+.wow-sheet-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(127,127,127,.14);color:inherit;font-size:19px;cursor:pointer}
+#wowSheetHost #mmSeriesFilters{position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;display:flex!important;flex-wrap:wrap;gap:8px;overflow:visible;background:transparent!important;border:0!important;box-shadow:none!important;margin:4px 0 2px;padding:0}
+#wowSheetHost .mm-sf-lab{flex:1 1 100%;margin-top:12px}
+#wowSheetHost .mm-sf-chip{min-height:44px!important;padding:9px 14px!important;font-size:13.5px!important}
+html[data-theme="dark"] .mm-sf-chip.is-on{background:#e3b959!important;color:#241703!important;border-color:#e3b959!important}
+.wow-sheet-see{width:100%;min-height:48px;margin-top:16px;border-radius:999px;background:#e3b959!important;color:#241703!important;font-size:15px;font-weight:800;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.animok .wow-rev{opacity:1;transform:none;transition:none}.mm-sg-card,.mm-cardA,.card,.epbtn,.mm-bell{transition:none}}
+@media (prefers-reduced-transparency:reduce){.wow-fbar,.wow-sheetcard,.wow-sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style>
+<!-- mmWowRealWeb marqueur v15 test reel 29/12 -->
+
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -5342,5 +5406,108 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 setTimeout(initVideoV12,800);
 })();
 </script>
+
+<script>
+/* ===== WOW réel v15 (test réel 29/12) : en-tête verre, révélations douces,
+   barre Séries fine collante + feuille du bas réutilisant les filtres existants. ===== */
+(function(){
+"use strict";
+try{
+  document.documentElement.classList.add("animok");
+  var entete=document.querySelector("header.top");
+  function majHH(){ if(entete){ var h=((entete.offsetHeight||69))+"px"; document.documentElement.style.setProperty("--hh",h); document.documentElement.style.setProperty("--mmhh",h); } }
+  window.addEventListener("resize",majHH); window.addEventListener("load",majHH); majHH(); setTimeout(majHH,350);
+  function majEntete(){ if(entete) entete.classList.toggle("plein",window.scrollY>40); }
+  window.addEventListener("scroll",majEntete,{passive:true}); majEntete();
+  var rev=document.querySelectorAll("#mmNouveautes,#mmCollections,#homeSections,#mmSeriesGrid");
+  Array.prototype.forEach.call(rev,function(s){ if(s) s.classList.add("wow-rev"); });
+  function revealWow(s){ s.classList.add("vu"); }
+  if("IntersectionObserver" in window){
+    var ioWow=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ revealWow(e.target); ioWow.unobserve(e.target); } }); },{threshold:0.06});
+    Array.prototype.forEach.call(rev,function(s){ if(s) ioWow.observe(s); });
+    setTimeout(function(){ Array.prototype.forEach.call(rev,revealWow); },2600);
+  }else{ Array.prototype.forEach.call(rev,revealWow); }
+}catch(e){}
+
+/* --- Barre fine Séries + feuille du bas : déplace le nœud #mmSeriesFilters existant.
+   Son écouteur d'origine (attaché au chargement par le code du site) reste actif. --- */
+try{
+  var bar=document.getElementById("mmSeriesFilters");
+  var host=document.getElementById("mmSeriesGrid");
+  if(bar&&host&&!document.getElementById("wowFbar")){
+    var sentinel=document.createElement("div"); sentinel.id="fbSentinel"; sentinel.setAttribute("aria-hidden","true");
+    var fbar=document.createElement("div"); fbar.className="wow-fbar"; fbar.id="wowFbar";
+    var btn=document.createElement("button"); btn.type="button"; btn.className="wow-fbtn"; btn.id="wowFilterBtn"; btn.setAttribute("aria-expanded","false");
+    btn.innerHTML="<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16M7 12h10M10 19h4\"/></svg>Filtres<span class=\"wow-fbadge\" id=\"wowFbadge\" hidden>0</span>";
+    var chipsBox=document.createElement("div"); chipsBox.className="wow-chips"; chipsBox.id="wowActiveChips"; chipsBox.setAttribute("aria-label","Filtres actifs");
+    var countEl=document.createElement("span"); countEl.className="wow-count"; countEl.id="wowCount";
+    fbar.appendChild(btn); fbar.appendChild(chipsBox); fbar.appendChild(countEl);
+    host.insertBefore(sentinel,bar); host.insertBefore(fbar,bar);
+
+    var entete2=document.querySelector("header.top");
+    if(entete2&&("IntersectionObserver" in window)){
+      var hh=(entete2.offsetHeight||69);
+      var ioFb=new IntersectionObserver(function(es){ es.forEach(function(e){ fbar.classList.toggle("collee",!e.isIntersecting); }); },{rootMargin:("-"+hh+"px")+" 0px 0px 0px",threshold:0});
+      ioFb.observe(sentinel);
+    }
+
+    var sheet=document.createElement("div"); sheet.className="wow-sheet"; sheet.id="wowFilterSheet"; sheet.setAttribute("aria-hidden","true");
+    var card=document.createElement("div"); card.className="wow-sheetcard"; card.setAttribute("role","dialog"); card.setAttribute("aria-label","Filtrer les séries");
+    var head=document.createElement("div"); head.className="wow-sheet-head";
+    var ttl=document.createElement("h2"); ttl.className="wow-sheet-title"; ttl.textContent="Filtrer les séries";
+    var xBtn=document.createElement("button"); xBtn.type="button"; xBtn.className="wow-sheet-x"; xBtn.setAttribute("aria-label","Fermer les filtres"); xBtn.textContent="×";
+    head.appendChild(ttl); head.appendChild(xBtn);
+    var sheetHost=document.createElement("div"); sheetHost.id="wowSheetHost";
+    var see=document.createElement("button"); see.type="button"; see.className="wow-sheet-see"; see.textContent="Voir les résultats";
+    card.appendChild(head); card.appendChild(sheetHost); card.appendChild(see);
+    sheet.appendChild(card); document.body.appendChild(sheet);
+    sheetHost.appendChild(bar);
+
+    function labelOf(chip){ return ((chip.getAttribute("data-mmlabel")||chip.textContent||"").replace(/\s*\(\d+\)\s*$/,"").trim()); }
+    function visibleCount(){
+      var vis=0;
+      document.querySelectorAll("#mmSeriesGrid .mm-sg-card").forEach(function(cd){ if(cd.style.display!=="none") vis++; });
+      return vis;
+    }
+    function syncWow(){
+      var actifs=[];
+      ["diffusion","couverture"].forEach(function(axe){
+        var on=bar.querySelector('[data-mmf="'+axe+'"].is-on');
+        if(on&&on.getAttribute("data-mmval")&&on.getAttribute("data-mmval")!=="all") actifs.push({axe:axe,label:labelOf(on)});
+      });
+      var badge=document.getElementById("wowFbadge");
+      if(badge){ badge.hidden=!actifs.length; badge.textContent=actifs.length; }
+      chipsBox.innerHTML="";
+      actifs.forEach(function(actif){
+        var c=document.createElement("button"); c.type="button"; c.className="wow-achip";
+        c.setAttribute("aria-label","Retirer le filtre "+actif.label);
+        var lab=document.createElement("span"); lab.textContent=actif.label;
+        var croix=document.createElement("span"); croix.setAttribute("aria-hidden","true"); croix.textContent="×";
+        c.appendChild(lab); c.appendChild(croix);
+        c.addEventListener("click",function(){
+          var target=bar.querySelector('[data-mmf="'+actif.axe+'"][data-mmval="all"]');
+          if(target) target.click();
+        });
+        chipsBox.appendChild(c);
+      });
+      var vis=visibleCount();
+      countEl.textContent=vis+" série"+(vis>1?"s":"");
+      see.textContent=vis?("Voir les "+vis+" résultat"+(vis>1?"s":"")):"Voir les résultats";
+    }
+    bar.addEventListener("click",function(){ setTimeout(syncWow,0); });
+    function openSheet(){ sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; syncWow(); }
+    function closeSheet(){ sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.body.style.overflow=""; try{ btn.focus({preventScroll:true}); }catch(e){} }
+    btn.addEventListener("click",openSheet);
+    xBtn.addEventListener("click",closeSheet);
+    see.addEventListener("click",closeSheet);
+    sheet.addEventListener("click",function(e){ if(e.target===sheet) closeSheet(); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&sheet.classList.contains("open")) closeSheet(); });
+    syncWow(); window.addEventListener("load",function(){ setTimeout(syncWow,0); });
+  }
+}catch(e){}
+})();
+</script>
+<!-- mmWowRealWebScript marqueur v15 test reel 29/12 -->
+
 </body>
 </html>
