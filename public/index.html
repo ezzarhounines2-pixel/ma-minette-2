@@ -2155,6 +2155,25 @@ body.mm-v38-watch .mm-bottomnav-row,body.mm-v38-watch #mmComBar{display:none!imp
 </style>
 <!-- mmV38 marqueur v36 page episode liquid glass 29/12 -->
 
+<!-- mmV39 barre proportionnelle au menu normal 29/12 -->
+<style id="mmV39BarCss">
+/* ===== v39 : barre épisode = mêmes proportions que le menu normal, zéro débordement ===== */
+#mmBottomNav #mmUniBar{padding:0!important;margin:0!important;width:100%!important;box-sizing:border-box!important}
+#mmBottomNav #mmUniBar .mm-uni-inner{max-width:680px!important;width:100%!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important;display:block!important}
+#mmBottomNav #mmUniBar .controls{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0!important;width:100%!important;max-width:680px!important;margin:0 auto!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important}
+#mmBottomNav #mmUniBar .controls .btn,
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn{flex:1 1 0!important;min-width:0!important;max-width:100%!important;width:auto!important;min-height:52px!important;height:52px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 2px!important;margin:0!important;box-sizing:border-box!important;overflow:hidden!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:12px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--muted)!important;font-family:inherit!important;font-size:.78rem!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;cursor:pointer;position:relative!important;-webkit-tap-highlight-color:transparent}
+#mmBottomNav #mmUniBar .controls .btn svg,
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn svg{width:23px!important;height:23px!important;flex:none!important}
+#mmBottomNav #mmUniBar .controls .mm-v39-lbl{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;line-height:1.2!important}
+#mmBottomNav #mmUniBar .controls .btn:disabled{opacity:.45!important;color:var(--muted)!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
+#mmBottomNav #mmUniBar .controls .btn:focus-visible,
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn:focus-visible{outline:3px solid var(--accent)!important;outline-offset:-3px!important}
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn[aria-pressed="true"]{color:var(--ink)!important}
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn[aria-pressed="true"]::after{content:""!important;position:absolute!important;left:50%!important;bottom:4px!important;width:18px!important;height:3px!important;border-radius:99px!important;background:var(--accent)!important;transform:translateX(-50%)!important}
+#mmBottomNav #mmUniBar .controls .btn:active,
+#mmBottomNav #mmUniBar .controls #mmV38LectureBtn:active{transform:scale(.96)!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -2262,8 +2281,8 @@ body.mm-v38-watch .mm-bottomnav-row,body.mm-v38-watch #mmComBar{display:none!imp
       <p class="mm-cc-hint" id="mmCcHint" hidden></p>
     </div>
     <div class="controls">
-      <button class="btn ghost" id="prevBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5.5v13L9.5 12Z"/><rect x="4.9" y="5.5" width="2.7" height="13" rx="1.1"/></svg> Précédent</button>
-      <button class="btn" id="nextBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13l8.5-6.5Z"/><rect x="16.4" y="5.5" width="2.7" height="13" rx="1.1"/></svg> Suivant</button>
+      <button class="btn ghost" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v13"/><path d="m15.5 7.5-6 4.5 6 4.5v-9Z"/></svg><span class="mm-v39-lbl">Précédent</span></button>
+      <button class="btn" id="nextBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 7.5 6 4.5-6 4.5v-9Z"/><path d="M17.5 5.5v13"/></svg> Suivant</button>
     </div>
         <div class="ep-resume mm-resume-polished" id="epResume">
       <h3><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M7 3.5h6.8L18.5 8v12.5H7Z"/><path d="M13.7 3.7v4.5h4.5"/><path d="M9.6 13h4.8M9.6 16.4h4.8" stroke-linecap="round"/></svg>Résumé de cet épisode</h3>
@@ -2408,8 +2427,8 @@ function toggleFav(sid){
 /* ---------- Accueil ---------- */
 const IC = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>',
-  next: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13l8.5-6.5Z"/><rect x="16.4" y="5.5" width="2.7" height="13" rx="1.1"/></svg>',
-  prev: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5.5v13L9.5 12Z"/><rect x="4.9" y="5.5" width="2.7" height="13" rx="1.1"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 7.5 6 4.5-6 4.5v-9Z"/><path d="M17.5 5.5v13"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v13"/><path d="m15.5 7.5-6 4.5 6 4.5v-9Z"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.2" fill="currentColor" stroke="none"/></svg>',
   doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.8L18.5 8v12.5H7Z"/><path d="M13.7 3.7v4.5h4.5"/><path d="M9.6 13h4.8M9.6 16.4h4.8" stroke-linecap="round"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg>',
@@ -3191,7 +3210,7 @@ function renderWatch(s, ep){
   const pb = $('prevBtn'), nb = $('nextBtn');
   pb.disabled = !prev;
   nb.disabled = !next;
-  nb.innerHTML = next ? (IC.next + ' Suivant (' + next.n + ')') : (IC.next + ' Dernier épisode');
+  nb.innerHTML = next ? (IC.next + '<span class="mm-v39-lbl">Suivant (' + next.n + ')</span>') : (IC.next + '<span class="mm-v39-lbl">Dernier épisode</span>');
   pb.onclick = () => { if(prev) location.hash = '#/voir/' + s.id + '/' + prev.n; };
   nb.onclick = () => { if(next) location.hash = '#/voir/' + s.id + '/' + next.n; };
   const ccBtn=$('mmCcSizeBtn'), autoBtn=$('mmAutoBtn'), extBtn=$('mmExtYtBtn');
@@ -5674,7 +5693,7 @@ function initVideoV12(){
       var eb=document.createElement("button");
       eb.type="button";eb.id="mmEpsBtn";eb.className="btn";
       eb.setAttribute("style","flex:0 0 68px;height:68px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;padding:0");
-      eb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Épisodes';
+      eb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="mm-v39-lbl">Épisodes</span>';
       eb.addEventListener("click",function(){var b=$("watchBack");if(b){b.click();}else{location.hash="#/";}});
       if(nb)parent.insertBefore(eb,nb);else parent.appendChild(eb);
     }
@@ -7563,14 +7582,14 @@ function mmV38DecorateControls(){
     l.type="button"; l.id="mmV38LectureBtn"; l.className="mm-v38-ctl";
     l.setAttribute("aria-label","Lire ou mettre en pause la vidéo");
     l.setAttribute("aria-pressed","false");
-    l.innerHTML="▶ Lecture";
+    l.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5.5 10 6.5-10 6.5v-13Z"/></svg><span class="mm-v39-lbl">Lecture</span>';
     l.addEventListener("click",function(){
       mmV38LectureOn=!mmV38LectureOn;
       var f=mmV38CurrentFrame();
       if(f&&f.contentWindow){
         try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func:mmV38LectureOn?"playVideo":"pauseVideo",args:""}),"*"); }catch(e){}
       }
-      l.innerHTML=mmV38LectureOn?"❚❚ Pause":"▶ Lecture";
+      l.innerHTML=mmV38LectureOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></svg><span class="mm-v39-lbl">Pause</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5.5 10 6.5-10 6.5v-13Z"/></svg><span class="mm-v39-lbl">Lecture</span>';
       l.setAttribute("aria-pressed",String(mmV38LectureOn));
     });
     var nx=ctr.querySelector("#nextBtn");
