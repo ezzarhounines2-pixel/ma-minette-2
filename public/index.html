@@ -2181,6 +2181,37 @@ body.mm-v38-watch .mm-bottomnav-row,body.mm-v38-watch #mmComBar{display:none!imp
 #view-watch .controls #mmV40RetourBtn{display:none!important}
 @media (max-width:480px){#mmBottomNav #mmUniBar .controls .mm-v39-num{display:none!important}}
 </style>
+<!-- mmV41 lecteur fixe + resume seul + theme restaure 29/12 -->
+<style id="mmV41Css">
+/* ===== v41 : lecteur fixe sous l'en-tete (variante A, jamais reduit) ===== */
+/* Le padding-top de #view-watch se cumule avec le top sticky : on le deplace en marge
+   du premier element visible pour que le lecteur se colle juste sous l'en-tete. */
+body #view-watch:not(.hidden){padding-top:0!important}
+#view-watch #mmLinkTop{margin-top:calc(var(--mmhh,69px) + 4px)!important}
+#view-watch #playerWrap:not(.mm-v21-altmode){position:sticky!important;top:calc(var(--mmhh,69px) + 4px)!important;z-index:30!important;background:#000;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+#view-watch #playerWrap.mm-v21-altmode + #mmAltPlayer{position:sticky!important;top:calc(var(--mmhh,69px) + 4px)!important;z-index:30!important;background:#000;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+html[data-theme="light"] #view-watch #playerWrap:not(.mm-v21-altmode),
+html[data-theme="light"] #view-watch #playerWrap.mm-v21-altmode + #mmAltPlayer{box-shadow:0 12px 28px rgba(23,23,38,.18)}
+/* ===== v41 : sous le lecteur, seul le resume (le reste est masque en CSS, moteurs intacts) ===== */
+#view-watch #watchTitle,
+#view-watch #watchOrig,
+#view-watch #mmSubBadge,
+#view-watch #mmSrcBadge,
+#view-watch #mmV38ActBtn,
+#view-watch #zone-autres-liens{display:none!important}
+/* ===== v41 : theme blanc/noir restaure (bouton masque depuis la v32, moteur intact) ===== */
+header.top #mmThemeBtn{display:grid!important}
+header.top .top-in{flex-wrap:nowrap!important;gap:10px!important;padding:8px 12px!important}
+header.top .logo{min-width:0!important}
+header.top .logo b{font-size:19px!important}
+.logo small{display:block!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="light"]{background:#ffffff!important}
+html[data-theme="light"] body{background:#ffffff!important;color:#111214!important;--bg:#ffffff;--card:#ffffff;--ink:#111214;--muted:#5f6268;--accent:#111214;--accent-dark:#000000;--accent-soft:#f1f1f3;--border:#e2e2e6;--on-accent:#ffffff;--shadow:0 8px 26px rgba(17,18,20,.12)}
+html[data-theme="light"] header.top{background:rgba(255,255,255,.92)!important;border-bottom-color:#dcdce1!important}
+html[data-theme="light"] .logo{color:#111214!important}
+html[data-theme="light"] .logo b{color:#111214!important}
+html[data-theme="light"] #epResume{background-color:rgba(255,255,255,.55)!important;border-color:rgba(23,23,38,.14)!important;box-shadow:0 14px 34px rgba(23,23,38,.12),inset 0 1px 0 rgba(255,255,255,.9)!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -7036,7 +7067,7 @@ function syncSrcBadge(){
 /* ---- v32 : refonte — hero en tête d'accueil, résumé d'épisode replié, thème sombre ---- */
 var lastRefonteEp="";
 function syncRefonte(){
-  try{ if(document.documentElement.dataset.theme!=="dark")document.documentElement.dataset.theme="dark"; }catch(e){}
+  /* v41 : thème restauré, plus de forçage sombre */
   var hz=el("heroZone"), home=el("view-home");
   if(hz&&home&&hz.parentNode===home&&home.firstElementChild!==hz){
     home.insertBefore(hz,home.firstElementChild);
