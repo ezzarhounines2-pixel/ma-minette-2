@@ -1915,7 +1915,7 @@ html[data-theme="light"] .v21-pillbtn{background:rgba(255,255,255,.55);color:var
 </style>
 <!-- mmLecteurMinimalWeb marqueur v21 lecteur minimal 29/12 -->
 
-<style id="mmV36Css">
+<style id="mmV37Css">
 /* ===== v26 : barre unique 2 rangées collée au menu principal ===== */
 .mm-linktop-wrap{position:relative;z-index:5;margin:0 2px 10px}
 .mm-linktop{display:flex;gap:8px;padding:7px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(20,19,17,.55));-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 12px 26px rgba(0,0,0,.40)}
@@ -2105,37 +2105,40 @@ footer{background:#141414;color:#8f8f8f}
 </style>
 <!-- mmBarreUniqueWeb marqueur v35 sous-titres corrigés + refonte Netflix 29/12 -->
 
-<style id="mmV36GlassCss">
+<style id="mmV37GlassCss">
 /* ===== v36 : page épisode Liquid Glass — barre minimale selon le contexte ===== */
 /* Rangée sous-titres de l'écran supprimée : le badge FR sous le titre fait interrupteur. */
 #mmUniRow1{display:none!important}
 /* Pastilles alignées et proportionnées (même hauteur, même texte) */
-#view-watch #mmSubBadge,#view-watch #mmSrcBadge,#mmV36ActBtn{height:36px;min-height:36px;padding:0 12px;margin:6px 6px 0 0!important;font-size:12px;line-height:1;display:inline-flex;align-items:center;gap:5px;vertical-align:top;white-space:nowrap}
+#view-watch #mmSubBadge,#view-watch #mmSrcBadge,#mmV37ActBtn{height:36px;min-height:36px;padding:0 12px;margin:6px 6px 0 0!important;font-size:12px;line-height:1;display:inline-flex;align-items:center;gap:5px;vertical-align:top;white-space:nowrap}
 #mmSubBadge{cursor:pointer}
 #mmSubBadge[aria-pressed="false"]{opacity:.55}
 #mmSrcBadge{cursor:pointer}
-#mmV36ActBtn{cursor:pointer;color:#fff;font-family:inherit;font-weight:800}
-#mmV36SrcMenu{display:none;width:230px;margin:8px 0 0;padding:6px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(31,31,31,.88);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 16px 36px rgba(0,0,0,.45);position:relative;z-index:40}
-#mmV36SrcMenu.open{display:block}
-#mmV36SrcMenu button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:14px;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:9px 12px;cursor:pointer;text-align:left}
-#mmV36SrcMenu button span{font-size:11px;color:rgba(255,255,255,.62);font-weight:600}
-#mmV36SrcMenu button:active{background:rgba(255,255,255,.14)}
+#mmV37ActBtn{cursor:pointer;color:#fff;font-family:inherit;font-weight:800}
+#mmV37SrcMenu{display:none;width:230px;margin:8px 0 0;padding:6px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(31,31,31,.88);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 16px 36px rgba(0,0,0,.45);position:relative;z-index:40}
+#mmV37SrcMenu.open{display:block}
+#mmV37SrcMenu button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:14px;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:9px 12px;cursor:pointer;text-align:left}
+#mmV37SrcMenu button span{font-size:11px;color:rgba(255,255,255,.62);font-weight:600}
+#mmV37SrcMenu button:active{background:rgba(255,255,255,.14)}
 /* Bouton plein écran flottant sur la vidéo */
-#mmV36FsBtn{position:absolute;top:10px;right:10px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:18px;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.4)}
+#mmV37FsBtn{position:absolute;top:10px;right:10px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:18px;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.4)}
 /* Barre du bas : une capsule flottante ; en épisode elle montre les contrôles, sinon le menu */
 .mm-bottomnav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:28px!important;border:1px solid rgba(255,255,255,.25)!important;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 50%,rgba(20,19,17,.62))!important;-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(0,0,0,.45)!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important}
 html[data-theme="light"] .mm-bottomnav{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.6))!important;border-color:rgba(23,23,38,.14)!important}
-.mm-bottomnav.mm-v36-swap{animation:mmV36Swap .35s ease}
-@keyframes mmV36Swap{from{opacity:.35;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
-body.mm-v36-eps .mm-bottomnav-row,body.mm-v36-eps #mmComBar{display:none!important}
-body.mm-v36-watch #mmComBar{display:none!important}
-body.mm-v36-mainmode #mmUniBar{display:none!important}
+.mm-bottomnav.mm-v37-swap{animation:mmV37Swap .35s ease}
+@keyframes mmV37Swap{from{opacity:.35;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+body.mm-v37-watch #mmComBar{display:none!important}
+.mm-bottomnav{display:grid!important}
+#mmUniBar{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px) scale(.985);pointer-events:none;transition:opacity .4s ease,transform .4s ease,visibility .4s}
+body.mm-v37-eps #mmUniBar{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.mm-bottomnav-row{grid-area:1/1;opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility .4s}
+body.mm-v37-eps .mm-bottomnav-row{opacity:0;visibility:hidden;transform:translateY(-10px) scale(.985);pointer-events:none}
 #mmUniBar{padding:0}
 #mmUniBar .mm-uni-inner{gap:0}
-#mmUniBar .controls .mm-v36-ctl{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-#mmUniBar .controls .mm-v36-ctl:active{transform:scale(.95)}
-#mmV36MenuBtn{color:#ffd97a}
-#mmV36LectureBtn{color:#ffd97a}
+#mmUniBar .controls .mm-v37-ctl{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+#mmUniBar .controls .mm-v37-ctl:active{transform:scale(.95)}
+#mmV37MenuBtn{color:#ffd97a}
+#mmV37LectureBtn{color:#ffd97a}
 /* Résumé : toujours visible, carte en verre liquide aux couleurs du site, aucun trait vertical */
 #epResume{background-color:rgba(31,31,31,.68)!important;background-image:radial-gradient(60% 90% at 92% 0%,rgba(227,185,89,.20),transparent 60%),radial-gradient(70% 100% at 6% 108%,rgba(142,59,70,.24),transparent 65%),linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:24px!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.28)!important}
 #epResume.mm-v35-collapsed #epResumeText,#epResume.mm-v35-collapsed #epResumeSrc{display:block!important}
@@ -2144,22 +2147,20 @@ body.mm-v36-mainmode #mmUniBar{display:none!important}
 #epResume h3{font-family:var(--font-display,Georgia,serif);color:#e3b959;cursor:default!important}
 #epResume h3::after{display:none!important}
 /* Pop-up Lien/Message : onglets comme la maquette, mêmes moteurs qu'avant */
-.mm-v36-tabs{display:flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);margin:0 0 14px}
-.mm-v36-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.mm-v36-tabs button.on{background:#e3b959;color:#241703}
-.mm-v36-note{font-size:12.5px;color:#c9c2ae;line-height:1.5;margin:0 0 12px}
-.mm-v36-combtn{display:flex;width:100%;align-items:center;justify-content:center;min-height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;margin:0 0 10px}
-.mm-v36-combtn:active{transform:scale(.98)}
-#mmV36LinkSlot .mm-linktop-wrap{margin:0}
+.mm-v37-tabs{display:flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);margin:0 0 14px}
+.mm-v37-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.mm-v37-tabs button.on{background:#e3b959;color:#241703}
+.mm-v37-note{font-size:12.5px;color:#c9c2ae;line-height:1.5;margin:0 0 12px}
+.mm-v37-combtn{display:flex;width:100%;align-items:center;justify-content:center;min-height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;margin:0 0 10px}
+.mm-v37-combtn:active{transform:scale(.98)}
+#mmV37LinkSlot .mm-linktop-wrap{margin:0}
 /* Feuille Épisodes : belle liste en lignes */
 #mmEpsSheetV19 .eps-grid{grid-template-columns:1fr!important;gap:10px!important}
 #mmEpsSheetV19 .epbtn{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;min-height:64px!important;border-radius:18px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;padding:12px 14px!important}
 #mmEpsSheetV19 .epbtn.current{border-color:#e3b959!important;background:rgba(227,185,89,.12)!important;box-shadow:inset 0 0 0 1px rgba(227,185,89,.6)!important}
-#mmV36NavLectureBtn{display:none;flex:1;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e3b959;background:none;border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-body.mm-v36-mainmode #mmV36NavLectureBtn{display:flex}
-@media (prefers-reduced-transparency:reduce){.mm-bottomnav,#mmV36SrcMenu,#epResume{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-reduced-transparency:reduce){.mm-bottomnav,#mmV37SrcMenu,#epResume{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
-<!-- mmV36 marqueur v36 page episode liquid glass 29/12 -->
+<!-- mmV37 marqueur v36 page episode liquid glass 29/12 -->
 
 </head>
 <body>
@@ -7022,8 +7023,8 @@ function syncRefonte(){
     home.insertBefore(hz,home.firstElementChild);
   }
   var res=el("epResume");
-  if(res&&!res.dataset.mmV36){
-    res.dataset.mmV36="1";
+  if(res&&!res.dataset.mmV37){
+    res.dataset.mmV37="1";
     var h=res.querySelector("h3");
     if(h){
       h.setAttribute("role","button"); h.setAttribute("tabindex","0");
@@ -7537,70 +7538,70 @@ setTimeout(syncUni,1200);
 (function(){
 "use strict";
 function el(id){return document.getElementById(id);}
-var mmV36MainMode=false, mmV36LastUni=false, mmV36LectureOn=false;
-function mmV36UniOn(){ var u=el("mmUniBar"); return !!(u&&u.classList.contains("mm-uni-on")); }
-function mmV36SwapAnim(){
+var mmV37MainMode=false, mmV37LastUni=false, mmV37LectureOn=false;
+function mmV37UniOn(){ var u=el("mmUniBar"); return !!(u&&u.classList.contains("mm-uni-on")); }
+function mmV37SwapAnim(){
   var nav=el("mmBottomNav"); if(!nav)return;
-  nav.classList.remove("mm-v36-swap");
+  nav.classList.remove("mm-v37-swap");
   try{ void nav.offsetWidth; }catch(e){}
-  nav.classList.add("mm-v36-swap");
-  setTimeout(function(){ nav.classList.remove("mm-v36-swap"); },400);
+  nav.classList.add("mm-v37-swap");
+  setTimeout(function(){ nav.classList.remove("mm-v37-swap"); },400);
 }
-function mmV36Apply(anim){
-  var on=mmV36UniOn();
-  if(on&&!mmV36LastUni) mmV36MainMode=false;
-  mmV36LastUni=on;
+function mmV37Apply(anim){
+  var on=mmV37UniOn();
+  if(on&&!mmV37LastUni) mmV37MainMode=false;
+  mmV37LastUni=on;
   var watch=el("view-watch");
   var isWatch=!!(watch&&!watch.classList.contains("hidden"));
-  document.body.classList.toggle("mm-v36-watch",isWatch);
-  document.body.classList.toggle("mm-v36-eps",!!(isWatch&&on&&!mmV36MainMode));
-  document.body.classList.toggle("mm-v36-mainmode",!!(isWatch&&on&&mmV36MainMode));
-  if(anim) mmV36SwapAnim();
+  document.body.classList.toggle("mm-v37-watch",isWatch);
+  document.body.classList.toggle("mm-v37-eps",!!(isWatch&&on&&!mmV37MainMode));
+  document.body.classList.toggle("mm-v37-mainmode",!!(isWatch&&on&&mmV37MainMode));
+  if(anim) mmV37SwapAnim();
 }
-function mmV36CurrentFrame(){
+function mmV37CurrentFrame(){
   var alt=el("mmAltPlayer");
   if(alt&&!alt.classList.contains("hidden")&&alt.querySelector("iframe")) return alt.querySelector("iframe");
   var wrap=el("playerWrap");
   return wrap?wrap.querySelector("iframe"):null;
 }
-function mmV36DecorateControls(){
+function mmV37DecorateControls(){
   var ctr=document.querySelector("#mmUniBar .controls"); if(!ctr)return;
-  if(!el("mmV36MenuBtn")){
+  if(!el("mmV37MenuBtn")){
     var m=document.createElement("button");
-    m.type="button"; m.id="mmV36MenuBtn"; m.className="mm-v36-ctl";
+    m.type="button"; m.id="mmV37MenuBtn"; m.className="mm-v37-ctl";
     m.setAttribute("aria-label","Revenir au menu normal");
     m.innerHTML="<span aria-hidden=\"true\">‹</span> Menu";
-    m.addEventListener("click",function(){ mmV36MainMode=true; mmV36Apply(true); });
+    m.addEventListener("click",function(){ mmV37MainMode=true; mmV37Apply(true); });
     ctr.insertBefore(m,ctr.firstChild);
   }
-  if(!el("mmV36LectureBtn")){
+  if(!el("mmV37LectureBtn")){
     var l=document.createElement("button");
-    l.type="button"; l.id="mmV36LectureBtn"; l.className="mm-v36-ctl";
+    l.type="button"; l.id="mmV37LectureBtn"; l.className="mm-v37-ctl";
     l.setAttribute("aria-label","Lire ou mettre en pause la vidéo");
     l.setAttribute("aria-pressed","false");
     l.innerHTML="▶ Lecture";
     l.addEventListener("click",function(){
-      mmV36LectureOn=!mmV36LectureOn;
-      var f=mmV36CurrentFrame();
+      mmV37LectureOn=!mmV37LectureOn;
+      var f=mmV37CurrentFrame();
       if(f&&f.contentWindow){
-        try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func:mmV36LectureOn?"playVideo":"pauseVideo",args:""}),"*"); }catch(e){}
+        try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func:mmV37LectureOn?"playVideo":"pauseVideo",args:""}),"*"); }catch(e){}
       }
-      l.innerHTML=mmV36LectureOn?"❚❚ Pause":"▶ Lecture";
-      l.setAttribute("aria-pressed",String(mmV36LectureOn));
+      l.innerHTML=mmV37LectureOn?"❚❚ Pause":"▶ Lecture";
+      l.setAttribute("aria-pressed",String(mmV37LectureOn));
     });
     var nx=ctr.querySelector("#nextBtn");
     if(nx) ctr.insertBefore(l,nx); else ctr.appendChild(l);
   }
   /* Ordre garanti : Menu, Précédent, Épisodes, Lecture, Suivant */
-  var seq=["mmV36MenuBtn","prevBtn","mmEpsBtn","mmV36LectureBtn","nextBtn"].map(function(id){return el(id);}).filter(Boolean);
+  var seq=["mmV37MenuBtn","prevBtn","mmEpsBtn","mmV37LectureBtn","nextBtn"].map(function(id){return el(id);}).filter(Boolean);
   var ids=seq.map(function(b){return b.id;});
   var cur=Array.from(ctr.querySelectorAll("button")).map(function(b){return b.id;}).filter(function(id){return ids.indexOf(id)>=0;});
   if(cur.join(",")!==ids.join(",")) seq.forEach(function(b){ ctr.appendChild(b); });
 }
-function mmV36DecoratePlayer(){
-  var wrap=el("playerWrap"); if(!wrap||el("mmV36FsBtn"))return;
+function mmV37DecoratePlayer(){
+  var wrap=el("playerWrap"); if(!wrap||el("mmV37FsBtn"))return;
   var b=document.createElement("button");
-  b.type="button"; b.id="mmV36FsBtn"; b.textContent="⛶";
+  b.type="button"; b.id="mmV37FsBtn"; b.textContent="⛶";
   b.setAttribute("aria-label","Plein écran");
   b.addEventListener("click",function(){
     var f=el("mmUniFsBtn")||el("mmFsBtn");
@@ -7608,38 +7609,38 @@ function mmV36DecoratePlayer(){
   });
   wrap.appendChild(b);
 }
-function mmV36SyncBadge(){
+function mmV37SyncBadge(){
   var sub=el("mmSubBadge"), eng=el("mmCcBtn"); if(!sub||!eng)return;
   var on=eng.getAttribute("aria-pressed")==="true";
   sub.setAttribute("aria-pressed",String(on));
   if(sub.classList.contains("fr")||sub.classList.contains("sq")) sub.style.opacity=on?"":"0.55";
 }
-function mmV36ToggleSubs(){
+function mmV37ToggleSubs(){
   var sub=el("mmSubBadge");
   if(sub&&sub.classList.contains("none"))return;
   var eng=el("mmCcBtn"); if(eng) eng.click();
-  setTimeout(mmV36SyncBadge,80);
+  setTimeout(mmV37SyncBadge,80);
 }
-function mmV36DecorateBadges(){
+function mmV37DecorateBadges(){
   var sub=el("mmSubBadge"), src=el("mmSrcBadge");
-  if(sub&&!sub.dataset.mmV36){
-    sub.dataset.mmV36="1";
+  if(sub&&!sub.dataset.mmV37){
+    sub.dataset.mmV37="1";
     sub.setAttribute("role","button"); sub.setAttribute("tabindex","0");
     sub.setAttribute("aria-label","Activer ou couper les sous-titres");
-    sub.addEventListener("click",mmV36ToggleSubs);
-    sub.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); mmV36ToggleSubs(); } });
+    sub.addEventListener("click",mmV37ToggleSubs);
+    sub.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); mmV37ToggleSubs(); } });
     var eng=el("mmCcBtn");
     if(eng&&window.MutationObserver){
-      try{ new MutationObserver(mmV36SyncBadge).observe(eng,{attributes:true,attributeFilter:["aria-pressed"]}); }catch(e){}
+      try{ new MutationObserver(mmV37SyncBadge).observe(eng,{attributes:true,attributeFilter:["aria-pressed"]}); }catch(e){}
     }
   }
-  mmV36SyncBadge();
-  if(src&&!src.dataset.mmV36){
-    src.dataset.mmV36="1";
+  mmV37SyncBadge();
+  if(src&&!src.dataset.mmV37){
+    src.dataset.mmV37="1";
     src.setAttribute("role","button"); src.setAttribute("tabindex","0");
     src.setAttribute("aria-label","Choisir la source vidéo");
     var menu=document.createElement("div");
-    menu.id="mmV36SrcMenu"; menu.className="mm-v36-srcmenu";
+    menu.id="mmV37SrcMenu"; menu.className="mm-v37-srcmenu";
     menu.innerHTML='<button type="button" data-v36src="integre">Intégré <span>vidéo du site</span></button>'
       +'<button type="button" data-v36src="youtube">YouTube officiel <span>chaîne officielle</span></button>'
       +'<button type="button" data-v36src="liens">Liens déposés <span>communauté vérifiée</span></button>';
@@ -7656,36 +7657,36 @@ function mmV36DecorateBadges(){
     });
     src.addEventListener("click",function(ev){ ev.stopPropagation(); menu.classList.toggle("open"); });
     src.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); menu.classList.toggle("open"); } });
-    document.addEventListener("click",function(e){ if(!e.target.closest||!e.target.closest("#mmV36SrcMenu")) menu.classList.remove("open"); });
+    document.addEventListener("click",function(e){ if(!e.target.closest||!e.target.closest("#mmV37SrcMenu")) menu.classList.remove("open"); });
   }
 }
-function mmV36CloseSheet(){
-  var s=el("mmV36Sheet"); if(!s)return;
+function mmV37CloseSheet(){
+  var s=el("mmV37Sheet"); if(!s)return;
   s.classList.remove("open"); s.setAttribute("aria-hidden","true");
   document.body.style.overflow="";
 }
-function mmV36SetTab(tab){
+function mmV37SetTab(tab){
   var lire=(tab!=="com");
-  var bl=el("mmV36TabLire"), bc=el("mmV36TabCom"), pl=el("mmV36PanelLire"), pc=el("mmV36PanelCom");
+  var bl=el("mmV37TabLire"), bc=el("mmV37TabCom"), pl=el("mmV37PanelLire"), pc=el("mmV37PanelCom");
   if(bl)bl.classList.toggle("on",lire);
   if(bc)bc.classList.toggle("on",!lire);
   if(pl)pl.hidden=!lire;
   if(pc)pc.hidden=lire;
 }
-function mmV36OpenSheet(tab){
-  var s=el("mmV36Sheet"); if(!s)return;
-  var lt=el("mmLinkTop"), slot=el("mmV36LinkSlot");
+function mmV37OpenSheet(tab){
+  var s=el("mmV37Sheet"); if(!s)return;
+  var lt=el("mmLinkTop"), slot=el("mmV37LinkSlot");
   if(lt&&slot&&lt.parentNode!==slot) slot.appendChild(lt);
-  mmV36SetTab(tab||"lire");
+  mmV37SetTab(tab||"lire");
   s.classList.add("open"); s.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
   setTimeout(function(){
-    var f=(tab==="com")?el("mmV36ComLien"):el("mmLinkInput");
+    var f=(tab==="com")?el("mmV37ComLien"):el("mmLinkInput");
     if(f){ try{ f.focus({preventScroll:true}); }catch(e){ try{ f.focus(); }catch(e2){} } }
   },90);
 }
-function mmV36ClickCom(kind){
-  mmV36CloseSheet();
+function mmV37ClickCom(kind){
+  mmV37CloseSheet();
   function cherche(){
     var bs=document.querySelectorAll("#mmComBar button");
     for(var i=0;i<bs.length;i++){ if(bs[i].textContent.indexOf(kind)>=0){ bs[i].click(); return true; } }
@@ -7693,93 +7694,79 @@ function mmV36ClickCom(kind){
   }
   if(!cherche()) setTimeout(cherche,350);
 }
-function mmV36DecorateSheet(){
-  if(el("mmV36Sheet"))return;
+function mmV37DecorateSheet(){
+  if(el("mmV37Sheet"))return;
   var s=document.createElement("div");
-  s.className="mmsheet mm-v36-sheet"; s.id="mmV36Sheet"; s.setAttribute("aria-hidden","true");
+  s.className="mmsheet mm-v37-sheet"; s.id="mmV37Sheet"; s.setAttribute("aria-hidden","true");
   s.innerHTML='<div class="mmsheetcard" role="dialog" aria-label="Lien vidéo et message">'
     +'<div class="mmsheet-head"><h2 class="mmsheet-title">🔗 Lien vidéo &amp; message</h2>'
-    +'<button type="button" class="mmsheet-x" id="mmV36Close" aria-label="Fermer">×</button></div>'
-    +'<div class="mm-v36-tabs" role="tablist" aria-label="Choisir une action">'
-    +'<button type="button" id="mmV36TabLire" class="on">▶ Lire un lien</button>'
-    +'<button type="button" id="mmV36TabCom">💬 Pour la communauté</button></div>'
-    +'<div id="mmV36PanelLire"><p class="mm-v36-note">Colle ton lien pour le lire ici tout de suite — il n’est pas publié. Générer trouve un lien vérifié pour cet épisode.</p><div id="mmV36LinkSlot"></div></div>'
-    +'<div id="mmV36PanelCom" hidden><p class="mm-v36-note">Dépose un lien vérifié pour les visiteuses, ou laisse un message pour l’épisode : il pourra être transmis à la chaîne de la série. Rien n’apparaît sans relecture.</p>'
-    +'<button type="button" class="mm-v36-combtn" id="mmV36ComLien">🔗 Déposer un lien vidéo</button>'
-    +'<button type="button" class="mm-v36-combtn" id="mmV36ComMsg">💬 Message à la chaîne</button></div>'
+    +'<button type="button" class="mmsheet-x" id="mmV37Close" aria-label="Fermer">×</button></div>'
+    +'<div class="mm-v37-tabs" role="tablist" aria-label="Choisir une action">'
+    +'<button type="button" id="mmV37TabLire" class="on">▶ Lire un lien</button>'
+    +'<button type="button" id="mmV37TabCom">💬 Pour la communauté</button></div>'
+    +'<div id="mmV37PanelLire"><p class="mm-v37-note">Colle ton lien pour le lire ici tout de suite — il n’est pas publié. Générer trouve un lien vérifié pour cet épisode.</p><div id="mmV37LinkSlot"></div></div>'
+    +'<div id="mmV37PanelCom" hidden><p class="mm-v37-note">Dépose un lien vérifié pour les visiteuses, ou laisse un message pour l’épisode : il pourra être transmis à la chaîne de la série. Rien n’apparaît sans relecture.</p>'
+    +'<button type="button" class="mm-v37-combtn" id="mmV37ComLien">🔗 Déposer un lien vidéo</button>'
+    +'<button type="button" class="mm-v37-combtn" id="mmV37ComMsg">💬 Message à la chaîne</button></div>'
     +'</div>';
   document.body.appendChild(s);
-  s.querySelector("#mmV36Close").addEventListener("click",mmV36CloseSheet);
-  s.addEventListener("click",function(e){ if(e.target===s) mmV36CloseSheet(); });
+  s.querySelector("#mmV37Close").addEventListener("click",mmV37CloseSheet);
+  s.addEventListener("click",function(e){ if(e.target===s) mmV37CloseSheet(); });
   document.addEventListener("click",function(e){
-    if(e.target&&e.target.id==="mmLinkGo") setTimeout(mmV36CloseSheet,150);
+    if(e.target&&e.target.id==="mmLinkGo") setTimeout(mmV37CloseSheet,150);
   });
-  el("mmV36TabLire").addEventListener("click",function(){ mmV36SetTab("lire"); });
-  el("mmV36TabCom").addEventListener("click",function(){ mmV36SetTab("com"); });
-  el("mmV36ComLien").addEventListener("click",function(){ mmV36ClickCom("Lien vidéo"); });
-  el("mmV36ComMsg").addEventListener("click",function(){ mmV36ClickCom("Message"); });
+  el("mmV37TabLire").addEventListener("click",function(){ mmV37SetTab("lire"); });
+  el("mmV37TabCom").addEventListener("click",function(){ mmV37SetTab("com"); });
+  el("mmV37ComLien").addEventListener("click",function(){ mmV37ClickCom("Lien vidéo"); });
+  el("mmV37ComMsg").addEventListener("click",function(){ mmV37ClickCom("Message"); });
 }
-function mmV36DecorateAct(){
-  if(el("mmV36ActBtn"))return;
+function mmV37DecorateAct(){
+  if(el("mmV37ActBtn"))return;
   var src=el("mmSrcBadge"); if(!src||!src.parentNode)return;
   var b=document.createElement("button");
-  b.type="button"; b.id="mmV36ActBtn"; b.className="lg";
+  b.type="button"; b.id="mmV37ActBtn"; b.className="lg";
   b.textContent="🔗 Lien/Message";
   b.setAttribute("aria-label","Ouvrir : lire un lien, déposer un lien ou écrire à la chaîne");
-  b.addEventListener("click",function(){ mmV36OpenSheet("lire"); });
-  if(src.nextSibling&&src.nextSibling.id==="mmV36SrcMenu") src.parentNode.insertBefore(b,src.nextSibling.nextSibling);
+  b.addEventListener("click",function(){ mmV37OpenSheet("lire"); });
+  if(src.nextSibling&&src.nextSibling.id==="mmV37SrcMenu") src.parentNode.insertBefore(b,src.nextSibling.nextSibling);
   else if(src.nextSibling) src.parentNode.insertBefore(b,src.nextSibling);
   else src.parentNode.appendChild(b);
 }
-function mmV36DecorateNavLecture(){
-  var row=document.querySelector("#mmBottomNav .mm-bottomnav-row");
-  if(row&&!el("mmV36NavLectureBtn")){
-    var lb=document.createElement("button");
-    lb.type="button"; lb.id="mmV36NavLectureBtn";
-    lb.innerHTML="<span aria-hidden=\"true\">▶</span> Lecture";
-    lb.setAttribute("aria-label","Revenir aux boutons de l'épisode");
-    lb.addEventListener("click",function(){ mmV36MainMode=false; mmV36Apply(true); });
-    row.appendChild(lb);
-  }
+function mmV37DecorateNavLecture(){
   var links=document.querySelectorAll("#mmBottomNav .mm-bottomnav-row a");
   links.forEach(function(a){
-    if(a.dataset.mmV36)return;
-    var lab=(a.textContent||"")+" "+(a.getAttribute("data-mm2-nav")||"");
-    if(lab.indexOf("Lecture")>=0||lab.indexOf("watch")>=0){
-      a.dataset.mmV36="1";
-      a.addEventListener("click",function(){
-        mmV36MainMode=false;
-        setTimeout(function(){ mmV36Apply(true); },250);
-      });
-    }
+    var nav=a.getAttribute("data-mm2-nav")||"";
+    var allowed=(nav==="home"||nav==="series"||nav==="recherche");
+    if(allowed){ a.style.display=""; a.removeAttribute("aria-hidden"); }
+    else { a.style.display="none"; a.setAttribute("aria-hidden","true"); a.setAttribute("tabindex","-1"); }
   });
 }
-function mmV36Decorate(){
-  try{ mmV36DecorateControls(); }catch(e){}
-  try{ mmV36DecoratePlayer(); }catch(e){}
-  try{ mmV36DecorateBadges(); }catch(e){}
-  try{ mmV36DecorateSheet(); }catch(e){}
-  try{ mmV36DecorateAct(); }catch(e){}
-  try{ mmV36DecorateNavLecture(); }catch(e){}
+function mmV37Decorate(){
+  try{ mmV37DecorateControls(); }catch(e){}
+  try{ mmV37DecoratePlayer(); }catch(e){}
+  try{ mmV37DecorateBadges(); }catch(e){}
+  try{ mmV37DecorateSheet(); }catch(e){}
+  try{ mmV37DecorateAct(); }catch(e){}
+  try{ mmV37DecorateNavLecture(); }catch(e){}
 }
-mmV36Decorate();
-mmV36Apply(false);
+mmV37Decorate();
+mmV37Apply(false);
 try{
   var vw=el("view-watch");
-  if(vw&&window.MutationObserver) new MutationObserver(function(){ mmV36Apply(false); }).observe(vw,{attributes:true,attributeFilter:["class"]});
+  if(vw&&window.MutationObserver) new MutationObserver(function(){ mmV37Apply(false); }).observe(vw,{attributes:true,attributeFilter:["class"]});
   var ub=el("mmUniBar");
-  if(ub&&window.MutationObserver) new MutationObserver(function(){ mmV36Apply(false); }).observe(ub,{attributes:true,attributeFilter:["class"]});
+  if(ub&&window.MutationObserver) new MutationObserver(function(){ mmV37Apply(false); }).observe(ub,{attributes:true,attributeFilter:["class"]});
 }catch(e){}
 window.addEventListener("hashchange",function(){
-  mmV36MainMode=false;
-  setTimeout(function(){ mmV36Decorate(); mmV36Apply(false); },350);
+  mmV37MainMode=false;
+  setTimeout(function(){ mmV37Decorate(); mmV37Apply(false); },350);
 });
-setInterval(function(){ try{ mmV36Decorate(); mmV36Apply(false); }catch(e){} },700);
-setTimeout(function(){ mmV36Decorate(); mmV36Apply(false); },300);
-setTimeout(function(){ mmV36Decorate(); mmV36Apply(false); },1300);
+setInterval(function(){ try{ mmV37Decorate(); mmV37Apply(false); }catch(e){} },700);
+setTimeout(function(){ mmV37Decorate(); mmV37Apply(false); },300);
+setTimeout(function(){ mmV37Decorate(); mmV37Apply(false); },1300);
 })();
 </script>
-<!-- mmV36Script marqueur v36 page episode liquid glass 29/12 -->
+<!-- mmV37Script marqueur v36 page episode liquid glass 29/12 -->
 
 </body>
 </html>
