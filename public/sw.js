@@ -1,8 +1,7 @@
-/* Ma Minette — service worker v4 (29/12 : force la nouvelle version sur les téléphones bloqués en cache).
-   Page en réseau d'abord, repli cache hors-ligne.
+/* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
    Les vidéos YouTube (autre origine) ne sont jamais interceptées.
    v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
-const CACHE = 'ma-minette-v4';
+const CACHE = 'ma-minette-v3';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable-512.png', 'icon-maskable-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
