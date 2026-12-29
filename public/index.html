@@ -1648,6 +1648,209 @@ html[data-theme="dark"] .mm-sf-chip.is-on{background:#e3b959!important;color:#24
 </style>
 <!-- mmWowRealWeb marqueur v15 test reel 29/12 -->
 
+
+<style id="mmLiquidRealCss">
+/* ===== Liquid Glass réel v16 (installé 29/12) : reflets sur les couches flottantes.
+   Thème sombre par défaut (html:not([data-theme="light"])), variante claire dédiée. ===== */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+/* En-tête */
+header.top{transition:background .3s,box-shadow .3s}
+html:not([data-theme="light"]) header.top{background:linear-gradient(rgba(255,255,255,.10),rgba(10,9,8,.52) 55%,rgba(10,9,8,.64))!important;-webkit-backdrop-filter:blur(20px) saturate(180%) brightness(1.08);backdrop-filter:blur(20px) saturate(180%) brightness(1.08);border-bottom:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.30)}
+html:not([data-theme="light"]) header.top.plein{box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 14px 34px rgba(0,0,0,.5)!important}
+html[data-theme="light"] header.top{background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.48))!important;-webkit-backdrop-filter:blur(20px) saturate(170%) brightness(1.02);backdrop-filter:blur(20px) saturate(170%) brightness(1.02);border-bottom:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 26px rgba(23,23,38,.12)!important}
+.mm-search-btn,.mm-theme-btn{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.22)}
+/* Navigation du bas : capsule flottante détachée des bords */
+.mm-bottomnav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:999px!important;padding:6px 8px!important}
+html:not([data-theme="light"]) .mm-bottomnav{background:linear-gradient(rgba(255,255,255,.14),rgba(20,19,17,.55))!important;-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -8px 16px rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.5)!important}
+html[data-theme="light"] .mm-bottomnav{background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.46))!important;-webkit-backdrop-filter:blur(22px) saturate(170%) brightness(1.02);backdrop-filter:blur(22px) saturate(170%) brightness(1.02);border:1px solid rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 14px 34px rgba(23,23,38,.16)!important}
+.mm-bottomnav a{border-radius:999px!important}
+html:not([data-theme="light"]) .mm-bottomnav a.mm-nav-on{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.10))!important;border:1px solid rgba(255,255,255,.30)!important;color:#fff!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3)!important}
+html[data-theme="light"] .mm-bottomnav a.mm-nav-on{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.5))!important;border:1px solid rgba(23,23,38,.14)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 4px 12px rgba(23,23,38,.14)!important}
+/* Barre de filtres Séries fine : capsule liquide collante */
+.wow-fbar{border-radius:26px!important;margin:10px 12px 2px!important}
+html:not([data-theme="light"]) .wow-fbar{background:linear-gradient(rgba(255,255,255,.13),rgba(12,11,10,.58))!important;-webkit-backdrop-filter:blur(20px) saturate(180%) brightness(1.07);backdrop-filter:blur(20px) saturate(180%) brightness(1.07);border:1px solid rgba(255,255,255,.20)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.40),inset 0 -6px 12px rgba(255,255,255,.04),0 10px 24px rgba(0,0,0,.30)!important}
+html:not([data-theme="light"]) .wow-fbar.collee{box-shadow:inset 0 1px 1px rgba(255,255,255,.40),0 16px 32px rgba(0,0,0,.42)!important}
+html[data-theme="light"] .wow-fbar{background:linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.48))!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 10px 24px rgba(23,23,38,.14)!important}
+html:not([data-theme="light"]) .wow-fbtn{background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.40),0 8px 20px rgba(0,0,0,.30)!important}
+html[data-theme="light"] .wow-fbtn{background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.4))!important;border:1px solid rgba(23,23,38,.14)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 8px 20px rgba(23,23,38,.12)!important}
+.wow-achip{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3)!important}
+/* Feuille des filtres : bord supérieur lumineux */
+html:not([data-theme="light"]) .wow-sheetcard{background:linear-gradient(rgba(255,255,255,.07),rgba(21,20,19,.94) 32%)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-top:1px solid rgba(255,255,255,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 -18px 50px rgba(0,0,0,.6)!important}
+html[data-theme="light"] .wow-sheetcard{background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.94) 32%)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-top:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 -18px 50px rgba(23,23,38,.25)!important}
+.mm-soon-sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.20)}
+/* Cloche et boutons ronds sur affiches : gouttes de verre */
+.mm-bell{background-image:radial-gradient(circle at 32% 28%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.45)}
+.mm-watch-btn{background-image:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 4px 10px rgba(0,0,0,.35)}
+/* Bouton lecture de la façade : sphère dorée avec reflet */
+#mmPlayerFacade .mm-facade-play{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.60),rgba(255,255,255,.10) 48%),#e3b959;border:1px solid rgba(255,255,255,.55)!important;color:#241703;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),inset 0 -10px 18px rgba(0,0,0,.12),0 14px 30px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* Reflets discrets sur boutons et badges */
+.btn{box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.28)}
+.mm-badgeA{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.35)}
+/* Accessibilité : transparence réduite = remplissages solides, aucun flou */
+@media (prefers-reduced-transparency:reduce){
+  header.top,.mm-bottomnav,.wow-fbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html:not([data-theme="light"]) header.top,html:not([data-theme="light"]) .mm-bottomnav,html:not([data-theme="light"]) .wow-fbar{background:#17161a!important}
+  html[data-theme="light"] header.top,html[data-theme="light"] .mm-bottomnav,html[data-theme="light"] .wow-fbar{background:#fff!important}
+  .mm-bell,.mm-watch-btn,#mmPlayerFacade .mm-facade-play{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+</style>
+<!-- mmLiquidRealWeb marqueur v16 liquid glass reel 29/12 -->
+
+
+<style id="mmComBarCss">
+/* ===== Barre Communauté collante (page épisode) + feuilles séparées v17 ===== */
+.mm-combar{position:sticky;top:var(--mmhh,69px);z-index:65;display:flex;gap:8px;margin:10px 0 12px;padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.20);background:linear-gradient(rgba(255,255,255,.13),rgba(12,11,10,.58));-webkit-backdrop-filter:blur(20px) saturate(180%) brightness(1.07);backdrop-filter:blur(20px) saturate(180%) brightness(1.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.40),0 10px 24px rgba(0,0,0,.30)}
+html[data-theme="light"] .mm-combar{background:linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.48));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 10px 24px rgba(23,23,38,.14)}
+.mm-combar button{flex:1 1 0;min-height:44px;border-radius:999px;border:1px solid var(--border);background:rgba(127,127,127,.14);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-combar button:active{transform:scale(.97)}
+.mm-combar button.cmlien{background:#e3b959;color:#241703;border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.30)}
+.mmsheet{position:fixed;inset:0;z-index:3000;background:rgba(4,3,2,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none}
+.mmsheet.open{display:block}
+.mmsheetcard{position:absolute;left:0;right:0;bottom:0;max-height:85vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,.07),rgba(21,20,19,.94) 32%);color:#f5f5f5;border-top:1px solid rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 -18px 50px rgba(0,0,0,.6)}
+html[data-theme="light"] .mmsheetcard{background:linear-gradient(rgba(255,255,255,.82),#fff 32%);color:#16130e;border-top-color:rgba(255,255,255,.9)}
+.mmsheet-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mmsheet-title{flex:1;font-size:17px;font-weight:800;margin:0}
+.mmsheet-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(127,127,127,.14);color:inherit;font-size:19px;cursor:pointer}
+.mmsheetcard #mmComForm{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.mm-com-dest{display:none;font-size:11.5px;line-height:1.45;border-radius:10px;padding:8px 10px;margin:0 0 12px;color:#e3b959;border:1px solid rgba(227,185,89,.35);background:rgba(227,185,89,.08)}
+.mm-com-dest.dest-site{color:#9fd8e8;border-color:rgba(127,200,220,.35);background:rgba(127,200,220,.07)}
+html[data-theme="light"] .mm-com-dest.dest-site{color:#0b6b82}
+#mmComForm[data-intent="message"] .dest-msg{display:block}
+#mmComForm[data-intent="lien"] .dest-site{display:block}
+#mmComForm[data-intent="message"] .comsec-lien{display:none!important}
+#mmComForm[data-intent="lien"] .comsec-msg{display:none!important}
+#mmComForm .mm-com-label{margin-bottom:4px}
+#mmComForm .mm-com-in{min-height:44px}
+#mmComForm .mm-com-ta{min-height:56px}
+#mmComForm .mm-com-btn{min-height:48px}
+#mmComForm .mm-com-prec{text-align:left;margin-top:8px}
+.mm-com-chips{display:flex;gap:6px;margin:0 0 12px}
+.mm-com-chip{flex:1 1 0;min-height:38px;padding:7px 6px;border-radius:999px;border:1px solid var(--border);background:rgba(127,127,127,.14);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mm-com-chip.is-on{background:#e3b959;color:#241703;border-color:#e3b959}
+.mm-com-details{margin-top:8px;font-size:11px;color:var(--muted)}
+.mm-com-details summary{cursor:pointer;min-height:30px;display:flex;align-items:center}
+.mm-com-details p{margin:2px 0 0;line-height:1.5}
+#zone-commentaires{font-size:16px}
+@media (prefers-reduced-transparency:reduce){
+  .mm-combar,.mmsheetcard{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html:not([data-theme="light"]) .mm-combar,html:not([data-theme="light"]) .mmsheetcard{background:#17161a!important}
+  html[data-theme="light"] .mm-combar,html[data-theme="light"] .mmsheetcard{background:#fff!important}
+}
+@media (prefers-reduced-motion:reduce){.mm-combar button{transition:none}}
+</style>
+<!-- mmComBarWeb marqueur v17 barre communaute 29/12 -->
+
+<style id="mmV18Css">
+/* ===== v18 : barre Communauté carrée collée à la navigation du bas ===== */
+/* Loupe du haut retirée : la Recherche du bas ouvre le même écran. Le bouton thème reprend la marge à droite. */
+header.top #mmThemeBtn{margin-left:auto!important}
+/* Navigation du bas : carrée, pleine largeur, collée au bord inférieur (fin de la capsule flottante) */
+.mm-bottomnav{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;padding:0!important;border:0!important;border-top:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 -12px 30px rgba(0,0,0,.45)!important}
+html[data-theme="light"] .mm-bottomnav{border-top-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 -10px 26px rgba(23,23,38,.14)!important}
+.mm-bottomnav-row{padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+.mm-bottomnav a{border-radius:10px!important}
+/* Rangée Communauté : segment carré de la même barre, juste au-dessus de la navigation */
+.mm-combar{position:static!important;top:auto!important;z-index:auto!important;display:flex!important;gap:0!important;width:100%!important;box-sizing:border-box;margin:0!important;padding-left:max(0px,calc((100% - 680px)/2))!important;padding-right:max(0px,calc((100% - 680px)/2))!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html[data-theme="light"] .mm-combar{border-bottom-color:rgba(23,23,38,.12)!important;background:transparent!important}
+.mm-combar button{flex:1 1 0!important;min-height:48px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.mm-combar button+button{border-left:1px solid rgba(255,255,255,.16)!important}
+html[data-theme="light"] .mm-combar button+button{border-left-color:rgba(23,23,38,.12)!important}
+.mm-combar button.cmlien{background:#e3b959!important;color:#241703!important}
+.mm-combar button:active{transform:none!important;filter:brightness(1.08)}
+.mm-combar.hors-episode{display:none!important}
+body.mm-combar-visible #view-watch:not(.hidden){padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+@media (prefers-reduced-transparency:reduce){
+  .mm-combar{background:transparent!important}
+  .mm-bottomnav{border-top-color:rgba(255,255,255,.22)!important}
+  html[data-theme="light"] .mm-bottomnav{border-top-color:rgba(23,23,38,.14)!important}
+}
+</style>
+<!-- mmBarBasWeb marqueur v18 barre basse + loupe haut retiree 29/12 -->
+
+<style id="mmV19Css">
+/* ===== v19 : page épisode épurée + lecteur compact verre liquide ===== */
+.watch-topline{display:none!important}
+#view-watch:not(.hidden){padding-top:calc(var(--mmhh,69px) + 8px)!important}
+#playerWrap{margin-bottom:48px!important;border-radius:18px!important;overflow:visible!important}
+#playerWrap>iframe{border-radius:18px!important}
+#ccOverlay{bottom:152px!important}
+#playerWrap.mm-fs-faux #ccOverlay,#playerWrap:fullscreen #ccOverlay{bottom:172px!important}
+#playerWrap:fullscreen{aspect-ratio:auto!important;height:100%!important}
+#playerWrap.mm-fs-faux{position:fixed!important;inset:0!important;z-index:4000!important;height:auto!important;aspect-ratio:auto!important;background:#000!important}
+#playerWrap.mm-fs-faux>iframe,#playerWrap.mm-fs-faux>video{height:100%!important}
+/* Dock verre liquide (barre sous-titres existante, dans le bloc lecteur) */
+#mmCcBar{position:absolute!important;left:50%!important;transform:translateX(-50%);bottom:-34px!important;width:min(600px,calc(100% - 16px))!important;z-index:8!important;margin:0!important;border-radius:22px;padding:10px;display:block;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 42%,rgba(20,19,17,.55))!important;-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 20px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.45)!important}
+html[data-theme="light"] #mmCcBar{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.5))!important;border-color:rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 14px 32px rgba(23,23,38,.16)!important}
+#mmCcBar.mm-v19-out{position:relative!important;left:auto!important;transform:none!important;bottom:auto!important;margin:10px auto 12px!important}
+#playerWrap:fullscreen #mmCcBar,#playerWrap.mm-fs-faux #mmCcBar{bottom:14px!important}
+.mm-v19-row1{display:flex;align-items:stretch;gap:8px}
+#mmCcBar .mm-cc-btn{flex:1 1 auto;min-height:48px;border-radius:999px;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
+html[data-theme="light"] #mmCcBar .mm-cc-btn{background:rgba(255,255,255,.55)!important;color:var(--ink)!important;border-color:rgba(23,23,38,.15)!important}
+#mmCcBtn[aria-pressed="true"] .mm-cc-state{background:var(--gold,#e3b959);color:#241703;border-color:transparent}
+#mmCcBar .mm-cc-group{display:flex;gap:8px!important;flex:none;align-items:stretch}
+#mmCcBar .lang-choice{min-height:48px;border-radius:999px;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important;padding:8px 12px}
+html[data-theme="light"] #mmCcBar .lang-choice{background:rgba(255,255,255,.55)!important;color:var(--ink)!important;border-color:rgba(23,23,38,.15)!important}
+#mmCcBar .lang-choice[aria-pressed="true"]{background:var(--gold,#e3b959)!important;color:#241703!important;border-color:rgba(255,255,255,.5)!important}
+#mmCcBar .mm-cc-hint{color:rgba(255,255,255,.78)}
+html[data-theme="light"] #mmCcBar .mm-cc-hint{color:rgba(23,23,38,.68)}
+.mm-v19-fsbtn{flex:none;width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}
+html[data-theme="light"] .mm-v19-fsbtn{background:rgba(255,255,255,.55);color:var(--ink);border-color:rgba(23,23,38,.15)}
+.mm-v19-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mm-v19-lab{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.75);padding-left:4px;min-width:44px}
+html[data-theme="light"] .mm-v19-lab{color:rgba(23,23,38,.6)}
+.mm-v19-seg{flex:1;display:flex;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
+html[data-theme="light"] .mm-v19-seg{background:rgba(255,255,255,.45);border-color:rgba(23,23,38,.12)}
+.mm-v19-seg button{flex:1;min-height:38px;border-radius:999px;border:0;background:transparent;color:#e8e2d4;font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:6px 4px;white-space:nowrap}
+html[data-theme="light"] .mm-v19-seg button{color:rgba(23,23,38,.75)}
+.mm-v19-seg button.on{background:var(--gold,#e3b959);color:#241703}
+/* Panneau des liens déposés vérifiés */
+.mm-links-panel{position:absolute;left:50%;transform:translateX(-50%);bottom:176px;width:min(600px,calc(100% - 16px));z-index:7;border-radius:18px;padding:10px;display:none;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(20,19,17,.62))!important;-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.32)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 16px 36px rgba(0,0,0,.45)!important}
+html[data-theme="light"] .mm-links-panel{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55))!important;border-color:rgba(255,255,255,.85)!important}
+.mm-links-panel.open{display:block}
+#playerWrap:fullscreen .mm-links-panel,#playerWrap.mm-fs-faux .mm-links-panel{bottom:auto;top:70px}
+.mm-links-title{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:2px 4px 8px}
+html[data-theme="light"] .mm-links-title{color:rgba(23,23,38,.65)}
+.mm-link-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;font:inherit;padding:9px 12px;cursor:pointer;margin:0 0 8px}
+html[data-theme="light"] .mm-link-row{background:rgba(255,255,255,.55);color:var(--ink);border-color:rgba(23,23,38,.14)}
+.mm-link-row:last-child{margin-bottom:2px}
+.mm-link-main{flex:1;min-width:0}
+.mm-link-main b{display:block;font-size:13.5px}
+.mm-link-main small{display:block;font-size:11.5px;opacity:.75;margin-top:1px}
+.mm-link-badge{flex:none;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--gold,#e3b959);color:#241703;white-space:nowrap}
+.mm-link-badge.plain{background:rgba(255,255,255,.16);color:inherit}
+/* Annonce avant épisode (optionnelle) */
+.mm-preroll{position:absolute;inset:0;z-index:6;border-radius:18px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:radial-gradient(80% 90% at 30% 15%,rgba(227,185,89,.28),transparent 60%),linear-gradient(160deg,#241533,#0d0a14)}
+.mm-preroll.show{display:flex}
+.mm-preroll-badge{font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#241703;background:var(--gold,#e3b959);border-radius:6px;padding:4px 9px}
+.mm-preroll-media{max-width:100%}
+.mm-preroll-media video{max-width:100%;max-height:180px;border-radius:12px;margin-top:10px}
+.mm-preroll-title{font-size:20px;font-weight:800;line-height:1.3;margin:10px 0 6px;max-width:440px}
+.mm-preroll-sub{font-size:12.5px;color:#cfc9bb;margin:0 0 14px}
+.mm-preroll-bar{width:min(300px,80%);height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:12px}
+.mm-preroll-bar i{display:block;height:100%;width:0;background:var(--gold,#e3b959)}
+.mm-preroll-row{display:flex;align-items:center;gap:12px}
+.mm-preroll-count{font-size:12.5px;color:#cfc9bb;font-weight:700}
+.mm-preroll-skip{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:800;padding:9px 16px;cursor:pointer}
+.mm-preroll-skip:disabled{opacity:.45;cursor:default}
+/* Feuille Épisodes (socle .mmsheet/.mmsheetcard de la v17) */
+.mm-eps-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:10px 12px;margin:0 0 8px;border-radius:14px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.08);color:inherit;font:inherit;cursor:pointer}
+.mm-eps-row .num{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(127,127,127,.18);display:grid;place-items:center;font-weight:800}
+.mm-eps-row .et{flex:1;min-width:0}
+.mm-eps-row .et b{display:block;font-size:14.5px}
+.mm-eps-row .et small{display:block;opacity:.65;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-eps-row .state{flex:none;font-size:11px;font-weight:800;opacity:.75}
+.mm-eps-row.current{border-color:var(--gold,#e3b959);background:rgba(227,185,89,.12)}
+.mm-eps-row.current .num{background:var(--gold,#e3b959);color:#241703}
+.mm-eps-row.current .state{color:var(--gold,#e3b959);opacity:1}
+.mm-eps-fiche{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:1px dashed rgba(127,127,127,.4);background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-transparency:reduce){
+  #mmCcBar,.mm-links-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html:not([data-theme="light"]) #mmCcBar,html:not([data-theme="light"]) .mm-links-panel{background:#17161a!important}
+  html[data-theme="light"] #mmCcBar,html[data-theme="light"] .mm-links-panel{background:#fff!important}
+}
+</style>
+<!-- mmLecteurCompactWeb marqueur v19 lecteur compact verre 29/12 -->
+
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -1664,7 +1867,7 @@ html[data-theme="dark"] .mm-sf-chip.is-on{background:#e3b959!important;color:#24
       <span class="heart" aria-hidden="true"><img src="icon-192.png" alt="" width="44" height="44"></span>
       <span><b>Ma Minette</b><small>Mes séries turques préférées</small></span>
     </button>
-    <button type="button" id="mmSearchBtn" class="mm-search-btn" aria-label="Rechercher une série ou un épisode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.8 4.8"/></svg></button>
+    <!-- v18 : loupe du haut retiree (doublon), Recherche via la barre du bas -->
     <button type="button" id="mmThemeBtn" class="mm-theme-btn" aria-label="Passer en thème clair"><svg class="mm-ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mm-ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
     <button type="button" id="mmProfilBtn" class="mm-theme-btn" aria-label="Profils, qui regarde ?"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span id="mmProfilInit" aria-hidden="true"></span></button>
   </div>
@@ -5508,6 +5711,519 @@ try{
 })();
 </script>
 <!-- mmWowRealWebScript marqueur v15 test reel 29/12 -->
+
+
+<script>
+/* ===== Barre Communauté collante v17 : transforme le formulaire existant en
+   deux feuilles séparées (message à la chaîne / lien pour le site), toujours
+   accessibles depuis la barre collante en haut de la page épisode. ===== */
+(function(){
+"use strict";
+var comIntent="message", stashMsg="", stashLien="";
+function el(id){return document.getElementById(id);}
+function syncChaine(){
+  var c=el("mmComChaine"); if(!c||!c.textContent)return;
+  document.querySelectorAll(".mm-com-chaine-nom").forEach(function(e){ if(e.textContent!==c.textContent) e.textContent=c.textContent; });
+}
+function syncChips(){
+  var sel=el("mmComSubs"); if(!sel)return;
+  document.querySelectorAll(".mm-com-chip").forEach(function(ch){
+    var on=ch.getAttribute("data-val")===sel.value;
+    ch.classList.toggle("is-on",on); ch.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function makeSheet(id,titleHTML){
+  var s=document.createElement("div"); s.className="mmsheet"; s.id=id; s.setAttribute("aria-hidden","true");
+  var card=document.createElement("div"); card.className="mmsheetcard"; card.setAttribute("role","dialog"); card.setAttribute("aria-label",titleHTML.replace(/<[^>]+>/g,""));
+  var head=document.createElement("div"); head.className="mmsheet-head";
+  var ttl=document.createElement("h2"); ttl.className="mmsheet-title"; ttl.innerHTML=titleHTML;
+  var x=document.createElement("button"); x.type="button"; x.className="mmsheet-x"; x.setAttribute("aria-label","Fermer"); x.textContent="×";
+  head.appendChild(ttl); head.appendChild(x);
+  var body=document.createElement("div"); body.className="mmsheet-body";
+  card.appendChild(head); card.appendChild(body); s.appendChild(card); document.body.appendChild(s);
+  x.addEventListener("click",function(){closeSheet(s);});
+  s.addEventListener("click",function(e){ if(e.target===s) closeSheet(s); });
+  return {root:s,body:body};
+}
+function closeSheet(s){ s.classList.remove("open"); s.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+var shMsg=null, shLien=null;
+function openBar(intent){
+  var form=el("mmComForm"); if(!form||!shMsg||!shLien)return;
+  comIntent=intent; form.setAttribute("data-intent",intent);
+  var target=(intent==="message")?shMsg:shLien;
+  target.body.appendChild(form);
+  var sb=form.querySelector(".mm-com-btn");
+  if(sb)sb.textContent=(intent==="message")?"Envoyer mon message":"Envoyer mon lien — vérification";
+  target.root.classList.add("open"); target.root.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  syncChaine(); syncChips();
+  var focusEl=el("mmComPseudo");
+  if(focusEl&&focusEl.value.trim())focusEl=el(intent==="message"?"mmComMsg":"mmComLien");
+  if(focusEl){try{focusEl.focus({preventScroll:true});}catch(e){focusEl.focus();}}
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")document.querySelectorAll(".mmsheet.open").forEach(function(s){closeSheet(s);});
+});
+/* Filet de séparation : avant que l'envoi d'origine ne lise les champs,
+   l'envoi « message » vide le lien, l'envoi « lien » vide le message.
+   Le champ de l'autre feuille est restauré juste après. */
+document.addEventListener("submit",function(e){
+  var form=e.target;
+  if(!form||form.id!=="mmComForm"||form.getAttribute("data-barre")==null)return;
+  var msg=el("mmComMsg"), lien=el("mmComLien"), subs=el("mmComSubs");
+  if(comIntent==="message"){ stashLien=lien?lien.value:""; if(lien)lien.value=""; if(subs)subs.value="inconnu"; }
+  else{ stashMsg=msg?msg.value:""; if(msg)msg.value=""; }
+  setTimeout(function(){
+    if(comIntent==="message"){ if(lien)lien.value=stashLien; }
+    else if(msg){ msg.value=stashMsg; }
+    syncChips();
+  },0);
+},true);
+
+function wrapPair(label,field){
+  if(!label||!field||!label.parentNode)return null;
+  var d=document.createElement("div");
+  label.parentNode.insertBefore(d,label);
+  d.appendChild(label); d.appendChild(field);
+  return d;
+}
+function transformCom(){
+  var form=el("mmComForm");
+  if(!form){return false;}
+  syncChaine();
+  if(form.getAttribute("data-barre"))return true;
+  form.setAttribute("data-barre","1");
+  form.setAttribute("data-intent","message");
+  var zone=form.closest?form.closest(".mm-com-zone"):form.parentNode;
+  if(zone){
+    var sous=zone.querySelector(":scope > .mm-com-sous");
+    if(sous)sous.textContent="Écris ton avis ou dépose un lien avec la barre en bas — relu avant publication.";
+  }
+  var labMsg=form.querySelector('label[for="mmComMsg"]');
+  if(labMsg)labMsg.innerHTML='Message <span style="text-transform:none;letter-spacing:0">(pour la chaîne et les visiteuses)</span>';
+  var labLien=form.querySelector('label[for="mmComLien"]');
+  if(labLien)labLien.innerHTML='Lien vidéo <span style="text-transform:none;letter-spacing:0">(pour les visiteuses du site)</span>';
+  var lienIn=el("mmComLien");
+  if(lienIn)lienIn.placeholder="Colle ton lien (.mp4, .m3u8, YouTube…)";
+  var msgTa=el("mmComMsg");
+  if(msgTa)msgTa.setAttribute("rows","2");
+  var secMsg=wrapPair(labMsg,msgTa); if(secMsg)secMsg.className="comsec-msg";
+  var secLien=wrapPair(labLien,lienIn); if(secLien)secLien.className="comsec-lien";
+
+  var dMsg=document.createElement("p"); dMsg.className="mm-com-dest dest-msg";
+  dMsg.innerHTML="Pour <b>la chaîne</b> et les visiteuses · publié ici après relecture, puis transmis chaque semaine à la chaîne — <b>sans aucun lien</b>.";
+  var dLien=document.createElement("p"); dLien.className="mm-com-dest dest-site";
+  dLien.innerHTML="Pour <b>ce site uniquement</b> · vérifié par Ma Minette, puis publié sous « Autres liens » pour cet épisode · <b>jamais transmis à la chaîne</b>.";
+  form.insertBefore(dMsg,form.firstChild);
+  form.insertBefore(dLien,dMsg.nextSibling);
+
+  var sel=el("mmComSubs"), labSubs=form.querySelector('label[for="mmComSubs"]');
+  if(sel&&labSubs){
+    labSubs.textContent="Sous-titres en français dans ce lien ?";
+    labSubs.setAttribute("id","mmComSubsLab");
+    labSubs.removeAttribute("for");
+    var chips=document.createElement("div"); chips.className="mm-com-chips";
+    chips.setAttribute("role","group"); chips.setAttribute("aria-labelledby","mmComSubsLab");
+    [["oui","Oui"],["non","Non"],["inconnu","Je ne sais pas"]].forEach(function(p){
+      var b=document.createElement("button"); b.type="button"; b.className="mm-com-chip";
+      b.setAttribute("data-val",p[0]); b.setAttribute("aria-pressed","false"); b.textContent=p[1];
+      b.addEventListener("click",function(){
+        sel.value=p[0]; syncChips();
+        try{sel.dispatchEvent(new Event("change",{bubbles:true}));}catch(e){}
+      });
+      chips.appendChild(b);
+    });
+    if(secLien){ secLien.appendChild(labSubs); secLien.appendChild(chips); secLien.appendChild(sel); }
+    else{ labSubs.parentNode.insertBefore(chips,sel); }
+    sel.style.display="none"; sel.setAttribute("tabindex","-1");
+    sel.addEventListener("change",syncChips);
+  }
+
+  var prec=form.querySelector(".mm-com-prec");
+  if(prec&&!form.querySelector(".mm-com-details")){
+    var nodes=Array.prototype.slice.call(prec.childNodes),cut=-1;
+    nodes.forEach(function(n,i){ if(cut===-1&&n.nodeType===1&&n.tagName==="BR")cut=i; });
+    if(cut>-1){
+      var det=document.createElement("details"); det.className="mm-com-details";
+      var sum=document.createElement("summary"); sum.textContent="Responsabilité et transmission à la chaîne";
+      var p=document.createElement("p");
+      nodes.slice(cut+1).forEach(function(n){p.appendChild(n);});
+      if(nodes[cut].parentNode)nodes[cut].parentNode.removeChild(nodes[cut]);
+      det.appendChild(sum); det.appendChild(p);
+      prec.parentNode.insertBefore(det,prec.nextSibling);
+    }
+  }
+
+  var sb=form.querySelector(".mm-com-btn");
+  if(sb)sb.textContent="Envoyer mon message";
+
+  shMsg=makeSheet("mmComSheetMsg",'💬 Écrire à <span class="mm-com-chaine-nom">la chaîne</span>');
+  shLien=makeSheet("mmComSheetLien","🔗 Déposer un lien vidéo");
+
+  var bar=document.createElement("div"); bar.className="mm-combar"; bar.id="mmComBar";
+  bar.setAttribute("role","group"); bar.setAttribute("aria-label","Contribuer : message ou lien vidéo");
+  var bMsg=document.createElement("button"); bMsg.type="button"; bMsg.textContent="💬 Message à la chaîne";
+  bMsg.addEventListener("click",function(){openBar("message");});
+  var bLien=document.createElement("button"); bLien.type="button"; bLien.className="cmlien"; bLien.textContent="🔗 Lien vidéo";
+  bLien.addEventListener("click",function(){openBar("lien");});
+  bar.appendChild(bMsg); bar.appendChild(bLien);
+  var navB=el("mmBottomNav");
+  if(navB){navB.insertBefore(bar,navB.firstChild);}
+  else{var vw=el("view-watch"); if(vw)vw.appendChild(bar);} /* v18 : dans la barre du bas */
+
+  shMsg.body.appendChild(form);
+  syncChaine(); syncChips();
+  return true;
+}
+var watchEl=el("view-watch")||document.body;
+var moCom=null;
+try{
+  moCom=new MutationObserver(function(){ transformCom(); });
+  moCom.observe(watchEl,{childList:true,subtree:true,characterData:true});
+}catch(e){}
+transformCom();
+setTimeout(function(){ if(moCom){try{moCom.disconnect();}catch(e){}} },600000);
+})();
+</script>
+<!-- mmComBarWebScript marqueur v17 barre communaute 29/12 -->
+
+<script>
+/* ===== v18 : rangée Communauté visible uniquement sur la page épisode ===== */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function syncBarBas(){
+  var bar=el("mmComBar"), nav=el("mmBottomNav"), vw=el("view-watch");
+  if(bar&&nav&&bar.parentNode!==nav){ nav.insertBefore(bar,nav.firstChild); }
+  var visible=!!(bar&&vw&&!vw.classList.contains("hidden"));
+  if(bar){ bar.classList.toggle("hors-episode",!visible); }
+  if(document.body){ document.body.classList.toggle("mm-combar-visible",visible); }
+}
+var vw0=el("view-watch");
+try{
+  if(vw0){ new MutationObserver(syncBarBas).observe(vw0,{attributes:true,attributeFilter:["class","style"]}); }
+  new MutationObserver(syncBarBas).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+document.addEventListener("DOMContentLoaded",syncBarBas);
+syncBarBas();
+setTimeout(syncBarBas,300); setTimeout(syncBarBas,1000); setTimeout(syncBarBas,2500);
+})();
+</script>
+<!-- mmBarBasWebScript marqueur v18 29/12 -->
+
+<script>
+/* ===== v19 : lecteur compact (page épurée, feuille épisodes, dock verre sous-titres/sources/taille/plein écran bloc, annonce optionnelle) ===== */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+/* 1) Titre sous le lecteur : le lecteur est collé en haut de la page épisode */
+try{
+  var wt=el("watchTitle"), wo=el("watchOrig"), pw0=el("playerWrap");
+  if(wt&&wo&&pw0&&pw0.parentNode===wt.parentNode){ var par=pw0.parentNode; par.insertBefore(wt,pw0.nextSibling); par.insertBefore(wo,wt.nextSibling); }
+}catch(e){}
+function hashEp(){ try{ var m=(location.hash||"").match(/^#\/voir\/([^\/]+)\/(\d+)/); if(m)return{sid:m[1],n:parseInt(m[2],10)}; }catch(e){} return null; }
+function serieOf(sid){ try{ for(var i=0;i<SERIES.length;i++) if(SERIES[i].id===sid) return SERIES[i]; }catch(e){} return null; }
+function epOf(){
+  var h=hashEp(); if(!h)return null;
+  var s=serieOf(h.sid); if(!s)return null;
+  var eps=s.episodes||[];
+  for(var i=0;i<eps.length;i++) if(eps[i].n===h.n) return {serie:s,ep:eps[i],sid:h.sid,n:h.n};
+  return {serie:s,ep:null,sid:h.sid,n:h.n};
+}
+/* 2) Rangées ajoutées dans la barre sous-titres existante (mêmes boutons, mêmes états) */
+var fsBtn=null, segSize=null, segSrc=null, btnIntegre=null, btnYoutube=null, btnLiens=null;
+var ccBarRef=null;
+function buildBarRows(){
+  var bar=el("mmCcBar"); if(!bar)return;
+  ccBarRef=bar;
+  if(bar.getAttribute("data-v19"))return;
+  bar.setAttribute("data-v19","1");
+  var ccBtn=el("mmCcBtn"), ccLangs=el("mmCcLangs"), hint=el("mmCcHint");
+  var row1=document.createElement("div"); row1.className="mm-v19-row1";
+  if(ccBtn)row1.appendChild(ccBtn);
+  if(ccLangs)row1.appendChild(ccLangs);
+  fsBtn=document.createElement("button"); fsBtn.type="button"; fsBtn.className="mm-v19-fsbtn"; fsBtn.id="mmFsBtn";
+  fsBtn.setAttribute("aria-label","Passer en plein écran (lecteur et sous-titres)"); fsBtn.textContent="⛶";
+  fsBtn.addEventListener("click",function(ev){ ev.preventDefault(); toggleFs(); });
+  row1.appendChild(fsBtn);
+  bar.appendChild(row1);
+  var rowS=document.createElement("div"); rowS.className="mm-v19-row";
+  var labS=document.createElement("span"); labS.className="mm-v19-lab"; labS.textContent="Taille";
+  segSize=document.createElement("div"); segSize.className="mm-v19-seg"; segSize.setAttribute("role","group"); segSize.setAttribute("aria-label","Taille des sous-titres affichés par le site");
+  [["s","Petit"],["m","Moyen"],["l","Grand"]].forEach(function(p){
+    var b=document.createElement("button"); b.type="button"; b.textContent=p[1]; b.setAttribute("data-v19sz",p[0]);
+    b.addEventListener("click",function(){ setCcSize(p[0]); });
+    segSize.appendChild(b);
+  });
+  rowS.appendChild(labS); rowS.appendChild(segSize); bar.appendChild(rowS);
+  var rowSrc=document.createElement("div"); rowSrc.className="mm-v19-row";
+  var labSrc=document.createElement("span"); labSrc.className="mm-v19-lab"; labSrc.textContent="Source";
+  segSrc=document.createElement("div"); segSrc.className="mm-v19-seg"; segSrc.setAttribute("role","group"); segSrc.setAttribute("aria-label","Source de la vidéo");
+  btnIntegre=document.createElement("button"); btnIntegre.type="button"; btnIntegre.textContent="Intégré"; btnIntegre.setAttribute("data-v19src","integre");
+  btnYoutube=document.createElement("button"); btnYoutube.type="button"; btnYoutube.textContent="YouTube"; btnYoutube.setAttribute("data-v19src","youtube");
+  btnLiens=document.createElement("button"); btnLiens.type="button"; btnLiens.textContent="Liens"; btnLiens.setAttribute("data-v19src","liens");
+  btnIntegre.addEventListener("click",function(){ goOfficiel(); });
+  btnYoutube.addEventListener("click",function(){ openYoutube(); });
+  btnLiens.addEventListener("click",function(){ toggleLinksPanel(); });
+  segSrc.appendChild(btnIntegre); segSrc.appendChild(btnYoutube); segSrc.appendChild(btnLiens);
+  rowSrc.appendChild(labSrc); rowSrc.appendChild(segSrc); bar.appendChild(rowSrc);
+  if(hint)bar.appendChild(hint);
+}
+function mmCcSizeV19(){ try{ var v=localStorage.getItem("mm-cc-size"); return (v==="s"||v==="l")?v:"m"; }catch(e){ return "m"; } }
+function setCcSize(sz){
+  try{ localStorage.setItem("mm-cc-size",sz); }catch(e){}
+  var o=el("ccOverlay"); if(o)o.className="cc-overlay cc-"+sz;
+  syncSizeSeg();
+}
+function syncSizeSeg(){
+  if(!segSize)return; var cur=mmCcSizeV19();
+  segSize.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-v19sz")===cur); });
+}
+/* 3) Plein écran du bloc lecteur entier (vidéo + sous-titre superposé + barre verre) */
+function toggleFs(){
+  var wrap=el("playerWrap"); if(!wrap)return;
+  var info=epOf();
+  if(info&&info.ep&&info.ep.mode==="external"){ openYoutube(); return; }
+  try{ if(document.fullscreenElement){ document.exitFullscreen(); return; } }catch(e){}
+  if(wrap.classList.contains("mm-fs-faux")){ wrap.classList.remove("mm-fs-faux"); syncFsBtn(); return; }
+  var done=false;
+  try{
+    if(wrap.requestFullscreen){ var p=wrap.requestFullscreen(); if(p&&p.catch)p.catch(function(){ wrap.classList.add("mm-fs-faux"); syncFsBtn(); }); done=true; }
+  }catch(e){}
+  if(!done){ wrap.classList.add("mm-fs-faux"); }
+  setTimeout(syncFsBtn,60);
+}
+function syncFsBtn(){
+  if(!fsBtn)return; var wrap=el("playerWrap");
+  var active=!!((wrap&&wrap.classList.contains("mm-fs-faux"))||document.fullscreenElement);
+  fsBtn.textContent=active?"✕":"⛶";
+  fsBtn.setAttribute("aria-label",active?"Quitter le plein écran":"Passer en plein écran (lecteur et sous-titres)");
+}
+document.addEventListener("fullscreenchange",function(){ setTimeout(syncFsBtn,30); });
+/* 4) Panneau des liens déposés vérifiés, branché sur mmPlayLink existant */
+var linksPanel=null;
+/* Les liens vérifiés vivent dans une IIFE fermée : on lit et on pilote le DOM réel
+   (#mmAutresListe + délégation data-mm-lire / data-mm-chip), jamais de variable privée. */
+function domLinkCards(){
+  var list=el("mmAutresListe"); if(!list)return[];
+  var out=[];
+  list.querySelectorAll(".mm-autre").forEach(function(card){
+    var who=card.querySelector(".who"), tags=card.querySelectorAll(".mm-tag"), lire=card.querySelector("[data-mm-lire]");
+    function tx(n){ return n?n.textContent.replace(/^\s+|\s+$/g,""):""; }
+    out.push({pseudo:tx(who),tag:tags.length?tx(tags[0]):"",subs:tags.length>1?tx(tags[1]):"",idx:lire?lire.getAttribute("data-mm-lire"):""});
+  });
+  return out;
+}
+function clickDom(sel){
+  var n=document.querySelector(sel);
+  if(n){ try{n.click();}catch(e){ try{n.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));}catch(e2){} } return true; }
+  return false;
+}
+function buildLinksPanel(){
+  if(linksPanel)return;
+  var p=document.createElement("div"); p.className="mm-links-panel"; p.id="mmLinksPanelV19";
+  var t=document.createElement("p"); t.className="mm-links-title"; t.textContent="Autres liens vérifiés pour cet épisode";
+  p.appendChild(t);
+  var list=document.createElement("div"); list.id="mmLinksListV19"; p.appendChild(list);
+  linksPanel=p;
+}
+function toggleLinksPanel(){
+  buildLinksPanel();
+  var wrap=el("playerWrap"); if(wrap&&linksPanel.parentNode!==wrap)wrap.appendChild(linksPanel);
+  if(linksPanel.classList.contains("open")){ linksPanel.classList.remove("open"); return; }
+  var list=el("mmLinksListV19"); list.innerHTML="";
+  var links=domLinkCards();
+  if(!links.length){
+    var none=document.createElement("p"); none.className="mm-link-row"; none.textContent="Aucun lien déposé vérifié pour cet épisode pour l'instant."; list.appendChild(none);
+  }else{
+    links.forEach(function(l){
+      var b=document.createElement("button"); b.type="button"; b.className="mm-link-row";
+      var main=document.createElement("span"); main.className="mm-link-main";
+      var who=document.createElement("b"); who.textContent="▶ "+(l.pseudo||"Communauté")+(l.tag?" · "+l.tag:"");
+      var sub=document.createElement("small"); sub.textContent=l.subs||"Sous-titres non précisés";
+      main.appendChild(who); main.appendChild(sub);
+      var frInclus=/FR inclus/.test(l.subs);
+      var badge=document.createElement("span"); badge.className="mm-link-badge"+(frInclus?"":" plain");
+      badge.textContent = frInclus ? "FR inclus ✓" : (l.tag||"VIDÉO");
+      b.appendChild(main); b.appendChild(badge);
+      var lireIdx=l.idx;
+      b.addEventListener("click",function(){ closeLinksPanel(); playLinkV19(lireIdx); });
+      list.appendChild(b);
+    });
+  }
+  linksPanel.classList.add("open");
+}
+function closeLinksPanel(){ if(linksPanel)linksPanel.classList.remove("open"); }
+function playLinkV19(idx){
+  if(idx!==""&&idx!==null&&typeof idx!=="undefined")clickDom('#mmAutresListe [data-mm-lire="'+idx+'"]');
+  setTimeout(syncSources,120);
+}
+function goOfficiel(){
+  clickDom('#mmChips [data-mm-chip="off"]');
+  closeLinksPanel(); setTimeout(syncSources,120);
+}
+function openYoutube(){
+  var info=epOf(); if(!info||!info.ep)return;
+  if(info.ep.mode==="external"){
+    var en=el("extLink"); if(en&&en.href&&en.href!=="#"){ window.open(en.href,"_blank","noopener"); return; }
+  }
+  if(info.ep.id)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(info.ep.id),"_blank","noopener");
+}
+function altPlaying(){
+  var alt=el("mmAltPlayer");
+  return !!(alt&&!alt.classList.contains("hidden")&&alt.style.display!=="none"&&alt.innerHTML);
+}
+function syncSources(){
+  if(!segSrc)return;
+  var info=epOf(), mode=info&&info.ep?info.ep.mode:"embed";
+  var n=domLinkCards().length;
+  if(btnIntegre)btnIntegre.style.display = mode==="external" ? "none" : "";
+  if(btnLiens){ btnLiens.style.display = n? "" : "none"; btnLiens.textContent = "Liens ("+n+")"; }
+  var act = altPlaying() ? "liens" : (mode==="external" ? "youtube" : "integre");
+  segSrc.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-v19src")===act); });
+  syncSizeSeg(); syncFsBtn();
+}
+/* 5) Annonce avant épisode : optionnelle, désactivée par défaut, personnalisable via window.__mmPrerollCfg */
+var PREROLL_CFG_DEFAULT={enabled:false,title:"Bienvenue sur Ma Minette — bon épisode !",media:"",skipAfter:5};
+var prerollEl=null, prerollShownKey="", prerollTimer=null;
+function prerollCfg(){
+  var c=(typeof window!=="undefined"&&window.__mmPrerollCfg)||PREROLL_CFG_DEFAULT;
+  return {enabled:!!c.enabled,title:String(c.title||PREROLL_CFG_DEFAULT.title),media:String(c.media||""),skipAfter:Math.max(0,parseInt(c.skipAfter,10)||0)};
+}
+function buildPreroll(){
+  if(prerollEl)return;
+  var d=document.createElement("div"); d.className="mm-preroll"; d.id="mmPrerollV19"; d.setAttribute("aria-hidden","true");
+  var badge=document.createElement("span"); badge.className="mm-preroll-badge"; badge.textContent="ANNONCE"; d.appendChild(badge);
+  var mediaSlot=document.createElement("div"); mediaSlot.className="mm-preroll-media"; mediaSlot.id="mmPrerollMediaV19"; d.appendChild(mediaSlot);
+  var ttl=document.createElement("p"); ttl.className="mm-preroll-title"; ttl.id="mmPrerollTitleV19"; d.appendChild(ttl);
+  var sub=document.createElement("p"); sub.className="mm-preroll-sub"; sub.textContent="Votre annonce avant l'épisode — personnalisable par Ma Minette."; d.appendChild(sub);
+  var bar=document.createElement("div"); bar.className="mm-preroll-bar"; var fill=document.createElement("i"); fill.id="mmPrerollFillV19"; bar.appendChild(fill); d.appendChild(bar);
+  var row=document.createElement("div"); row.className="mm-preroll-row";
+  var cnt=document.createElement("span"); cnt.className="mm-preroll-count"; cnt.id="mmPrerollCountV19"; row.appendChild(cnt);
+  var skip=document.createElement("button"); skip.type="button"; skip.className="mm-preroll-skip"; skip.id="mmPrerollSkipV19"; skip.disabled=true;
+  skip.addEventListener("click",function(){ if(!skip.disabled)endPreroll(); });
+  row.appendChild(skip); d.appendChild(row);
+  prerollEl=d;
+}
+function endPreroll(){
+  if(prerollTimer){clearInterval(prerollTimer);prerollTimer=null;}
+  if(prerollEl){prerollEl.classList.remove("show");prerollEl.setAttribute("aria-hidden","true");}
+}
+function maybePreroll(){
+  var cfg=prerollCfg(); if(!cfg.enabled)return;
+  var h=hashEp(); if(!h)return;
+  var key=h.sid+":"+h.n; if(key===prerollShownKey)return;
+  if(altPlaying())return;
+  var wrap=el("playerWrap"); if(!wrap)return;
+  var notice=el("extNotice"); if(notice&&!notice.classList.contains("hidden"))return;
+  if(!el("mmPlayerFacade"))return;
+  buildPreroll();
+  if(prerollEl.parentNode!==wrap)wrap.appendChild(prerollEl);
+  prerollShownKey=key;
+  var ttl=el("mmPrerollTitleV19"); if(ttl)ttl.textContent=cfg.title;
+  var ms=el("mmPrerollMediaV19");
+  if(ms){ ms.innerHTML=""; if(/\.mp4($|\?)/i.test(cfg.media)){ var v=document.createElement("video"); v.src=cfg.media; v.autoplay=true; v.muted=true; v.loop=true; v.playsInline=true; ms.appendChild(v); } }
+  var skip=el("mmPrerollSkipV19"), cnt=el("mmPrerollCountV19"), fill=el("mmPrerollFillV19");
+  prerollEl.classList.add("show"); prerollEl.setAttribute("aria-hidden","false");
+  if(prerollTimer)clearInterval(prerollTimer);
+  var total=cfg.skipAfter, left=total;
+  function paint(){
+    if(fill)fill.style.width=(total?Math.round((1-(left/total))*100):100)+"%";
+    if(left<=0){ if(skip){skip.disabled=false;skip.textContent="Passer l'annonce ›";} if(cnt)cnt.textContent="0 s"; }
+    else{ var s=Math.ceil(left); if(skip){skip.disabled=true;skip.textContent="Passer dans "+s+" s";} if(cnt)cnt.textContent=s+" s"; }
+  }
+  paint();
+  if(total<=0)return;
+  prerollTimer=setInterval(function(){ left=Math.max(0,left-0.25); paint(); if(left<=0){clearInterval(prerollTimer);prerollTimer=null;} },250);
+}
+/* 6) Feuille Épisodes : le bouton Épisodes reste sur la page et lit l'épisode choisi */
+var epsSheet=null;
+function buildEpsSheet(){
+  if(epsSheet)return;
+  var s=document.createElement("div"); s.className="mmsheet"; s.id="mmEpsSheetV19"; s.setAttribute("aria-hidden","true");
+  var card=document.createElement("div"); card.className="mmsheetcard"; card.setAttribute("role","dialog"); card.setAttribute("aria-label","Choisir un épisode");
+  var head=document.createElement("div"); head.className="mmsheet-head";
+  var ttl=document.createElement("h2"); ttl.className="mmsheet-title"; ttl.id="mmEpsTitleV19"; head.appendChild(ttl);
+  var x=document.createElement("button"); x.type="button"; x.className="mmsheet-x"; x.setAttribute("aria-label","Fermer"); x.textContent="×";
+  x.addEventListener("click",function(){closeEps();});
+  head.appendChild(x); card.appendChild(head);
+  var body=document.createElement("div"); body.id="mmEpsListV19"; card.appendChild(body);
+  var fiche=document.createElement("button"); fiche.type="button"; fiche.className="mm-eps-fiche";
+  fiche.innerHTML="<span>Voir la fiche de la série</span><span aria-hidden=\"true\">→</span>";
+  fiche.addEventListener("click",function(){ var h=hashEp(); closeEps(); if(h)location.hash="#/serie/"+h.sid; });
+  card.appendChild(fiche);
+  s.appendChild(card);
+  s.addEventListener("click",function(e){ if(e.target===s)closeEps(); });
+  document.body.appendChild(s);
+  epsSheet=s;
+}
+function closeEps(){ if(epsSheet){epsSheet.classList.remove("open");epsSheet.setAttribute("aria-hidden","true");document.body.style.overflow="";} }
+function openEps(){
+  var info=epOf(); if(!info)return;
+  buildEpsSheet();
+  var ttl=el("mmEpsTitleV19"); if(ttl)ttl.textContent="☰ Épisodes — "+(info.serie.titre||"");
+  var list=el("mmEpsListV19"); list.innerHTML="";
+  var watchedMap={}; try{ if(typeof watched!=="undefined"&&watched)watchedMap=watched; }catch(e){}
+  var seen=watchedMap[info.sid]||[];
+  (info.serie.episodes||[]).forEach(function(ep){
+    var b=document.createElement("button"); b.type="button"; b.className="mm-eps-row"+(ep.n===info.n?" current":"");
+    var num=document.createElement("span"); num.className="num"; num.textContent=String(ep.n);
+    var mid=document.createElement("span"); mid.className="et";
+    var bt=document.createElement("b"); bt.textContent="Épisode "+ep.n;
+    var sm=document.createElement("small"); sm.textContent=ep.titre||"";
+    mid.appendChild(bt); mid.appendChild(sm);
+    var st=document.createElement("span"); st.className="state";
+    st.textContent = ep.n===info.n ? "▶ En lecture" : (seen.indexOf(ep.n)>=0 ? "✓ Vu" : "");
+    b.appendChild(num); b.appendChild(mid); b.appendChild(st);
+    b.addEventListener("click",function(){
+      var sid=info.sid, nn=ep.n; closeEps();
+      if(nn!==info.n)location.hash="#/voir/"+sid+"/"+nn;
+    });
+    list.appendChild(b);
+  });
+  epsSheet.classList.add("open"); epsSheet.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t&&t.closest&&t.closest("#mmEpsBtn")){ e.preventDefault(); e.stopPropagation(); openEps(); }
+},true);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeEps(); closeLinksPanel(); } });
+/* 7) La barre vit dans le bloc lecteur ; en mode externe, elle ressort après la notice YouTube */
+function ensureInWrap(){
+  var wrap=el("playerWrap"), bar=el("mmCcBar")||ccBarRef;
+  if(!wrap||!bar)return;
+  ccBarRef=bar;
+  buildLinksPanel(); buildPreroll();
+  var notice=el("extNotice");
+  var isExternal=!!(notice&&!notice.classList.contains("hidden")&&!altPlaying());
+  if(isExternal){
+    bar.classList.add("mm-v19-out");
+    if(bar.parentNode!==wrap.parentNode){
+      var target=notice.nextSibling;
+      if(target)wrap.parentNode.insertBefore(bar,target); else wrap.parentNode.appendChild(bar);
+    }
+  }else{
+    bar.classList.remove("mm-v19-out");
+    [prerollEl,linksPanel,bar].forEach(function(node){ if(node&&node.parentNode!==wrap)wrap.appendChild(node); });
+  }
+}
+function onWrapMut(){ ensureInWrap(); maybePreroll(); syncSources(); }
+try{
+  buildBarRows();
+  var wrapI=el("playerWrap");
+  if(wrapI){ new MutationObserver(onWrapMut).observe(wrapI,{childList:true,attributes:true,attributeFilter:["class"]}); }
+  ["mmAutresListe","mmAltPlayer","mmChips"].forEach(function(id){
+    var n=el(id); if(n){ try{ new MutationObserver(function(){ setTimeout(syncSources,30); }).observe(n,{childList:true,attributes:true,attributeFilter:["class"]}); }catch(e){} }
+  });
+}catch(e){}
+window.addEventListener("hashchange",function(){ setTimeout(onWrapMut,30); });
+ensureInWrap(); syncSources();
+setTimeout(function(){ try{buildBarRows();}catch(e){} ensureInWrap(); syncSources(); },300);
+setTimeout(function(){ ensureInWrap(); syncSources(); maybePreroll(); },1200);
+})();
+</script>
+<!-- mmLecteurCompactWebScript marqueur v19 29/12 -->
 
 </body>
 </html>
