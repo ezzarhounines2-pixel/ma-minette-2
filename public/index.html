@@ -1915,7 +1915,7 @@ html[data-theme="light"] .v21-pillbtn{background:rgba(255,255,255,.55);color:var
 </style>
 <!-- mmLecteurMinimalWeb marqueur v21 lecteur minimal 29/12 -->
 
-<style id="mmV29Css">
+<style id="mmV30Css">
 /* ===== v26 : barre unique 2 rangées collée au menu principal ===== */
 .mm-linktop-wrap{position:relative;z-index:5;margin:0 2px 10px}
 .mm-linktop{display:flex;gap:8px;padding:7px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(20,19,17,.55));-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 12px 26px rgba(0,0,0,.40)}
@@ -1994,8 +1994,24 @@ html[data-theme="dark"] .mm-sub-badge.sq{color:#c9c2ae}
 .mm-sub-summary.fr{background:#e3b959!important;color:#241703!important;border-color:transparent!important}
 .mm-sub-summary.fr .pillab{background:rgba(36,23,3,.16);color:#241703}
 .mm-sub-summary.none{color:var(--muted,#9a958c)}
+/* ===== v30 : bouton Générer + badge de source ===== */
+#mmLinkGen{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);color:#fff}
+html[data-theme="light"] #mmLinkGen{background:#ffffff;color:#1d1b16;border-color:rgba(23,23,38,.25)}
+@media (max-width:520px){
+  .mm-linktop button{padding:9px 10px;font-size:12.5px}
+  .mm-linktop input{padding:9px 10px}
+}
+.mm-src-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:2px 7px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.mm-src-badge.off{background:#1e7a46;color:#eafff3}
+.mm-src-badge.nonoff{background:rgba(127,127,127,.18);color:#6f6a5f;border:1px solid rgba(128,128,128,.45)}
+html[data-theme="dark"] .mm-src-badge.nonoff{color:#e8e2d0}
+.mm-src-badge.com{background:#5b4b8a;color:#efe9ff}
+.mm-src-badge.colle{background:rgba(127,127,127,.18);color:#6f6a5f;border:1px dashed rgba(128,128,128,.55)}
+html[data-theme="dark"] .mm-src-badge.colle{color:#e8e2d0}
+.mm-src-badge.unknown{background:transparent;color:#9a958c;border:1px dashed rgba(128,128,128,.5);font-weight:700}
+#mmSrcBadge{margin:0 18px 10px 6px;font-size:12px;padding:5px 11px}
 </style>
-<!-- mmBarreUniqueWeb marqueur v29 indications sous-titres partout 29/12 -->
+<!-- mmBarreUniqueWeb marqueur v30 bouton Générer + sources 29/12 -->
 
 </head>
 <body>
@@ -6587,7 +6603,7 @@ setTimeout(function(){buildSlim();syncV21();},1200);
 <!-- mmLecteurMinimalWebScript marqueur v21 29/12 -->
 
 <script>
-/* ===== v29 : indications de sous-titrage (badge épisode, fiche, feuille) ===== */
+/* ===== v30 : bouton Générer + distinction des sources, badges sous-titres v29 ===== */
 (function(){
 "use strict";
 function el(id){return document.getElementById(id);}
@@ -6605,8 +6621,9 @@ function ensureLinkTop(){
   if(el("mmLinkTop"))return;
   var wrap=el("playerWrap"); if(!wrap||!wrap.parentNode)return;
   var box=document.createElement("div"); box.className="mm-linktop-wrap"; box.id="mmLinkTop";
-  box.innerHTML='<div class="mm-linktop"><input id="mmLinkInput" type="url" inputmode="url" placeholder="Coller un lien vidéo…" aria-label="Lien de la vidéo à lire"><button type="button" id="mmLinkGo">Lire ▶</button></div><p id="mmLinkStatus" aria-live="polite"></p>';
+  box.innerHTML='<div class="mm-linktop"><input id="mmLinkInput" type="url" inputmode="url" placeholder="Coller un lien vidéo…" aria-label="Lien de la vidéo à lire"><button type="button" id="mmLinkGen" aria-label="Générer un lien vérifié pour cet épisode">Générer</button><button type="button" id="mmLinkGo">Lire ▶</button></div><p id="mmLinkStatus" aria-live="polite"></p>';
   wrap.parentNode.insertBefore(box,wrap);
+  el("mmLinkGen").addEventListener("click",function(){generateLink();});
   el("mmLinkGo").addEventListener("click",function(){submitLink();});
   el("mmLinkInput").addEventListener("keydown",function(e){if(e.key==="Enter")submitLink();});
 }
@@ -6676,6 +6693,156 @@ function playPasted(d){
   setStatus(d.label+" chargé dans le lecteur.","ok");
   setTimeout(syncUni,150);
   setTimeout(syncUni,450);
+}
+/* ---- v30 : bouton Générer + badge de source (Officiel / Non officiel / Communauté) ---- */
+var genLastKey="", genLastUrl="", genPending=null;
+var authorCache={}, classifyPending={};
+function normName(x){
+  return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+function isOfficialAuthor(author,url,s){
+  if(!s)return false;
+  var a=normName(author), titre=normName(s.titre), chaine=normName(s.chaine||"");
+  var handle=normName(((url||"").split("@")[1]||"").replace(/[^a-z0-9]/gi,""));
+  var titreSlug=titre.replace(/ /g,""), chaineSlug=chaine.replace(/ /g,"");
+  if(a&&titre&&a===titre)return true;
+  if(a&&chaine&&a.indexOf(chaine)>=0)return true;
+  if(a&&titre&&a.indexOf(titre)===0)return true;
+  if(a&&titre&&chaine&&a.indexOf(titre)>=0&&a.indexOf(chaine.split(" ")[0])>=0)return true;
+  if(handle&&titreSlug&&handle.indexOf(titreSlug)===0)return true;
+  if(handle&&chaineSlug&&handle.indexOf(chaineSlug)>=0)return true;
+  return false;
+}
+function classifyYouTube(vid,s,cb){
+  if(authorCache[vid]){cb(authorCache[vid]);return;}
+  var done=false;
+  function finish(res){ if(done)return; done=true; authorCache[vid]=res; cb(res); }
+  try{
+    if(typeof fetch!=="function"){finish({kind:"unknown",author:""});return;}
+    var u="https://www.youtube.com/oembed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+vid)+"&format=json";
+    var to=setTimeout(function(){finish({kind:"unknown",author:""});},4000);
+    fetch(u,{credentials:"omit"}).then(function(r){
+      if(!r.ok)throw new Error("http");
+      return r.json();
+    }).then(function(d){
+      clearTimeout(to);
+      var off=isOfficialAuthor(d.author_name||"",d.author_url||"",s);
+      finish({kind:off?"off":"nonoff",author:d.author_name||""});
+    }).catch(function(){ clearTimeout(to); finish({kind:"unknown",author:""}); });
+  }catch(e){ finish({kind:"unknown",author:""}); }
+}
+function paintSrcBadge(badge,kind,txt,title){
+  if(!badge)return;
+  var cls="mm-src-badge "+kind;
+  if(badge.className!==cls)badge.className=cls;
+  if(txt&&badge.textContent!==txt)badge.textContent=txt;
+  var ti=title||txt||"";
+  if(badge.title!==ti)badge.title=ti;
+}
+function updateOfficialChip(kind){
+  var chip=document.querySelector('#mmChips [data-mm-chip="off"]');
+  if(!chip)return;
+  var want=kind==="off"?"Officiel":(kind==="nonoff"?"YouTube":null);
+  if(want&&chip.textContent!==want)chip.textContent=want;
+}
+function genCandidates(){
+  var info=epNeighbourhood(); if(!info)return{tiers:[[],[],[],[]],info:info};
+  var s=seriesById(info.sid), ep=epByN(s,info.n);
+  var tiers=[[],[],[],[]], seen={};
+  function add(url,kind,label,tier){
+    url=(url||"").trim();
+    if(!url||seen[url])return;
+    seen[url]=1;
+    tiers[tier].push({url:url,kind:kind,label:label});
+  }
+  if(ep&&ep.reserves)ep.reserves.forEach(function(r){
+    if(!r)return;
+    var u=r.url||(r.id?"https://www.youtube.com/watch?v="+r.id:null);
+    if(r.officiel===true)add(u,"off",r.auteur?"Officiel · "+r.auteur:"Officiel",0);
+    else add(u,"nonoff",r.auteur?"Non officiel · "+r.auteur:"Non officiel",2);
+  });
+  try{
+    (typeof mmCurLinks!=="undefined"?mmCurLinks:[]).forEach(function(l){
+      if(l&&l.url)add(l.url,"com","Communauté · "+(l.pseudo||"Communauté"),1);
+    });
+  }catch(e){}
+  if(ep&&ep.id){
+    var u2="https://www.youtube.com/watch?v="+ep.id;
+    if(ep.officiel===true)add(u2,"off",ep.auteur?"Officiel · "+ep.auteur:"Officiel",3);
+    else if(ep.officiel===false)add(u2,"nonoff",ep.auteur?"Non officiel · "+ep.auteur:"Non officiel",3);
+    else add(u2,"unknown","YouTube",3);
+  }
+  return{tiers:tiers,info:info};
+}
+function generateLink(){
+  var inp=el("mmLinkInput"); if(!inp)return;
+  var built=genCandidates();
+  var info=built.info;
+  if(!info){setStatus("Ouvre un épisode pour générer un lien.","err");return;}
+  var key=info.sid+":"+info.n;
+  if(key!==genLastKey){genLastKey=key;genLastUrl="";genPending=null;}
+  var tier=null;
+  for(var i=0;i<built.tiers.length;i++){ if(built.tiers[i].length){tier=built.tiers[i];break;} }
+  if(!tier){setStatus("Aucun lien vérifié pour cet épisode pour le moment — colle un lien ou attends la communauté.","err");return;}
+  var choix=null, garde=0;
+  while(garde++<12){
+    var c=tier[Math.floor(Math.random()*tier.length)];
+    if(tier.length===1||c.url!==genLastUrl){choix=c;break;}
+    if(!choix)choix=c;
+  }
+  if(!choix)choix=tier[0];
+  genLastUrl=choix.url;
+  genPending={key:key,url:choix.url,kind:choix.kind,label:choix.label};
+  inp.value=choix.url;
+  var msg=choix.kind==="unknown"?"Lien de l'épisode prêt — appuie sur Lire ▶":(choix.label+" — lien prêt, appuie sur Lire ▶");
+  setStatus(msg,"ok");
+  try{ syncSrcBadge(); }catch(e){}
+}
+function syncSrcBadge(){
+  var orig=el("watchOrig"); if(!orig||!orig.parentNode)return;
+  var badge=el("mmSrcBadge");
+  if(!badge){
+    badge=document.createElement("span");
+    badge.id="mmSrcBadge"; badge.className="mm-src-badge unknown"; badge.textContent="YouTube";
+    var sub=el("mmSubBadge");
+    if(sub&&sub.nextSibling)orig.parentNode.insertBefore(badge,sub.nextSibling);
+    else if(sub)orig.parentNode.appendChild(badge);
+    else orig.parentNode.insertBefore(badge,orig.nextSibling);
+  }
+  var info=epNeighbourhood(); if(!info)return;
+  var key=info.sid+":"+info.n;
+  if(genPending&&genPending.key!==key)genPending=null;
+  if(pastedLabel&&altOn()){ paintSrcBadge(badge,"colle","Lien collé","Lien collé dans la barre"); return; }
+  var act=document.querySelector('#mmChips .mm-chip.actif[data-mm-chip]');
+  if(act&&act.getAttribute("data-mm-chip")!=="off"){
+    var idx=parseInt(act.getAttribute("data-mm-chip"),10);
+    var link=null;
+    try{ link=(typeof mmCurLinks!=="undefined"?mmCurLinks:[])[idx]; }catch(e){}
+    var lab="Communauté"+(link&&link.pseudo?" · "+link.pseudo:"");
+    paintSrcBadge(badge,"com",lab,"Lien déposé par la communauté");
+    return;
+  }
+  var inp=el("mmLinkInput");
+  if(genPending&&inp&&(inp.value||"").trim()===genPending.url){
+    paintSrcBadge(badge,genPending.kind,genPending.label,"Lien prêt dans la barre — appuie sur Lire ▶");
+    return;
+  }
+  var s=seriesById(info.sid), ep=epByN(s,info.n);
+  if(!ep||!ep.id){ paintSrcBadge(badge,"unknown","YouTube","Source de la vidéo"); return; }
+  if(ep.communaute){ paintSrcBadge(badge,"com","Communauté","Lien de la communauté"); return; }
+  if(ep.officiel===true){ paintSrcBadge(badge,"off",ep.auteur?"Officiel · "+ep.auteur:"Officiel","Source officielle"); updateOfficialChip("off"); return; }
+  if(ep.officiel===false){ paintSrcBadge(badge,"nonoff",ep.auteur?"Non officiel · "+ep.auteur:"Non officiel","Autre chaîne YouTube"); updateOfficialChip("nonoff"); return; }
+  var cached=authorCache[ep.id];
+  if(cached&&cached.kind!=="unknown"){
+    paintSrcBadge(badge,cached.kind,cached.kind==="off"?("Officiel"+(cached.author?" · "+cached.author:"")):("Non officiel"+(cached.author?" · "+cached.author:"")),cached.kind==="off"?"Source officielle":"Autre chaîne YouTube");
+    updateOfficialChip(cached.kind);
+    return;
+  }
+  paintSrcBadge(badge,"unknown","YouTube","Source YouTube de cet épisode");
+  if(!cached&&!classifyPending[ep.id]){
+    classifyPending[ep.id]=1;
+    classifyYouTube(ep.id,s,function(){ setTimeout(syncUni,30); });
+  }
 }
 /* ---- Barre unique : rangée 1 en façade (moteurs v19/v21 cachés) + rangée 2 (.controls déplacée) ---- */
 function clickEngine(sel){
@@ -6976,6 +7143,7 @@ function decorateFiche(){
 }
 function syncSubBadges(){
   try{ syncWatchBadge(); }catch(e){}
+  try{ syncSrcBadge(); }catch(e){}
   try{ decorateSheet(); }catch(e){}
   try{ decorateFiche(); }catch(e){}
 }
