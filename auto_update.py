@@ -943,6 +943,11 @@ def sonde_langues(env, max_n=None):
 # la file au passage suivant, sans aucune action manuelle. En cas d'échec
 # (YouTube refuse, pas de piste FR...), l'épisode reste dans la file et
 # sera réessayé aux passages suivants.
+# Lot 1 (29/12/2026) : quand la piste FR directe est absente, repli sur
+# subtitles_collector.py (même format de fichier) : OpenSubtitles si clé
+# présente, piste existante en autre langue (anglais d'abord) traduite en FR,
+# piste ASR turque traduite ; Whisper seulement si MA_MINETTE_ALLOW_WHISPER=1.
+# Plafonné par MA_MINETTE_COLLECTOR_MAX (240 s/épisode) et la deadline globale.
 # ---------------------------------------------------------------------------
 GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '25') or '25')
 _SOUS_DIR = os.path.join(BASE, 'site', 'sous-titres')
@@ -1066,6 +1071,46 @@ def _genere_fichier_fr(vid, env, dest):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _genere_via_collecteur(vid, titre, n, env, dest):
+    """Lot 1 (29/12/2026) : repli quand la piste FR YouTube directe est absente.
+
+    Appelle subtitles_collector.collecte_episode (piste FR -> collecte web
+    OpenSubtitles si clé présente -> piste existante en autre langue traduite
+    en FR -> piste ASR turque traduite ; Whisper seulement si
+    MA_MINETTE_ALLOW_WHISPER=1). Plafonné en temps et par la deadline globale
+    du passage. Retourne (etat, nb_cues, source). Ne lève jamais.
+    """
+    try:
+        import subtitles_collector as _sc
+    except Exception as e:
+        log("Collecteur de sous-titres indisponible (%s) — repli sauté ce passage." % e)
+        return ('indisponible', 0, '')
+    try:
+        cap = int(os.environ.get('MA_MINETTE_COLLECTOR_MAX', '240') or '240')
+    except Exception:
+        cap = 240
+    deadline = time.time() + max(30, cap)
+    if PASS_DEADLINE:
+        deadline = min(deadline, PASS_DEADLINE)
+    if time.time() >= deadline:
+        return ('delai', 0, '')
+    try:
+        res = _sc.collecte_episode(str(vid), titre=titre or '', n_episode=n, env=env,
+                                   deadline=deadline,
+                                   autorise_generateur=os.environ.get('MA_MINETTE_ALLOW_WHISPER') == '1')
+    except Exception as e:
+        log("Collecteur sous-titres en erreur (%s) — épisode sauté, réessai au prochain passage." % e)
+        return ('erreur', 0, '')
+    if not isinstance(res, dict) or res.get('etat') != 'ok' or not res.get('cues'):
+        return ((res or {}).get('etat') or 'absent', 0, '')
+    try:
+        _sc.ecris_fichier(res['cues'], res.get('source') or 'collecteur', dest)
+    except Exception as e:
+        log("Collecteur sous-titres : écriture du fichier impossible (%s)." % e)
+        return ('erreur', 0, '')
+    return ('ok', len(res['cues']), res.get('source') or 'collecteur')
+
+
 def genere_sous_titres(env, max_n=None):
     """Génère les fichiers FR maison manquants, par lot, à chaque passage.
 
@@ -1116,7 +1161,8 @@ def genere_sous_titres(env, max_n=None):
                 priorite = 2       # négatif ancien : réessayer doucement
             else:
                 continue
-            a_faire.append((priorite, sid, e.get('n'), e.get('id'), diag))
+            a_faire.append((priorite, sid, e.get('n'), e.get('id'), diag,
+                            sr.get('title') or sr.get('name') or sid))
     if not a_faire:
         log("Sous-titres maison : aucun fichier à générer (file vide).")
         return 0
@@ -1125,7 +1171,7 @@ def genere_sous_titres(env, max_n=None):
     fichiers = 0
     modifies = False
     aujourdhui = now_paris().date().isoformat()
-    for _prio, sid, n, vid, diag in selection:
+    for _prio, sid, n, vid, diag, titre in selection:
         if _pass_depasse():
             log("Budget global atteint en cours de génération ST : arrêt propre, le reste au prochain passage.")
             break
@@ -1134,15 +1180,26 @@ def genere_sous_titres(env, max_n=None):
         if etat == 'echec':
             log("  [sous-titres maison] %s ép.%s : YouTube a refusé — réessai au prochain passage." % (sid, n))
             continue
+        source_st = ''
+        if etat == 'absent':
+            # Lot 1 (29/12) : pas de piste FR directe -> chaîne collecteur
+            # (autre langue traduite en FR, turc ASR traduit, web si clé).
+            etat_c, nb_c, source_c = _genere_via_collecteur(vid, titre, n, env, dest)
+            if etat_c == 'ok':
+                etat, nb, source_st = 'ok', nb_c, source_c
+            else:
+                log("  [sous-titres maison] %s ép.%s : collecteur (%s) sans fichier FR pour l'instant." % (sid, n, etat_c))
         entree = dict(diag or {})
         entree['_vu'] = True
         entree['_sonde'] = aujourdhui
         if etat == 'ok':
             entree.update({'fr': True, 'fr_kind': 'auto',
-                           'fr_label': 'Sous-titres français automatiques disponibles',
-                           'fr_note': '', '_fichier': True})
+                           'fr_label': ('Sous-titres français disponibles' if source_st else
+                                        'Sous-titres français automatiques disponibles'),
+                           'fr_note': '', '_fichier': True,
+                           '_source_st': source_st or 'fr-youtube'})
             fichiers += 1
-            log("  [sous-titres maison] %s ép.%s : fichier FR généré (%d cues)." % (sid, n, nb))
+            log("  [sous-titres maison] %s ép.%s : fichier FR généré (%d cues, source %s)." % (sid, n, nb, source_st or 'fr-youtube'))
         else:
             entree['_fichier'] = False
             log("  [sous-titres maison] %s ép.%s : pas de piste FR pour l'instant." % (sid, n))
