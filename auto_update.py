@@ -789,6 +789,379 @@ def _elisa_nouvelles(neuf):
         pass
 
 
+
+# ---------- Elisa : ajout direct des séries absentes (vidéos officielles) ----------
+# Demande de la propriétaire (30/12) : les séries présentes sur son site
+# elisasaddictions.fr mais absentes de Ma Minette doivent être ajoutées
+# directement, avec leurs épisodes officiels YouTube dans le lecteur.
+# Mécanisme (le même que la découverte automatique) : validation TVMaze
+# (nom exact, chaîne turque) -> chaîne YouTube officielle -> cartographie
+# des épisodes complets (intégrabilité oEmbed) (episode file + entree dans
+# donnees/auto-series.json, comme discover_series.py) -> la série est ensuite
+# suivie par track_one a chaque passage (les manquants sont recherches sans
+# relache). Plafonds par passage : quelques ajouts, tranche de temps bornee,
+# rotation des candidates (les echecs passent en fin de file).
+_ELISA_GENRES_FR = {'Drama': 'Drame', 'Romance': 'Romance', 'Comedy': 'Comédie',
+                    'Thriller': 'Thriller', 'Crime': 'Policier', 'Action': 'Action',
+                    'Horror': 'Horreur', 'Fantasy': 'Fantaisie',
+                    'Science-Fiction': 'Science-fiction', 'Mystery': 'Mystère',
+                    'Adventure': 'Aventure', 'Family': 'Familial',
+                    'History': 'Historique', 'War': 'Guerre'}
+_ELISA_HUES = [('#7f1d1d', '#b45309'), ('#881337', '#be185d'), ('#1e3a5f', '#0369a1'),
+               ('#065f46', '#059669'), ('#4c1d95', '#9d174d'), ('#111827', '#374151'),
+               ('#7c2d12', '#c2410c'), ('#164e63', '#0e7490')]
+_ELISA_EXCL_KW = ('Fragman', 'Özet', 'Tanıtım', 'Trailer', 'Tüm Bölümler', 'Saatte',
+                  'Filmi', 'Maraton', 'Komple', 'Sahnesi', 'Sahne', 'Özel Bölüm')
+_ELISA_NETWORKS = {'kanal d', 'star tv', 'show tv', 'atv', 'now', 'trt 1', 'kanal 7', 'tv8'}
+_ELISA_STATE_FILE = os.path.join(DATA, 'elisa-ajouts-state.json')
+
+
+def _mm_slug(titre, fallback=''):
+    s = re.sub(r'[^a-z0-9]+', '-', norm(titre or '')).strip('-')
+    return s[:48] or fallback
+
+
+def _elisa_present():
+    present = set()
+    try:
+        txt = _texte_modele() or ''
+        for m in re.findall(r'"titre"\s*:\s*"([^"]+)"', txt):
+            present.add(_elisa_norm(m))
+        for m in re.findall(r'"id"\s*:\s*"([^"]+)"', txt):
+            present.add(_elisa_norm(m))
+    except Exception:
+        pass
+    try:
+        auto = json.load(open(os.path.join(DATA, 'auto-series.json'), encoding='utf-8'))
+        if isinstance(auto, list):
+            for a in auto:
+                if isinstance(a, dict):
+                    present.add(_elisa_norm(a.get('titre')))
+                    present.add(_elisa_norm(a.get('slug')))
+    except Exception:
+        pass
+    present.discard('')
+    return present
+
+
+def _elisa_candidates():
+    present = _elisa_present()
+    seen, out = set(), []
+    for e in _elisa_map().values():
+        if not isinstance(e, dict):
+            continue
+        cle = _elisa_norm(e.get('titre')) or _elisa_norm(e.get('slug'))
+        if not cle or cle in seen:
+            continue
+        seen.add(cle)
+        if _elisa_norm(e.get('titre')) in present or _elisa_norm(e.get('slug')) in present:
+            continue
+        out.append(e)
+    return out
+
+
+def _elisa_load_state():
+    try:
+        st = json.load(open(_ELISA_STATE_FILE, encoding='utf-8'))
+        return st if isinstance(st, dict) else {}
+    except Exception:
+        return {}
+
+
+def _elisa_save_state(st):
+    try:
+        os.makedirs(DATA, exist_ok=True)
+        with open(_ELISA_STATE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(st, f, ensure_ascii=False, indent=1, sort_keys=True)
+    except Exception:
+        pass
+
+
+def _tvmaze_show_exact(title, slug):
+    try:
+        req = urllib.request.Request('https://api.tvmaze.com/search/shows?q='
+                                     + urllib.parse.quote(title),
+                                     headers={'User-Agent': 'MaMinetteAutoUpdate/1.0'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            res = json.load(r)
+    except Exception:
+        return None
+    cibles = {_elisa_norm(title), _elisa_norm(slug or '')}
+    cibles.discard('')
+    for item in res or []:
+        sh = (item or {}).get('show') or {}
+        if _elisa_norm(sh.get('name')) not in cibles:
+            continue
+        pays = (((sh.get('network') or {}).get('country') or {}).get('code')
+                or (((sh.get('webChannel') or {}).get('country') or {}).get('code')))
+        if pays and pays != 'TR':
+            continue
+        return sh
+    return None
+
+
+def _yt_epnum(t):
+    for pat in (r'(\d+)\s*\.\s*Bölüm', r'(\d+)\s*-\s*Bölüm', r'Bölüm\s*(\d+)', r'Episode\s+(\d+)'):
+        m = re.search(pat, t or '', re.I)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def _elisa_find_channel(title, env, deadline):
+    fallback = None
+    for q in (f'{title} 1. Bölüm', f'{title} Bölüm 1', f'{title} dizisi'):
+        if time.time() > deadline:
+            break
+        scored = []
+        try:
+            results = ytsearch(q, env, n=6)
+        except Exception:
+            results = []
+        for d in results:
+            t = d.get('title') or ''
+            dur = d.get('duration') or 0
+            if dur < 2400 or dur > 14400 or _yt_epnum(t) is None:
+                continue
+            if any(k.lower() in t.lower() for k in _ELISA_EXCL_KW):
+                continue
+            ch = d.get('channel') or ''
+            score = 0
+            if norm(title) and norm(title) in norm(ch):
+                score += 3
+            elif any(w in norm(ch) for w in norm(title).split() if len(w) > 3):
+                score += 2
+            if norm(ch) in _ELISA_NETWORKS:
+                score += 1
+            scored.append((-score, d))
+        scored.sort(key=lambda x: x[0])
+        for negscore, d in scored:
+            if d.get('channel_id') and oembed_code(d['id']) == 200:
+                return d['channel_id'], d.get('channel') or ''
+            if fallback is None and d.get('channel_id') and -negscore >= 2:
+                fallback = (d['channel_id'], d.get('channel') or '')
+    return fallback if fallback else (None, '')
+
+
+def _elisa_enum_channel(cid, env, deadline):
+    reste = max(20, int(deadline - time.time()))
+    try:
+        r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--flat-playlist', '--no-warnings',
+                            '-j', '--playlist-items', '1:3000',
+                            f'https://www.youtube.com/channel/{cid}/videos'],
+                           capture_output=True, text=True, timeout=min(240, reste), env=env)
+    except Exception:
+        return []
+    items = []
+    for line in (r.stdout or '').splitlines():
+        if line.strip().startswith('{'):
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            if d.get('id'):
+                items.append(d)
+    return items
+
+
+def _elisa_cartography(cid, env, max_ep, deadline):
+    cand = {}
+    for d in _elisa_enum_channel(cid, env, deadline):
+        t = d.get('title') or ''
+        if any(k.lower() in t.lower() for k in _ELISA_EXCL_KW):
+            continue
+        dur = d.get('duration') or 0
+        if dur < 2400 or dur > 14400:
+            continue
+        n = _yt_epnum(t)
+        if n and 1 <= n <= max_ep:
+            cand.setdefault(n, []).append(d)
+    chosen, emb = {}, 0
+    for n in sorted(cand.keys()):
+        if time.time() > deadline:
+            break
+        lst = sorted(cand[n], key=lambda d: (('4K' in (d.get('title') or '')
+                                               or 'ULTRA' in (d.get('title') or '')),
+                                              d.get('duration') or 0), reverse=True)
+        seen, uniq = set(), []
+        for d in lst:
+            if d['id'] not in seen:
+                seen.add(d['id'])
+                uniq.append(d)
+        pick, code = None, None
+        for d in uniq[:5]:
+            if time.time() > deadline:
+                break
+            code = oembed_code(d['id'])
+            if code == 200:
+                pick = d
+                break
+        if pick:
+            chosen[str(n)] = {'id': pick['id'], 'titre': pick.get('title') or '',
+                              'duree': pick.get('duration'), 'oembed': 200}
+            emb += 1
+        elif uniq:
+            d0 = uniq[0]
+            chosen[str(n)] = {'id': d0['id'], 'titre': d0.get('title') or '',
+                              'duree': d0.get('duration'), 'oembed': code}
+    return chosen, sorted(int(k) for k in chosen.keys()), emb
+
+
+def _elisa_ajoute_series(env, max_ajouts=4, max_eval=8, budget_s=240):
+    """Ajoute directement les séries Elisa absentes de Ma Minette : pour
+    chacune, validation TVMaze, chaîne YouTube officielle, cartographie des
+    épisodes complets -> donnes/<slug>-episodes.json + entree auto-series.json
+    (meme format que discover_series.py). Retourne le nombre de séries ajoutées."""
+    debut = time.time()
+    deadline = debut + budget_s
+    if PASS_DEADLINE is not None:
+        deadline = min(deadline, PASS_DEADLINE - 120)
+    if time.time() >= deadline:
+        return 0
+    if not _elisa_map():
+        try:
+            if deadline - time.time() > 170:
+                _elisa_collecte()
+        except Exception:
+            pass
+    cands = _elisa_candidates()
+    if not cands:
+        return 0
+    st = _elisa_load_state()
+    cands.sort(key=lambda e: (st.get(e.get('slug') or '', {}) or {}).get('quand', ''))
+    auto_path = os.path.join(DATA, 'auto-series.json')
+    try:
+        auto = json.load(open(auto_path, encoding='utf-8'))
+        if not isinstance(auto, list):
+            auto = []
+    except Exception:
+        auto = []
+    auto_ids = {str(a.get('tvmaze_id')) for a in auto if isinstance(a, dict)}
+    auto_slugs = {a.get('slug') for a in auto if isinstance(a, dict)}
+    today_iso = now_paris().date().isoformat()
+    stamp = now_paris().isoformat()[:19]
+    added = evaluated = 0
+
+    def marque(slug, resultat):
+        if slug:
+            st[slug] = {'resultat': resultat, 'quand': stamp}
+            _elisa_save_state(st)
+
+    for e in cands:
+        if added >= max_ajouts or evaluated >= max_eval or time.time() >= deadline:
+            break
+        slug_e = e.get('slug') or ''
+        title = (e.get('titre') or '').strip() or (slug_e or '').replace('-', ' ').strip()
+        if not title:
+            continue
+        evaluated += 1
+        show = _tvmaze_show_exact(title, slug_e)
+        if not show or not show.get('id'):
+            marque(slug_e, 'sans_tvmaze')
+            log(f"[elisa-ajouts] « {title} » : pas de fiche TVMaze exacte — candidate réévaluée plus tard.")
+            continue
+        sid = str(show['id'])
+        if sid in auto_ids:
+            marque(slug_e, 'deja_presente')
+            continue
+        try:
+            aired = aired_numbers(today_iso, sid)
+        except Exception:
+            aired = []
+        max_ep = max(aired) if aired else (e.get('nb_episodes_annonces') or 0)
+        try:
+            max_ep = int(max_ep)
+        except Exception:
+            max_ep = 0
+        if not max_ep:
+            marque(slug_e, 'sans_episodes_diffuses')
+            continue
+        canon = show.get('name') or title
+        cid, chname = _elisa_find_channel(canon, env, deadline)
+        if not cid:
+            marque(slug_e, 'sans_chaine_officielle')
+            log(f"[elisa-ajouts] « {canon} » : aucune chaîne officielle YouTube trouvée pour l'instant.")
+            continue
+        chosen, mapped, emb = _elisa_cartography(cid, env, max_ep, deadline)
+        if not mapped:
+            marque(slug_e, 'sans_episodes_officiels')
+            log(f"[elisa-ajouts] « {canon} » : chaîne {chname} trouvée mais aucun épisode complet cartographié.")
+            continue
+        slug = _mm_slug(canon, f"serie-{sid}")
+        if slug in auto_slugs:
+            marque(slug_e, 'deja_presente')
+            continue
+        ordered = {str(n): chosen[str(n)] for n in sorted(chosen, key=lambda x: int(x))}
+        os.makedirs(DATA, exist_ok=True)
+        with open(os.path.join(DATA, f'{slug}-episodes.json'), 'w', encoding='utf-8') as f:
+            json.dump(ordered, f, ensure_ascii=False, indent=1)
+        manquants = [n for n in aired if chosen.get(str(n), {}).get('oembed') != 200] if aired else []
+        complet = not manquants
+        casting_e = []
+        for c in (e.get('casting') or [])[:3]:
+            if isinstance(c, dict) and c.get('acteur'):
+                casting_e.append('%s (%s)' % (c.get('acteur'), c.get('personnage', '')) if c.get('personnage') else c.get('acteur'))
+        if not casting_e:
+            try:
+                req = urllib.request.Request(f'https://api.tvmaze.com/shows/{sid}/cast',
+                                             headers={'User-Agent': 'MaMinetteAutoUpdate/1.0'})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    cast = json.load(r)
+                casting_e = [((c.get('person') or {}).get('name') or '') for c in (cast or [])[:3]]
+                casting_e = [c for c in casting_e if c]
+            except Exception:
+                pass
+        res = (e.get('resume') or '').strip()
+        if len(res) > 800:
+            res = res[:800]
+            coupe = res.rfind('. ')
+            if coupe > 300:
+                res = res[:coupe + 1]
+        if not res:
+            import html as _h
+            res = re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', ' ', show.get('summary') or ''))).strip()[:400]
+        genres_fr = [_ELISA_GENRES_FR.get(g, g) for g in (show.get('genres') or [])][:3] or ['Drame']
+        prem = (show.get('premiered') or '')[:4]
+        endy = (show.get('ended') or '')[:4]
+        annees = f'{prem}–{endy}' if (prem and endy) else (f'{prem}–' if prem else '')
+        statut = 'Terminée' if show.get('status') == 'Ended' else 'En cours'
+        hue = _ELISA_HUES[len(auto) % len(_ELISA_HUES)]
+        if manquants:
+            note = (f"⚠️ Série incomplète pour le moment : {emb} épisode(s) sur {len(aired)} diffusés sont "
+                    f"disponibles dans le lecteur intégré ; épisode(s) manquant(s) : {', '.join(map(str, manquants))}. "
+                    "Les épisodes officiels manquants seront ajoutés au fur et à mesure.")
+        else:
+            note = 'Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.'
+        entry = {
+            'slug': slug, 'titre': canon, 'annees': annees,
+            'chaine': ((show.get('network') or {}).get('name')
+                       or (show.get('webChannel') or {}).get('name') or ''),
+            'genre': genres_fr,
+            'casting': ', '.join(casting_e) or 'Casting en cours de référencement',
+            'synopsis': res, 'statut': statut, 'hue': list(hue),
+            'file': f'{slug}-episodes.json', 'badge': 'Nouveau',
+            'affiche': ((show.get('image') or {}).get('original')
+                        or (show.get('image') or {}).get('medium') or ''),
+            'affiche_focale': '50% 25%', 'note': note,
+            'complet': complet, 'nouvelle': bool(aired and len(aired) <= 4),
+            'episodes_manquants': manquants, 'diffuses': len(aired),
+            'tvmaze_id': sid, 'added': today_iso, 'maj': today_iso,
+            'elisa_slug': slug_e, 'elisa_url': e.get('url') or '',
+            'titre_fr': e.get('titre_fr') or '', 'titre_en': e.get('titre_en') or '',
+        }
+        auto.append(entry)
+        auto_ids.add(sid)
+        auto_slugs.add(slug)
+        with open(auto_path, 'w', encoding='utf-8') as f:
+            json.dump(auto, f, ensure_ascii=False, indent=1)
+        marque(slug_e, 'ajoutee')
+        added += 1
+        log(f"[elisa-ajouts] « {canon} » AJOUTÉE au site : {len(mapped)} épisode(s) officiel(s) cartographié(s), "
+            f"{emb} dans le lecteur intégré (chaîne : {chname}).")
+    return added
+
+
+
 def _fusionne_series(frais_json, ancien_json):
     """Données fraîches du générateur + clés ajoutées à la main dans le modèle
     (_tv_diffuses, _manquants_tv, dispo_nb_manquants, dispo_total, annulee)
@@ -2343,6 +2716,14 @@ def main():
     PASS_DEADLINE = time.time() + PASS_BUDGET_SECONDS
     log(f"Budget recherches du passage : {SEARCH_BUDGET_SECONDS // 60} minutes — passé ce délai, on publie le travail fait et la suite est cherchée au prochain passage.")
     log(f"Budget global du passage : {PASS_BUDGET_SECONDS // 60} minutes au total — les enrichissements optionnels (résumés, sous-titres, découverte, veille, actu) sont sautés passé ce délai pour toujours publier à temps.")
+    # Séries Elisa absentes (demande propriétaire 30/12) : ajout direct avec les
+    # épisodes officiels YouTube dans le lecteur, avant le suivi habituel.
+    try:
+        _aj_elisa = _elisa_ajoute_series(env)
+        if _aj_elisa:
+            log(f"[elisa-ajouts] {_aj_elisa} série(s) Elisa ajoutée(s) au catalogue ce passage.")
+    except Exception as e:
+        log(f"Ajout des séries Elisa interrompu ({e}) — nouvel essai au prochain passage.")
     for title, show_id, path, channel in tracked:
         if _budget_depasse():
             log("Budget temps du passage atteint : on arrête les recherches et on publie le travail fait.")
