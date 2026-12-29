@@ -1817,6 +1817,300 @@ def applique_theme_v42(path):
         log(f"Thème v42 ignoré ({e}) — le site reste tel que régénéré.")
         return False
 
+# --- Refonte navigation v2 intégrée au robot (29/12, maquettes validées) ---
+# Appliquée au site régénéré APRÈS le thème v42 : accueil épurée (hero dernier
+# épisode + rangée classiques, modules Top10/Collections/accueilJour masqués),
+# fiche série et épisodes restylés, boutons retour unifiés avec origine
+# (retour = la section d'où l'on vient), onglet bas actif = section parente.
+# Tout est gardé par des ancres vérifiées : en cas d'absence, on saute la partie.
+_REFONTE_V2_CSS = r"""
+<style id="mmV2Css">
+/* v2 — accueil épurée : on masque les modules empilés (le contenu reste accessible via les onglets) */
+#mmTop10,#mmCollections,#accueilJour,#dailyZone,#heroZone,#mmSurpriseBar{display:none!important}
+body:not([data-mmscr="home"]) .mmv2-homeonly{display:none!important}
+.mmv2-hero{position:relative;margin:14px 12px 0;height:452px;border-radius:26px;overflow:hidden;color:#fff;background:#151518}
+.mmv2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.mmv2-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 68%,rgba(4,4,6,.94))}
+.mmv2-hbadge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(12,12,14,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);font-size:11.5px;font-weight:700;letter-spacing:.4px}
+.mmv2-hbadge i{width:7px;height:7px;border-radius:50%;background:#fff}
+.mmv2-hbot{position:absolute;left:18px;right:18px;bottom:18px}
+.mmv2-htitre{font-size:37px;font-weight:900;letter-spacing:-.5px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.mmv2-hmeta{margin-top:6px;font-size:14px;color:rgba(255,255,255,.88);font-weight:600}
+.mmv2-hctas{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.mmv2-playbtn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#000;border:none;border-radius:999px;padding:13px 24px;font-size:15.5px;font-weight:800;cursor:pointer}
+.mmv2-glassbtn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:999px!important;padding:13px 20px!important;font-size:15px;font-weight:700;backdrop-filter:blur(12px);width:auto!important;cursor:pointer;text-decoration:none}
+.mmv2-herofav{display:inline-flex!important;align-items:center;gap:8px;white-space:nowrap;position:static!important;top:auto!important;right:auto!important;width:auto!important;height:auto!important;min-width:52px;padding:13px 20px!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.30)!important;font-size:15px!important;font-weight:700;backdrop-filter:blur(12px)}
+.mmv2-herofav::after{content:' Ma liste';position:static!important;inset:auto!important}
+.mmv2-herofav.on{background:#fff!important;color:#000!important}
+.mmv2-herofav.on::after{content:' Dans ma liste';position:static!important;inset:auto!important}
+.mmv2-sech{display:flex;align-items:baseline;padding:22px 16px 0}
+.mmv2-sect{font-size:19px;font-weight:800}
+.mmv2-row{display:flex;gap:12px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.mmv2-row::-webkit-scrollbar{display:none}
+.mmv2-card{flex:0 0 118px;background:none;border:none;padding:0;text-align:left;color:inherit;cursor:pointer;text-decoration:none;display:block}
+.mmv2-card .poster{display:block;position:relative;width:118px;height:164px;border-radius:15px;overflow:hidden}
+.mmv2-card .poster img{width:100%;height:100%;object-fit:cover;display:block}
+.mmv2-ct{display:block;margin-top:8px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmv2-cs{display:block;margin-top:2px;font-size:11.5px;color:#9a9aa2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* boutons retour unifiés (fiche, lecteur, prochainement, communauté) */
+#seriesBack,#watchBack,.mm-soon-back,.mm-com-retour{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;align-self:flex-start!important;padding:10px 16px!important;border-radius:999px!important;background:rgba(128,128,138,.16)!important;border:1px solid rgba(128,128,138,.38)!important;color:inherit!important;font-weight:700!important;min-height:44px!important}
+/* fiche série : épisodes en cartes défilantes avec vignettes */
+.eps-grid{display:flex!important;overflow-x:auto!important;gap:12px!important;padding-bottom:8px}
+.epbtn{flex:0 0 176px!important;min-height:0!important;padding:0!important;overflow:hidden;text-align:left!important}
+.epbtn .mmv2-epimg{width:100%;height:100px;object-fit:cover;display:block}
+.epbtn .num{font-size:15px!important;padding:9px 10px 0!important}
+.epbtn .dur{padding:0 10px 11px!important}
+.mmv2-shero{background-size:cover!important;background-position:top center!important;position:relative!important}
+.mmv2-shero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,0) 42%,rgba(0,0,0,.72));pointer-events:none}
+.mmv2-shero>*{position:relative;z-index:1}
+#view-watch .player-wrap{border-radius:22px;overflow:hidden}
+</style>
+"""
+
+_REFONTE_V2_JS = r"""
+<script id="mmV2Js">
+/* v2 navigation : origine des retours, favori hero, vignettes épisodes, onglet actif */
+(function(){
+"use strict";
+function mmV2Play(sid, n){
+  /* Le site navigue par routeur hash : #/voir/<serie>/<episode> ouvre le lecteur. */
+  try{ location.hash = '#/voir/' + sid + '/' + n; }catch(e){}
+}
+function mmV2SetNav(key){
+  /* La barre du bas du site est pilotée par un module fermé : on reproduit
+     son marquage d'onglet actif (classe mm-nav-on + aria-current). */
+  try{
+    document.querySelectorAll('#mmBottomNav a[data-mm2-nav]').forEach(function(a){
+      var on = a.getAttribute('data-mm2-nav') === key;
+      a.classList.toggle('mm-nav-on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }catch(e){}
+}
+function mmV2Fav(btn, sid){
+  try{
+    var other = document.querySelector('.mm-watch-btn[data-mm-watch="' + sid + '"]:not(.mmv2-herofav)');
+    if (other) other.click();
+    else if (typeof mmToggleWatch === 'function') mmToggleWatch(sid);
+    setTimeout(function(){
+      try{
+        var on = other ? other.classList.contains('on') : btn.classList.contains('on');
+        btn.classList.toggle('on', on);
+      }catch(e){}
+    }, 80);
+  }catch(e){}
+}
+window.mmV2Play = mmV2Play;
+function mmV2DecorateSeries(s){
+  try{
+    var det = document.getElementById('seriesDetail');
+    if (!det || !s) return;
+    var byN = {};
+    (s.episodes || []).forEach(function(e){ byN[e.n] = e; });
+    det.querySelectorAll('[data-ep]').forEach(function(btn){
+      if (btn.querySelector('img.mmv2-epimg')) return;
+      var ep = byN[parseInt(btn.getAttribute('data-ep'), 10)];
+      if (ep && ep.id){
+        var im = document.createElement('img');
+        im.className = 'mmv2-epimg'; im.loading = 'lazy'; im.alt = '';
+        im.src = 'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg';
+        btn.insertBefore(im, btn.firstChild);
+      }
+    });
+    var aff = document.querySelector('img[data-aff="' + s.id + '"]');
+    var headEl = det.querySelector('.series-hero,.serie-hero,.series-head,.serie-head') || det.firstElementChild;
+    if (aff && aff.src && headEl){
+      headEl.classList.add('mmv2-shero');
+      headEl.style.backgroundImage = 'url("' + aff.src + '")';
+    }
+  }catch(e){}
+}
+try{
+  if (typeof renderSeries === 'function'){
+    var _mmV2RS = renderSeries;
+    renderSeries = function(s){ var r = _mmV2RS.apply(this, arguments); mmV2DecorateSeries(s);
+      setTimeout(function(){ mmV2SetNav('series'); }, 0);
+      setTimeout(function(){ mmV2SetNav('series'); }, 250);
+      return r; };
+  }
+}catch(e){}
+try{
+  if (typeof renderWatch === 'function'){
+    var _mmV2RW = renderWatch;
+    renderWatch = function(){ var r = _mmV2RW.apply(this, arguments);
+      setTimeout(function(){ mmV2SetNav('series'); }, 0);
+      setTimeout(function(){ mmV2SetNav('series'); }, 250);
+      return r; };
+  }
+}catch(e){}
+var mmV2Origin = 'home';
+document.addEventListener('click', function(e){
+  try{
+    var card = e.target.closest && e.target.closest('[data-serie], a[href^="#/serie/"]');
+    if (!card) return;
+    var vs = document.getElementById('view-series'), vw = document.getElementById('view-watch');
+    var inDetail = (vs && !vs.classList.contains('hidden')) || (vw && !vw.classList.contains('hidden'));
+    if (inDetail) return;
+    var vsearch = document.getElementById('view-search');
+    if (vsearch && !vsearch.classList.contains('hidden')) mmV2Origin = 'recherche';
+    else mmV2Origin = (typeof mmEcrantCourant === 'string' && mmEcrantCourant) || document.body.getAttribute('data-mmscr') || 'home';
+  }catch(e){}
+}, true);
+document.addEventListener('click', function(e){
+  /* Retour fiche : le handler d'origine du site renvoie toujours au catalogue.
+     On force ensuite (en douceur, plusieurs essais) le retour vers la section
+     d'où l'on vient : accueil, catalogue ou recherche. */
+  try{
+    if (!(e.target.closest && e.target.closest('#seriesBack'))) return;
+    var origin = mmV2Origin, tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      try{
+        try{ history.replaceState(null, '', origin === 'recherche' ? '#/recherche' : '#/'); }catch(err){}
+        var vs = document.getElementById('view-series'); if (vs) vs.classList.add('hidden');
+        var vw = document.getElementById('view-watch'); if (vw) vw.classList.add('hidden');
+        var vc = document.getElementById('view-cat'); if (vc) vc.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (origin === 'recherche'){
+          var v = document.getElementById('view-search'); if (v) v.classList.remove('hidden');
+        }
+        var navA = document.querySelector('#mmBottomNav a[data-mm2-nav="' + origin + '"]');
+        if (navA) navA.click();
+        mmV2SetNav(origin);
+      }catch(err){}
+      if (tries >= 8) clearInterval(iv);
+    }, 70);
+  }catch(e){}
+}, true);
+})();
+</script>
+"""
+
+
+def _refonte_duree(sec):
+    try:
+        sec = int(sec)
+    except Exception:
+        return ''
+    if not sec:
+        return ''
+    h, r = divmod(sec, 3600)
+    m = round(r / 60)
+    return ('%d h %02d' % (h, m)) if h else ('%d min' % m)
+
+
+def applique_refonte_v2(path):
+    """Accueil épurée (hero dernier épisode + rangée classiques, modules
+    empilés masqués) + navigation unifiée. Idempotent, jamais bloquant."""
+    import html as _htmlmod
+    try:
+        html = open(path, encoding='utf-8').read()
+        if 'id="mmV2Css"' in html:
+            return False
+        changed = False
+        # --- données du site régénéré (même parsing que les autres étapes) ---
+        series = []
+        try:
+            _txt = '\n'.join(_l for _l in html.splitlines() if 'SERIES =' in _l or 'const SERIES' in _l)
+            _m = re.search(r'(?:const )?SERIES = (\[.*?\]);?\s*$', _txt, re.M)
+            if not _m:
+                _m = re.search(r'(?:const )?SERIES = (\[.*?\]);', html, re.S)
+            if _m:
+                series = [s for s in json.loads(_m.group(1)) if isinstance(s, dict) and s.get('id')]
+        except Exception as e:
+            log("Refonte v2 : SERIES illisible (%s) — hero/rangée sautés." % e)
+        affiches = {}
+        try:
+            for _m in re.finditer(r'<img data-aff="([^"]+)" src="([^"]+)"', html):
+                affiches.setdefault(_m.group(1), _m.group(2))
+        except Exception:
+            pass
+        by_id = {s['id']: s for s in series}
+        # --- hero accueil : dernier épisode ajouté (maj la plus récente) ---
+        try:
+            if series and html.count('id="mmNouveautes"') == 1 and 'id="mmV2Hero"' not in html:
+                hero_s = max(series, key=lambda s: str(s.get('maj') or ''))
+                hero_eps = [e for e in (hero_s.get('episodes') or []) if isinstance(e, dict) and e.get('id')]
+                if hero_eps:
+                    he = max(hero_eps, key=lambda e: e.get('n') or 0)
+                    _titre = _htmlmod.escape(str(hero_s.get('titre') or ''))
+                    _meta = 'Épisode %s · %s · %s' % (he.get('n'), _htmlmod.escape(str(hero_s.get('chaine') or '')), _refonte_duree(he.get('duree')))
+                    hero_html = (
+                        '<div class="mmv2-hero mmv2-homeonly" id="mmV2Hero">'
+                        '<img class="mmv2-bg" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="">'
+                        '<div class="mmv2-shade"></div>'
+                        '<span class="mmv2-hbadge"><i></i>DERNIER ÉPISODE AJOUTÉ</span>'
+                        '<div class="mmv2-hbot"><div class="mmv2-htitre">%s</div>'
+                        '<div class="mmv2-hmeta">%s</div>'
+                        '<div class="mmv2-hctas">'
+                        '<button type="button" class="mmv2-playbtn" onclick="mmV2Play(\'%s\',%s)">▶ Lire l\'épisode</button>'
+                        '<button type="button" class="mm-watch-btn mmv2-herofav" data-mm-watch="%s" onclick="mmV2Fav(this,\'%s\')" aria-label="Ajouter à À regarder">+</button>'
+                        '<a class="mmv2-glassbtn" data-serie="%s" href="#/serie/%s">La série</a>'
+                        '</div></div></div>'
+                    ) % (he.get('id'), _titre, _meta, hero_s.get('id'), he.get('n'), hero_s.get('id'), hero_s.get('id'), hero_s.get('id'), hero_s.get('id'))
+                    html = html.replace('<section id="mmNouveautes"', hero_html + '\n    <section id="mmNouveautes"', 1)
+                    changed = True
+        except Exception as e:
+            log("Refonte v2 : hero accueil sauté (%s)." % e)
+        # --- rangée classiques (après la section Nouveautés) ---
+        try:
+            if series and 'id="mmV2Classiques"' not in html:
+                _ordre = ['yargi', 'sen-cal-kapimi', 'kurulus-osman', 'karakuyu', 'gunesin-dogdugu-yer', 'omur-usta']
+                _cards = []
+                for _sid in _ordre:
+                    _s = by_id.get(_sid)
+                    if not _s:
+                        continue
+                    _eps = [e for e in (_s.get('episodes') or []) if isinstance(e, dict)]
+                    _mx = max([e.get('n') or 0 for e in _eps], default=0)
+                    _hue = _s.get('hue')
+                    if isinstance(_hue, (list, tuple)) and len(_hue) >= 2:
+                        _bg = 'background:linear-gradient(135deg,%s,%s)' % (_hue[0], _hue[1])
+                    else:
+                        _bg = 'background:linear-gradient(135deg,#3a3f4a,#14161c)'
+                    _img = ''
+                    if affiches.get(_sid):
+                        _img = '<img src="%s" alt="" loading="lazy">' % affiches[_sid]
+                    _cards.append(
+                        '<a class="mmv2-card" data-serie="%s" href="#/serie/%s">'
+                        '<span class="poster" style="%s">%s</span>'
+                        '<span class="mmv2-ct">%s</span>'
+                        '<span class="mmv2-cs">Épisode %s · %s</span></a>'
+                        % (_sid, _sid, _bg, _img, _htmlmod.escape(str(_s.get('titre') or '')), _mx, _htmlmod.escape(str(_s.get('chaine') or '')))
+                    )
+                if _cards:
+                    _row = ('<div class="mmv2-homeonly" id="mmV2Classiques">'
+                            '<div class="mmv2-sech"><span class="mmv2-sect">Les classiques cultes</span></div>'
+                            '<div class="mmv2-row">%s</div></div>') % ''.join(_cards)
+                    _pos = html.find('<section id="mmNouveautes"')
+                    _end = html.find('</section>', _pos) if _pos >= 0 else -1
+                    if _end > 0:
+                        _end += len('</section>')
+                        html = html[:_end] + '\n    ' + _row + html[_end:]
+                        changed = True
+        except Exception as e:
+            log("Refonte v2 : rangée classiques sautée (%s)." % e)
+        # --- CSS + JS (toujours, même si hero/rangée sautés) ---
+        try:
+            if html.count('</head>') == 1:
+                html = html.replace('</head>', _REFONTE_V2_CSS + '</head>', 1)
+                changed = True
+            _bp = html.rfind('</body>')
+            if _bp > 0 and 'id="mmV2Js"' not in html:
+                html = html[:_bp] + _REFONTE_V2_JS + html[_bp:]
+                changed = True
+        except Exception as e:
+            log("Refonte v2 : CSS/JS ignorés (%s)." % e)
+        if changed:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(html)
+            log("Refonte v2 appliquée (accueil épurée : hero dernier épisode + classiques en rangée ; navigation unifiée).")
+        return changed
+    except Exception as e:
+        log(f"Refonte v2 ignorée ({e}) — le site reste tel que régénéré.")
+        return False
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -1975,6 +2269,12 @@ def main():
             changed = True
     except Exception as e:
         log(f"Thème v42 ignoré ({e}) — le site reste tel que régénéré.")
+    # Refonte v2 (29/12) : accueil épurée + navigation unifiée, après le thème.
+    try:
+        if applique_refonte_v2(os.path.join(BASE, 'site', 'index.html')):
+            changed = True
+    except Exception as e:
+        log(f"Refonte v2 ignorée ({e}) — le site reste tel que régénéré.")
     if changed:
         rec = deploy()
         if rec and rec.get('url'):
