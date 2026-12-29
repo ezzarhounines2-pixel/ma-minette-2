@@ -2174,6 +2174,13 @@ body.mm-v38-watch .mm-bottomnav-row,body.mm-v38-watch #mmComBar{display:none!imp
 #mmBottomNav #mmUniBar .controls .btn:active,
 #mmBottomNav #mmUniBar .controls #mmV38LectureBtn:active{transform:scale(.96)!important}
 </style>
+<!-- mmV40 bouton retour barre episode (variante B) 29/12 -->
+<style id="mmV40RetourCss">
+/* ===== v40 : petit bouton retour en tête de la barre épisode (46px, icône seule) ===== */
+#mmBottomNav #mmUniBar .controls #mmV40RetourBtn{flex:0 0 46px!important;min-width:0!important}
+#view-watch .controls #mmV40RetourBtn{display:none!important}
+@media (max-width:480px){#mmBottomNav #mmUniBar .controls .mm-v39-num{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#homeTitle" onclick="var t=document.getElementById('homeTitle');if(t){t.focus();}return false;">Aller au contenu</a>
@@ -3210,7 +3217,7 @@ function renderWatch(s, ep){
   const pb = $('prevBtn'), nb = $('nextBtn');
   pb.disabled = !prev;
   nb.disabled = !next;
-  nb.innerHTML = next ? (IC.next + '<span class="mm-v39-lbl">Suivant (' + next.n + ')</span>') : (IC.next + '<span class="mm-v39-lbl">Dernier épisode</span>');
+  nb.innerHTML = next ? (IC.next + '<span class="mm-v39-lbl">Suivant <span class="mm-v39-num">(' + next.n + ')</span></span>') : (IC.next + '<span class="mm-v39-lbl">Dernier épisode</span>');
   pb.onclick = () => { if(prev) location.hash = '#/voir/' + s.id + '/' + prev.n; };
   nb.onclick = () => { if(next) location.hash = '#/voir/' + s.id + '/' + next.n; };
   const ccBtn=$('mmCcSizeBtn'), autoBtn=$('mmAutoBtn'), extBtn=$('mmExtYtBtn');
@@ -7577,6 +7584,16 @@ function mmV38CurrentFrame(){
 }
 function mmV38DecorateControls(){
   var ctr=document.querySelector("#mmUniBar .controls"); if(!ctr)return;
+  if(!el("mmV40RetourBtn")){
+    var r=document.createElement("button");
+    r.type="button"; r.id="mmV40RetourBtn"; r.className="btn mm-v40-retour";
+    r.setAttribute("aria-label","Retour à l'accueil (menu normal)");
+    r.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>';
+    r.addEventListener("click",function(){ location.hash="#/"; });
+    ctr.insertBefore(r,ctr.firstChild);
+  }
+  var nb40=ctr.querySelector("#nextBtn");
+  if(nb40){ var m40=nb40.textContent.match(/\(\d+\)/); if(m40) nb40.setAttribute("aria-label","Épisode suivant "+m40[0]); }
   if(!el("mmV38LectureBtn")){
     var l=document.createElement("button");
     l.type="button"; l.id="mmV38LectureBtn"; l.className="mm-v38-ctl";
@@ -7596,7 +7613,7 @@ function mmV38DecorateControls(){
     if(nx) ctr.insertBefore(l,nx); else ctr.appendChild(l);
   }
   /* Ordre garanti : Menu, Précédent, Épisodes, Lecture, Suivant */
-  var seq=["prevBtn","mmV38LectureBtn","nextBtn","mmEpsBtn"].map(function(id){return el(id);}).filter(Boolean);
+  var seq=["mmV40RetourBtn","prevBtn","mmV38LectureBtn","nextBtn","mmEpsBtn"].map(function(id){return el(id);}).filter(Boolean);
   var ids=seq.map(function(b){return b.id;});
   var cur=Array.from(ctr.querySelectorAll("button")).map(function(b){return b.id;}).filter(function(id){return ids.indexOf(id)>=0;});
   if(cur.join(",")!==ids.join(",")) seq.forEach(function(b){ ctr.appendChild(b); });
