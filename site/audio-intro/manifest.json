@@ -11,11 +11,6 @@
    "rate": "+2%",
    "dur": 5.0
   },
-  "Bientôt sur Ma Minette : Hamal (le 1er janvier, ATV).": {
-   "src": "audio-intro/50daea84c10e0d65ce47.mp3",
-   "rate": "+0%",
-   "dur": 4.08
-  },
   "Le nouvel épisode de Karakuyu, l'épisode 2, est sorti. Ferda décide de s’installer à Karakuyu : tout bascule. Décidée à sauver sa sœur de cette vie étouffante, Ferda renonce à vendre ses terres — un coup dur pour Kahraman et Kadir, qui préparaient l’ouverture de leur usine. Kahraman tente de la faire changer d’avis ; Kadir s’emploie, par ses propres méthodes, à la faire partir. Je ne te dis pas la suite : à toi de la découvrir.": {
    "src": "audio-intro/8bd76b9d7eda6d5b87dc.mp3",
    "rate": "+2%",
@@ -210,6 +205,11 @@
    "src": "audio-intro/dea1fbd737d9a295fca9.mp3",
    "rate": "+2%",
    "dur": 9.38
+  },
+  "Bientôt sur Ma Minette : Hamal (le 1er janvier, ATV) ; Cevher (, Show TV).": {
+   "src": "audio-intro/5dd55f3af7d560112b12.mp3",
+   "rate": "+0%",
+   "dur": 5.69
   }
  },
  "fragments": {
