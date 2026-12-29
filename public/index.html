@@ -1915,7 +1915,7 @@ html[data-theme="light"] .v21-pillbtn{background:rgba(255,255,255,.55);color:var
 </style>
 <!-- mmLecteurMinimalWeb marqueur v21 lecteur minimal 29/12 -->
 
-<style id="mmV30Css">
+<style id="mmV31Css">
 /* ===== v26 : barre unique 2 rangées collée au menu principal ===== */
 .mm-linktop-wrap{position:relative;z-index:5;margin:0 2px 10px}
 .mm-linktop{display:flex;gap:8px;padding:7px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(20,19,17,.55));-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 12px 26px rgba(0,0,0,.40)}
@@ -2011,7 +2011,7 @@ html[data-theme="dark"] .mm-src-badge.colle{color:#e8e2d0}
 .mm-src-badge.unknown{background:transparent;color:#9a958c;border:1px dashed rgba(128,128,128,.5);font-weight:700}
 #mmSrcBadge{margin:0 18px 10px 6px;font-size:12px;padding:5px 11px}
 </style>
-<!-- mmBarreUniqueWeb marqueur v30 bouton Générer + sources 29/12 -->
+<!-- mmBarreUniqueWeb marqueur v31 arrêt des autres vidéos 29/12 -->
 
 </head>
 <body>
@@ -6603,7 +6603,7 @@ setTimeout(function(){buildSlim();syncV21();},1200);
 <!-- mmLecteurMinimalWebScript marqueur v21 29/12 -->
 
 <script>
-/* ===== v30 : bouton Générer + distinction des sources, badges sous-titres v29 ===== */
+/* ===== v31 : garde-médias (arrêt des autres vidéos), Générer/sources v30, badges v29 ===== */
 (function(){
 "use strict";
 function el(id){return document.getElementById(id);}
@@ -6844,6 +6844,77 @@ function syncSrcBadge(){
     classifyYouTube(ep.id,s,function(){ setTimeout(syncUni,30); });
   }
 }
+/* ---- v31 : garde-médias — une seule vidéo à la fois, arrêt en changeant de page ---- */
+var lastWatchKey="";
+function pauseVideosIn(root){
+  if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll("video,audio").forEach(function(v){ try{v.pause();}catch(e){} });
+}
+function blankIframe(f){
+  if(!f)return;
+  var src=f.getAttribute("src")||"";
+  if(src&&src!=="about:blank")f.dataset.mmSrc=src;
+  if(src!=="about:blank")f.setAttribute("src","about:blank");
+}
+function restoreIframe(f){
+  if(!f||!f.dataset)return;
+  var cur=f.getAttribute("src")||"";
+  var stash=f.dataset.mmSrc||"";
+  if(stash&&(cur===""||cur==="about:blank"))f.setAttribute("src",stash);
+}
+function officialFrame(){
+  var w=el("playerWrap");
+  return w?w.querySelector("iframe"):null;
+}
+function stopOfficialFrame(){
+  var f=officialFrame();
+  if(f)blankIframe(f);
+}
+function altHasMedia(){
+  var alt=el("mmAltPlayer");
+  if(!alt||alt.classList.contains("hidden"))return false;
+  return !!alt.querySelector("iframe,video");
+}
+function stopAltPlayer(){
+  var alt=el("mmAltPlayer");
+  if(!alt)return;
+  pauseVideosIn(alt);
+  alt.innerHTML="";
+  alt.classList.add("hidden");
+  alt.style.display="none";
+}
+function stopAllMedia(){
+  pauseVideosIn(document);
+  stopOfficialFrame();
+  stopAltPlayer();
+}
+function syncMediaGuard(){
+  var hash="";
+  try{ hash=location.hash||""; }catch(e){}
+  if(!/^#\/voir\//.test(hash)){ stopAllMedia(); lastWatchKey=""; return; }
+  var info=epNeighbourhood();
+  if(!info)return;
+  var key=info.sid+":"+info.n;
+  if(key!==lastWatchKey){
+    if(lastWatchKey!==""){ stopAltPlayer(); pastedLabel=null; genPending=null; }
+    lastWatchKey=key;
+  }
+  if(altHasMedia()) stopOfficialFrame();
+  else { var f=officialFrame(); if(f)restoreIframe(f); }
+}
+/* Retour explicite à la source intégrée : vide le lecteur alternatif même quand
+   aucun lien communauté n'existe (le moteur d'origine passe alors par une puce absente). */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  if(!t.closest('[data-uni-src="integre"],[data-v21src="integre"],[data-v19src="integre"]'))return;
+  setTimeout(function(){
+    stopAltPlayer();
+    pastedLabel=null; genPending=null;
+    var f=officialFrame(); if(f)restoreIframe(f);
+    try{ scheduleSync(); }catch(err){}
+  },60);
+},true);
 /* ---- Barre unique : rangée 1 en façade (moteurs v19/v21 cachés) + rangée 2 (.controls déplacée) ---- */
 function clickEngine(sel){
   var n=document.querySelector(sel);
@@ -7154,6 +7225,7 @@ function syncUni(){
   if(pastedLabel&&!altOn())pastedLabel=null;
   uni.classList.toggle("mm-uni-on",playerIsHere());
   ensureFacadeDock();
+  syncMediaGuard();
   syncFacade();
   syncSubBadges();
 }
@@ -7185,6 +7257,14 @@ window.addEventListener("hashchange",function(){
   setTimeout(syncUni,60);
   setTimeout(syncUni,450);
 });
+window.addEventListener("hashchange",function(){
+  try{ syncMediaGuard(); }catch(e){}
+  setTimeout(function(){ try{ syncMediaGuard(); }catch(e){} },120);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){ try{ pauseVideosIn(document); }catch(e){} }
+});
+window.addEventListener("pagehide",function(){ try{ pauseVideosIn(document); }catch(e){} });
 setTimeout(syncUni,300);
 setTimeout(syncUni,1200);
 })();
