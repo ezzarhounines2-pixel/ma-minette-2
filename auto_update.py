@@ -310,6 +310,16 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
         known = json.load(open(path, encoding='utf-8'))
     except Exception:
         known = {}
+    # Nettoyage des mauvaises vidéos déjà commitées (constaté le 29/12, run #188 :
+    # « Çukur 119.ci bölüm full izle » = domaine spam collé au numéro d'épisode).
+    # L'entrée est retirée des données puis re-cherchée proprement juste après.
+    _nettoye = False
+    for _nk in list(known.keys()):
+        _entree = known.get(_nk)
+        if isinstance(_entree, dict) and re.search(r'(?<![0-9a-z])[0-9]+\.[a-z]{2,3}(?![0-9a-z])', norm(_entree.get('titre') or '')):
+            log(f"  « {title} » épisode {_nk} : mauvaise vidéo retirée (« {_entree.get('titre')} ») — nouvelle recherche.")
+            del known[_nk]
+            _nettoye = True
     known_nums = sorted(int(k) for k in known.keys())
     try:
         aired = aired_numbers(today_iso, show_id, datetime.now(timezone.utc))
@@ -331,7 +341,7 @@ def track_one(title, show_id, path, today_iso, env, channel=None):
     # Priorité : d'abord les épisodes vraiment absents, ensuite les externes
     # non intégrables à re-tenter (au plus une fois par jour chacun).
     missing.sort(key=lambda n: (0 if known.get(str(n)) is None else 1, n))
-    changed = False
+    changed = _nettoye
     for n in missing:
         if known.get(str(n)) is not None and (retry.get(f"{slug}-{n}") or {}).get('dernier') == today_iso:
             continue  # externe déjà re-tenté aujourd'hui : nouvel essai demain
@@ -1776,6 +1786,37 @@ def maj_modules_accueil():
     return changes
 
 
+# --- Thème v42 intégré au robot (29/12) : le CSS/JS noir/blanc validé est
+# appliqué au site régénéré à CHAQUE passage (après modèle/affiches/modules),
+# pour ne plus être écrasé par la régénération. Payloads repris tels quels du
+# builder v42 validé (build_v42_theme.py). Idempotent, jamais bloquant.
+_THEME_V42_CSS = '\n<style id="mmV42Css">\n/* v42 — Liquid Glass monochrome (noir/blanc, validé 29/12) */\n:root{--gold:#e9e9ee!important}\n#epResume{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(12,12,14,.72))!important;border:1px solid rgba(255,255,255,.16)!important;border-left:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.35)!important;backdrop-filter:blur(22px) saturate(140%)!important;-webkit-backdrop-filter:blur(22px) saturate(140%)!important}\n#epResume::before,#epResume .mm-resume-body::before{background:none!important}\n#epResume h3{display:none!important}\n.mm-v42-pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 2px 12px}\n.mm-v42-pill{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#f5f5f7;background:linear-gradient(180deg,rgba(52,52,60,.92),rgba(20,20,25,.90));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 1px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.35);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);overflow:hidden}\n.mm-v42-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.20),transparent 42%);pointer-events:none}\n.mm-v42-pill.fr{background:#fff;color:#0a0a0b;border-color:#fff;font-weight:800}\n.jpill{border-radius:999px!important;background:linear-gradient(180deg,rgba(52,52,60,.92),rgba(20,20,25,.90))!important;color:#f5f5f7!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 14px rgba(0,0,0,.35)!important;backdrop-filter:blur(14px) saturate(140%)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important}\n#mmLinkGo{background:#fff!important;color:#0a0a0b!important;border-color:#fff!important}\n.mm-badgeA{background:#fff!important;color:#0a0a0b!important}\n#mmCcBar .lang-choice[aria-pressed="true"],#mmCcBtn[aria-pressed="true"] .mm-cc-state,.epbtn.current,#mmEpsSheetV19 .epbtn.current{background:#fff!important;color:#0a0a0b!important;border-color:#fff!important}\n#mmUniCcBtn .dot{background:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.25)!important}\n.mm-bottomnav a.mm-nav-on{background:#fff!important;color:#0a0a0b!important}\n::selection{background:#fff;color:#000}\n</style>\n'
+_THEME_V42_JS = "\ntry{var _p42=document.getElementById('mmV42Pills');if(_p42)_p42.remove();var _host42=$('epResume');if(_host42&&_host42.parentNode){var _a42=((s.annees||'').match(/\\d{4}/)||[])[0];var _ps42=[];if(_a42)_ps42.push(_a42);if(s.chaine)_ps42.push(s.chaine);if(ep.duree){var _dh42=Math.floor(ep.duree/3600),_dm42=Math.round(ep.duree%3600/60);_ps42.push(_dh42?(_dh42+' h '+String(_dm42).padStart(2,'0')):(_dm42+' min'));}var _row42=document.createElement('div');_row42.id='mmV42Pills';_row42.className='mm-v42-pills';_ps42.forEach(function(x42){var _sp42=document.createElement('span');_sp42.className='mm-v42-pill';_sp42.textContent=x42;_row42.appendChild(_sp42);});if(ep.subfr||(ep.lang&&ep.lang.fr&&ep.lang.fr_kind!=='audio-fr')){var _sf42=document.createElement('span');_sf42.className='mm-v42-pill fr';_sf42.textContent='\\u2713 Sous-titr\\u00e9 FR';_row42.appendChild(_sf42);}if(_row42.children.length)_host42.parentNode.insertBefore(_row42,_host42);}}catch(e42){}\n"
+_THEME_V42_ANCHOR = "const resBox = $('epResume'), resTxt = $('epResumeText'), resSrc = $('epResumeSrc');"
+
+def applique_theme_v42(path):
+    """Injecte le thème v42 dans le site généré (CSS avant </head>, pastilles
+    épisode après l'ancre resBox). Retourne True si le fichier a changé."""
+    try:
+        html = open(path, encoding='utf-8').read()
+        if 'id="mmV42Css"' in html and 'mmV42Pills' in html:
+            return False
+        _chg = False
+        if 'id="mmV42Css"' not in html and html.count('</head>') == 1:
+            html = html.replace('</head>', _THEME_V42_CSS + '</head>', 1)
+            _chg = True
+        if 'mmV42Pills' not in html and html.count(_THEME_V42_ANCHOR) == 1:
+            html = html.replace(_THEME_V42_ANCHOR, _THEME_V42_ANCHOR + _THEME_V42_JS, 1)
+            _chg = True
+        if _chg:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(html)
+            log("Thème v42 (Liquid Glass noir/blanc + pastilles épisode) appliqué au site régénéré.")
+        return _chg
+    except Exception as e:
+        log(f"Thème v42 ignoré ({e}) — le site reste tel que régénéré.")
+        return False
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -1927,6 +1968,13 @@ def main():
             changed = True
     except Exception as e:
         log("Synchronisation des modules d'accueil interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Thème v42 (29/12) : appliqué au site régénéré à chaque passage pour ne
+    # plus être écrasé par la régénération (le dépôt manuel dans public/ l'était).
+    try:
+        if applique_theme_v42(os.path.join(BASE, 'site', 'index.html')):
+            changed = True
+    except Exception as e:
+        log(f"Thème v42 ignoré ({e}) — le site reste tel que régénéré.")
     if changed:
         rec = deploy()
         if rec and rec.get('url'):
