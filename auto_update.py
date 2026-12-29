@@ -33,7 +33,7 @@ CI_MODE = os.environ.get('MA_MINETTE_CI') == '1'  # mode GitHub Actions : pas de
 # arrête les recherches, on publie ce qui a été trouvé, et la suite est cherchée
 # au prochain passage (les épisodes vraiment absents d'abord ; les liens
 # externes re-tentés au plus une fois par jour chacun).
-SEARCH_BUDGET_SECONDS = 600
+SEARCH_BUDGET_SECONDS = 420  # 7 min : plafond dur du job GitHub = 15 min (ubuntu-slim)
 SEARCH_DEADLINE = None  # limite (time.time()) fixée par main() à chaque passage
 
 def _budget_depasse():
@@ -50,7 +50,7 @@ def _budget_depasse():
 # Ici : une seule deadline globale pour TOUT le passage ; chaque étape
 # optionnelle vérifie le temps restant, plafonne ses sous-processus, et lève
 # le pied proprement pour laisser la publication passer à temps.
-PASS_BUDGET_SECONDS = 1500
+PASS_BUDGET_SECONDS = 480  # 8 min max pour les enrichissements : le job ubuntu-slim est tué à 15 min chrono (runs #187/#188 annulés avant publication) — il doit rester ~5 min pour régénérer le site et committer.
 PASS_DEADLINE = None  # limite (time.time()) fixée par main() à chaque passage
 
 def _pass_depasse():
@@ -219,8 +219,12 @@ def _candidate_rank(d, title, n):
     épisode complet turc (70 à 180 min), puis la plus longue durée."""
     ct = norm(d.get('title') or '')
     tt = norm(title or '')
-    if not tt or tt not in ct:
+    # Mot entier seulement : « cukur » ne doit pas valider « cukurova »
+    # (Bir Zamanlar Çukurova pris pour Çukur, run #188 du 29/12).
+    if not tt or not re.search(r'(?<![0-9a-z])' + re.escape(tt) + r'(?![0-9a-z])', ct):
         return None
+    if re.search(r'\[[a-z0-9\-]*\.[a-z]{2,3}\]', ct):
+        return None  # domaine spam entre crochets, ex. « Çukur [119.ci] bölüm full izle »
     n = int(n)
     if re.search(r'(?<!\d)%d\.\s*bolum' % n, ct) or re.search(r'bolum\s*%d(?!\d)' % n, ct):
         off = 0
@@ -481,7 +485,7 @@ def maybe_run_discovery():
     log("Passage de découverte de nouvelles séries turques…")
     try:
         r = subprocess.run([sys.executable, os.path.join(BASE, 'discover_series.py')],
-                           capture_output=True, text=True, timeout=min(600, _reste_pass() or 600), cwd=BASE)
+                           capture_output=True, text=True, timeout=max(30, min(600, _reste_pass())), cwd=BASE)
         for line in (r.stdout + r.stderr).splitlines()[-6:]:
             log("  [découverte] " + line)
     except Exception as e:
@@ -1848,23 +1852,45 @@ def main():
             log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
     except Exception as e:
         log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Extras (mission 29/12 : maximum d'infos par série/épisode) : récolte
+    # bornée des vidéos officielles autour des épisodes (making-of, fragmans,
+    # best-of, scènes, interviews…) dans donnees/extras.json. L'affichage sur
+    # le site viendra après aperçu validé ; ici, seule la matière est prise.
+    try:
+        _extras_py = os.path.join(BASE, 'extras_collector.py')
+        if os.path.exists(_extras_py):
+            _reste = _reste_pass()
+            if _reste > 90:
+                _r = subprocess.run([sys.executable, _extras_py], capture_output=True,
+                                    text=True, timeout=min(240, _reste), cwd=BASE)
+                for _ligne in (_r.stdout + _r.stderr).splitlines():
+                    if 'extras' in _ligne or 'EXTRAS_' in _ligne:
+                        log("  [extras] " + _ligne.strip())
+                    if _ligne.startswith('EXTRAS_NOUVEAU'):
+                        try:
+                            if int(_ligne.split()[-1]) > 0:
+                                changed = True
+                        except Exception:
+                            pass
+    except Exception as e:
+        log("Récolte extras interrompue (%s) — nouvel essai au prochain passage." % e)
     # Nouvelles séries en production repérées dans les médias (auto) :
     # validées sur TVMaze puis ajoutées à la veille avant enrichissement.
     try:
-        if decouvre_series_media():
+        if _reste_pass() > 240 and decouvre_series_media():
             changed = True
     except Exception as e:
         log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
     # Bientôt en production : affiches + résumés FR des séries annoncées (auto).
     try:
-        if enrichit_veille():
+        if _reste_pass() > 90 and enrichit_veille():
             changed = True
     except Exception as e:
         log("Enrichissement de la veille interrompu (%s) — nouvel essai au prochain passage." % e)
     # Fil d'actualité des séries annoncées : TVMaze (casting/affiche/première)
     # + pages d'actualité (Dizilah, Birsen Altuntaş), dédupliqué, à chaque passage.
     try:
-        if enrichit_actu():
+        if _reste_pass() > 90 and enrichit_actu():
             changed = True
     except Exception as e:
         log("Fil d'actualité interrompu (%s) — nouvel essai au prochain passage." % e)
@@ -1874,7 +1900,7 @@ def main():
     # produit que la base du site, le modèle réinjecte affiches + page Séries.
     modele_txt = _texte_modele()
     b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
-                       capture_output=True, text=True, cwd=BASE, timeout=300)
+                       capture_output=True, text=True, cwd=BASE, timeout=240)
     log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
     if b.returncode != 0:
         log(f"ERREUR build_site.py : {b.stderr[-2000:]}")
