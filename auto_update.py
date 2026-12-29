@@ -598,6 +598,197 @@ def _ligne_bloc(txt, nom):
     return trouves[0] if len(trouves) == 1 else None
 
 
+
+# ---------- Elisa's Addictions (site de la propriétaire) : enrichissement FR ----------
+_ELISA_URL = 'https://www.elisasaddictions.fr'
+_ELISA_SKIP = {'', 'aide', 'dizis', 'dramas', 'films'}
+_ELISA_ASIAN = {'forest', 'kluencheewit', 'lehlubsalubrarng', 'likitruk', 'missinkiss', 'secretgarden', 'therisingsun', 'mygirl'}
+_ELISA_MAP = None
+
+
+def _elisa_norm(x):
+    x = unicodedata.normalize('NFKD', (x or '').lower())
+    x = ''.join(c for c in x if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]', '', x)
+
+
+def _elisa_fetch(url, timeout=25):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode('utf-8', 'replace')
+
+
+def _elisa_texte(page):
+    import html as _h
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', page, flags=re.S | re.I)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    return re.sub(r'\s+', ' ', _h.unescape(t)).strip()
+
+
+def _elisa_parse(slug, url):
+    import html as _h
+    page = _elisa_fetch(url)
+    txt = _elisa_texte(page)
+
+    def champ(debut, fin):
+        m = re.search(re.escape(debut) + r'\s*:\s*(.+?)\s*' + re.escape(fin), txt)
+        return m.group(1).strip() if m else ''
+
+    og = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or re.search(r'content="([^"]+)"[^>]+property="og:image"', page)
+    cover = _h.unescape(og.group(1)) if og else ''
+    m_note = re.search(r'(\d+)[,.](\d+)\s*/\s*5', txt)
+    m_nb = re.search(r"Nombre d'épisodes\s*:\s*(\d+)", txt)
+    m_res = re.search(r'Résumé\s*:\s*(.+?)(?:LES ÉPISODES|Cette série est traduite)', txt)
+    casting = []
+    m_debut = re.search(r'Avec(?:&nbsp;|&#160;|\s)*:', page)
+    segment = ''
+    if m_debut:
+        m_fin = re.search(r'R(?:&eacute;|&#233;|é)sum', page[m_debut.start():], flags=re.I)
+        fin = m_debut.start() + m_fin.start() if m_fin else min(len(page), m_debut.start() + 30000)
+        segment = page[m_debut.start():fin]
+    for m in re.finditer(r'<li[^>]*>(.*?)</li>', segment, flags=re.S | re.I):
+        item = _elisa_texte(m.group(1))
+        sep = ' - ' if ' - ' in item else (' : ' if ' : ' in item else None)
+        if sep and 3 < len(item) < 120:
+            a, r = item.split(sep, 1)
+            a, r = a.strip(), r.strip()
+            if '(' in a or '(' in r or a.isupper() or 'DIZIS' in item or 'DRAMA' in item:
+                continue
+            if a and r and not any(c.get('acteur') == a for c in casting):
+                casting.append({'acteur': a, 'personnage': r})
+    return {
+        'slug': slug, 'url': url,
+        'titre': champ('Titre', 'Titre Anglais'),
+        'titre_en': champ('Titre Anglais', 'Titre Français'),
+        'titre_fr': champ('Titre Français', 'Origine'),
+        'nb_episodes_annonces': int(m_nb.group(1)) if m_nb else None,
+        'casting': casting,
+        'resume': m_res.group(1).strip() if m_res else '',
+        'note_sur_5': float(m_note.group(1) + '.' + m_note.group(2)) if m_note else None,
+        'cover': cover,
+    }
+
+
+def _elisa_collecte():
+    """Récupère les pages séries d'elisasaddictions.fr -> donnees/elisa-series.json."""
+    global _ELISA_MAP
+    debut = time.time()
+    try:
+        xml = _elisa_fetch(_ELISA_URL + '/pages-sitemap.xml')
+    except Exception as e:
+        log('[elisa] sitemap illisible : %s' % e)
+        return False
+    slugs = []
+    for loc in re.findall(r'<loc>([^<]+)</loc>', xml):
+        path = urllib.parse.urlparse(loc).path.strip('/')
+        if not path or '/' in path:
+            continue
+        slug = urllib.parse.unquote(path)
+        if slug in _ELISA_SKIP or slug in _ELISA_ASIAN:
+            continue
+        slugs.append(slug)
+    resultats = []
+    for slug in slugs:
+        if time.time() - debut > 200 or _budget_depasse():
+            break
+        url = _ELISA_URL + '/' + urllib.parse.quote(slug, safe='')
+        try:
+            infos = _elisa_parse(slug, url)
+            if infos['titre'] or infos['resume']:
+                resultats.append(infos)
+        except Exception:
+            pass
+        time.sleep(0.2)
+    if not resultats:
+        return False
+    chemin = os.path.join(BASE, 'donnees', 'elisa-series.json')
+    try:
+        os.makedirs(os.path.dirname(chemin), exist_ok=True)
+        with open(chemin, 'w', encoding='utf-8') as f:
+            json.dump(resultats, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        log('[elisa] écriture impossible : %s' % e)
+        return False
+    _ELISA_MAP = None
+    log('[elisa] %d séries récupérées depuis elisasaddictions.fr' % len(resultats))
+    return True
+
+
+def _elisa_map():
+    global _ELISA_MAP
+    if _ELISA_MAP is not None:
+        return _ELISA_MAP
+    _ELISA_MAP = {}
+    try:
+        with open(os.path.join(BASE, 'donnees', 'elisa-series.json'), encoding='utf-8') as f:
+            data = json.load(f)
+        for e in data:
+            if isinstance(e, dict):
+                for cle in (_elisa_norm(e.get('titre')), _elisa_norm(e.get('slug'))):
+                    if cle and cle not in _ELISA_MAP:
+                        _ELISA_MAP[cle] = e
+    except Exception:
+        pass
+    return _ELISA_MAP
+
+
+def _elisa_enrichit(s):
+    """Enrichit une série avec les données Elisa : synopsis FR (si générique), casting, titres."""
+    try:
+        e = _elisa_map().get(_elisa_norm(s.get('titre'))) or _elisa_map().get(_elisa_norm(s.get('id')))
+    except Exception:
+        return
+    if not e:
+        return
+    tfr = re.split(r'\s+Titre Alternatif\s*:|\s+Autres titres', e.get('titre_fr') or '')[0].strip()
+    if tfr and len(tfr) <= 120:
+        s['titre_fr'] = tfr
+    if e.get('titre_en'):
+        s['titre_en'] = e['titre_en']
+    if e.get('note_sur_5') is not None:
+        s['elisa_note'] = e['note_sur_5']
+    if e.get('url'):
+        s['elisa_url'] = e['url']
+    cur = s.get('synopsis') or ''
+    generique = cur.startswith('Nouvelle série turque ajoutée automatiquement') or len(cur) < 80
+    res = (e.get('resume') or '').strip()
+    if generique and res:
+        if len(res) > 1500:
+            res = res[:1500]
+            coupe = res.rfind('. ')
+            if coupe > 800:
+                res = res[:coupe + 1]
+        s['synopsis'] = res
+    casting = e.get('casting') or []
+    if len(casting) >= 3 and (generique or not (s.get('casting') or '') or '(' not in (s.get('casting') or '')):
+        s['casting'] = ', '.join('%s (%s)' % (c.get('acteur', ''), c.get('personnage', '')) for c in casting[:12])
+
+
+def _elisa_nouvelles(neuf):
+    """Écrit donnees/elisa-nouvelles.json : séries Elisa absentes de Ma Minette."""
+    try:
+        presentes = set()
+        for s in neuf:
+            if isinstance(s, dict):
+                presentes.add(_elisa_norm(s.get('titre')))
+                presentes.add(_elisa_norm(s.get('id')))
+        vues = set()
+        nouv = []
+        for e in _elisa_map().values():
+            cle = _elisa_norm(e.get('titre'))
+            if not cle or cle in presentes or cle in vues:
+                continue
+            vues.add(cle)
+            nouv.append({'slug': e.get('slug'), 'titre': e.get('titre'), 'titre_fr': e.get('titre_fr'),
+                         'nb_episodes_annonces': e.get('nb_episodes_annonces'), 'url': e.get('url')})
+        chemin = os.path.join(BASE, 'donnees', 'elisa-nouvelles.json')
+        os.makedirs(os.path.dirname(chemin), exist_ok=True)
+        with open(chemin, 'w', encoding='utf-8') as f:
+            json.dump(nouv, f, ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
 def _fusionne_series(frais_json, ancien_json):
     """Données fraîches du générateur + clés ajoutées à la main dans le modèle
     (_tv_diffuses, _manquants_tv, dispo_nb_manquants, dispo_total, annulee)
@@ -656,10 +847,40 @@ def _fusionne_series(frais_json, ancien_json):
             s['dispo_total'] = len(eps_reels)
             s['dispo_nb_manquants'] = len(absents)
 
+        # Correctifs données : durées aberrantes (« 79:04 » lu comme 79 h, ex. Çukur ép. 2)
+        # ramenées à un ordre plausible, et note « lecteur intégré » périmée
+        # (recopiée de l'ancien modèle) recalculée depuis les modes réels des épisodes.
+        for e in eps_reels:
+            d = e.get('duree')
+            if isinstance(d, (int, float)) and d > 20000:
+                while d > 20000:
+                    d = d // 60
+                e['duree'] = int(d)
+        _note = s.get('note')
+        if isinstance(_note, str) and 'lecteur intégré' in _note:
+            _total = len(eps_reels)
+            _embed = sum(1 for e in eps_reels if e.get('mode') == 'embed')
+            _ext = sorted(e.get('n') for e in eps_reels if isinstance(e.get('n'), int) and e.get('mode') != 'embed')
+            _motif = re.compile(r"⚠️ Série incomplète pour le moment : \d+ épisode\(s\) sur \d+ diffusés sont disponibles dans le lecteur intégré ; épisode\(s\) manquant\(s\) : [\d,\s]+(?:…)?\. Les nouveaux épisodes officiels seront ajoutés au fur et à mesure\.\s*")
+            if not _ext:
+                _note2 = _motif.sub('', _note).strip()
+                if _note2:
+                    s['note'] = _note2
+                elif 'note' in s:
+                    del s['note']
+            elif _motif.search(_note):
+                _rempl = ("⚠️ Série incomplète pour le moment : " + str(_embed) + " épisode(s) sur " + str(_total)
+                          + " diffusés sont disponibles dans le lecteur intégré ; épisode(s) manquant(s) : "
+                          + ', '.join(map(str, _ext))
+                          + ". Les nouveaux épisodes officiels seront ajoutés au fur et à mesure. ")
+                s['note'] = _motif.sub(_rempl, _note)
+        _elisa_enrichit(s)
+
     ids_neuf = {s.get('id') for s in neuf if isinstance(s, dict)}
     for o in vieux:
         if isinstance(o, dict) and o.get('id') and o.get('id') not in ids_neuf:
             neuf.append(o)
+    _elisa_nouvelles(neuf)
     return json.dumps(neuf, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -2209,6 +2430,13 @@ def main():
                             pass
     except Exception as e:
         log("Récolte extras interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Elisa's Addictions (site de la propriétaire) : fiches séries FR — synopsis,
+    # casting et titres pour enrichir les fiches existantes (borné en temps).
+    try:
+        if _reste_pass() > 120 and _elisa_collecte():
+            changed = True
+    except Exception as e:
+        log("Récupération Elisa interrompue (%s) — nouvel essai au prochain passage." % e)
     # Nouvelles séries en production repérées dans les médias (auto) :
     # validées sur TVMaze puis ajoutées à la veille avant enrichissement.
     try:
