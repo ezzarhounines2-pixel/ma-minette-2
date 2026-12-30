@@ -215,7 +215,7 @@ function renderWatch(id,nStr){
     '<div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span>'+(hasFR(ep)?'<span class="pill">Sous-titres FR</span>':'')+'</div>'+
     '<div class="playerbox" id="player"><iframe data-yt title="Lecteur vidéo" src="'+yt+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ccline" id="ccLine"></div></div>'+
     '<div class="ccbar"><button class="ccbtn" id="ccBtn" type="button" aria-pressed="false">Sous-titres FR : arrêt</button>'+
-    '<span style="color:var(--mut)">Le bouton coupe aussi la piste du lecteur quand un fichier FR maison existe.</span></div>'+
+    '<span style="color:var(--mut)">Piste française du lecteur quand elle existe ; fichier FR maison synchronisé quand le robot l’a généré.</span></div>'+
     (ep.resume?'<p class="lead" style="margin-top:16px">'+esc(ep.resume)+'</p>':'')+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
     (prev?'<a class="btn dark" href="#/voir/'+esc(id)+'/'+prev.n+'">← Épisode '+prev.n+'</a>':'')+
@@ -229,29 +229,74 @@ function renderWatch(id,nStr){
 function setupCC(s,ep){
   var btn=document.getElementById('ccBtn'), line=document.getElementById('ccLine');
   if(!btn) return;
-  var cues=null, timer=null, on=false;
-  function fmt(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=Math.floor(t%60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
-  async function load(){
+  var cues=null, timer=null, on=false, player=null, ready=false;
+  function setLabel(){ btn.setAttribute('aria-pressed',on?'true':'false'); btn.textContent=on?'Sous-titres FR : activés':'Sous-titres FR : arrêt'; }
+  async function loadCues(){
     if(cues!==null||!ep.subfr) return;
-    try{
-      var urls=[ep.subfr, 'https://ma-minette-2.pages.dev/'+String(ep.subfr).replace(/^\//,'')];
-      for(var i=0;i<urls.length;i++){
-        try{var r=await fetch(urls[i]); if(r.ok){cues=await r.json(); break;}}catch(e){}
-      }
-      if(!cues) cues=[];
-    }catch(e){cues=[];}
+    var urls=[ep.subfr, 'https://ma-minette-2.pages.dev/'+String(ep.subfr).replace(/^\//,'')];
+    for(var i=0;i<urls.length;i++){
+      try{ var r=await fetch(urls[i]); if(r.ok){ var d=await r.json(); cues=(d&&d.cues)||[]; return; } }catch(e){}
+    }
+    cues=[];
   }
+  function selectFR(){
+    if(!player||!player.setOption) return false;
+    try{ player.setOption('captions','language','fr'); }catch(e){}
+    var track={languageCode:'fr'};
+    try{
+      var list=player.getOption&&player.getOption('captions','tracklist');
+      var found=(list||[]).find(function(t){return t&&t.languageCode==='fr';});
+      if(found) track=found;
+    }catch(e){}
+    try{ player.setOption('captions','track',track); }catch(e){ return false; }
+    try{ player.setOption('captions','reload',true); }catch(e){}
+    return true;
+  }
+  function clearCaps(){ try{ if(player&&player.unloadModule) player.unloadModule('captions'); }catch(e){} }
   function tick(){
-    if(!on||!cues||!cues.length) return;
-    // Démo v3 : sans accès direct au temps du lecteur externe, on affiche la première cue FR disponible comme repère.
-    line.textContent=cues[0].t||cues[0].text||'Sous-titres FR';
-    line.style.display='block';
+    if(!on||!cues||!cues.length||!player||!player.getCurrentTime) return;
+    var t=0; try{ t=player.getCurrentTime()||0; }catch(e){ return; }
+    var lo=0, hi=cues.length-1, ans=-1;
+    while(lo<=hi){ var mid=(lo+hi)>>1; if(cues[mid][1]>=t){ ans=mid; hi=mid-1; } else lo=mid+1; }
+    var c=ans>=0?cues[ans]:null;
+    var txt=(c&&t>=c[0])?c[2]:'';
+    line.textContent=txt; line.style.display=txt?'block':'none';
+  }
+  function startPlayer(){
+    if(window.__mm3player){ try{ window.__mm3player.destroy(); }catch(e){} window.__mm3player=null; }
+    player=new YT.Player('ytHost',{ videoId:ep.id, width:'100%', height:'100%',
+      playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'fr'},
+      events:{ onReady:function(){ ready=true; } } });
+    window.__mm3player=player;
+  }
+  if(window.YT&&YT.Player){ startPlayer(); }
+  else{
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ if(prev){ try{ prev(); }catch(e){} } startPlayer(); };
+    var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
   }
   btn.addEventListener('click',async function(){
-    on=!on; btn.setAttribute('aria-pressed',on?'true':'false');
-    btn.textContent=on?'Sous-titres FR : activés':'Sous-titres FR : arrêt';
-    if(on){ await load(); tick(); if(timer)clearInterval(timer); timer=setInterval(tick,1000); window.__mm3ccTimer=timer; }
-    else{ line.style.display='none'; if(timer)clearInterval(timer); }
+    if(on){
+      on=false; setLabel(); line.textContent=''; line.style.display='none';
+      if(timer){ clearInterval(timer); timer=null; }
+      clearCaps();
+      return;
+    }
+    await loadCues();
+    if(!ready){
+      await new Promise(function(res){ var t0=Date.now(); var iv=setInterval(function(){ if(ready||Date.now()-t0>8000){ clearInterval(iv); res(); } },200); });
+    }
+    var ok=false;
+    if(cues&&cues.length){ clearCaps(); ok=true; }
+    else if(selectFR()){ ok=true; }
+    on=ok; setLabel();
+    if(ok){
+      if(timer) clearInterval(timer);
+      timer=setInterval(tick,250); window.__mm3ccTimer=timer; tick();
+    }else{
+      btn.textContent='Sous-titres FR : via CC du lecteur';
+      setTimeout(setLabel,2600);
+    }
   });
 }
 function renderMesSeries(){
