@@ -2118,6 +2118,8 @@ def genere_sous_titres(env, max_n=None):
             if os.path.exists(os.path.join(_SOUS_DIR, cle + '.json')):
                 continue
             diag = diag_s.get(str(e.get('n')))
+            if not (diag or {}).get('_audio_echec'):
+                continue  # mission audio dédiée : fabrication hors passage principal
             if diag is None:
                 priorite = 0       # jamais diagnostiqué (nouvel épisode...)
             elif diag.get('fr'):
@@ -2131,7 +2133,7 @@ def genere_sous_titres(env, max_n=None):
             a_faire.append((priorite, sid, e.get('n'), e.get('id'), diag,
                             sr.get('title') or sr.get('name') or sid))
     if not a_faire:
-        log("Sous-titres maison : aucun fichier à générer (file vide).")
+        log("Sous-titres maison : aucun épisode en secours audio à traiter ce passage (la fabrication audio tourne dans son workflow dédié).")
         return 0
     a_faire.sort(key=lambda x: x[0])
     fichiers = 0
