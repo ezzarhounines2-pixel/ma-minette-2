@@ -3259,6 +3259,274 @@ def applique_refonte_v2(path):
         return False
 
 
+# ================= VEILLE FRANÇAISE AUTONOME (30/12) =================
+# Objectif propriétaire : recherches et mises à jour automatiques, sans
+# validation préalable. Sources : uniquement des plateformes gratuites
+# officielles (France TV, Arte, TF1+, M6+, TV5MONDE+, JustWatch TV) via
+# CinéLibre pour les FILMS en langue originale française, et des chaînes
+# YouTube OFFICIELLES suivies ci-dessous pour les séries/courts-métrages.
+# Langue vérifiée avant écriture (« langue originale » de la fiche) ;
+# dates de retrait relevées sur la fiche, jamais inventées. Hebdomadaire
+# (daté dans donnees/fr-veille.json), borné en temps, échec = passage ignoré.
+_FR_LANG = {'fr': True, 'fr_kind': 'audio-fr',
+            'fr_label': 'Audio français (version originale)',
+            'fr_note': 'Version originale en français : aucun sous-titre nécessaire.',
+            'sq': False, 'sq_kind': '', 'sq_label': '', 'sq_note': ''}
+_FR_YT_WATCH = [
+    ('bref', 'https://www.youtube.com/@Bref/videos', 'bref'),
+    ('leffondrement', 'https://www.youtube.com/playlist?list=PLG1EIf_YK_xpkEuspfdW-E9YIR-lBraQu', 'parasites'),
+    ('nikon-film-festival', 'https://www.youtube.com/@nikonfilmfest/videos', 'nikon'),
+]
+_FR_EFF_TITRES = {1: 'Le Supermarché', 2: 'La Station-service', 3: "L'Aérodrome",
+                  4: 'Le Hameau', 5: 'La Centrale', 6: 'La Maison de retraite',
+                  7: "L'Île", 8: "L'Émission"}
+_FR_GENRES_CL = {'drame': 'Drame', 'comedie': 'Comédie', 'animation': 'Animation',
+                 'policier': 'Policier', 'thriller': 'Thriller', 'aventure': 'Aventure',
+                 'romance': 'Romance', 'western': 'Western', 'documentaire': 'Documentaire',
+                 'action': 'Action', 'horreur': 'Horreur', 'fantastique': 'Fantastique',
+                 'familial': 'Familial', 'guerre': 'Guerre', 'mystere': 'Mystère',
+                 'science-fiction': 'Science-fiction', 'historique': 'Historique'}
+_FR_PLATEFORMES = (('france.tv', 'France TV'), ('arte.tv', 'Arte'),
+                   ('tv5mondeplus.com', 'TV5MONDE+'), ('tf1.fr', 'TF1+'),
+                   ('m6.fr', 'M6+'), ('justwatch.com', 'JustWatch TV'))
+
+def _fr_lit():
+    try:
+        cat = json.load(open(os.path.join(BASE, 'catalogue-fr.json'), encoding='utf-8'))
+        return cat if isinstance(cat, list) else []
+    except Exception:
+        return []
+
+def _fr_sauve(cat):
+    try:
+        json.dump(cat, open(os.path.join(BASE, 'catalogue-fr.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
+    except Exception as e:
+        log('Veille FR : sauvegarde catalogue-fr.json impossible (%s)' % e)
+
+def _fr_flat(url):
+    try:
+        r = subprocess.run(['yt-dlp', '--flat-playlist', '-J', url],
+                           capture_output=True, text=True, timeout=120)
+        d = json.loads(r.stdout or '{}')
+        return [e for e in (d.get('entries') or []) if e and e.get('id')]
+    except Exception:
+        return []
+
+def _fr_watchlist(cat):
+    """Nouvelles vidéos des chaînes officielles suivies -> épisodes ajoutés."""
+    par_id = {s.get('id'): s for s in cat if isinstance(s, dict)}
+    ajout = 0
+    for sid, url, kind in _FR_YT_WATCH:
+        s = par_id.get(sid)
+        if s is None or _reste_pass() < 90:
+            continue
+        eps = s.get('episodes') or []
+        ids = {e.get('id') for e in eps}
+        ns = {e.get('n') for e in eps}
+        nxt = (max([e.get('n') or 0 for e in eps]) or 0) + 1
+        for e in _fr_flat(url):
+            vid = e.get('id'); titre = (e.get('title') or '').strip()
+            dur = int(e.get('duration') or 0)
+            if not vid or vid in ids:
+                continue
+            n = None; t = titre
+            if kind == 'bref':
+                m = re.match(r'^(\d{1,3})\s*-\s*Bref\.\s*(.*)$', titre)
+                if not m:
+                    continue
+                n = int(m.group(1)); t = m.group(2).strip()
+            elif kind == 'parasites':
+                if dur < 300 or ('EFFONDREMENT' not in titre.upper() and 'COLLAPSE' not in titre.upper()):
+                    continue
+                m = re.search(r'EP(?:ISODE)?\s*(\d+)', titre, re.I)
+                if not m:
+                    continue
+                n = int(m.group(1)); t = _FR_EFF_TITRES.get(n, titre)
+            elif kind == 'nikon':
+                if 'Nikon Film Festival [' not in titre or not (30 <= dur <= 300):
+                    continue
+                t = titre.split(' | Nikon')[0].strip()
+            if n is not None and n in ns:
+                continue
+            if n is None:
+                n = nxt; nxt += 1
+            eps.append({'n': n, 'id': vid, 'titre': t, 'duree': dur, 'resume': '',
+                        'subfr': None, 'lang': dict(_FR_LANG)})
+            ids.add(vid); ns.add(n); ajout += 1
+            log('Veille FR : nouvel épisode %s #%s — %s' % (sid, n, t[:60]))
+        s['episodes'] = eps
+    return ajout
+
+def _fr_fetch(url):
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+        'Accept-Language': 'fr-FR,fr;q=0.9'})
+    return urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace')
+
+def _fr_slug(titre):
+    t = unicodedata.normalize('NFKD', titre or '')
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+    return (t or 'film')[:48].strip('-')
+
+def _fr_cinelibre(cat, etat):
+    """Films FR gratuits officiels relevés sur CinéLibre -> fiches films.
+    Best-effort : si CinéLibre bloque l'accès robot (anti-bot), on saute."""
+    try:
+        html = _fr_fetch('https://cinelibre.fr/')
+    except Exception as e:
+        log('Veille FR CinéLibre : accès impossible (%s) — sauté.' % e); return 0
+    if 'Security Checkpoint' in html or '/movies/' not in html:
+        log('Veille FR CinéLibre : page bloquée (anti-robot) — sauté ce passage.'); return 0
+    slugs = []
+    for m in re.finditer(r'href="/?movies/([a-z0-9][a-z0-9\-]*)"', html):
+        if m.group(1) not in slugs:
+            slugs.append(m.group(1))
+    vus = set(etat.get('vus') or [])
+    ids = {s.get('id') for s in cat if isinstance(s, dict)}
+    ajout = 0
+    for slug in slugs:
+        if ajout >= 25 or _reste_pass() < 90:
+            break
+        if slug in vus:
+            continue
+        try:
+            fh = _fr_fetch('https://cinelibre.fr/movies/' + slug)
+        except Exception:
+            continue
+        if 'Security Checkpoint' in fh:
+            log('Veille FR CinéLibre : fiche bloquée — sauté.'); break
+        vus.add(slug)
+        texte = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fh))
+        import html as _unescape_mod
+        texte = _unescape_mod.unescape(texte)
+        m = re.search(r'Langue originale\s*[:\s]*([A-Za-zÀ-ÿ\- ]{3,30})', texte)
+        if not m or 'français' not in m.group(1).lower():
+            continue
+        mt = re.search(r'<h1[^>]*>(.*?)</h1>', fh, re.S)
+        titre = re.sub(r'<[^>]+>', '', mt.group(1)).strip() if mt else ''
+        if not titre:
+            continue
+        lien = label = ''
+        for href in re.findall(r'href="(https://[^"]+)"', fh):
+            for dom, lab in _FR_PLATEFORMES:
+                if dom in href and ('/films/' in href or '/videos/' in href or 'film' in href):
+                    lien, label = href, lab; break
+            if lien:
+                break
+        if not lien:
+            continue
+        mp = re.search(r'property="og:image" content="([^"]+)"', fh) or \
+            re.search(r'(https://image\.tmdb\.org/t/p/w780/[^"\s]+)', fh)
+        poster = mp.group(1) if mp else ''
+        md = re.search(r'\b(\d{1,2})h(\d{2})\b', texte)
+        duree = (int(md.group(1)) * 3600 + int(md.group(2)) * 60) if md else 0
+        if not duree:
+            md = re.search(r'\b(\d+)\s*min\b', texte)
+            duree = int(md.group(1)) * 60 if md else 0
+        ma = re.search(r'Sortie\D{0,25}?((?:19|20)\d{2})', texte)
+        annees = ma.group(1) if ma else ''
+        genres = []
+        for g in re.findall(r'href="/?genres/([a-z\-]+)"', fh):
+            if _FR_GENRES_CL.get(g) and _FR_GENRES_CL[g] not in genres:
+                genres.append(_FR_GENRES_CL[g])
+        casting = ', '.join(re.findall(r'href="/?acteurs/[^"]+">([^<]{2,60})<', fh)[:3])
+        mdisp = re.search(r"Disponible jusqu'au ([0-9]{2}/[0-9]{2}/[0-9]{4})", texte)
+        mplus = re.search(r'Plus que (\d+) jours', texte)
+        if mdisp:
+            note = 'Disponible sur %s jusqu’au %s (à vérifier après cette date).' % (label, mdisp.group(1))
+        elif mplus:
+            note = 'Disponible sur %s — plus que %s jours au relevé du %s (à vérifier ensuite).' % (label, mplus.group(1), time.strftime('%d/%m/%Y'))
+        else:
+            note = 'Disponible sur %s (fenêtre tournante, à vérifier).' % label
+        msyn = re.search(r'property="og:description" content="([^"]+)"', fh)
+        synopsis = _unescape_mod.unescape(msyn.group(1))[:400] if msyn else ''
+        fid = _fr_slug(titre); base_id = fid; k = 2
+        while fid in ids:
+            fid = '%s-%d' % (base_id, k); k += 1
+        cat.append({'id': fid, 'titre': titre, 'titre_fr': titre, 'titre_en': None,
+                    'annees': annees, 'chaine': label, 'genre': genres or ['Drame'],
+                    'casting': casting, 'statut': 'Film', 'synopsis': synopsis,
+                    'note': note, 'affiche': poster, 'type': 'film', 'pays': 'France',
+                    'categorie': 'FR', 'added': time.strftime('%Y-%m-%d'),
+                    'episodes': [{'n': 1, 'titre': 'Film complet', 'duree': duree,
+                                  'resume': '', 'subfr': None, 'lang': dict(_FR_LANG),
+                                  'lien': lien, 'lien_label': label}]})
+        ids.add(fid); ajout += 1
+        log('Veille FR CinéLibre : film ajouté — %s (%s)' % (titre, label))
+    etat['vus'] = sorted(vus)
+    return ajout
+
+def _fr_miroir(cat):
+    """Double sauvegarde dans donnees/ (fichiers que le robot persiste à
+    chaque passage) : meta dans auto-series.json + épisodes par fiche."""
+    try:
+        ap = os.path.join(BASE, 'donnees', 'auto-series.json')
+        try:
+            auto = json.load(open(ap, encoding='utf-8'))
+        except Exception:
+            auto = []
+        if not isinstance(auto, list):
+            auto = []
+        par_slug = {a.get('slug'): a for a in auto if isinstance(a, dict)}
+        for s in cat:
+            if not isinstance(s, dict) or not s.get('id'):
+                continue
+            a = par_slug.get(s['id'])
+            if a is None:
+                a = {'slug': s['id']}; auto.append(a); par_slug[s['id']] = a
+            for kk in ('titre', 'titre_fr', 'titre_en', 'annees', 'chaine', 'genre',
+                       'casting', 'synopsis', 'statut', 'note', 'type', 'pays',
+                       'categorie', 'affiche', 'added'):
+                if s.get(kk):
+                    a[kk] = s[kk]
+            try:
+                json.dump(s.get('episodes') or [],
+                          open(os.path.join(BASE, 'donnees', '%s-episodes.json' % s['id']), 'w', encoding='utf-8'),
+                          ensure_ascii=False)
+            except Exception:
+                pass
+        json.dump(auto, open(ap, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as e:
+        log('Veille FR : miroir donnees/ impossible (%s)' % e)
+
+def veille_fr():
+    """Veille française hebdomadaire autonome (films + chaînes suivies)."""
+    vf = os.path.join(BASE, 'donnees', 'fr-veille.json')
+    try:
+        etat = json.load(open(vf, encoding='utf-8'))
+    except Exception:
+        etat = {}
+    if not isinstance(etat, dict):
+        etat = {}
+    auj = time.strftime('%Y-%m-%d')
+    dernier = etat.get('dernier') or ''
+    if dernier:
+        try:
+            ecart = (time.mktime(time.strptime(auj, '%Y-%m-%d')) -
+                     time.mktime(time.strptime(dernier, '%Y-%m-%d'))) / 86400.0
+            if ecart < 6:
+                return False
+        except Exception:
+            pass
+    cat = _fr_lit()
+    if not cat:
+        return False
+    n1 = _fr_watchlist(cat)
+    n2 = _fr_cinelibre(cat, etat)
+    if n1 or n2:
+        _fr_sauve(cat)
+    _fr_miroir(cat)
+    etat['dernier'] = auj
+    try:
+        json.dump(etat, open(vf, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception:
+        pass
+    log('Veille FR : +%d vidéo(s) officielle(s), +%d film(s) — catalogue français : %d entrées.' % (n1, n2, len(cat)))
+    return bool(n1 or n2)
+
+
 def main():
     espace_ok = disk_guard()
     env = ensure_env()
@@ -3375,6 +3643,13 @@ def main():
             changed = True
     except Exception as e:
         log("Découverte de films interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Veille française autonome (30/12) : films FR gratuits officiels + nouvelles
+    # vidéos des chaînes YouTube officielles suivies. Hebdomadaire, borné, sans validation.
+    try:
+        if _reste_pass() > 150 and veille_fr():
+            log("Veille FR : catalogue français mis à jour.")
+    except Exception as e:
+        log("Veille FR interrompue (%s) — nouvel essai au prochain passage." % e)
     # Extras (mission 29/12 : maximum d'infos par série/épisode) : récolte
     # bornée des vidéos officielles autour des épisodes (making-of, fragmans,
     # best-of, scènes, interviews…) dans donnees/extras.json. L'affichage sur

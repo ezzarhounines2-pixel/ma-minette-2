@@ -1911,5 +1911,2673 @@
     "lien_label": "France TV"
    }
   ]
+ },
+ {
+  "id": "nikon-film-festival",
+  "titre": "Nikon Film Festival — courts-métrages",
+  "titre_fr": "Nikon Film Festival — courts-métrages",
+  "titre_en": null,
+  "annees": "",
+  "chaine": "YouTube (chaîne officielle du festival)",
+  "genre": [
+   "Court-métrage"
+  ],
+  "casting": "",
+  "statut": "En cours",
+  "synopsis": "Le Nikon Film Festival récompense chaque année des courts-métrages de 2 minutes 20 et des mini-séries tournés sur un thème imposé. Cette collection reprend les vidéos de la chaîne YouTube officielle du festival.",
+  "note": "Collection automatique : le robot ajoute les nouveaux courts-métrages de la chaîne officielle à chaque édition.",
+  "affiche": "https://i.ytimg.com/vi/Q9Y2igmlNJ8/hqdefault.jpg",
+  "type": "serie",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "episodes": [
+   {
+    "n": 1,
+    "id": "Q9Y2igmlNJ8",
+    "titre": "JE SUIS ÉVASION",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 2,
+    "id": "BHsmF278FUU",
+    "titre": "LOVERS",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 3,
+    "id": "qXLrsjw70_E",
+    "titre": "AMOUR",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 4,
+    "id": "eXy8RPxj04g",
+    "titre": "JE SUIS DE TROP",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 5,
+    "id": "CfZqBli8NwY",
+    "titre": "COUNTDOWN",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 6,
+    "id": "Um8S5vGztvQ",
+    "titre": "ECROMA TEIO",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 7,
+    "id": "ZhbLrdJPj-8",
+    "titre": "L'ÉCLAT",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 8,
+    "id": "tOtQsgEoqrI",
+    "titre": "PARFAITE",
+    "duree": 138,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 9,
+    "id": "ruYI8U0OPik",
+    "titre": "LESS IS MORE",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 10,
+    "id": "4NTc3GDBjjM",
+    "titre": "LE RENDEZ-VOUS",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 11,
+    "id": "sjQ5YCIbdTE",
+    "titre": "TOUSSEZ",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 12,
+    "id": "1ckyIUqUFvY",
+    "titre": "DANS TES YEUX",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 13,
+    "id": "BcC2gzjtCIQ",
+    "titre": "LE BIJOU",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 14,
+    "id": "newlqkkec5c",
+    "titre": "AESTHETIC",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 15,
+    "id": "BT46vtCxnSA",
+    "titre": "ALASKA MIKE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 16,
+    "id": "cu9bWu0R8Z0",
+    "titre": "SIRÈNE",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 17,
+    "id": "JmLH7IMzT1w",
+    "titre": "LE CASIER",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 18,
+    "id": "Yx-LcjyOjVw",
+    "titre": "COUPEZ !",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 19,
+    "id": "qNkkHYaUS0c",
+    "titre": "MIROIR",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 20,
+    "id": "yRw5YB_wCn8",
+    "titre": "ELIZA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 21,
+    "id": "-iC94DhQcUY",
+    "titre": "DANS NOS VEINES",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 22,
+    "id": "a3mRIJ61hpA",
+    "titre": "FILS DE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 23,
+    "id": "XQF-y-TopPw",
+    "titre": "EX OF TOMORROW",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 24,
+    "id": "38Uxco0AWN0",
+    "titre": "AUDIENCE",
+    "duree": 136,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 25,
+    "id": "-lW70IiHZJA",
+    "titre": "MONSIEUR PIOCHE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 26,
+    "id": "7RVVZ3SW7DU",
+    "titre": "MA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 27,
+    "id": "4eqJZtiDy5o",
+    "titre": "HOT DOG",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 28,
+    "id": "njNrTW6PdvA",
+    "titre": "OMNIBUS",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 29,
+    "id": "Kd8vVngmAgY",
+    "titre": "HOLYBELLY",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 30,
+    "id": "cX4Z2zALAao",
+    "titre": "LOVAMATIQUE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 31,
+    "id": "Vjil96VU-E4",
+    "titre": "KIMIA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 32,
+    "id": "vF0M0gKIj7A",
+    "titre": "ÉCHO",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 33,
+    "id": "ek53J8xi9bA",
+    "titre": "LOLITA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 34,
+    "id": "LOp4O2a1a4U",
+    "titre": "RÉVERSIBLE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 35,
+    "id": "gZsQIo65ysc",
+    "titre": "FIRST KISS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 36,
+    "id": "rQfyLSFkZR4",
+    "titre": "LA DERNIÈRE VAGUE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 37,
+    "id": "VF1FNh-ByWU",
+    "titre": "LES MOTS DE BETTY",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 38,
+    "id": "NTMnLBxdZdg",
+    "titre": "ELECTROMAN",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 39,
+    "id": "aHz5GcQlFLc",
+    "titre": "POUR LE PLAISIR",
+    "duree": 136,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 40,
+    "id": "C4AVJtk-AOA",
+    "titre": "HENRI",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 41,
+    "id": "4SSz_dAVzKA",
+    "titre": "18H18",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 42,
+    "id": "VnLdjrPSNwI",
+    "titre": "LULLABY",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 43,
+    "id": "iebkdBFfm2s",
+    "titre": "SUPERCLEAN",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 44,
+    "id": "GjlQbf5BPEY",
+    "titre": "CONTRETEMPS",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 45,
+    "id": "j-QriO2MJ3U",
+    "titre": "CASA SUSANNA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 46,
+    "id": "pvxicsuEEQs",
+    "titre": "ABRACADABRA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 47,
+    "id": "9ovi4goIYfI",
+    "titre": "FUTSUKAYOI",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 48,
+    "id": "beNosH6QjXM",
+    "titre": "NORA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 49,
+    "id": "3h6RCNb4nZk",
+    "titre": "F*CKING PAUL",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 50,
+    "id": "yyLK_K9C-3g",
+    "titre": "REMÈDE MIRACLE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 51,
+    "id": "6jRlK1m-xwA",
+    "titre": "1..2...3 !",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 52,
+    "id": "b0_5W7-Rhnk",
+    "titre": "SUPER V",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 53,
+    "id": "LTNf7jlNjSU",
+    "titre": "LOUVE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 54,
+    "id": "2wCj843vL8w",
+    "titre": "MANUCURE 24/24",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 55,
+    "id": "F-A2KVX9h_o",
+    "titre": "CHRYSALIDE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 56,
+    "id": "vYkSWweoxqs",
+    "titre": "CICATRICES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 57,
+    "id": "B3oEr9Eveb0",
+    "titre": "TURNING POINT",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 58,
+    "id": "FTahx-ln4aE",
+    "titre": "VIGILANTES",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 59,
+    "id": "fH4bigUOhUY",
+    "titre": "TRANSMOB DISCOUNT",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 60,
+    "id": "3z5Ttjeyqyc",
+    "titre": "MICHEL",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 61,
+    "id": "BZ3-h_u7bJg",
+    "titre": "A L'ENVERS.",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 62,
+    "id": "w4EkcU_Wndk",
+    "titre": "MARGINALE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 63,
+    "id": "0edKrGM4GaU",
+    "titre": "PRETTY BAD",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 64,
+    "id": "hmnaXxgnHic",
+    "titre": "J'AVOUE",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 65,
+    "id": "2BedlS3sBuE",
+    "titre": "IGOR MANGER NOISETTES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 66,
+    "id": "EjKVvq1h8Mo",
+    "titre": "LECTURE SEULE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 67,
+    "id": "9iTd4pDEQgY",
+    "titre": "Invisibles",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 68,
+    "id": "qWED1LAgRyk",
+    "titre": "Les cadavres ne portent pas de Superpouvoirs",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 69,
+    "id": "5yKzMYI04eA",
+    "titre": "Time Spliffers",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 70,
+    "id": "W6aE4g_OtpY",
+    "titre": "FILME !",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 71,
+    "id": "1JMbcXU-Wn4",
+    "titre": "De mère en fille",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 72,
+    "id": "IIK44ilnSu4",
+    "titre": "INTUITO",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 73,
+    "id": "f3EX-_Vx5AM",
+    "titre": "LA FAMILLE TRAIZE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 74,
+    "id": "BTbKpt1isY0",
+    "titre": "JE SUIS L'OMBRE DE MES ENVIES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 75,
+    "id": "dPaHHnQKkbQ",
+    "titre": "JE SUIS UNE COMÉDIE",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 76,
+    "id": "vlVT5EPhLvA",
+    "titre": "JE SUIS UN VAGUE SOUVENIR",
+    "duree": 127,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 77,
+    "id": "htYlC5l31sM",
+    "titre": "FIER DE TOI MON FILS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 78,
+    "id": "mbnzwjesyH0",
+    "titre": "JE SUIS #UNEBICHE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 79,
+    "id": "YZS8yO7NYzM",
+    "titre": "THE SPACE BETWEEN US",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 80,
+    "id": "I_nc_Hic_7s",
+    "titre": "SURCHARGE",
+    "duree": 127,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 81,
+    "id": "clwlA69sWjQ",
+    "titre": "NO SIGNAL",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 82,
+    "id": "xQIZr9aXRP8",
+    "titre": "CENDRES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 83,
+    "id": "3Npl9-1BHqA",
+    "titre": "LIBRE MAX",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 84,
+    "id": "AdzJvjMo6LQ",
+    "titre": "LA DRÔLE DE VIE D'ALBERT",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 85,
+    "id": "-Up4RKLINlk",
+    "titre": "L'ABRIBUS",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 86,
+    "id": "QuBHKUi7-3c",
+    "titre": "MA CHÈRE MICHELLE",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 87,
+    "id": "0ANAIvcNSw8",
+    "titre": "L'ANNIVERSAIRE",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 88,
+    "id": "jFuUzfcHmGo",
+    "titre": "EMOJI FLAMME",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 89,
+    "id": "m14Zvbb6LQo",
+    "titre": "CE SOIR ON VOUS MET",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 90,
+    "id": "VXADZcelxVY",
+    "titre": "DIMBER EMBER",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 91,
+    "id": "2gLKbPd03aw",
+    "titre": "LA CASSETTE AUX SOUVENIRS| Nikon Film Festival [FR/ENG]",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 92,
+    "id": "pykExPOXuVw",
+    "titre": "DEPUIS LA NUIT DES TEMPS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 93,
+    "id": "WH054aeu9zE",
+    "titre": "LA CONFESSION DE STANISLAS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 94,
+    "id": "Qwts9USxaG0",
+    "titre": "VIGILANTE",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 95,
+    "id": "gL1Y8ClNziY",
+    "titre": "JÉRÔME",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 96,
+    "id": "MfKZpfIqLi0",
+    "titre": "MAL BARRÉ",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 97,
+    "id": "mCLZbePLOzg",
+    "titre": "ALLUMEUSE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 98,
+    "id": "WaXdkc7gYn4",
+    "titre": "MOKSHA",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 99,
+    "id": "NaIZ1txs9xI",
+    "titre": "ZIPPOSOPHALE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 100,
+    "id": "7QXDoQcnHm0",
+    "titre": "L'ESSENTIEL",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 101,
+    "id": "cV0sQpVJkw4",
+    "titre": "INCANDESCENTE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 102,
+    "id": "tnuec4h2by0",
+    "titre": "PAS DE FUMÉE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 103,
+    "id": "X-ygBDp2iXU",
+    "titre": "TOUT IRA BIEN",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 104,
+    "id": "A7La8K8sZzk",
+    "titre": "L'ÉCHAUFFEMENT",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 105,
+    "id": "XqXJVPangkw",
+    "titre": "LE PLEIN",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 106,
+    "id": "ZDG-oJS46VU",
+    "titre": "À L'OCCASION",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 107,
+    "id": "raWT7UgXymo",
+    "titre": "HOT FLASH",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 108,
+    "id": "lgv_MTseoW8",
+    "titre": "BURN THAT TRASH",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 109,
+    "id": "cX1vDhdOfLE",
+    "titre": "OUMPALAYA",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 110,
+    "id": "W17GysCLPs0",
+    "titre": "PSYCHO",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 111,
+    "id": "sSEX8crSJSQ",
+    "titre": "L'EXODE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 112,
+    "id": "kWdVivsytwg",
+    "titre": "FAHRENHEIT 2051",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 113,
+    "id": "HH5Jbh3iPco",
+    "titre": "LE FOYER",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 114,
+    "id": "irC2Sk1EeqA",
+    "titre": "GRILLÉS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 115,
+    "id": "UOLZr4omPjc",
+    "titre": "OMERTA",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 116,
+    "id": "Is05EwYTqTo",
+    "titre": "5ÈME B",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 117,
+    "id": "rYNetb4dy6Y",
+    "titre": "SECOND OF NOVEMBER",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 118,
+    "id": "C1eJaAwWJIU",
+    "titre": "LA NUIT D'HESTIA",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 119,
+    "id": "ABzlByxuL5M",
+    "titre": "BURN-OUT",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 120,
+    "id": "9URG_JkPVqA",
+    "titre": "ANECHOIQUE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 121,
+    "id": "jAa-_VB8PWg",
+    "titre": "TOUT FEU TOUT FLAMME",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 122,
+    "id": "YQjUTPV4mXI",
+    "titre": "AUTOPORTRAIT",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 123,
+    "id": "b7roZznr2sI",
+    "titre": "AU NOM DU PEUPLE",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 124,
+    "id": "Bez6uT80G8k",
+    "titre": "DAFANIFI",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 125,
+    "id": "Xp7gFlekUiE",
+    "titre": "LA REVANCHE D'AL UMETT",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 126,
+    "id": "ko-rGyqqC1k",
+    "titre": "LE BON RÔLE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 127,
+    "id": "1m-04WmO5Xs",
+    "titre": "LE PREMIER PAS",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 128,
+    "id": "ywe68e4IyRY",
+    "titre": "LINGUINE N°13",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 129,
+    "id": "rWTBEkvGAYE",
+    "titre": "NOMOPHOBIA",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 130,
+    "id": "PbRd1gkr7gA",
+    "titre": "PUSSY BOO",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 131,
+    "id": "icrRC7iBHdM",
+    "titre": "BEST WISHES",
+    "duree": 81,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 132,
+    "id": "9PNhFdhgpf8",
+    "titre": "STICKMAN SOUL",
+    "duree": 125,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 133,
+    "id": "EgnGoMGA8KM",
+    "titre": "FORTUNE GURU",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 134,
+    "id": "DRz-dOx-bfY",
+    "titre": "LE CLIMATISEUR",
+    "duree": 140,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 135,
+    "id": "u54DaGaDwXM",
+    "titre": "GRAFFITI",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 136,
+    "id": "kXH3YBVL8u4",
+    "titre": "L'AUGMENTATION",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 137,
+    "id": "Fj8-CGbi2XM",
+    "titre": "/IMAGINE",
+    "duree": 128,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 138,
+    "id": "neNa7Ks7jxk",
+    "titre": "L' ANNIVERSAIRE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 139,
+    "id": "44oF7QAmQ3w",
+    "titre": "NOURRIR LES CYGNES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 140,
+    "id": "aQbn288gklI",
+    "titre": "PEGI-13",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 141,
+    "id": "Y4oXPMcIyXE",
+    "titre": "LA VIE C'EST PAS UN JEU",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 142,
+    "id": "z24flOFgFX0",
+    "titre": "SPOON",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 143,
+    "id": "FIEwNJhF3-E",
+    "titre": "YIÓRGOS",
+    "duree": 142,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 144,
+    "id": "_iJrB8mTpMM",
+    "titre": "ÉTREINTE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 145,
+    "id": "3LvHkvW7qLQ",
+    "titre": "DILEMMES",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 146,
+    "id": "MMAT-GRMVJs",
+    "titre": "LA GOUTTE D'EAU",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 147,
+    "id": "75iAELn97ks",
+    "titre": "TEARS COME FROM ABOVE",
+    "duree": 141,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   }
+  ]
  }
 ]
