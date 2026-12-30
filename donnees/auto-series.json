@@ -1199,5 +1199,44 @@
   "elisa_url": "https://www.elisasaddictions.fr/ak%C4%B1nc%C4%B1",
   "titre_fr": "",
   "titre_en": ""
+ },
+ {
+  "slug": "bir-kucuk-gun-isigi",
+  "titre": "Bir Küçük Gün Işığı",
+  "annees": "2022–2023",
+  "chaine": "ATV",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Seray Kaya (Elif Kara), Berk Oktay (Firat Ayaz), Azra Aksu (Günes Kara)",
+  "synopsis": "« Tu ne sais pas, peut-être que de cette douleur que tu ne pense pas pouvoir endurer, naîtra le plus beau cadeau que tu recevras de la vie… » Elif (Seray Kaya) est une organisatrice événementielle, principalement de mariage. Elle est mariée à Hakan (Yigit Yapici) depuis ses années universitaires et est très heureuse. Jusqu’au jour où son mari décède dans un accident de la route et qu’elle découvre que, ces dix dernières années, elle a vécu dans le mensonge. Non seulement son mari a eut un enfant avec une autre femme, mais en plus elle se retrouve à devoir s’occuper de cette petite fille, Günes (Azra Aksu), qui est légalement sa fille. Personne ne peut répondre à ses questions, pas même cet enfant qui ne semble pas pouvoir parler.",
+  "statut": "Terminée",
+  "hue": [
+   "#065f46",
+   "#059669"
+  ],
+  "file": "bir-kucuk-gun-isigi-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/420/1051274.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "⚠️ Série incomplète pour le moment : 30 épisode(s) sur 36 diffusés sont disponibles dans le lecteur intégré ; épisode(s) manquant(s) : 28, 29, 30, 33, 34, 35. Les épisodes officiels manquants seront ajoutés au fur et à mesure.",
+  "complet": false,
+  "nouvelle": false,
+  "episodes_manquants": [
+   28,
+   29,
+   30,
+   33,
+   34,
+   35
+  ],
+  "diffuses": 36,
+  "tvmaze_id": "63807",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "birküçükgünişığı",
+  "elisa_url": "https://www.elisasaddictions.fr/birk%C3%BC%C3%A7%C3%BCkg%C3%BCni%C5%9F%C4%B1%C4%9F%C4%B1",
+  "titre_fr": "Un Petit Rayon de Soleil / Un Peu de Lumière du Jour",
+  "titre_en": "A Little Sunshine / A Little Daylight"
  }
 ]
