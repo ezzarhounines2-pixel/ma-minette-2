@@ -1366,6 +1366,54 @@
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
    "verifie": "2026-12-25"
+  },
+  "33": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "34": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "35": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "36": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "37": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "38": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "39": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
+  },
+  "40": {
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   }
  },
  "gunesin-dogdugu-yer": {
