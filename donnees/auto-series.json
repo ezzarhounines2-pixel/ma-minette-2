@@ -923,5 +923,145 @@
   "elisa_url": "https://www.elisasaddictions.fr/siyahinci",
   "titre_fr": "La Perle Noire",
   "titre_en": "Black Pearl"
+ },
+ {
+  "slug": "uyanis-buyuk-selcuklu",
+  "titre": "Uyanış: Büyük Selçuklu",
+  "annees": "2020–2021",
+  "chaine": "TRT1",
+  "genre": [
+   "Action",
+   "Guerre",
+   "Historique"
+  ],
+  "casting": "Bugra Gülsoy (Sultan Meliksah), Ekin Koç (Ahmed Sencer), Hatice Sendil (Terken Hatun)",
+  "synopsis": "Il s'agit d'une série historique racontant une lutte pour la poursuite de l’ordre et de la justice dans le monde, au cours d'un voyage épique avec amour, secrets. ​ Melikshah monte sur le trône après la mort du sultan Alparslan, le souverain seldjoukide qui a ouvert les portes de l'Anatolie aux Turcs. Le même jour, elle a appris qu'elle avait perdu son bien-aimé Kıpçak Hatunu Başulu alors qu'elle était en couches. En raison de l'hostilité de Kıpçak-Seljuk, le nouveau-né constitue un danger pour la continuité de l'État. Cette situation est très difficile pour Melikshah, mais elle la livre à Nizamülmülk afin qu'elle ne puisse plus jamais revoir ou demander. ​ Le sultan Melikshah culmine au pouvoir de l'État seldjoukide, qu'il a reçu du sultan Alparslan.",
+  "statut": "Terminée",
+  "hue": [
+   "#065f46",
+   "#059669"
+  ],
+  "file": "uyanis-buyuk-selcuklu-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/404/1010853.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 34,
+  "tvmaze_id": "50131",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "uyanısbuyukselcuklu",
+  "elisa_url": "https://www.elisasaddictions.fr/uyan%C4%B1sbuyukselcuklu",
+  "titre_fr": "Les Grands Seljuks: Les Gardiens de la Justice L'Éveil: Les Grands Seljuks",
+  "titre_en": "The Great Seljuks: Guardians of Justice Awakening: The Great Seljuks"
+ },
+ {
+  "slug": "ask-laftan-anlamaz",
+  "titre": "Aşk Laftan Anlamaz",
+  "annees": "2016–2017",
+  "chaine": "Show TV",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Hande Erçel (Hayat), Burak Deniz (Murat), Özcan Tekdemir (Asli)",
+  "synopsis": "​ Hayat est une jeune femme venant d'une famille stricte et vivant à Istanbul avec ses amies. Elle commence à travailler par quiproquo dans une entreprise textile où elle rencontre son patron, Murat. Une relation amour-haine s'installe peu à peu entre eux. Hayat garde plein de secrets qui menacent de lui exploser à la figure et, par la même occasion, de ruiner sa carrière et sa relation. ​",
+  "statut": "Terminée",
+  "hue": [
+   "#4c1d95",
+   "#9d174d"
+  ],
+  "file": "ask-laftan-anlamaz-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/64/161037.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 31,
+  "tvmaze_id": "18183",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "aşklaftananlamaz",
+  "elisa_url": "https://www.elisasaddictions.fr/a%C5%9Fklaftananlamaz",
+  "titre_fr": "L'amour ne peut s'exprimer par des mots",
+  "titre_en": "Love Doesn't understand Words"
+ },
+ {
+  "slug": "aslan-ailem",
+  "titre": "Aslan Ailem",
+  "annees": "2017–2018",
+  "chaine": "TRT1",
+  "genre": [
+   "Comédie",
+   "Familial",
+   "Romance"
+  ],
+  "casting": "Burcu Özberk (Burcu Olgun), Akın Akınözü (Murat Aslan), Ferdi Sancar (Gayret Aslan)",
+  "synopsis": "Après que la père de Burcu ait fui la police, celle-ci a prit le contrôle de ses comptes bancaires et saisi la maison dans laquelle vivait Burcu. Elle n'a alors aucun autre endroit où aller qu'un ranch hérité de son père dans lequel elle n'a même jamais mit les pieds. Cependant, dans ce ranch vit Murat, ses parents, sa grand-mère et ses trois frères. Aucun d'eux n'est prêt à renoncer facilement à leur maison. ​",
+  "statut": "Terminée",
+  "hue": [
+   "#111827",
+   "#374151"
+  ],
+  "file": "aslan-ailem-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/131/328360.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "⚠️ Série incomplète pour le moment : 25 épisode(s) sur 31 diffusés sont disponibles dans le lecteur intégré ; épisode(s) manquant(s) : 16, 17, 20, 23, 27, 29. Les épisodes officiels manquants seront ajoutés au fur et à mesure.",
+  "complet": false,
+  "nouvelle": false,
+  "episodes_manquants": [
+   16,
+   17,
+   20,
+   23,
+   27,
+   29
+  ],
+  "diffuses": 31,
+  "tvmaze_id": "32693",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "aslanailem",
+  "elisa_url": "https://www.elisasaddictions.fr/aslanailem",
+  "titre_fr": "La Famille Aslan (lion)",
+  "titre_en": "Aslan Family"
+ },
+ {
+  "slug": "zumruduanka",
+  "titre": "Zümrüdüanka",
+  "annees": "2020–2021",
+  "chaine": "NOW",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Alp Navruz (Serhat Demirkan), Ceren Yilmaz (Zümrüt Kuloglu), Selim Bayraktar (Abbas Demirkan)",
+  "synopsis": "La mère de Zümrüt, Ülfet, une femme qui se plaint tout le temps de son statut social et de sa vie, veut que sa fille épouse un homme riche afin d'élever son niveau de vie et sortir de la misère. D'un côté, Zümrüt tente de gérer cette pression exercée sur elle, et de l'autre, elle tente de cacher à sa mère la demande en mariage qu'elle a reçu de Adil Bey, l'un des héritiers de la famille Demirkan. Seulement, Zümrüt est déjà amoureuse et il s'agit du neveux de ce dernier, Serhat Demirkan, partie à la guerre et déclaré mort au combat. Lorsque Ülfet apprend au sujet de la demande, elle force Zümrut à épouser Adil Bey. ​",
+  "statut": "Terminée",
+  "hue": [
+   "#7c2d12",
+   "#c2410c"
+  ],
+  "file": "zumruduanka-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/236/592229.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 26,
+  "tvmaze_id": "45789",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "zümrüdüanka",
+  "elisa_url": "https://www.elisasaddictions.fr/z%C3%BCmr%C3%BCd%C3%BCanka",
+  "titre_fr": "Le Phénix",
+  "titre_en": "The Phoenix"
  }
 ]

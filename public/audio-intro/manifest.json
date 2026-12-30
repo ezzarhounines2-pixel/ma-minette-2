@@ -1872,6 +1872,26 @@
    "src": "audio-intro/1258be48c2a98b7668e5.mp3",
    "rate": "+2%",
    "dur": 1.0
+  },
+  "titre_uyanis-buyuk-selcuklu": {
+   "src": "audio-intro/cca51bcc20f6923af934.mp3",
+   "rate": "+2%",
+   "dur": 1.69
+  },
+  "titre_ask-laftan-anlamaz": {
+   "src": "audio-intro/a0c472a6f35febb4a4a6.mp3",
+   "rate": "+2%",
+   "dur": 1.38
+  },
+  "titre_aslan-ailem": {
+   "src": "audio-intro/88cc6aa9fe47795b26a2.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_zumruduanka": {
+   "src": "audio-intro/2f2080bb8117a19efdea.mp3",
+   "rate": "+2%",
+   "dur": 1.0
   }
  }
 }
