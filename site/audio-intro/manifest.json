@@ -1852,6 +1852,26 @@
    "src": "audio-intro/73a7b8ff66c18990c2ba.mp3",
    "rate": "+2%",
    "dur": 1.92
+  },
+  "titre_bay-yanlis": {
+   "src": "audio-intro/18be7c695bb0391d80bd.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_guvercin": {
+   "src": "audio-intro/edde0241deab44faf5ad.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_alev-alev": {
+   "src": "audio-intro/5c686a21f9ddf65c6b58.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_siyah-inci": {
+   "src": "audio-intro/1258be48c2a98b7668e5.mp3",
+   "rate": "+2%",
+   "dur": 1.0
   }
  }
 }

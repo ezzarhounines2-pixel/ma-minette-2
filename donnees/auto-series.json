@@ -791,5 +791,137 @@
   "elisa_url": "https://www.elisasaddictions.fr/busehirarkandangelecek",
   "titre_fr": "Le cœur de la ville",
   "titre_en": "Heart of the city"
+ },
+ {
+  "slug": "bay-yanlis",
+  "titre": "Bay Yanlış",
+  "annees": "2020–2020",
+  "chaine": "NOW",
+  "genre": [
+   "Drame",
+   "Comédie",
+   "Romance"
+  ],
+  "casting": "Özge Gürel (Ezgi Inal), Can Yaman (Özgür Atasoy), Fatma Topta ş (Cansu Akman)",
+  "synopsis": "Özgür (Can Yaman) est un riche propriétaire de bar/restaurant qui ne croit pas en l'amour et qui vit une vie négligée mais heureuse et chanceuse. Ezgi (Özge Gürel) est fatiguée de ses relations amoureuses catastrophiques et est déterminée à vivre une relation saine et à se marier. ​ Après une relation catastrophique de plus, Ezgi doit quitter le logement qu'elle occupait avec son ex-petit-ami et s'installe donc chez sa cousine, Cansu. L'appartement de Cansu se trouve être attenant à celui de Özgur et ils ont même des balcons communicant. Voyant que Ezgi n'est pas chanceuse en ce qui concerne ses relations, Özgur commence à la coacher à ce sujet et à lui apprendre des tactiques pour obtenir l'homme qu'elle veut.",
+  "statut": "Terminée",
+  "hue": [
+   "#164e63",
+   "#0e7490"
+  ],
+  "file": "bay-yanlis-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/262/655507.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 14,
+  "tvmaze_id": "48581",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "bayyanlış",
+  "elisa_url": "https://www.elisasaddictions.fr/bayyanl%C4%B1%C5%9F",
+  "titre_fr": "Mr Mauvais",
+  "titre_en": "Mr Wrong"
+ },
+ {
+  "slug": "guvercin",
+  "titre": "Güvercin",
+  "annees": "2019–2020",
+  "chaine": "Star TV",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Mehmet Ali Nuroglu (Kenan Cibranoglu), Almila Ada (Zülüf Kavvi), Nursel Köse (Kevsa Cibranoglu)",
+  "synopsis": "Zuluf Bedir Kavvi était une fille jetée dans un puits dans un endroit désert où il n'y a même pas d'oiseaux qui volent. Alors que Zuluf attend sa mort, elle est secourue par un jeune homme nommé Kenan Cibranoglu, qui est apparu devant elle comme un miracle, mais quand elle découvrira qui est Kenan, elle sera extrêmement choquée. Le monde de Kenan sera bouleversé après avoir vu Zuluf jeté dans le puits. Le crime qui a été commis il y a quinze ans reviendra, et le sang versé affectera les deux familles jusqu'à ce que l'amour vienne et que tout cela soit effacé.",
+  "statut": "Terminée",
+  "hue": [
+   "#7f1d1d",
+   "#b45309"
+  ],
+  "file": "guvercin-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/227/569696.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 16,
+  "tvmaze_id": "44968",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "guvercin",
+  "elisa_url": "https://www.elisasaddictions.fr/guvercin",
+  "titre_fr": "Güvercin",
+  "titre_en": "Pigeon"
+ },
+ {
+  "slug": "alev-alev",
+  "titre": "Alev Alev",
+  "annees": "2020–2021",
+  "chaine": "Show TV",
+  "genre": [
+   "Drame",
+   "Action"
+  ],
+  "casting": "Demet Evgar (Cemre Kayabeyli), Dilan Çiçek Deniz (Rüya Yildirimlar), Hazar Ergüçlü (Çiçek Görgülü)",
+  "synopsis": "Cemre, qui a épousé l'amour de sa vie, est maintenant victime de maltraitances aussi bien physiques que psychologiques et son seul souhait est de s'enfuir avec sa fille pour démarrer une nouvelle vie. Rüya n'a jamais quitté la sécurité de son mode de vie de privilégié et n'a jamais eu à affronter la réalité du monde extérieur, elle vie dans son propre monde entièrement sécurisé. Çiçek n'a qu'un seul but dans la vie : se marier et fonder une famille heureuse, c'est tout ce qu'elle désire. ​ Cependant, les vies de ces trois femmes sont sur le point de changer à jamais à cause d'un incendie. Cemre, Rüya et Çiçek vont toucher le fond, et devront chacune mener de nombreuses luttes très difficiles.",
+  "statut": "Terminée",
+  "hue": [
+   "#881337",
+   "#be185d"
+  ],
+  "file": "alev-alev-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/278/696734.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 28,
+  "tvmaze_id": "50714",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "alevalev",
+  "elisa_url": "https://www.elisasaddictions.fr/alevalev",
+  "titre_fr": "En Feu",
+  "titre_en": "Ablaze"
+ },
+ {
+  "slug": "siyah-inci",
+  "titre": "Siyah İnci",
+  "annees": "2017–2018",
+  "chaine": "Star TV",
+  "genre": [
+   "Drame",
+   "Romance"
+  ],
+  "casting": "Kenan (Tolgahan Sayışman), Hazal (Hande Erçel), Vural (Berk Hakman)",
+  "synopsis": "Hazal, une belle et jeune fille, est fiancée avec Kenan, beau et jeune pêcheur. À la veille de leur mariage, Hazal est obligée d'épouser Vural, un homme d'affaires prospère qui est tombé amoureux d'elle dès la première fois qu'il l'a vue, alors qu'elle travaillait comme serveuse pour sa fête d'anniversaire. ​ ​",
+  "statut": "Terminée",
+  "hue": [
+   "#1e3a5f",
+   "#0369a1"
+  ],
+  "file": "siyah-inci-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/129/323441.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 20,
+  "tvmaze_id": "32383",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "siyahinci",
+  "elisa_url": "https://www.elisasaddictions.fr/siyahinci",
+  "titre_fr": "La Perle Noire",
+  "titre_en": "Black Pearl"
  }
 ]
