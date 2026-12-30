@@ -23238,5 +23238,1911 @@
   "added": "2026-12-30",
   "maj": "2026-12-30",
   "badge": "Nouveau"
+ },
+ {
+  "id": "bref",
+  "episodes": [
+   {
+    "n": 1,
+    "id": "UO8tcf3U0dY",
+    "titre": "J'ai dragué cette fille.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 2,
+    "id": "JmghDKkeiik",
+    "titre": "Je remets tout à demain.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 3,
+    "id": "1x3P61ck0QI",
+    "titre": "Je me suis préparé pour un rendez-vous.",
+    "duree": 106,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 4,
+    "id": "7_VQCD863CU",
+    "titre": "J'ai passé un entretien d'embauche.",
+    "duree": 106,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 5,
+    "id": "yC7LPgNlD9M",
+    "titre": "J'ai fait un repas de famille.",
+    "duree": 97,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 6,
+    "id": "br82-adJ0FU",
+    "titre": "J'ai traîné sur internet.",
+    "duree": 99,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 7,
+    "id": "QJEyHT7IU5M",
+    "titre": "Je joue de la guitare.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 8,
+    "id": "hchoENmHYoo",
+    "titre": "J'ai vu un psy.",
+    "duree": 104,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 9,
+    "id": "r7LVaWeM_bg",
+    "titre": "J'ai recroisé cette fille.",
+    "duree": 100,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 10,
+    "id": "9zk0TrOU_cI",
+    "titre": "J'ai un plan cul régulier.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 11,
+    "id": "tkMoSaUMsiM",
+    "titre": "Je suis comme tout le monde.",
+    "duree": 91,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 12,
+    "id": "DUDE5JWW-q8",
+    "titre": "J'ai eu un job.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 13,
+    "id": "l4Dz4EKZExI",
+    "titre": "J'étais coincé dans l'ascenseur.",
+    "duree": 105,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 14,
+    "id": "cDWcCpqFh_M",
+    "titre": "Mes parents divorcent.",
+    "duree": 100,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 15,
+    "id": "Htm39YuNOog",
+    "titre": "J'ai fait les courses avec mon frère.",
+    "duree": 104,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 16,
+    "id": "4tdCI0GUy7w",
+    "titre": "Je me suis bourré la gueule.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 17,
+    "id": "gx9ph_0tzRw",
+    "titre": "Je suis allé à ce mariage.",
+    "duree": 101,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 18,
+    "id": "if3EipAM2WQ",
+    "titre": "J'ai couché avec une flic.",
+    "duree": 76,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 19,
+    "id": "J9EL_bGpdP4",
+    "titre": "Mon pote s'est fait larguer.",
+    "duree": 119,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 20,
+    "id": "K0XI5d8080Q",
+    "titre": "J'ai eu 47 minutes de retard.",
+    "duree": 98,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 21,
+    "id": "onb8vNaHYB4",
+    "titre": "Je suis allé au supermarché.",
+    "duree": 80,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 22,
+    "id": "LRzOCN7zths",
+    "titre": "On a enterré croquette.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 23,
+    "id": "2u0BYLUyyBI",
+    "titre": "Mon coloc' a fait l'amour.",
+    "duree": 107,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 24,
+    "id": "gYSzEUcLIZ4",
+    "titre": "J'ai fait un rêve.",
+    "duree": 119,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 25,
+    "id": "41X9gwbeMxQ",
+    "titre": "J'ai fait un dépistage.",
+    "duree": 109,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 26,
+    "id": "Z_Iqj4P90Qg",
+    "titre": "J'ai un pote à conditions générales.",
+    "duree": 87,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 27,
+    "id": "KtLp-gLL0Aw",
+    "titre": "J'ai recouché avec mon ex.",
+    "duree": 98,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 28,
+    "id": "00r3RKxAExo",
+    "titre": "J'aime bien cette photo.",
+    "duree": 95,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 29,
+    "id": "_AH6uf2dTLg",
+    "titre": "Je suis hypocondriaque.",
+    "duree": 96,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 30,
+    "id": "vxJ3BL7-IhM",
+    "titre": "J'ai pas réussi à dormir.",
+    "duree": 102,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 31,
+    "id": "r-cbMtBLY0g",
+    "titre": "Je suis allé au cinéma avec cette fille.",
+    "duree": 115,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 32,
+    "id": "OmEx0mpHFG4",
+    "titre": "Je sais pas dire non.",
+    "duree": 108,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 33,
+    "id": "mEu0q3Slzj0",
+    "titre": "J'ai couché avec Émilie.",
+    "duree": 122,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 34,
+    "id": "04gASg8-J3Y",
+    "titre": "J'ai fait un concert.",
+    "duree": 120,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 35,
+    "id": "46O65gqs03c",
+    "titre": "J'ai monté un meuble.",
+    "duree": 107,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 36,
+    "id": "6dyIHnUE5FY",
+    "titre": "J'ai dîné avec cette fille.",
+    "duree": 106,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 37,
+    "id": "O1BZzYB3X6U",
+    "titre": "J'y pense et je souris.",
+    "duree": 83,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 38,
+    "id": "FThJiyU25jc",
+    "titre": "J'ai voulu partir en vacances.",
+    "duree": 89,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 39,
+    "id": "YFLtnewtqAE",
+    "titre": "J'ai déménagé.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 40,
+    "id": "DOMouPqhIus",
+    "titre": "J'étais à côté de cette fille.",
+    "duree": 76,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 41,
+    "id": "aqrab4lKVm0",
+    "titre": "J'ai pris le métro.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 42,
+    "id": "c-51sCEAiCg",
+    "titre": "J'ai un nouvel appart.",
+    "duree": 121,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 43,
+    "id": "1tZiw9KR6Jk",
+    "titre": "Je suis allé aux urgences.",
+    "duree": 122,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 44,
+    "id": "yQbvhuSlOt8",
+    "titre": "Je me suis fait agresser.",
+    "duree": 122,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 45,
+    "id": "BJoEGR47rk0",
+    "titre": "J'ai eu une panne.",
+    "duree": 113,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 46,
+    "id": "Xi-oROsTsG8",
+    "titre": "J'ai eu 30 ans.",
+    "duree": 89,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 47,
+    "id": "5pr4Q09-16k",
+    "titre": "Je suis vieille.",
+    "duree": 120,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 48,
+    "id": "vrbqkwd6Zi8",
+    "titre": "Ma copine travaille dans un sex-shop.",
+    "duree": 105,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 49,
+    "id": "lrWa9VYEb78",
+    "titre": "Baptiste est Super Flippant.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 50,
+    "id": "-KG96E4nu-s",
+    "titre": "J'ai fêté le nouvel an.",
+    "duree": 117,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 51,
+    "id": "m5Ezt99WggY",
+    "titre": "Mon frère a quelqu'un.",
+    "duree": 122,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 52,
+    "id": "1m-zfWkcgrg",
+    "titre": "Je suis en couple.",
+    "duree": 103,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 53,
+    "id": "tjRXxJaupoc",
+    "titre": "Il y a des gens qui m'énervent.",
+    "duree": 139,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 54,
+    "id": "elOH0CasAPw",
+    "titre": "J'ai aucune mémoire.",
+    "duree": 105,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 55,
+    "id": "tkOuQiO-Vzg",
+    "titre": "Je m'appelle Eric Dampierre.",
+    "duree": 114,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 56,
+    "id": "HO2SLJQShJ8",
+    "titre": "J'ai grandi dans les années 90.",
+    "duree": 136,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 57,
+    "id": "LI0mfa3sqWY",
+    "titre": "On était des gamins.",
+    "duree": 136,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 58,
+    "id": "UURXmjwlcDI",
+    "titre": "C'était sa chanson préférée.",
+    "duree": 130,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 59,
+    "id": "7Ry1eljBOvM",
+    "titre": "Mon père veut être jeune.",
+    "duree": 128,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 60,
+    "id": "5rKgC34qhFI",
+    "titre": "Je suis un plan cul régulier.",
+    "duree": 100,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 61,
+    "id": "I4-bhdkKSfU",
+    "titre": "J'étais dans la merde.",
+    "duree": 143,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 62,
+    "id": "KM1Rsc4JyxA",
+    "titre": "J'étais toujours dans la merde.",
+    "duree": 107,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 63,
+    "id": "UNbu1DM-jk0",
+    "titre": "J'ai fait un choix.",
+    "duree": 137,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 64,
+    "id": "LZQUFY0W_lY",
+    "titre": "J'ai fait un dessin.",
+    "duree": 96,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 65,
+    "id": "ZbGrzgcO68A",
+    "titre": "J'ai un nouveau pote.",
+    "duree": 126,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 66,
+    "id": "-tInLKCRUrs",
+    "titre": "Mon frère est gay.",
+    "duree": 94,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 67,
+    "id": "akriQ9yTodk",
+    "titre": "J'ai perdu mes cheveux.",
+    "duree": 80,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 68,
+    "id": "8matlnmBY98",
+    "titre": "J'ai passé un coup de fil.",
+    "duree": 121,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 69,
+    "id": "5U0CfNpXdEc",
+    "titre": "C'est la merde.",
+    "duree": 110,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 70,
+    "id": "hpCO1AIWo60",
+    "titre": "J'ai fait une connerie.",
+    "duree": 127,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 71,
+    "id": "rOI3TXz-igs",
+    "titre": "J'ai fait une soirée déguisée (Partie 1).",
+    "duree": 114,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 72,
+    "id": "m7Y624w6MFU",
+    "titre": "J'ai fait une soirée déguisée (partie 2)",
+    "duree": 100,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 73,
+    "id": "WRXsFwhVzTs",
+    "titre": "J'ai fait une soirée déguisée (partie 3).",
+    "duree": 134,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 74,
+    "id": "UDko2X994U4",
+    "titre": "J'ai fait une soirée déguisée (partie 4).",
+    "duree": 182,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 75,
+    "id": "9u9X-FzVWZ0",
+    "titre": "J'ai tout cassé.",
+    "duree": 172,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 76,
+    "id": "ZQHDDjV-KgQ",
+    "titre": "Je suis en mode survie.",
+    "duree": 133,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 77,
+    "id": "94NzqAY2Yhk",
+    "titre": "J'ai envoyé un texto.",
+    "duree": 119,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 78,
+    "id": "9UEJzfo0_m4",
+    "titre": "Je me suis réveillé à côté d'une fille.",
+    "duree": 115,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 79,
+    "id": "lGBPAoLUn-0",
+    "titre": "Je suis né.",
+    "duree": 96,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 80,
+    "id": "DwfwmxOF_3E",
+    "titre": "J'ai fait une dépression.",
+    "duree": 151,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 81,
+    "id": "z5tHQfjXtwc",
+    "titre": "Lui c'est Kheiron.",
+    "duree": 134,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 82,
+    "id": "1cZ_H0rgwCU",
+    "titre": "Dernier épisode.",
+    "duree": 118,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   }
+  ],
+  "titre": "Bref.",
+  "titre_fr": "Bref.",
+  "annees": "2011–2012",
+  "chaine": "Canal+",
+  "genre": [
+   "Comédie"
+  ],
+  "casting": "Kyan Khojandi, Alice David, Jonathan Cohen, Baptiste Lecaplain, Bérengère Krief",
+  "synopsis": "Un trentenaire parisien au chômage raconte son quotidien en voix off, à un rythme effréné : entretiens d’embauche désastreux, soirées entre amis, rencontres… et « cette fille ». La série courte culte de Kyan Khojandi et Bruno Muschio, diffusée sur Canal+ dans Le Grand Journal.",
+  "statut": "Terminée",
+  "note": "Intégralité officielle sur la chaîne YouTube de la série (82 épisodes d’environ 2 minutes). La saison 2 (2025) est sur Disney+ (payant) : elle n’est pas reprise ici.",
+  "type": "serie",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-27",
+  "affiche": "https://i.ytimg.com/vi/UO8tcf3U0dY/hqdefault.jpg"
+ },
+ {
+  "id": "leffondrement",
+  "episodes": [
+   {
+    "n": 1,
+    "id": "vLa-HhBpgc4",
+    "titre": "Le Supermarché",
+    "duree": 1317,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 2,
+    "id": "o8JrVlD_Nzo",
+    "titre": "La Station-service",
+    "duree": 1031,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 3,
+    "id": "riT6DFedz0Y",
+    "titre": "L'Aérodrome",
+    "duree": 1334,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 4,
+    "id": "7fFKKy4n_1A",
+    "titre": "Le Hameau",
+    "duree": 1413,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 5,
+    "id": "HiZW1uAi2fo",
+    "titre": "La Centrale",
+    "duree": 1107,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 6,
+    "id": "lZB_r4v50CM",
+    "titre": "La Maison de retraite",
+    "duree": 1330,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 7,
+    "id": "q1cIf4LBQHg",
+    "titre": "L'Île",
+    "duree": 1704,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   },
+   {
+    "n": 8,
+    "id": "g9KfNKS9FNQ",
+    "titre": "L'Émission",
+    "duree": 1301,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    }
+   }
+  ],
+  "titre": "L'Effondrement",
+  "titre_fr": "L'Effondrement",
+  "titre_en": "The Collapse",
+  "annees": "2019",
+  "chaine": "Canal+",
+  "genre": [
+   "Drame",
+   "Thriller"
+  ],
+  "casting": "Thibault de Montalembert, Philippe Rebbot, Audrey Fleurot, Yannick Choirat, Samir Guesmi",
+  "synopsis": "200 jours après un événement mystérieux, la société s’effondre : plus de pétrole, plus d’électricité, plus d’approvisionnement. Huit portraits tournés en plan-séquence — un supermarché, une station-service, une centrale, une maison de retraite, une île déserte… — par le collectif Les Parasites.",
+  "statut": "Terminée",
+  "note": "Mini-série en intégralité sur la chaîne YouTube du collectif Les Parasites (chaîne officielle).",
+  "type": "serie",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-27",
+  "affiche": "https://i.ytimg.com/vi/vLa-HhBpgc4/hqdefault.jpg"
+ },
+ {
+  "id": "la-belle-et-la-bete",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 5760,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.arte.tv/fr/videos/010597-000-A/la-belle-et-la-bete/",
+    "lien_label": "Arte"
+   }
+  ],
+  "titre": "La Belle et la Bête",
+  "titre_fr": "La Belle et la Bête",
+  "annees": "1946",
+  "chaine": "Arte",
+  "genre": [
+   "Drame"
+  ],
+  "casting": "Jean Marais, Josette Day, Marcel André",
+  "synopsis": "Pour l’offrir à sa fille, le père de la Belle cueille une rose appartenant à la Bête, qui s’en offense. Pour sauver son père, la Belle accepte de partir vivre au château de la Bête.",
+  "statut": "Film",
+  "note": "Disponible sur Arte — plus que 2 jours au 30/12/2026 : fenêtre courte, à vérifier ensuite.",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/eDVFP076HkfD2LL29aja6zGh6As.jpg"
+ },
+ {
+  "id": "asterix-douze-travaux",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 4920,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.france.tv/films/films-d-animation/9184123-12-labour-asteriks.html",
+    "lien_label": "France TV"
+   }
+  ],
+  "titre": "Astérix et les Douze Travaux",
+  "titre_fr": "Astérix et les Douze Travaux",
+  "annees": "1976",
+  "chaine": "France TV",
+  "genre": [
+   "Animation",
+   "Familial"
+  ],
+  "casting": "Roger Carel, Jacques Morel, Jean Martinelli",
+  "synopsis": "Les Gaulois seraient des dieux ? César met Astérix et Obélix au défi d’accomplir douze épreuves que seuls d’authentiques dieux pourraient réussir.",
+  "statut": "Film",
+  "note": "Disponible sur France TV — fenêtre « dernière chance » au 30/12/2026, à vérifier ensuite.",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/oR9I3ZhHCn8eZ1vQpPmoWrEL42g.jpg"
+ },
+ {
+  "id": "las-des-as",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 6000,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.france.tv/films/films-suspense/6193670-l-as-des-as.html",
+    "lien_label": "France TV"
+   }
+  ],
+  "titre": "L'As des as",
+  "titre_fr": "L'As des as",
+  "annees": "1982",
+  "chaine": "France TV",
+  "genre": [
+   "Aventure"
+  ],
+  "casting": "Jean-Paul Belmondo, Marie-France Pisier, Rachid Ferrache",
+  "synopsis": "À l’occasion des Jeux Olympiques de Berlin de 1936, Georges dit « Jo », entraîneur de l’équipe française de boxe, est suivi partout par Simon, un petit garçon de dix ans venu chercher un autographe.",
+  "statut": "Film",
+  "note": "Disponible sur France TV (fenêtre tournante, à vérifier).",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/28vPYQiZsnpAhhMEK6MmHShkgfT.jpg"
+ },
+ {
+  "id": "le-bon-la-brute-et-le-truand",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 9660,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.france.tv/films/films-suspense/5094138-le-bon-la-brute-et-le-truand.html",
+    "lien_label": "France TV"
+   }
+  ],
+  "titre": "Le bon, la brute et le truand",
+  "titre_fr": "Le bon, la brute et le truand",
+  "annees": "1966",
+  "chaine": "France TV",
+  "genre": [
+   "Western"
+  ],
+  "casting": "Clint Eastwood, Lee Van Cleef, Eli Wallach",
+  "synopsis": "Pendant la guerre de Sécession, Tuco et Joe partent à la recherche d’un coffre contenant 200 000 dollars en pièces d’or volés à l’armée sudiste. Un troisième homme, Sentenza, entre dans la course.",
+  "statut": "Film",
+  "note": "Coproduction internationale en version française sur France TV (fenêtre tournante, à vérifier).",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/qEr65B4yGlsmLQjcM0xjSUMfZS2.jpg"
+ },
+ {
+  "id": "nuit-et-brouillard",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 1920,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.justwatch.com/fr/film/night-and-fog?package=jwt",
+    "lien_label": "JustWatch TV"
+   }
+  ],
+  "titre": "Nuit et Brouillard",
+  "titre_fr": "Nuit et Brouillard",
+  "annees": "1956",
+  "chaine": "JustWatch TV",
+  "genre": [
+   "Documentaire"
+  ],
+  "casting": "Alain Resnais (réalisation), Michel Bouquet (voix)",
+  "synopsis": "1955 : Alain Resnais se rend sur les lieux des camps où des milliers d’hommes, de femmes et d’enfants ont perdu la vie. Avec Jean Cayrol et des documents d’archives, il retrace le lent calvaire des déportés.",
+  "statut": "Film",
+  "note": "Documentaire d’Alain Resnais — disponible via JustWatch TV, plus que 7 jours au 30/12/2026 (à vérifier ensuite).",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/c0eZtYCYOe4XV55dOZ016XesKg3.jpg"
+ },
+ {
+  "id": "incendies",
+  "episodes": [
+   {
+    "n": 1,
+    "titre": "Film complet",
+    "duree": 7380,
+    "resume": "",
+    "subfr": null,
+    "lang": {
+     "fr": true,
+     "fr_kind": "audio-fr",
+     "fr_label": "Audio français (version originale)",
+     "fr_note": "Version originale en français : aucun sous-titre nécessaire.",
+     "sq": false,
+     "sq_kind": "",
+     "sq_label": "",
+     "sq_note": ""
+    },
+    "lien": "https://www.france.tv/films/films-drame/9140425-incendies.html",
+    "lien_label": "France TV"
+   }
+  ],
+  "titre": "Incendies",
+  "titre_fr": "Incendies",
+  "annees": "2010",
+  "chaine": "France TV",
+  "genre": [
+   "Drame",
+   "Guerre"
+  ],
+  "casting": "Lubna Azabal, Mélissa Désormeaux-Poulin, Maxim Gaudette",
+  "synopsis": "À la lecture du testament de leur mère, Jeanne et Simon Marwan reçoivent deux enveloppes : l’une destinée à un père qu’ils croyaient mort, l’autre à un frère dont ils ignoraient l’existence. Jeanne part exhumer le passé de sa famille.",
+  "statut": "Film",
+  "note": "Film québécois (Canada/France) en français — disponible sur France TV jusqu’au 16/01/2027 (à vérifier).",
+  "type": "film",
+  "pays": "France",
+  "categorie": "FR",
+  "added": "2026-12-30",
+  "affiche": "https://image.tmdb.org/t/p/w780/i5GsLIII66LubmOai65cWiB4kZq.jpg"
  }
 ]
