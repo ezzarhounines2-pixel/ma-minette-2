@@ -3,6 +3,8 @@
  * ------------------------------------------------------------------
  * Rôles :
  *  - Réceptionner les messages + liens vidéo déposés par les visiteuses (publique)
+ *  - Réceptionner les sous-titres créés sur le site, les garder EN ATTENTE,
+ *    puis (validation propriétaire) les donner au robot du site (commit GitHub)
  *  - Les garder EN ATTENTE jusqu'à validation de la propriétaire (/admin)
  *  - Publier les éléments validés vers le site (commentaires + "Autres liens")
  *  - Tester chaque lien publié tous les jours (cron) et masquer les liens morts
@@ -275,6 +277,7 @@ async function runChecks(env) {
         item.status = 'hidden';
         item.hiddenReason = 'Lien mort (auto, 3 échecs)';
         summary.hidden++;
+        try { await syncLinkFile(env, item, false); } catch {}
         await sendEmail(env, {
           to: env.OWNER_EMAIL,
           subject: `✕ Ma Minette — lien masqué automatiquement (${item.sid} ép. ${item.n})`,
@@ -435,6 +438,265 @@ async function handleSubmit(env, request) {
   return json({ ok: true, pending: true }, 200, cors());
 }
 
+
+/* ---------------- sous-titres créés par les spectatrices ---------------- */
+
+function parseSubTime(hh, mm, ss, ms) {
+  return (+hh || 0) * 3600 + (+mm || 0) * 60 + (+ss || 0) + (+ms || 0) / 1000;
+}
+
+function parseSubText(text, format) {
+  const raw = String(text || '').replace(/\r\n?/g, '\n');
+  const timeRe = /(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{3})\s*-->\s*(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{3})/;
+  const cues = [];
+  for (const block of raw.split(/\n\s*\n/)) {
+    const lines = block.split('\n').map(x => x.trim()).filter(x => x.length > 0);
+    if (!lines.length) continue;
+    let ti = -1, mm = null;
+    for (let i = 0; i < lines.length; i++) { const m = lines[i].match(timeRe); if (m) { ti = i; mm = m; break; } }
+    if (ti < 0 || !mm) continue;
+    const txt = lines.slice(ti + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+    if (!txt) continue;
+    const a = parseSubTime(mm[1] || 0, mm[2], mm[3], mm[4]);
+    const b = parseSubTime(mm[5] || 0, mm[6], mm[7], mm[8]);
+    if (!(b > a)) continue;
+    cues.push([Math.round(a * 100) / 100, Math.round(b * 100) / 100, txt]);
+  }
+  cues.sort((x, y) => x[0] - y[0]);
+  return cues;
+}
+
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(String(str));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 32768) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+  }
+  return btoa(bin);
+}
+
+async function githubRequest(env, path, opts = {}) {
+  if (!env.GH_TOKEN) return null;
+  return fetch('https://api.github.com' + path, {
+    ...opts,
+    headers: {
+      'Authorization': 'Bearer ' + env.GH_TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'ma-minette-relais',
+      ...(opts.headers || {}),
+    },
+  });
+}
+
+async function sendSubsToRobot(env, item) {
+  const path = `site/sous-titres/${item.sid}-${item.n}.json`;
+  if (!env.GH_TOKEN) {
+    return { ok: false, path, detail: 'Robot pas encore branché (secret GH_TOKEN manquant dans le Worker) : télécharge le JSON ci-dessous et dépose-le dans site/sous-titres/ sur GitHub.' };
+  }
+  let cues = [];
+  try { cues = parseSubText(item.subText, item.format); } catch (e) { return { ok: false, path, detail: 'Fichier illisible : ' + (e && e.message || e) }; }
+  if (!cues.length) return { ok: false, path, detail: 'Aucune ligne valide dans le fichier.' };
+  const repo = env.GH_REPO || 'ezzarhounines2-pixel/ma-minette-2';
+  const branch = env.GH_BRANCH || 'main';
+  const content = b64encode(JSON.stringify({ lang: 'fr', source: 'spectateurs', pseudo: item.pseudo || '', cues }));
+  let sha = null;
+  try {
+    const gr = await githubRequest(env, `/repos/${repo}/contents/${path}?ref=${branch}`, { method: 'GET' });
+    if (gr && gr.status === 200) { const gj = await gr.json(); sha = gj.sha || null; }
+  } catch {}
+  const body = {
+    message: `Sous-titres FR des spectatrices : ${item.sid} épisode ${item.n} (validé par la propriétaire)`,
+    content, branch,
+  };
+  if (sha) body.sha = sha;
+  let pr = null;
+  try { pr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch {}
+  if (!pr) return { ok: false, path, detail: 'GitHub injoignable.' };
+  if (pr.status === 200 || pr.status === 201) {
+    return { ok: true, path, detail: 'Donné au robot : ' + path + ' — le site l’affiche au prochain passage du robot.' };
+  }
+  let det = '';
+  try { det = (await pr.json()).message || ''; } catch {}
+  return { ok: false, path, detail: 'GitHub a refusé l’envoi (' + pr.status + ') ' + det };
+}
+
+
+async function removeGithubFile(env, repo, branch, path, message) {
+  if (!env.GH_TOKEN) return false;
+  let sha = null;
+  try {
+    const gr = await githubRequest(env, `/repos/${repo}/contents/${path}?ref=${branch}`, { method: 'GET' });
+    if (!gr || gr.status !== 200) return false;
+    sha = (await gr.json()).sha || null;
+  } catch { return false; }
+  if (!sha) return false;
+  try {
+    const dr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, sha, branch }) });
+    return !!dr && dr.status === 200;
+  } catch { return false; }
+}
+
+async function removeSubsFromRobot(env, item) {
+  if (!env.GH_TOKEN || !item.robotPath) return false;
+  const repo = env.GH_REPO || 'ezzarhounines2-pixel/ma-minette-2';
+  const branch = env.GH_BRANCH || 'main';
+  const sitePath = item.robotPath;
+  const publicPath = sitePath.replace(/^site\//, 'public/');
+  const msg = `Retrait des sous-titres spectateurs : ${item.sid} épisode ${item.n} (page privée)`;
+  const okSite = await removeGithubFile(env, repo, branch, sitePath, msg);
+  if (publicPath !== sitePath) await removeGithubFile(env, repo, branch, publicPath, msg);
+  return okSite;
+}
+
+
+
+async function syncReplacementFile(env, item, links) {
+  if (!env.GH_TOKEN) return { ok: false };
+  const repo = env.GH_REPO || 'ezzarhounines2-pixel/ma-minette-2';
+  const branch = env.GH_BRANCH || 'main';
+  const path = `site/remplacements/${item.sid}-${item.n}.json`;
+  const yt = (links || []).find(l => l.type === 'youtube');
+  let videoId = yt ? (yt.ref || '') : '';
+  if (!videoId && yt && yt.url) {
+    const m = String(yt.url).match(/[?&]v=([\w-]{6,20})/) || String(yt.url).match(/youtu\.be\/([\w-]{6,20})/) || String(yt.url).match(/\/(shorts|embed|live)\/([\w-]{6,20})/);
+    if (m) videoId = m[m.length - 1];
+  }
+  let sha = null;
+  try {
+    const gr = await githubRequest(env, `/repos/${repo}/contents/${path}?ref=${branch}`, { method: 'GET' });
+    if (gr && gr.status === 200) sha = (await gr.json()).sha || null;
+  } catch {}
+  if (!videoId) {
+    if (!sha) return { ok: true };
+    try {
+      const dr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `Retrait du remplacement vidéo : ${item.sid} épisode ${item.n} (page privée)`, sha, branch }) });
+      return { ok: !!dr && dr.status === 200 };
+    } catch { return { ok: false }; }
+  }
+  const content = b64encode(JSON.stringify({ sid: item.sid, n: item.n, videoId, url: yt.url, type: 'youtube' }));
+  const body = { message: `Vidéo de remplacement : ${item.sid} épisode ${item.n} (lien validé)`, content, branch };
+  if (sha) body.sha = sha;
+  try {
+    const pr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return { ok: !!pr && (pr.status === 200 || pr.status === 201), videoId };
+  } catch { return { ok: false }; }
+}
+
+async function syncLinkFile(env, item, include) {
+  const path = `site/liens/${item.sid}-${item.n}.json`;
+  if (!env.GH_TOKEN) return { ok: false, path, detail: 'Robot pas encore branché (secret GH_TOKEN manquant) : le lien reste visible via le relais seulement.' };
+  const repo = env.GH_REPO || 'ezzarhounines2-pixel/ma-minette-2';
+  const branch = env.GH_BRANCH || 'main';
+  let existing = { links: [] }, sha = null;
+  try {
+    const gr = await githubRequest(env, `/repos/${repo}/contents/${path}?ref=${branch}`, { method: 'GET' });
+    if (gr && gr.status === 200) {
+      const gj = await gr.json();
+      sha = gj.sha || null;
+      if (gj.content) {
+        try {
+          const bin = atob(String(gj.content).replace(/\n/g, ''));
+          const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+          existing = JSON.parse(new TextDecoder().decode(bytes));
+        } catch { existing = { links: [] }; }
+      }
+    }
+  } catch {}
+  let links = (existing && Array.isArray(existing.links)) ? existing.links.filter(x => x && x.id !== item.id) : [];
+  if (include) {
+    links.push({ id: item.id, url: item.link, type: item.linkType || 'unknown', ref: item.linkRef || '', subs: item.subs || 'inconnu', pseudo: item.pseudo || '', date: dateFR(item.createdAt) });
+  }
+  links.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+  if (!links.length) {
+    if (!sha) return { ok: true, path, detail: 'Aucun lien restant pour cet épisode, rien à déposer.' };
+    let dr = null;
+    try { dr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `Retrait des liens vidéo spectateurs : ${item.sid} épisode ${item.n} (page privée)`, sha, branch }) }); } catch {}
+    const ok = !!dr && dr.status === 200;
+    await syncReplacementFile(env, item, links);
+    return { ok, path, detail: ok ? 'Liens retirés du dépôt du robot.' : 'Retrait du dépôt refusé par GitHub.' };
+  }
+  const content = b64encode(JSON.stringify({ sid: item.sid, n: item.n, links }));
+  const body = { message: `Lien vidéo spectatrice : ${item.sid} épisode ${item.n} (validé par la propriétaire)`, content, branch };
+  if (sha) body.sha = sha;
+  let pr = null;
+  try { pr = await githubRequest(env, `/repos/${repo}/contents/${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch {}
+  if (!pr) return { ok: false, path, detail: 'GitHub injoignable.' };
+  if (pr.status === 200 || pr.status === 201) {
+    const rep = await syncReplacementFile(env, item, links);
+    return { ok: true, path, detail: 'Enregistré chez le robot : ' + path + ' — classé au prochain passage du robot.' + (rep && rep.videoId ? ' Épisode rempli chez le robot (vidéo ' + rep.videoId + ').' : '') };
+  }
+  let det = '';
+  try { det = (await pr.json()).message || ''; } catch {}
+  return { ok: false, path, detail: 'GitHub a refusé l’enregistrement (' + pr.status + ') ' + det };
+}
+
+async function handleSubmitSubs(env, request) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'json' }, 400, cors()); }
+  if ((body.website || '').trim()) return json({ ok: true, pending: true }, 200, cors());
+
+  const sid = String(body.sid || '').trim();
+  const n = parseInt(body.n, 10);
+  const chaine = String(body.chaine || '').trim().slice(0, 60);
+  const videoId = String(body.videoId || '').trim().slice(0, 20);
+  const format = ['srt', 'vtt'].includes(body.format) ? body.format : 'srt';
+  const text = String(body.text || '');
+  let pseudo = String(body.pseudo || '').trim().slice(0, 40);
+
+  if (!/^[a-z0-9-]{1,60}$/.test(sid) || !Number.isInteger(n) || n < 1 || n > 3000) return json({ error: 'episode' }, 400, cors());
+  if (videoId && !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return json({ error: 'video' }, 400, cors());
+  if (!pseudo) pseudo = 'Spectatrice';
+  if (RESERVED_PSEUDO.test(pseudo)) return json({ error: 'pseudo_reserve' }, 400, cors());
+  if (text.length < 20 || text.length > 400000) return json({ error: 'taille' }, 400, cors());
+  const cues = parseSubText(text, format);
+  if (!cues.length) return json({ error: 'format', detail: 'Aucune ligne horodatée valide dans ce fichier.' }, 400, cors());
+
+  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'inconnue';
+  const secret = env.MM_SECRET || env.ADMIN_PASSWORD || 'ma-minette';
+  const ipHash = (await sha256hex(ip + ':' + secret)).slice(0, 32);
+  const hourKey = 'rate:' + ipHash + ':' + new Date().toISOString().slice(0, 13);
+  let count = 0;
+  try { count = parseInt(await env.DB.get(hourKey) || '0', 10) || 0; } catch {}
+  if (count >= MAX_PER_HOUR) return json({ error: 'limite' }, 429, cors());
+  try { await env.DB.put(hourKey, String(count + 1), { expirationTtl: 3700 }); } catch {}
+
+  const items = await allItems(env);
+  const dup = items.some(i => i.kind === 'subtitle' && i.sid === sid && i.n === n && ['pending', 'published'].includes(i.status) && (!videoId || !i.videoId || i.videoId === videoId));
+  if (dup) return json({ error: 'doublon', detail: 'Ces sous-titres existent déjà pour cet épisode (en attente ou transmis).' }, 409, cors());
+
+  const item = {
+    id: uid(), kind: 'subtitle', sid, n, chaine, videoId, pseudo,
+    message: '', link: '', linkType: '', linkRef: '', subs: 'oui',
+    format, subText: text, cues: cues.length,
+    status: 'pending', reports: 0, playerErrors: 0, failStreak: 0,
+    lastCheck: null, lastError: '', hiddenReason: '',
+    robotOk: false, robotPath: '', robotDetail: '', robotSentAt: null,
+    replies: [], createdAt: Date.now(),
+  };
+  const autoSubs = env.AUTO_SUBS_ROBOT !== '0';
+  if (autoSubs) {
+    const sent = await sendSubsToRobot(env, item);
+    item.robotOk = !!sent.ok; item.robotPath = sent.path || ''; item.robotDetail = sent.detail || '';
+    item.robotSentAt = sent.ok ? Date.now() : null;
+    if (sent.ok) item.status = 'published';
+  }
+  await putItem(env, item);
+  await addId(env, item.id);
+
+  const base = publicBase(env, request);
+  const adminUrl = base + '/admin#item-' + item.id;
+  const autoSent = autoSubs && item.status === 'published';
+  await sendEmail(env, {
+    to: env.OWNER_EMAIL,
+    subject: `🤖 Ma Minette — sous-titres créés pour ${chaine || sid} ép. ${n} : ${autoSent ? 'publié automatiquement au robot' : 'à valider'}`,
+    text: autoSent ? `Une spectatrice a créé des sous-titres FR pour ${chaine || sid} épisode ${n} (${cues.length} lignes, format ${format}).\nIls sont partis automatiquement au robot (validation automatique, format vérifié). Tu peux vérifier ou retirer à tout moment ici :\n${adminUrl}` : `Une spectatrice a créé des sous-titres FR pour ${chaine || sid} épisode ${n} (${cues.length} lignes, format ${format}).\nRien n'est public : vérifie-les puis clique « Valider et donner au robot » ici :\n${adminUrl}`,
+    html: autoSent ? `<p>Une spectatrice a créé des sous-titres FR pour <b>${esc(chaine || sid)} épisode ${esc(n)}</b> (${esc(cues.length)} lignes, format ${esc(format)}).</p><p>Ils sont partis <b>automatiquement au robot</b> (format vérifié, aucune validation requise). Tu peux vérifier ou retirer à tout moment.</p><p><a href="${esc(adminUrl)}">Ouvrir ma page privée →</a></p>` : `<p>Une spectatrice a créé des sous-titres FR pour <b>${esc(chaine || sid)} épisode ${esc(n)}</b> (${esc(cues.length)} lignes, format ${esc(format)}).</p><p>Rien n'est public : vérifie-les dans ta page privée, puis clique « Valider et donner au robot ».</p><p><a href="${esc(adminUrl)}">Ouvrir ma page privée →</a></p>`,
+  });
+
+  return json({ ok: true, pending: item.status === 'pending', auto: autoSent, robotOk: item.robotOk, id: item.id, cues: cues.length }, 200, cors());
+}
+
 async function handleReport(env, request) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'json' }, 400, cors()); }
@@ -498,12 +760,13 @@ function adminPage(items) {
     <div class="item" id="item-${esc(i.id)}">
       <div class="l1"><span class="pseudo">${esc(i.pseudo)}</span><span class="ctx">${esc(i.chaine || i.sid)} · épisode ${esc(i.n)}</span>${statusChip(i)}</div>
       ${i.message ? '<p>' + esc(i.message) + '</p>' : ''}
+      ${i.kind === 'subtitle' ? `<p>🎬 <b>Sous-titres créés par une spectatrice</b> · format ${esc(i.format || 'srt')} · ${esc(i.cues || '?')} lignes<br>Vidéo : ${esc(i.videoId || '—')}</p><pre class="subprev">${esc((i.subText || '').slice(0, 1200))}</pre><p><a class="dl" href="/admin/subtitle-file?id=${esc(i.id)}&fmt=${esc(i.format || 'srt')}">⬇ Télécharger le fichier</a> <a class="dl" href="/admin/subtitle-file?id=${esc(i.id)}&fmt=json">⬇ JSON pour le robot</a></p>` : ''}
       ${i.link ? `<p class="lien">🔗 <b>${esc(i.linkType || 'lien')}</b> · FR : <b>${esc(i.subs || 'inconnu')}</b><br><span class="url">${esc(i.link)}</span></p>
       <button type="button" class="btn-test" onclick="testLien('${esc(i.id)}')">▶ Tester le lien</button>
       <div class="player" id="player-${esc(i.id)}" style="display:none"></div>
       <div class="verdict" id="verdict-${esc(i.id)}"></div>` : ''}
       <div class="btns">
-        <button type="button" class="btn-pub" onclick="act('${esc(i.id)}','publish')">✓ Publier</button>
+        ${i.kind === 'subtitle' ? `<button type="button" class="btn-robot" onclick="actSubs('${esc(i.id)}')">🤖 Valider et donner au robot</button>` : `<button type="button" class="btn-pub" onclick="act('${esc(i.id)}','publish')">✓ Publier</button>`}
         <button type="button" class="btn-del" onclick="act('${esc(i.id)}','delete')">✕ Supprimer</button>
       </div>
     </div>`;
@@ -513,7 +776,7 @@ function adminPage(items) {
       <div class="l1"><span class="pseudo">${esc(i.pseudo)}</span><span class="ctx">${esc(i.chaine || i.sid)} · épisode ${esc(i.n)}</span>${statusChip(i)}</div>
       <p class="meta">Format <b>${esc(i.linkType || 'lien')}</b> · FR : <b>${esc(i.subs || 'inconnu')}</b> · signalements : ${esc(i.reports || 0)}<br>
       ${esc(i.link)}<br>
-      Dernier test : <b>${i.lastCheck ? dateFR(i.lastCheck) + ' — ' + esc(i.lastError || 'OK') : 'pas encore testé'}</b>${i.hiddenReason ? '<br>Motif : <b>' + esc(i.hiddenReason) + '</b>' : ''}</p>
+      Dernier test : <b>${i.lastCheck ? dateFR(i.lastCheck) + ' — ' + esc(i.lastError || 'OK') : 'pas encore testé'}</b>${i.link ? '<br>🤖 ' + (i.robotOk ? '<b>Robot ✓</b> ' : '<b>Robot ✗</b> ') + esc(i.robotDetail || '') : ''}${i.hiddenReason ? '<br>Motif : <b>' + esc(i.hiddenReason) + '</b>' : ''}</p>
       <div class="btns">
         <button type="button" class="btn-retest" onclick="act('${esc(i.id)}','retest')">↻ Retester</button>
         ${i.status !== 'hidden'
@@ -531,7 +794,17 @@ function adminPage(items) {
       <div class="btns"><button type="button" class="btn-del" onclick="act('${esc(i.id)}','hide')">Retirer ce commentaire</button></div>
     </div>`;
 
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    const publishedSubs = items.filter(i => i.kind === 'subtitle' && ['published', 'hidden'].includes(i.status)).sort((a, b) => b.createdAt - a.createdAt);
+  const cardSub = (i) => `
+    <div class="item" id="item-${esc(i.id)}">
+      <div class="l1"><span class="pseudo">${esc(i.pseudo)}</span><span class="ctx">${esc(i.chaine || i.sid)} · épisode ${esc(i.n)}</span>${i.robotOk ? '<span class="etat ok">🤖 ROBOT ✓</span>' : '<span class="etat warn">🤖 À DÉPOSER</span>'}</div>
+      <p class="meta">${esc(i.cues || '?')} lignes · ${esc(i.robotPath || '')}<br>${esc(i.robotDetail || '')}</p>
+      <div class="btns">
+        <a class="dl" href="/admin/subtitle-file?id=${esc(i.id)}&fmt=json">⬇ JSON</a>
+        <button type="button" class="btn-del" onclick="act('${esc(i.id)}','delete')">Retirer (relais + robot)</button>
+      </div>
+    </div>`;
+return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma Minette — page privée</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -549,7 +822,7 @@ h2{font-family:Georgia,serif;font-size:17px;margin:26px 0 4px}.sous{color:#9a958
 .meta{font-size:12.5px!important;color:#9a958c!important}
 .btns{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
 button{font-family:inherit;font-weight:700;font-size:13px;border-radius:11px;padding:11px 14px;cursor:pointer;border:0}
-.btn-pub{background:#f3f1ec;color:#141414}.btn-del{background:#17171f;color:#f3f1ec;border:1px solid #34343f}
+.btn-pub{background:#f3f1ec;color:#141414}.btn-robot{background:#e50914;color:#fff}a.dl{display:inline-block;background:#1e1e27;color:#f3f1ec;border:1px solid #34343f;border-radius:11px;padding:11px 14px;font-weight:700;font-size:13px;text-decoration:none}.subprev{background:#0b0b0e;border:1px solid #2c2c34;border-radius:10px;padding:10px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;margin:6px 0 10px}.btn-del{background:#17171f;color:#f3f1ec;border:1px solid #34343f}
 .btn-retest{background:#1e1e27;color:#f3f1ec;border:1px solid #34343f}.btn-test{width:100%;background:#1e1e27;color:#f3f1ec;border:1px solid #3d3d4b;margin:6px 0}
 .player{margin-top:10px} .player video,.player iframe{width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid #33333f;background:#000}
 .player iframe{border:0}.verdict{font-size:12.5px;font-weight:700;margin-top:8px}.verdict.ko{color:#9a958c}
@@ -574,6 +847,10 @@ ${pending.length ? pending.map(cardPending).join('') : '<div class="vide">✅ Bo
 <p class="sous">Chaque lien est retesté chaque jour. Après 3 échecs, il est masqué tout seul (tu peux le restaurer).</p>
 ${publishedLinks.length ? publishedLinks.map(cardLink).join('') : '<div class="vide">Aucun lien publié pour l’instant.</div>'}
 
+<h2>🤖 Sous-titres envoyés au robot (${publishedSubs.length})</h2>
+<p class="sous">Ceux que tu as validés et transmis au robot du site (dossier site/sous-titres/).</p>
+${publishedSubs.length ? publishedSubs.map(cardSub).join('') : '<div class="vide">Aucun sous-titre transmis pour l’instant.</div>'}
+
 <h2>💬 Commentaires publiés</h2>
 <p class="sous">Tu peux répondre (signé « Ma Minette ») ou retirer un commentaire déjà publié.</p>
 ${publishedMsgs.length ? publishedMsgs.map(cardMsg).join('') : '<div class="vide">Aucun commentaire publié pour l’instant.</div>'}
@@ -584,7 +861,15 @@ function byId(id){return ITEMS.find(i=>i.id===id);}
 async function act(id,action){
   if(action==='delete'&&!confirm('Supprimer définitivement ?'))return;
   const r=await fetch('/admin/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,action:action})});
-  if(r.ok){location.reload();}else{alert('Ça n’a pas marché — réessaie.');}
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){if(d.detail)alert(d.detail);location.reload();}else{alert('Ça n’a pas marché — réessaie.');}
+}
+async function actSubs(id){
+  if(!confirm('Valider ces sous-titres et les donner directement au robot du site ?'))return;
+  const r=await fetch('/admin/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,action:'publish-subs'})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.robot&&d.robot.ok){alert('Envoyés au robot ! '+d.robot.detail);location.reload();}
+  else{alert('Le robot n’a pas pu être alimenté : '+((d.robot&&d.robot.detail)||'erreur')+'\nTu peux télécharger le fichier JSON et le déposer dans site/sous-titres/ sur GitHub.');location.reload();}
 }
 async function reply(id){
   const inp=document.getElementById('rep-'+id);const msg=(inp.value||'').trim();if(!msg)return;
@@ -655,16 +940,76 @@ async function handleAdmin(env, request, url) {
     if (path.startsWith('/admin/')) return json({ error: 'non autorise' }, 401);
     return new Response(loginPage(), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
+  if (path === '/admin/subtitle-file') {
+    const it = await getItem(env, String(url.searchParams.get('id') || ''));
+    if (!it || it.kind !== 'subtitle') return json({ error: 'introuvable' }, 404);
+    const fmt = url.searchParams.get('fmt') || it.format || 'srt';
+    if (fmt === 'json') {
+      let cues = [];
+      try { cues = parseSubText(it.subText, it.format); } catch {}
+      const txt = JSON.stringify({ lang: 'fr', source: 'spectateurs', pseudo: it.pseudo || '', cues });
+      return new Response(txt, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="${it.sid}-${it.n}.json"` } });
+    }
+    return new Response(it.subText || '', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Disposition': `attachment; filename="${it.sid}-${it.n}.${it.format || 'srt'}"` } });
+  }
   if (path === '/admin/action' && request.method === 'POST') {
     let body;
     try { body = await request.json(); } catch { return json({ error: 'json' }, 400); }
     const item = await getItem(env, String(body.id || ''));
     if (!item) return json({ error: 'introuvable' }, 404);
     const action = String(body.action || '');
-    if (action === 'publish') { item.status = 'published'; item.hiddenReason = ''; await putItem(env, item); }
-    else if (action === 'delete') { await env.DB.delete('item:' + item.id); await removeId(env, item.id); }
-    else if (action === 'hide') { item.status = 'hidden'; item.hiddenReason = 'Retiré par la propriétaire'; await putItem(env, item); }
-    else if (action === 'restore') { item.status = 'published'; item.failStreak = 0; item.hiddenReason = ''; await putItem(env, item); }
+    if (action === 'publish') {
+      item.status = 'published'; item.hiddenReason = '';
+      if (item.link) {
+        const sent = await syncLinkFile(env, item, true);
+        item.robotOk = !!sent.ok; item.robotPath = sent.path || ''; item.robotDetail = sent.detail || ''; item.robotSentAt = Date.now();
+        await putItem(env, item);
+        return json({ ok: true, robot: sent, detail: sent.ok ? 'Lien publié et enregistré chez le robot.' : 'Lien publié sur le relais, mais robot non alimenté : ' + sent.detail });
+      }
+      await putItem(env, item);
+    }
+    else if (action === 'publish-subs') {
+      if (item.kind !== 'subtitle') return json({ error: 'type' }, 400);
+      const sent = await sendSubsToRobot(env, item);
+      item.status = 'published'; item.hiddenReason = '';
+      item.robotOk = !!sent.ok; item.robotPath = sent.path || ''; item.robotDetail = sent.detail || '';
+      item.robotSentAt = Date.now();
+      await putItem(env, item);
+      return json({ ok: true, robot: sent });
+    }
+    else if (action === 'delete') {
+      let robotRemoved = null;
+      if (item.kind === 'subtitle' && item.robotPath) {
+        robotRemoved = await removeSubsFromRobot(env, item);
+        if (robotRemoved) item.robotDetail = 'Fichier retiré du dépôt du site.';
+      } else if (item.link) {
+        const sent = await syncLinkFile(env, item, false);
+        robotRemoved = !!sent.ok;
+      }
+      await env.DB.delete('item:' + item.id); await removeId(env, item.id);
+      const detail = item.kind === 'subtitle' && item.robotPath
+        ? (robotRemoved ? 'Sous-titres retirés du relais ET du dépôt du robot (le site les retirera au prochain passage du robot).' : 'Retiré du relais, mais le fichier du dépôt du robot n’a pas pu être retiré automatiquement.')
+        : (item.link ? (robotRemoved ? 'Lien retiré du relais ET de la bibliothèque du robot.' : 'Retiré du relais, mais la bibliothèque du robot n’a pas pu être mise à jour automatiquement.') : '');
+      return json({ ok: true, robotRemoved, detail });
+    }
+    else if (action === 'hide') {
+      item.status = 'hidden'; item.hiddenReason = 'Retiré par la propriétaire';
+      if (item.link) {
+        const sent = await syncLinkFile(env, item, false);
+        item.robotOk = !!sent.ok; item.robotPath = sent.path || item.robotPath || ''; item.robotDetail = sent.detail || '';
+      }
+      await putItem(env, item);
+    }
+    else if (action === 'restore') {
+      item.status = 'published'; item.failStreak = 0; item.hiddenReason = '';
+      if (item.link) {
+        const sent = await syncLinkFile(env, item, true);
+        item.robotOk = !!sent.ok; item.robotPath = sent.path || ''; item.robotDetail = sent.detail || ''; item.robotSentAt = Date.now();
+        await putItem(env, item);
+        return json({ ok: true, robot: sent });
+      }
+      await putItem(env, item);
+    }
     else if (action === 'reply') {
       const msg = String(body.message || '').trim().slice(0, 600);
       if (!msg) return json({ error: 'message' }, 400);
@@ -706,9 +1051,10 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors() });
       if (!env.DB && path !== '/') return json({ error: 'KV non branché (binding DB manquant)' }, 500, cors());
 
-      if (path === '/' || path === '/api/health') return json({ ok: true, service: 'ma-minette-relais', version: 1 }, 200, cors());
+      if (path === '/' || path === '/api/health') return json({ ok: true, service: 'ma-minette-relais', version: 2 }, 200, cors());
       if (path === '/api/episode' && request.method === 'GET') return await handleEpisode(env, url);
       if (path === '/api/submit' && request.method === 'POST') return await handleSubmit(env, request);
+      if (path === '/api/submit-subs' && request.method === 'POST') return await handleSubmitSubs(env, request);
       if (path === '/api/report' && request.method === 'POST') return await handleReport(env, request);
       if (path === '/api/comments' && request.method === 'GET') return await handleEpisode(env, url); // compat v12
       if (path === '/api/comments' && request.method === 'POST') return await handleSubmit(env, request); // compat v12
