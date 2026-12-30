@@ -302,6 +302,56 @@ sys.stdout.write(json.dumps(sortie, ensure_ascii=False))
 """
 
 
+_NLLB_MARQUEUR = os.path.join(tempfile.gettempdir(), 'ma-minette-nllb-tente.ok')
+_NLLB_PRESENT = None
+
+
+def _moteur_nllb_present():
+    """True si torch + transformers + sentencepiece sont importables."""
+    global _NLLB_PRESENT
+    if _NLLB_PRESENT:
+        return True
+    try:
+        r = subprocess.run([sys.executable, '-c',
+                            'import torch, transformers, sentencepiece'],
+                           capture_output=True, timeout=180)
+        _NLLB_PRESENT = (r.returncode == 0)
+    except Exception:
+        _NLLB_PRESENT = False
+    return _NLLB_PRESENT
+
+
+def _installe_moteur_nllb(timeout_s=None):
+    """Installe le traducteur interne UNE fois par passage du robot.
+
+    Le workflow de production n'installe pas torch : le robot se prépare
+    lui-même, avec les mêmes commandes que le workflow de test validé.
+    Échec silencieux -> l'appelant retombe sur l'ancien traducteur en ligne.
+    """
+    if os.environ.get('MA_MINETTE_NLLB_INSTALL', '1') == '0':
+        return False
+    if os.path.exists(_NLLB_MARQUEUR):
+        return _moteur_nllb_present()
+    budget = int(timeout_s) if timeout_s else 1800
+    if budget < 900:
+        return False  # trop peu de temps devant : ne pas gaspiller le passage
+    commandes = [
+        [sys.executable, '-m', 'pip', 'install', '--quiet',
+         '--break-system-packages', 'torch',
+         '--index-url', 'https://download.pytorch.org/whl/cpu'],
+        [sys.executable, '-m', 'pip', 'install', '--quiet',
+         '--break-system-packages', 'transformers', 'sentencepiece'],
+    ]
+    try:
+        for cmd in commandes:
+            subprocess.run(cmd, capture_output=True, timeout=min(1200, budget))
+        with open(_NLLB_MARQUEUR, 'w', encoding='utf-8') as fh:
+            fh.write('ok')
+    except Exception:
+        pass
+    return _moteur_nllb_present()
+
+
 def _traduit_nllb_textes(textes, src='tr', timeout_s=None):
     """Traduit src -> FR dans un sous-processus (RAM séparée).
 
@@ -312,6 +362,8 @@ def _traduit_nllb_textes(textes, src='tr', timeout_s=None):
     code = _CODES_FLORES.get((src or 'tr').lower()[:2])
     textes = [str(t or '') for t in textes]
     if not code or not textes:
+        return None
+    if not _moteur_nllb_present() and not _installe_moteur_nllb(timeout_s):
         return None
     try:
         r = subprocess.run([sys.executable, '-c', _NLLB_SCRIPT],
