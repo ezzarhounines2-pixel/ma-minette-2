@@ -1063,5 +1063,141 @@
   "elisa_url": "https://www.elisasaddictions.fr/z%C3%BCmr%C3%BCd%C3%BCanka",
   "titre_fr": "Le Phénix",
   "titre_en": "The Phoenix"
+ },
+ {
+  "slug": "ask-mantik-intikam",
+  "titre": "Aşk Mantık İntikam",
+  "annees": "2021–2022",
+  "chaine": "NOW",
+  "genre": [
+   "Drame",
+   "Comédie",
+   "Romance"
+  ],
+  "casting": "Burcu Özberk (Esra Erten), Ilhan Sen (Ozan Korfali), Burak Yörük (Cinar Yilmaz)",
+  "synopsis": "Esra vient d'une famille modeste et travaille comme serveuse. Depuis son plus jeune âge, elle est élevée dans l'idée qu'un bon mariage est un mariage de logique. Ainsi, il faut choisir très prudemment l'heureux élu. Elle pense que l'option la plus appropriée pour elle sera l'un des meilleurs étudiants universitaires et un génie de l'informatique nommé Ozan. Après le mariage, les jeunes étaient très heureux et Esra a cru que son rêve était devenu réalité. Seulement cela n'a pas duré longtemps. En effet, le travail d'Ozan les a obligé à vivre dans la pauvreté et ils parvenaient à peine à boucler les fins de mois.",
+  "statut": "Terminée",
+  "hue": [
+   "#164e63",
+   "#0e7490"
+  ],
+  "file": "ask-mantik-intikam-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/500/1251886.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 42,
+  "tvmaze_id": "55740",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "askmantikintikam",
+  "elisa_url": "https://www.elisasaddictions.fr/askmantikintikam",
+  "titre_fr": "Amour Logique Vengence",
+  "titre_en": "Love Logic Revenge"
+ },
+ {
+  "slug": "carpisma",
+  "titre": "Çarpışma",
+  "annees": "2018–2019",
+  "chaine": "Show TV",
+  "genre": [
+   "Drame",
+   "Action",
+   "Thriller"
+  ],
+  "casting": "Kıvanç Tatlıtuğ (Kadir Adalı), Elçin Sangu (Zeynep Tunç), Onur Saylak (Veli Cevher)",
+  "synopsis": "Quatre vies se croisent après un grave accident de voiture. Les vies de Kadir, Zeynep, Cemre et Kerem ne seront plus jamais les mêmes après cette collision. ​ Kadir (Kivanc Tatlitug), un surintendant principal au bureau du crime organisé d'Istanbul, qui est hanté par la mort de sa femme et sa fille lors d'un attentat à l'extérieur d'un stade de football pour lesquels il se tient responsable, ayant insisté pour les y amener. L'ac cident de voiture vient chambouler sa vie, au lieu de le tuer, il le ramène à la vie. Kadir retrouve alors son amie d'enfance, de l'époque de l'orphelinat : Zeynep.",
+  "statut": "Terminée",
+  "hue": [
+   "#7f1d1d",
+   "#b45309"
+  ],
+  "file": "carpisma-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/171/428892.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 24,
+  "tvmaze_id": "39116",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "carpisma",
+  "elisa_url": "https://www.elisasaddictions.fr/carpisma",
+  "titre_fr": "Collision",
+  "titre_en": "Crash"
+ },
+ {
+  "slug": "atesbocegi",
+  "titre": "Ateşböceği",
+  "annees": "2017–2017",
+  "chaine": "Star TV",
+  "genre": [
+   "Drame",
+   "Comédie",
+   "Romance"
+  ],
+  "casting": "Seçkin Özdemir (Baris Buka), Nilay Deniz (Asli Egilmez dîtes « La Luciole »), Seda Güven (Ilayda Tas)",
+  "synopsis": "D'une part, un homme couronné de succès et séduisant, mais qui est aux antipodes de l'amour ; cet avocat spécialisé dans les divorces estime que la vie n'a plus rien pour le surprendre : Baris (Seçkin Özdemir). D'autre part, une magnifique jeune femme pleine de vie, intelligente et amusante mais qui doit travailler comme chauffeuse de taxi afin de soutenir sa famille : Aslı (Nilay Deniz). Également connue comme « La Luciole » Lorsque ces deux êtres se rencontrent, leurs vies changent et ils entament une aventure pleine d'amour. ​",
+  "statut": "Terminée",
+  "hue": [
+   "#881337",
+   "#be185d"
+  ],
+  "file": "atesbocegi-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/527/1317575.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 17,
+  "tvmaze_id": "29781",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "ateşböceği",
+  "elisa_url": "https://www.elisasaddictions.fr/ate%C5%9Fb%C3%B6ce%C4%9Fi",
+  "titre_fr": "La Luciole",
+  "titre_en": "The Firefly"
+ },
+ {
+  "slug": "akinci",
+  "titre": "Akıncı",
+  "annees": "2021–2021",
+  "chaine": "ATV",
+  "genre": [
+   "Action",
+   "Aventure",
+   "Fantaisie"
+  ],
+  "casting": "Sukru Ozyildiz (Akinci / ...), Büsra Develi (Nergis), Yildiray Sahinler (Cevdet)",
+  "synopsis": "Akıncı était une unité militaire de cavalerie de l’Empire ottoman. La série raconte les aventures de Fathi, un jeune d’une trentaine d’année courageux et audacieux qui agit seul pour rendre justice avec sa devise : « Aucun crime ne restera impuni ». ​ Le jour c’est un gentil professeur de lycée, mais la nuit il transforme son apparence comme les anciens guerriers, il sortira la nuit pour mettre de l’ordre et protéger sa ville, risquant sa vie face aux méchants. ​ Fathi vit avec sa mère et ses trois sœurs qui espèrent qu’il se mariera et fondera une famille.",
+  "statut": "Terminée",
+  "hue": [
+   "#1e3a5f",
+   "#0369a1"
+  ],
+  "file": "akinci-episodes.json",
+  "badge": "Nouveau",
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/290/726582.jpg",
+  "affiche_focale": "50% 25%",
+  "note": "Ajoutée automatiquement : les nouveaux épisodes officiels sont intégrés au fur et à mesure.",
+  "complet": true,
+  "nouvelle": false,
+  "episodes_manquants": [],
+  "diffuses": 20,
+  "tvmaze_id": "52596",
+  "added": "2026-12-30",
+  "maj": "2026-12-30",
+  "elisa_slug": "akıncı",
+  "elisa_url": "https://www.elisasaddictions.fr/ak%C4%B1nc%C4%B1",
+  "titre_fr": "",
+  "titre_en": ""
  }
 ]

@@ -1892,6 +1892,26 @@
    "src": "audio-intro/2f2080bb8117a19efdea.mp3",
    "rate": "+2%",
    "dur": 1.0
+  },
+  "titre_ask-mantik-intikam": {
+   "src": "audio-intro/47e8c92c9c94639de991.mp3",
+   "rate": "+2%",
+   "dur": 1.38
+  },
+  "titre_carpisma": {
+   "src": "audio-intro/90b38b548c322fe89fbb.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_atesbocegi": {
+   "src": "audio-intro/306c24c156774fa28f4d.mp3",
+   "rate": "+2%",
+   "dur": 1.0
+  },
+  "titre_akinci": {
+   "src": "audio-intro/1f6f11fbd0fed70bcf02.mp3",
+   "rate": "+2%",
+   "dur": 1.0
   }
  }
 }
