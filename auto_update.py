@@ -1421,7 +1421,7 @@ def inject_affiches():
 # ---------------------------------------------------------------------------
 LANGUES_FILE = os.path.join(BASE, 'donnees', 'langues-episodes.json')
 LANGUES_SEED = os.path.join(BASE, 'langues-episodes.json')  # amorce éventuelle à la racine
-PROBE_MAX = int(os.environ.get('MA_MINETTE_PROBE_MAX', '40') or '40')
+PROBE_MAX = int(os.environ.get('MA_MINETTE_PROBE_MAX', '20') or '20')
 
 
 def _maj_grille_series():
@@ -1623,6 +1623,42 @@ def _diag_charge():
     return diag
 
 
+def _series_pour_sous_titres():
+    """Séries pour la sonde et la génération de sous-titres.
+
+    Ancien modèle : bloc SERIES du modèle complet. v3 : catalogue
+    donnees/v3-catalogue.json, sinon tableau SERIES3 du site généré.
+    (Sans ce repli, _texte_modele() renvoie None sur la v3 et la sonde
+    comme la génération retournent 0 en silence — panne constatée 27/12.)
+    """
+    txt = _texte_modele()
+    if txt:
+        lg = _ligne_bloc(txt, 'SERIES')
+        if lg:
+            try:
+                return json.loads(lg.split(' = ', 1)[1][:-1])
+            except Exception:
+                pass
+    try:
+        cat = json.load(open(os.path.join(BASE, 'donnees', 'v3-catalogue.json'), encoding='utf-8'))
+        if isinstance(cat, list) and cat:
+            return cat
+    except Exception:
+        pass
+    try:
+        txt2 = open(os.path.join(BASE, 'site', 'index.html'), encoding='utf-8').read()
+    except Exception:
+        return []
+    i = txt2.find('const SERIES3 = ')
+    if i < 0:
+        return []
+    try:
+        arr, _e = json.JSONDecoder().raw_decode(txt2[txt2.index('[', i):])
+        return arr if isinstance(arr, list) else []
+    except Exception:
+        return []
+
+
 def sonde_langues(env, max_n=None):
     """Sonde un lot d'épisodes sans diagnostic de sous-titres encore.
 
@@ -1639,15 +1675,8 @@ def sonde_langues(env, max_n=None):
         max_n = PROBE_MAX
     if max_n <= 0:
         return 0
-    txt = _texte_modele()
-    if not txt:
-        return 0
-    lg = _ligne_bloc(txt, 'SERIES')
-    if not lg:
-        return 0
-    try:
-        series = json.loads(lg.split(' = ', 1)[1][:-1])
-    except Exception:
+    series = _series_pour_sous_titres()
+    if not series:
         return 0
     existant = _diag_charge()
     a_faire = []
@@ -1714,7 +1743,7 @@ def sonde_langues(env, max_n=None):
 # piste ASR turque traduite ; Whisper seulement si MA_MINETTE_ALLOW_WHISPER=1.
 # Plafonné par MA_MINETTE_COLLECTOR_MAX (240 s/épisode) et la deadline globale.
 # ---------------------------------------------------------------------------
-GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '25') or '25')
+GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '12') or '12')
 _SOUS_DIR = os.path.join(BASE, 'site', 'sous-titres')
 _EMBARQUES_ST = ('karakuyu-1', 'karakuyu-2')  # déjà écrits par build_site.py
 
@@ -1851,9 +1880,9 @@ def _genere_via_collecteur(vid, titre, n, env, dest):
         log("Collecteur de sous-titres indisponible (%s) — repli sauté ce passage." % e)
         return ('indisponible', 0, '')
     try:
-        cap = int(os.environ.get('MA_MINETTE_COLLECTOR_MAX', '240') or '240')
+        cap = int(os.environ.get('MA_MINETTE_COLLECTOR_MAX', '90') or '90')
     except Exception:
-        cap = 240
+        cap = 90
     deadline = time.time() + max(30, cap)
     if PASS_DEADLINE:
         deadline = min(deadline, PASS_DEADLINE)
@@ -1889,15 +1918,8 @@ def genere_sous_titres(env, max_n=None):
         max_n = GEN_MAX
     if max_n <= 0:
         return 0
-    txt = _texte_modele()
-    if not txt:
-        return 0
-    lg = _ligne_bloc(txt, 'SERIES')
-    if not lg:
-        return 0
-    try:
-        series = json.loads(lg.split(' = ', 1)[1][:-1])
-    except Exception:
+    series = _series_pour_sous_titres()
+    if not series:
         return 0
     diag_global = _diag_charge()
     il_y_a_30j = (now_paris().date() - timedelta(days=30)).isoformat()
