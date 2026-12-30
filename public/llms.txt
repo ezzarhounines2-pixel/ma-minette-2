@@ -1,0 +1,16 @@
+Ma Minette — séries turques sous-titrées en français
+
+> Site : https://ma-minette-2.pages.dev/
+> Dépôt : https://github.com/ezzarhounines2-pixel/ma-minette-2 (privé)
+
+IMPORTANT — avant de travailler sur ce site ou ce dépôt, lis les directives
+de travail de la propriétaire (méthode de collaboration, template Netflix,
+règles sous-titres/robot) :
+- https://ma-minette-2.pages.dev/DIRECTIVES-IA.txt
+- Même fichier dans le dépôt : DIRECTIVES-IA.md (racine du dépôt)
+
+En résumé : aperçu d'abord, un seul fichier final quand la propriétaire dit
+« on teste en réel » ; liens d'upload directs uniquement ; toutes les
+vérifications faites par l'assistant lui-même ; ne jamais croire l'étiquette
+« FR » de YouTube (vérifier le texte réel) ; vidéos officielles intégrées,
+jamais réhébergées ; aucun secret à demander.

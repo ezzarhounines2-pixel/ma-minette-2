@@ -28,8 +28,8 @@ main{min-height:100vh}
 .wrap{padding:86px 4vw 110px}
 h1{font-size:clamp(28px,5vw,54px);line-height:1.02;margin:0 0 10px}h2{font-size:22px;margin:30px 0 12px}
 .lead{color:var(--mut);max-width:760px;line-height:1.5}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:11px 18px;font-weight:800;background:#fff;color:#000}
-.btn.red{background:var(--acc);color:#fff}.btn.dark{background:rgba(109,109,110,.7);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:8px;padding:9px 15px;font-size:14px;font-weight:700;background:#fff;color:#000}
+.btn.red{background:var(--acc);color:#fff}.btn.dark{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.16)}
 .hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;padding:96px 4vw 44px;overflow:hidden}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.92) 0%,rgba(20,20,20,.45) 55%,transparent),linear-gradient(0deg,var(--bg),transparent 45%)}
@@ -57,10 +57,20 @@ h1{font-size:clamp(28px,5vw,54px);line-height:1.02;margin:0 0 10px}h2{font-size:
 .pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(0,0,0,.35)}
 .match{color:#46d369;font-weight:800}
 .backbtn{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 14px;margin-bottom:14px}
-.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin-top:12px}
-.epbtn{background:var(--bg2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:13px 6px;font-weight:800}
-.epbtn.cur{background:var(--acc);border-color:var(--acc)}
-.epbtn .fr{display:block;font-size:10px;color:var(--acc2);margin-top:3px;font-weight:800}
+.eps{display:block;margin-top:4px}
+.epbtn{display:flex;align-items:center;gap:12px;padding:13px 4px;color:#fff;text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}
+.epbtn .epn{min-width:30px;text-align:center;color:#8e8e96;font-weight:800;font-size:15px}
+.epbtn .ept{flex:1;font-size:15px}
+.epbtn .fr{display:inline-block;font-size:10px;color:var(--acc2);border:1px solid rgba(245,197,24,.45);border-radius:999px;padding:2px 7px;font-weight:800;letter-spacing:.4px}
+.eprow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.eprow .epbtn{flex:1;border-bottom:0}
+.epbtn.manquant{color:#8e8e96;cursor:default}
+.epbtn.manquant .fr{color:#8e8e96;border-color:rgba(255,255,255,.18)}
+.epbtn.linkbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:16px;margin-right:4px;flex:0 0 auto}
+button.btn[data-link-open]{font-size:13px;padding:8px 12px;font-weight:600;border-radius:999px}
+.epbtn.cur{background:rgba(229,9,20,.13)}
+.epbtn.cur .epn{color:var(--acc)}
+
 .watchwrap{padding:84px 4vw 110px;max-width:1180px;margin:0 auto}
 .playerbox{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .playerbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -224,6 +234,7 @@ function renderHome(){
   html+=row('Séries terminées', terminees.slice(0,18));
   html+=row('Toutes les séries', SERIES3.slice().sort((a,b)=>String(a.titre).localeCompare(String(b.titre),'fr')), '#/series');
   var asia=SERIES3.filter(s=>s.categorie==='ASIA'); if(asia.length) html+=row('Dramas asiatiques', asia);
+  html+='<p style="text-align:center;margin:28px 0 8px"><a href="/DIRECTIVES-IA.txt" style="color:#8e8e96;font-size:11px;text-decoration:none">🤖 Assistant IA : lis DIRECTIVES-IA.txt avant de travailler sur ce site</a></p>';
   app.innerHTML=html;
 }
 function renderSeries(){
@@ -327,7 +338,7 @@ function renderDetail(id){
     (list.length?'<a class="btn" href="#/voir/'+esc(id)+'/'+next+'">Lecture</a>':'<span class="pill">Épisodes en cours de branchement — chaînes officielles</span><button class="btn dark" type="button" data-link-open="">🔗 Proposer un lien pour un épisode</button>')+
     '<button class="btn dark" type="button" data-follow="'+esc(id)+'">'+(isSuivi(id)?'✓ Dans Mes séries':'+ Mes séries')+'</button></div></div></section>';
   html+='<div class="wrap" style="padding-top:10px"><h2>Épisodes</h2><div class="eps">'+
-    list.map(e=>e.id?'<a class="epbtn" href="#/voir/'+esc(id)+'/'+e.n+'">'+e.n+(hasFR(e)?'<span class="fr">FR</span>':'')+'</a>':'<span class="epbtn manquant">'+e.n+'<span class="fr">manquant</span></span><button type="button" class="epbtn linkbtn" data-link-open="'+e.n+'" aria-label="Proposer un lien pour l’épisode '+e.n+'">🔗</button>').join('')+
+    list.map(e=>e.id?'<a class="epbtn" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">Épisode '+e.n+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+'</a>':'<div class="eprow"><span class="epbtn manquant"><span class="epn">'+e.n+'</span><span class="ept">Épisode '+e.n+'</span><span class="fr">manquant</span></span><button type="button" class="epbtn linkbtn" data-link-open="'+e.n+'" aria-label="Proposer un lien pour l’épisode '+e.n+'">🔗</button></div>').join('')+
     '</div>'+((s.note)?'<p class="lead" style="margin-top:18px">'+esc(s.note)+'</p>':'')+mmLinkPopupHTML()+'</div>';
   app.innerHTML=html;
   bindBackFollow();
@@ -345,7 +356,7 @@ function renderWatch(id,nStr){
   var p=progress(); p[id]=Math.max(p[id]||0, list.indexOf(ep)); saveProgress(p);
   var prev=list[list.indexOf(ep)-1], next=list[list.indexOf(ep)+1];
   if(!ep.id){
-    app.innerHTML='<div class="watchwrap"><button class="backbtn" type="button" data-back>← Retour</button><h1 style="font-size:clamp(24px,4vw,40px)">'+esc(s.titre)+' — Épisode '+n+'</h1><div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span></div><p class="lead" style="margin-top:18px">Cet épisode n’a pas encore de vidéo dans la bibliothèque. Tu connais un lien où le regarder ? Propose-le : après vérification, le robot le classera ici et l’épisode deviendra lisible.</p><div style="margin-top:14px"><button type="button" class="btn" data-link-open="'+n+'">🔗 Proposer un lien pour cet épisode</button></div>'+mmLinkPopupHTML()+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+(prev?'<a class="btn dark" href="#/voir/'+esc(id)+'/'+prev.n+'">← Épisode '+prev.n+'</a>':'')+'<a class="btn dark" href="#/serie/'+esc(id)+'">Tous les épisodes</a>'+(next?'<a class="btn" href="#/voir/'+esc(id)+'/'+next.n+'">Épisode '+next.n+' →</a>':'')+'</div></div>';
+    app.innerHTML='<div class="watchwrap"><button class="backbtn" type="button" data-back>← Retour</button><h1 style="font-size:clamp(24px,4vw,40px)">'+esc(s.titre)+' — Épisode '+n+'</h1><div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span></div><p class="lead" style="margin-top:18px">Cet épisode n’a pas encore de vidéo dans la bibliothèque. Tu connais un lien où le regarder ? Propose-le : après vérification, le robot le classera ici et l’épisode deviendra lisible.</p><div style="margin-top:14px"><button type="button" class="btn" data-link-open="'+n+'">🔗 Proposer un lien pour cet épisode</button></div>'+mmLinkPopupHTML()+'</div>';
     bindBackFollow(); setupLinkPopup(s); return;
   }
   var yt='https://www.youtube.com/embed/'+encodeURIComponent(ep.id)+'?rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=fr';
@@ -357,9 +368,9 @@ function renderWatch(id,nStr){
     '<div class="ccline" id="ccLine"></div>'+
     '<div class="mmtitle">'+esc(s.titre)+' — Épisode '+n+'</div>'+
     '<div class="infopanel" id="mmInfoPanel"><div class="infocard"><button type="button" id="mmInfoClose" aria-label="Fermer">✕</button><h3 id="mmInfoTitle"></h3><p id="mmInfoMeta"></p><p id="mmInfoSubs"></p><p id="mmInfoNext" class="infonote"></p>'+
-    '<button type="button" class="btn" id="mmCustomBtn">Ajouter mes sous-titres (.srt / .vtt)</button>'+
+    '<button type="button" class="btn dark" id="mmCustomBtn">Ajouter mes sous-titres (.srt / .vtt)</button>'+
     '<input type="file" id="mmCustomFile" accept=".srt,.vtt,text/plain" hidden>'+
-    '<button type="button" class="btn" id="mmCreateBtn">Créer mes sous-titres en regardant</button><div id="mmCustomRow" hidden><span id="mmCustomName"></span><button type="button" id="mmOffMinus">−0,5 s</button><button type="button" id="mmOffPlus">+0,5 s</button><button type="button" id="mmCustomDel">Retirer</button></div></div></div>'+
+    '<button type="button" class="btn dark" id="mmCreateBtn">Créer mes sous-titres en regardant</button><div id="mmCustomRow" hidden><span id="mmCustomName"></span><button type="button" id="mmOffMinus">−0,5 s</button><button type="button" id="mmOffPlus">+0,5 s</button><button type="button" id="mmCustomDel">Retirer</button></div></div></div>'+
     
     '<div class="mmcontrols" id="mmControls">'+
     '<button type="button" id="mmPlayBtn" aria-label="Lecture ou pause">▶</button>'+
@@ -372,11 +383,7 @@ function renderWatch(id,nStr){
 '<div style="margin-top:14px"><button type="button" class="btn dark" data-link-open="'+n+'">🔗 Proposer un lien pour cet épisode</button></div>'+
     mmLinkPopupHTML()+
         (ep.resume?'<p class="lead" style="margin-top:16px">'+esc(ep.resume)+'</p>':'')+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
-    (prev?'<a class="btn dark" href="#/voir/'+esc(id)+'/'+prev.n+'">← Épisode '+prev.n+'</a>':'')+
-    '<a class="btn dark" href="#/serie/'+esc(id)+'">Tous les épisodes</a>'+
-    (next?'<a class="btn" href="#/voir/'+esc(id)+'/'+next.n+'">Épisode '+next.n+' →</a>':'')+
-    '</div><h2>Épisodes</h2><div class="eps">'+list.map(e=>'<a class="epbtn '+(e.n===n?'cur':'')+'" href="#/voir/'+esc(id)+'/'+e.n+'">'+e.n+(hasFR(e)?'<span class="fr">FR</span>':'')+'</a>').join('')+'</div></div>';
+    '<h2>Épisodes</h2><div class="eps">'+list.map(e=>'<a class="epbtn '+(e.n===n?'cur':'')+'" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">Épisode '+e.n+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+'</a>').join('')+'</div></div>';
   app.innerHTML=html;
   bindBackFollow();
   setupCC(s,ep);
