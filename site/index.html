@@ -77,6 +77,11 @@ button.btn[data-link-open]{font-size:13px;padding:8px 12px;font-weight:600;borde
 .ccbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .ccbtn{background:#fff;color:#000;border:0;border-radius:999px;padding:9px 14px;font-weight:900}
 .ccbtn[aria-pressed="true"]{background:var(--acc);color:#fff}
+.mmintro{position:absolute;inset:0;z-index:30;background:#000;display:none}
+.mmintro video{width:100%;height:100%;object-fit:cover;display:block}
+.mmintro-skip{position:absolute;right:12px;bottom:54px;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+.mmintro-sound{position:absolute;left:12px;bottom:54px;display:none;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+.mmsoundchip{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;z-index:25;display:none;align-items:center;background:rgba(229,9,20,.94);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:bold;cursor:pointer}
 .ccline{position:absolute;left:50%;transform:translateX(-50%);bottom:66px;max-width:82%;background:rgba(0,0,0,.78);color:#fff;padding:8px 12px;border-radius:8px;font-size:clamp(14px,2.4vw,20px);text-align:center;display:none;z-index:3}
 .searchbox{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#232323;color:#fff;font-size:16px}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:26px;color:var(--mut);text-align:center}
@@ -365,6 +370,8 @@ function renderWatch(id,nStr){
     '<div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span>'+(hasFR(ep)?'<span class="pill">Sous-titres FR</span>':'')+'</div>'+
     '<div class="playerbox" id="player"><div id="ytHost" style="position:absolute;inset:0"></div>'+
     '<button type="button" class="bigplay" id="mmBigPlay" aria-label="Lecture ou pause">▶</button>'+
+    '<div class="mmintro" id="mmIntro"><video id="mmIntroVideo" playsinline preload="auto" src="https://ma-minette-2.pages.dev/intro.mp4"></video><button type="button" id="mmIntroSound" class="mmintro-sound">🔊 Toucher pour le son</button><button type="button" id="mmIntroSkip" class="mmintro-skip">Passer ›</button></div>' +
+    '<button type="button" id="mmSoundChip" class="mmsoundchip">🔊 Toucher pour le son</button>' +
     '<div class="ccline" id="ccLine"></div>'+
     '<div class="mmtitle">'+esc(s.titre)+' — Épisode '+n+'</div>'+
     '<div class="infopanel" id="mmInfoPanel"><div class="infocard"><button type="button" id="mmInfoClose" aria-label="Fermer">✕</button><h3 id="mmInfoTitle"></h3><p id="mmInfoMeta"></p><p id="mmInfoSubs"></p><p id="mmInfoNext" class="infonote"></p>'+
@@ -397,6 +404,49 @@ function setupCC(s,ep){
       fullBtn=document.getElementById('mmFullBtn'), infoBtn=document.getElementById('mmInfoBtn'), seek=document.getElementById('mmSeek'),
       vol=document.getElementById('mmVol'), timeEl=document.getElementById('mmTime');
   var cues=null, timer=null, hideTimer=null, on=false, player=null, ready=false, seeking=false;
+  var introEl=document.getElementById('mmIntro'), introVideo=document.getElementById('mmIntroVideo'),
+      introSkip=document.getElementById('mmIntroSkip'), introSound=document.getElementById('mmIntroSound'),
+      soundChip=document.getElementById('mmSoundChip');
+  var introDone=false;
+  function playEpisodeAuto(){
+    if(!player) return;
+    try{ var _p=player.playVideo&&player.playVideo(); if(_p&&_p.catch) _p.catch(function(){}); }catch(e){}
+    setTimeout(function(){
+      try{
+        var st=player.getPlayerState?player.getPlayerState():-1;
+        var mut=player.isMuted?player.isMuted():false;
+        if(st!==1||mut){
+          if(st!==1){ try{ if(player.mute) player.mute(); if(player.playVideo) player.playVideo(); }catch(e){} }
+          if(soundChip) soundChip.style.display='flex';
+        }
+      }catch(e){}
+    },1200);
+  }
+  function finishIntro(){
+    if(introDone) return; introDone=true;
+    if(introEl) introEl.style.display='none';
+    try{ if(introVideo) introVideo.pause(); }catch(e){}
+    if(ready) playEpisodeAuto();
+  }
+  function startIntro(){
+    if(!introEl||!introVideo){ introDone=true; return; }
+    var _red=false;
+    try{ _red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+    if(_red){ finishIntro(); return; }
+    introEl.style.display='block';
+    try{
+      var _pr=introVideo.play();
+      if(_pr&&_pr.catch) _pr.catch(function(){
+        try{ introVideo.muted=true; var _p2=introVideo.play(); if(_p2&&_p2.catch) _p2.catch(function(){}); if(introSound) introSound.style.display='block'; }catch(e){}
+      });
+    }catch(e){}
+    introVideo.addEventListener('ended',finishIntro);
+    introVideo.addEventListener('error',finishIntro);
+  }
+  if(introSkip) introSkip.addEventListener('click',function(ev){ ev.stopPropagation(); finishIntro(); });
+  if(introSound) introSound.addEventListener('click',function(ev){ ev.stopPropagation(); try{ introVideo.muted=false; }catch(e){} introSound.style.display='none'; });
+  if(introVideo) introVideo.addEventListener('click',function(){ try{ if(introVideo.muted){ introVideo.muted=false; if(introSound) introSound.style.display='none'; } }catch(e){} });
+  if(soundChip) soundChip.addEventListener('click',function(ev){ ev.stopPropagation(); try{ if(player&&player.unMute) player.unMute(); }catch(e){} soundChip.style.display='none'; });
   var customCues=null, customName='', customOffset=0;
   var CUSTOM_KEY='mm3-custsubs-'+ep.id;
   try{ var _cs=localStorage.getItem(CUSTOM_KEY); if(_cs){ var _cj=JSON.parse(_cs); if(_cj&&_cj.cues&&_cj.cues.length){ customCues=_cj.cues; customName=_cj.name||''; customOffset=_cj.offset||0; } } }catch(e){}
@@ -708,7 +758,7 @@ function setupCC(s,ep){
     player=new YT.Player('ytHost',{ videoId:ep.id, width:'100%', height:'100%',
       playerVars:{controls:0,rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'fr'},
       events:{
-        onReady:function(){ ready=true; try{ if(player.setVolume) player.setVolume(80); }catch(e){} updateUI(); },
+        onReady:function(){ ready=true; try{ if(player.setVolume) player.setVolume(80); }catch(e){} updateUI(); if(introDone) playEpisodeAuto(); },
         onStateChange:function(){ updateUI(); if(isPlaying()) showControls(); }
       } });
     window.__mm3player=player;
@@ -858,6 +908,7 @@ function setupCC(s,ep){
   if(createClose) createClose.addEventListener('click',function(ev){ ev.stopPropagation(); pendingStart=null; pendingEnd=null; editingIdx=-1; previewEnd=null; refreshCreateButtons(); if(createBar) createBar.classList.remove('open'); });
   timer=setInterval(poll,250); window.__mm3ccTimer=timer;
   loadCues().then(function(){ if(hasFR(ep)||(customCues&&customCues.length)) toggleCC(); });
+  startIntro();
 }
 function renderMesSeries(){
   var list=suivi().map(id=>byId[id]).filter(Boolean);
