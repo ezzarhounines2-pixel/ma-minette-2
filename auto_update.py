@@ -1744,18 +1744,65 @@ def _series_pour_sous_titres():
     (Sans ce repli, _texte_modele() renvoie None sur la v3 et la sonde
     comme la génération retournent 0 en silence — panne constatée 27/12.)
     """
+    def _complete_auto(series):
+        """Complète la liste des séries pour la sonde/ST : épisodes frais
+        des fichiers de suivi (futurs épisodes de track_one) et ajouts
+        automatiques pas encore fondus au catalogue (films et séries
+        Elisa/scanner/découverte du passage en cours)."""
+        par_id = {}
+        for s in series:
+            if isinstance(s, dict) and s.get('id'):
+                par_id[s['id']] = s
+                _f = os.path.join(BASE, 'donnees', '%s-episodes.json' % s['id'])
+                try:
+                    _eps = json.load(open(_f, encoding='utf-8'))
+                except Exception:
+                    _eps = None
+                if isinstance(_eps, dict) and _eps:
+                    _liste = []
+                    for _k in sorted(_eps, key=lambda x: int(x) if str(x).isdigit() else 9999):
+                        _e = _eps[_k] or {}
+                        if _e.get('id'):
+                            _liste.append({'n': int(_k) if str(_k).isdigit() else (_e.get('n') or 0),
+                                           'id': _e['id']})
+                    if _liste:
+                        s['episodes'] = _liste
+        try:
+            _auto = json.load(open(os.path.join(BASE, 'donnees', 'auto-series.json'), encoding='utf-8'))
+        except Exception:
+            _auto = []
+        if isinstance(_auto, list):
+            for _a in _auto:
+                if not isinstance(_a, dict) or not _a.get('slug') or _a['slug'] in par_id:
+                    continue
+                _ent = {'id': _a['slug'], 'titre': _a.get('titre') or _a['slug'], 'episodes': []}
+                _f = os.path.join(BASE, 'donnees', _a.get('file') or ('%s-episodes.json' % _a['slug']))
+                try:
+                    _eps = json.load(open(_f, encoding='utf-8'))
+                    if isinstance(_eps, dict):
+                        for _k in sorted(_eps, key=lambda x: int(x) if str(x).isdigit() else 9999):
+                            _e = _eps[_k] or {}
+                            if _e.get('id'):
+                                _ent['episodes'].append({'n': int(_k) if str(_k).isdigit() else (_e.get('n') or 0),
+                                                         'id': _e['id']})
+                except Exception:
+                    pass
+                series.append(_ent)
+                par_id[_a['slug']] = _ent
+        return series
+
     txt = _texte_modele()
     if txt:
         lg = _ligne_bloc(txt, 'SERIES')
         if lg:
             try:
-                return json.loads(lg.split(' = ', 1)[1][:-1])
+                return _complete_auto(json.loads(lg.split(' = ', 1)[1][:-1]))
             except Exception:
                 pass
     try:
         cat = json.load(open(os.path.join(BASE, 'donnees', 'v3-catalogue.json'), encoding='utf-8'))
         if isinstance(cat, list) and cat:
-            return cat
+            return _complete_auto(cat)
     except Exception:
         pass
     try:
@@ -1767,7 +1814,7 @@ def _series_pour_sous_titres():
         return []
     try:
         arr, _e = json.JSONDecoder().raw_decode(txt2[txt2.index('[', i):])
-        return arr if isinstance(arr, list) else []
+        return _complete_auto(arr) if isinstance(arr, list) else []
     except Exception:
         return []
 
@@ -1968,6 +2015,16 @@ def _genere_fichier_fr(vid, env, dest):
                 return ('absent', 0)
             if len(cues) < 5:
                 return ('absent', 0)
+            # Garde-fou langue réelle (30/12) : une piste libellée FR peut
+            # contenir du turc — on ne l'écrit jamais si le texte lu est
+            # turc. Les auto-traductions YouTube, elles, sont bien du
+            # français (vérifié ici) et deviennent nos fichiers maison.
+            try:
+                import subtitles_collector as _scv
+                if _scv.verdict_langue_cues(cues) == 'turc':
+                    return ('absent', 0)
+            except Exception:
+                pass
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, 'w', encoding='utf-8') as f:
                 json.dump({'cues': cues}, f, ensure_ascii=False, separators=(',', ':'))
@@ -2004,7 +2061,9 @@ def _genere_via_collecteur(vid, titre, n, env, dest):
         cap = 90
     deadline = time.time() + max(30, cap)
     if PASS_DEADLINE:
-        deadline = min(deadline, PASS_DEADLINE)
+        # Ne jamais manger la marge de publication (240 s) : un seul
+        # épisode collecté ne doit pas affamer tout le reste du passage.
+        deadline = min(deadline, PASS_DEADLINE - 240)
     if time.time() >= deadline:
         return ('delai', 0, '')
     try:
@@ -2075,16 +2134,71 @@ def genere_sous_titres(env, max_n=None):
         log("Sous-titres maison : aucun fichier à générer (file vide).")
         return 0
     a_faire.sort(key=lambda x: x[0])
-    selection = a_faire[:max_n]
     fichiers = 0
     modifies = False
     aujourdhui = now_paris().date().isoformat()
+    # Phase rapide (30/12) : les épisodes dont la sonde connaît déjà une
+    # piste FR — le plus souvent la FR auto-traduite de YouTube — sont
+    # convertis en fichiers maison EN PREMIER, sans traduction lente.
+    # Avant, ils attendaient derrière les épisodes à traduire par le
+    # collecteur (borné par le budget du passage) et n'étaient presque
+    # jamais atteints : d'où les badges FR sans aucun sous-titre visible
+    # dans le lecteur (les pistes auto-traduites ne sont pas
+    # sélectionnables via l'API YouTube embarquée). Le français réel du
+    # texte est vérifié dans _genere_fichier_fr avant écriture. Les
+    # échecs précédents passent en dernier pour laisser la place aux
+    # conversions qui réussissent.
+    # Phase rapide généralisée (30/12, demande proprio : toutes les
+    # séries, les films et les futurs) : TOUS les candidats passent par
+    # la conversion directe en premier — piste FR connue d'abord, puis
+    # les autres (jamais diagnostiqués, futurs épisodes, films) par
+    # priorité ; les échecs précédents en dernier de leur groupe. Le
+    # collecteur (traductions lentes) ne traite ensuite que les absents
+    # de cette phase directe.
+    _resultats_A = {}
+    _rapides = list(a_faire)
+    _rapides.sort(key=lambda x: (0 if (x[4] or {}).get('fr') else 1,
+                                 1 if (x[4] or {}).get('_fichier') is False else 0,
+                                 x[0], x[1], x[2]))
+    _rapides = _rapides[:max_n]
+    if _rapides:
+        log("Sous-titres maison (phase rapide) : %d épisode(s) en conversion directe (piste FR connue d'abord)." % len(_rapides))
+    for _prio, sid, n, vid, diag, titre in _rapides:
+        if PASS_DEADLINE is not None and _reste_pass() < 180:
+            log("Marge de publication atteinte (phase rapide ST) : arrêt propre, suite au prochain passage.")
+            break
+        _resultats_A[(sid, str(n))] = 'en_cours'
+        dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
+        etat, nb = _genere_fichier_fr(vid, env, dest)
+        _resultats_A[(sid, str(n))] = etat
+        entree = dict(diag or {})
+        entree['_vu'] = True
+        entree['_sonde'] = aujourdhui
+        if etat == 'ok':
+            entree.update({'fr': True, 'fr_kind': 'auto',
+                           'fr_label': 'Sous-titres français disponibles',
+                           'fr_note': '', '_fichier': True,
+                           '_source_st': 'fr-youtube-auto'})
+            fichiers += 1
+            log("  [sous-titres maison] %s ép.%s : fichier FR généré (%d cues, piste FR automatique YouTube convertie)." % (sid, n, nb))
+        elif etat == 'echec':
+            entree.update({'_fichier': False, '_echec': True})
+            log("  [sous-titres maison] %s ép.%s : YouTube a refusé — noté, nouvel essai au prochain passage." % (sid, n))
+        else:
+            entree['_fichier'] = False
+            log("  [sous-titres maison] %s ép.%s : piste FR introuvable au téléchargement — noté, nouvel essai au prochain passage." % (sid, n))
+        diag_global.setdefault(sid, {})[str(n)] = entree
+        modifies = True
+    selection = [x for x in a_faire if _resultats_A.get((x[1], str(x[2]))) in (None, 'absent')][:max_n]
     for _prio, sid, n, vid, diag, titre in selection:
         if PASS_DEADLINE is not None and _reste_pass() < 240:
             log("Marge de publication atteinte en génération ST : arrêt propre (reste au prochain passage), le site sera régénéré.")
             break
         dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
-        etat, nb = _genere_fichier_fr(vid, env, dest)
+        if _resultats_A.get((sid, str(n))) == 'absent':
+            etat, nb = 'absent', 0  # déjà tenté en phase rapide : au collecteur
+        else:
+            etat, nb = _genere_fichier_fr(vid, env, dest)
         if etat == 'echec':
             log("  [sous-titres maison] %s ép.%s : YouTube a refusé — noté, réessai dans 2 jours." % (sid, n))
             _ent_echec = dict(diag or {})
