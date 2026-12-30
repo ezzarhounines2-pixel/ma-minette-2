@@ -1,8 +1,9 @@
-/* Ma Minette — service worker : page en réseau d'abord, repli cache hors-ligne.
-   Les vidéos YouTube (autre origine) ne sont jamais interceptées.
-   v2 : purge de l'ancien cache v1 (anciennes versions bloquées sur les téléphones). */
-const CACHE = 'ma-minette-v3';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable-512.png', 'icon-maskable-192.png'];
+/* Ma Minette v3 — application installable (PWA).
+   Page : réseau d'abord (les mises à jour du robot arrivent dès l'ouverture suivante),
+   repli sur la copie en cache quand il n'y a pas de réseau.
+   Vidéos YouTube (autre origine) : jamais interceptées. */
+const CACHE = 'ma-minette-v3-pwa1';
+const ASSETS = ['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','icon-maskable-512.png','icon-maskable-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -20,20 +21,18 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put('index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('index.html'))
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put('index.html', copy));
+        return res;
+      }).catch(() => caches.match('index.html', {ignoreSearch:true}))
     );
     return;
   }
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit =>
+    caches.match(req, {ignoreSearch:true}).then(hit =>
       hit || fetch(req).then(res => {
-        if(res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       })
     )
