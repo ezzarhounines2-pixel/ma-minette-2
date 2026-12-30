@@ -2164,7 +2164,7 @@ def genere_sous_titres(env, max_n=None):
     if _rapides:
         log("Sous-titres maison (phase rapide) : %d épisode(s) en conversion directe (piste FR connue d'abord)." % len(_rapides))
     for _prio, sid, n, vid, diag, titre in _rapides:
-        if PASS_DEADLINE is not None and _reste_pass() < 180:
+        if PASS_DEADLINE is not None and _reste_pass() < 120:
             log("Marge de publication atteinte (phase rapide ST) : arrêt propre, suite au prochain passage.")
             break
         _resultats_A[(sid, str(n))] = 'en_cours'
@@ -3288,11 +3288,27 @@ def main():
         if _budget_depasse():
             log("Budget temps du passage atteint : on arrête les recherches et on publie le travail fait.")
             break
+        if _reste_pass() < 300:
+            # Réserve sous-titres (30/12) : le suivi élargi à tout le
+            # catalogue consommait tout le budget avant la génération ST,
+            # qui ne créait jamais rien. On garde 300 s pour la suite du
+            # passage (génération ST d'abord, voir plus bas).
+            log("Réserve de fin de passage : on arrête les recherches d'épisodes ici pour laisser le temps aux sous-titres.")
+            break
         try:
             if track_one(title, show_id, path, today_iso, env, channel):
                 changed = True
         except Exception as e:
             log(f"« {title} » : erreur inattendue ({e}) — on passe à la série suivante, nouvel essai au prochain passage.")
+    # Sous-titres maison : génération des fichiers FR pour les épisodes
+    # qui n'en ont pas encore — présents et futurs, automatiquement.
+    try:
+        _fichiers_st = genere_sous_titres(env)
+        if _fichiers_st:
+            changed = True
+            log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
+    except Exception as e:
+        log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
     # Résumés officiels (turc) des séries suivies : récupération légère réessayée
     # à chaque passage tant que la page de l'épisode n'est pas encore en ligne.
     try:
@@ -3345,26 +3361,17 @@ def main():
     # Placé AVANT les sous-titres maison (30/12) : auparavant il tournait
     # après eux et le budget du passage était déjà consommé.
     try:
-        if _reste_pass() > 240 and decouvre_series_media():
+        if _reste_pass() > 150 and decouvre_series_media():
             changed = True
     except Exception as e:
         log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
     # Films turcs récents repérés dans les médias (auto, 30/12) : ajoutés au
     # catalogue seulement si le film complet officiel est sur YouTube.
     try:
-        if _reste_pass() > 240 and _decouvre_films_media(env):
+        if _reste_pass() > 150 and _decouvre_films_media(env):
             changed = True
     except Exception as e:
         log("Découverte de films interrompue (%s) — nouvel essai au prochain passage." % e)
-    # Sous-titres maison : génération des fichiers FR pour les épisodes
-    # qui n'en ont pas encore — présents et futurs, automatiquement.
-    try:
-        _fichiers_st = genere_sous_titres(env)
-        if _fichiers_st:
-            changed = True
-            log("Sous-titres maison : %d nouveau(x) fichier(s) — le site sera mis à jour." % _fichiers_st)
-    except Exception as e:
-        log("Génération des sous-titres maison interrompue (%s) — nouvel essai au prochain passage." % e)
     # Extras (mission 29/12 : maximum d'infos par série/épisode) : récolte
     # bornée des vidéos officielles autour des épisodes (making-of, fragmans,
     # best-of, scènes, interviews…) dans donnees/extras.json. L'affichage sur
