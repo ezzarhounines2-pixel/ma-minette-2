@@ -857,7 +857,7 @@ function setupCC(s,ep){
   var createClose=document.getElementById('mmCreateClose');
   if(createClose) createClose.addEventListener('click',function(ev){ ev.stopPropagation(); pendingStart=null; pendingEnd=null; editingIdx=-1; previewEnd=null; refreshCreateButtons(); if(createBar) createBar.classList.remove('open'); });
   timer=setInterval(poll,250); window.__mm3ccTimer=timer;
-  loadCues();
+  loadCues().then(function(){ if(hasFR(ep)||(customCues&&customCues.length)) toggleCC(); });
 }
 function renderMesSeries(){
   var list=suivi().map(id=>byId[id]).filter(Boolean);
