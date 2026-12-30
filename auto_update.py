@@ -506,6 +506,40 @@ def maybe_run_discovery():
     except Exception:
         pass
 
+def _web_scanner(env):
+    """Scanner web (web_scanner.py) : lit les sources de titres (TVMaze, DiziLuma,
+    Elisa, AHS, actualités), enregistre les séries jamais vues dans
+    donnees/nouvelles-series-web.json, enquête (TVMaze + chaîne YouTube
+    officielle) sur quelques candidates par passage et ajoute automatiquement
+    celles qui sont prêtes. Borné en temps : ne retarde jamais la publication.
+    Retourne le nombre de séries ajoutées au site ce passage."""
+    path = os.path.join(BASE, 'web_scanner.py')
+    if not os.path.exists(path):
+        return 0
+    reste = _reste_pass()
+    if PASS_DEADLINE is not None and reste < 150:
+        log("Scanner web sauté ce passage (budget global presque épuisé).")
+        return 0
+    budget = min(210, reste - 60) if PASS_DEADLINE is not None else 210
+    if budget < 45:
+        return 0
+    ajoutes = 0
+    try:
+        r = subprocess.run([sys.executable, path, '--write-auto',
+                            '--max-investigations', '4',
+                            '--budget-seconds', str(int(budget))],
+                           capture_output=True, text=True, timeout=int(budget) + 45,
+                           cwd=BASE, env=env)
+        for ligne in (r.stdout + r.stderr).splitlines():
+            if ligne.startswith('SCANNER_'):
+                log("  [scanner-web] " + ligne)
+                if ligne.startswith('SCANNER_AUTO_AJOUTE'):
+                    ajoutes += 1
+    except Exception as e:
+        log(f"Scanner web interrompu ({e}) — nouvel essai au prochain passage.")
+    return ajoutes
+
+
 def _tracked_list():
     tracked = [('Karakuyu', '96366', os.path.join(DATA, 'karakuyu-episodes.json'), 'Kanal D')]
     try:
@@ -1388,6 +1422,129 @@ def inject_affiches():
 LANGUES_FILE = os.path.join(BASE, 'donnees', 'langues-episodes.json')
 LANGUES_SEED = os.path.join(BASE, 'langues-episodes.json')  # amorce éventuelle à la racine
 PROBE_MAX = int(os.environ.get('MA_MINETTE_PROBE_MAX', '40') or '40')
+
+
+def _maj_grille_series():
+    """Reconstruit la grille statique de la page Séries (#mmSeriesGrid) depuis
+    les données fraîches SERIES.
+
+    Pourquoi : le modèle complet contient une grille figée (28 affiches
+    manuelles au départ) que applique_modele() préserve telle quelle — les
+    séries ajoutées automatiquement (auto-series, puis Elisa) étaient donc
+    dans les données du site mais INVISIBLES sur la page Séries (capture
+    propriétaire : « 28 séries turques » alors que SERIES en compte 40).
+    Ici, on régénère les cartes depuis SERIES (titre, nb d'épisodes) avec
+    les affiches déjà injectées dans AFFICHES (data URIs du modèle pour les
+    anciennes, URLs pour les auto), l'ancien statut d'affichage conservé
+    pour les séries déjà présentes, et les compteurs de filtres recalculés.
+    Retourne True si le fichier a été modifié."""
+    import html as _h
+    site = os.path.join(BASE, 'site', 'index.html')
+    try:
+        txt = open(site, encoding='utf-8').read()
+    except Exception:
+        return False
+    if 'id="mmSeriesGrid"' not in txt or 'const SERIES' not in txt:
+        return False
+    i = txt.find('const SERIES = ')
+    if i < 0:
+        return False
+    try:
+        arr, _fin = json.JSONDecoder().raw_decode(txt[txt.index('[', i):])
+    except Exception:
+        return False
+    if not isinstance(arr, list) or not arr:
+        return False
+
+    def _bloc_var(nom):
+        m = re.search(r'var ' + nom + r'\s*=\s*', txt)
+        if not m:
+            return {}
+        try:
+            obj, _e = json.JSONDecoder().raw_decode(txt[txt.index('{', m.end()):])
+            return obj if isinstance(obj, dict) else {}
+        except Exception:
+            return {}
+
+    affiches = _bloc_var('AFFICHES')
+    focales = _bloc_var('AFFICHES_FOCALE')
+    old_src, old_dispo = {}, {}
+    for m in re.finditer(r'<a class="mm-sg-card" data-mmdispo="([^"]+)" href="#/serie/([^"]+)"(.*?)</a>', txt, re.S):
+        dispo, sid, inner = m.group(1), m.group(2), m.group(3)
+        old_dispo[sid] = dispo
+        im = re.search(r'<img data-aff="[^"]+" src="([^"]+)"', inner)
+        if im:
+            old_src[sid] = im.group(1)
+
+    def _dispo(s, sid):
+        if sid in old_dispo:
+            return old_dispo[sid]
+        try:
+            manq = int(s.get('dispo_nb_manquants') or 0)
+        except Exception:
+            manq = 0
+        em = s.get('episodes_manquants')
+        if manq > 0 or (isinstance(em, list) and em):
+            return 'incomplet'
+        return 'complet' if s.get('statut') == 'Terminée' else 'encours'
+
+    cartes = []
+    comptes = {'complet': 0, 'encours': 0, 'incomplet': 0}
+    for s in arr:
+        if not isinstance(s, dict):
+            continue
+        sid = (s.get('id') or s.get('slug') or '').strip()
+        if not sid:
+            continue
+        titre = (s.get('titre') or sid).strip()
+        nb = len(s.get('episodes') or [])
+        dispo = _dispo(s, sid)
+        comptes[dispo] = comptes.get(dispo, 0) + 1
+        src = old_src.get(sid) or affiches.get(sid) or ''
+        if not isinstance(src, str):
+            src = ''
+        if not src and isinstance(s.get('affiche'), str) and s['affiche'].startswith(('http', 'data:')):
+            src = s['affiche']
+        style = ''
+        if isinstance(focales.get(sid), str) and focales[sid]:
+            style = f' style="object-position:{_h.escape(focales[sid], quote=True)}"'
+        cartes.append((_elisa_norm(titre),
+                       f'<a class="mm-sg-card" data-mmdispo="{dispo}" href="#/serie/{_h.escape(sid, quote=True)}">'
+                       f'<span class="mm-sg-poster"><img data-aff="{_h.escape(sid, quote=True)}" '
+                       f'src="{_h.escape(src, quote=True)}"{style} alt="" decoding="async" onerror="this.remove()"></span>'
+                       f'<span class="mm-sg-t">{_h.escape(titre)}</span>'
+                       f'<span class="mm-sg-m">{nb} épisode{"s" if nb != 1 else ""}</span></a>'))
+    if not cartes:
+        return False
+    cartes.sort(key=lambda x: x[0])
+    total = len(cartes)
+    inner = ('<div class="mm-sg-head"><h2>Séries</h2></div>'
+             f'<p class="mm-sg-sub">{total} séries — touche une affiche pour ouvrir la fiche</p>'
+             '<div id="mmSeriesFilters" role="group" aria-label="Filtrer les séries">'
+             f'<button type="button" class="mm-sf-chip is-on" data-mmfilter="all">Toutes ({total})</button>'
+             f'<button type="button" class="mm-sf-chip" data-mmfilter="complet">Complètes ({comptes["complet"]})</button>'
+             f'<button type="button" class="mm-sf-chip" data-mmfilter="encours">En production ({comptes["encours"]})</button>'
+             f'<button type="button" class="mm-sf-chip" data-mmfilter="incomplet">Incomplètes ({comptes["incomplet"]})</button>'
+             '</div><div class="mm-sgrid">' + ''.join(c for _k, c in cartes) + '</div>')
+    racine = '<div id="mmSeriesGrid">'
+    debut = txt.find(racine)
+    if debut < 0:
+        return False
+    debut_contenu = debut + len(racine)
+    sgrid = txt.find('<div class="mm-sgrid">', debut_contenu)
+    if sgrid < 0:
+        return False
+    fin_sgrid = txt.find('</div></div>', sgrid)
+    if fin_sgrid < 0:
+        return False
+    nouveau = txt[:debut_contenu] + inner + txt[fin_sgrid + len('</div>'):]
+    if nouveau == txt:
+        return False
+    with open(site, 'w', encoding='utf-8') as f:
+        f.write(nouveau)
+    log(f"Page Séries régénérée : {total} affiches (complètes {comptes['complet']}, "
+        f"en production {comptes['encours']}, incomplètes {comptes['incomplet']}).")
+    return True
 
 
 def _detecte_langues(info):
@@ -2825,6 +2982,17 @@ def main():
             changed = True
     except Exception as e:
         log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Scanner web : découverte de nouvelles séries sur les sources du web
+    # (TVMaze, DiziLuma, Elisa, AHS, actualités) — enregistrement des inconnues,
+    # enquête TVMaze + chaîne officielle, ajout auto si prête. Borné (4 enquêtes).
+    try:
+        if _reste_pass() > 150:
+            _aj_scan = _web_scanner(env)
+            if _aj_scan:
+                changed = True
+                log(f"[scanner-web] {_aj_scan} nouvelle(s) série(s) ajoutée(s) au catalogue ce passage.")
+    except Exception as e:
+        log("Scanner web interrompu (%s) — nouvel essai au prochain passage." % e)
     # Bientôt en production : affiches + résumés FR des séries annoncées (auto).
     try:
         if _reste_pass() > 90 and enrichit_veille():
@@ -2864,6 +3032,14 @@ def main():
             log("Affiches automatiques injectées dans le site régénéré.")
     except Exception as e:
         log(f"Injection des affiches ignorée ({e}) — le site reste tel que régénéré.")
+    # Page Séries : la grille statique du modèle (28 affiches figées) est
+    # reconstruite depuis les données fraîches — sinon les séries ajoutées
+    # automatiquement restent invisibles sur cette page (capture 27/12).
+    try:
+        if _maj_grille_series():
+            changed = True
+    except Exception as e:
+        log(f"Régénération de la page Séries ignorée ({e}) — la grille reste telle quelle.")
     # Modules d'accueil (Nouveautés / Prochainement) synchronisés avec
     # les données fraîches du site, à chaque passage.
     try:
