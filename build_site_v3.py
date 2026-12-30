@@ -248,6 +248,8 @@ def applique_langues(cat):
                     e['id'] = vid
                     e['remplacee'] = True
 
+EPISODES_OFFICIELS_AJOUTES = {'ask-laftan-anlamaz': ['JTbWF3cwehg', '1PM3gnwsrjA', '5965voIZP90', 'b-Japoq_Ufo', 'j9TRSIRroA4', 'cr_2unQnEyI', 'eJTqg0c1djA', 'xqYpos99WDw', 'IWdGlCjBEb0', 'I9us60UMZVU', 'Dr7g80wr8HY', 'OQdTUdaVzxs', 'VeptMZJAWGg', '0WGTRRXM_yc', '35pzvI779nc', 'WYoftRegViA', 'k-KllxsEGpQ', '-Jc_y5RZfcM', 'K9B06bZs7X0', 'EpAfUufXhLs', 'mqy4uJiv4n4', '7wbNLM3majs', 'yw0XMYGgasA', 'ZZwWeaQMG94', 'z_i2gFiOeXc', 'RENZcdfoS0c', 'qCNsvCWsFr8', 'AyvQek2TmP4', '356ZWOJa_cw', 'XV0tVkBnGS8', 'VO_YwU8SOIo'], 'zumruduanka': ['M_8Vslz220Q', 'Ca99UVbfJio', 'tURlS--GxCQ', 'HJlBnB1S_jI', 'FOrHJpeZAng', 'm40xrj2qVjY', 'gUEzP2EORHM', 'Gdd_ODYkOdg', 'a8lCX5kzhv0', '3iLMfizI4XY', 'qvlvPaLspyQ', 'S5x68I-zRQ0', 'ct2DoTM1WvQ', 'N3SkS71S2QI', 'EOnpMfg57LQ', 'M64IV6Uzkqc', 'kfTDNz43Mig', 'kHKlFzsTOkw', 'XjWCRKoq3TA', 'YopWCzBurCo', 'FcYYFUFYU2U', 'hyz_zoQHTSU', 'C9ZLhKRyjko', 'd50rU95Gdvc', 'gP9nb3BmPDI', '8Jb5VKyB2gM'], 'ask-mantik-intikam': ['Tf-zS0eoGKs', '85zvTJQLEMI', 'ww08032AdLA', 'h_sQa3yRx8I', 'N1VzKHRIUXE', 'mgieOCv4Fa8', '21dgMybqPkE', 'HskUu6qgPro', 'F4ozhP82KdE', 'GMA4mWIcXZk', 'WbREFU4sB2M', 'NK0p_no0b-4', '2J8Z3AtmOzc', 'rEv2ejYSvEU', 'xTs09L80vJ0', 'F2teFiHrUQg', 'zaP5GMMQq3Q', 'KOOpqdKlNVU', 'tVidQW4bj8Y', '1y-BHEaFjw0', '8z2Vi18fIiY', '3Eu9CCbRMqk', 'rKlbU96KQLY', 'AE1YB8NU3bU', 'VVm7yM9bxC8', 'DLqDk3d2Gcc', 'i5bWftSOmcI', 'zrVKxeH6SOY', 'Y7mq41-tCM8', '0WvQGT3tx3M', 'Q_tv7nplRLk', '91UjAlaeoNY', '9cPmSMzVCLI', 'g-wy2DLKohA', 'yuzHjr_FfPo', 'qCRQxPmknsg', 'I1BJeHAIBJg', 'oLlcxiLqGXw', 'HG7lhV9mJtY', 'J1vukkZmaVY', 'ctv7hyd_A6k', 'W5Bf9uYouZs'], 'atesbocegi': ['pm0Hr0yHnp8', '2pgpInnHBTw', '2JcjNFyohto', 'ITd9dOEuKIA', 'A6CcaUdli_k', 'TfCXgGRnKik', 'Rpkoh6-D_-g', 'Ry9L5pInb0M', 'epmjNSpI9sY', 'CH2xWhHRzDg', 'TWcp7q2_yoU', '_9n24b2sKAs', 'TMDXpJTUrCI', 'VQU-5Or0UTY', 'R3gzfN1KbUQ', 'igrDnL2nEZo', '9WefWob5zJc'], 'carpisma': ['t2lI5YFLpW0', 'AeB-ZkbyZ0o', '-LQxwi0NiE4', 'ynCTWxIx7Jw', 'LVNRfvTFUn0', 'Cf8iMKsu07k', 'kNcMaGdrVTc', '7v2cFsKLo4k', 'kkh-rv6S6wM', 'ikBu5AiF-Sk', 'dn3Jv8e8POk', '9LDO9kji9v0', 'n79zHwQgpt8', '2H11JBaxlkw', '9waz3PL5e1w', '8t9H-9_4yQU', 'kaIV7R3vPcs', '6ZLVm5m6mTw', 'ZSfFv_5ywZU', '-1XfcVYzyQU', 'iQUa8yKXXVw', 'dNF3gjMKXa4', '7eGII9ehnWo', 'lsxzDkPoe3o'], 'uyanis-buyuk-selcuklu': ['qzG81Svxnzg', '9Kzt3AnwM-o', '96vd-I5fq9c', 'pEW-mI3I7JI', 'zu57B-Qg3VI', 'yYIkPzpwAyg', 'hGRcP2cNN-E', '6E1_DsMlQQs', 'kgxCubMkIzs', 'pukt2si6QO0', 'x8gfcFT4psc', '9IEWcUXzXOQ', 'UgfsYUHxozs', 'SZGxmSt2Lwc', 'HdOc-bmo-zI', 'GxDc1NJJmq4', '4GJiOWIHKpw', 'P8Sreszongk', '_3wXvP6JP9k', 'lbHnICAb87Q', '4qS4Mx_d7LY', '3DAx2zmv6nI', '6JZKbrRO-E4', 'nBpORh4rALc', 'V4hrt1tvUU0', '2-vCfygHXTw', 'auurC2V_8Jo']}
+
 def main():
     os.makedirs(os.path.dirname(SITE), exist_ok=True)
     os.makedirs(DATA, exist_ok=True)
@@ -289,6 +291,10 @@ def main():
     for s in cat:
         if isinstance(s, dict) and s.get('id'):
             s['episodes'] = eps_from_file(s['id'], s.get('episodes') or [])
+    for _s in cat:
+        if isinstance(_s, dict) and _s.get('id') in EPISODES_OFFICIELS_AJOUTES and not _s.get('episodes'):
+            _ids = EPISODES_OFFICIELS_AJOUTES[_s['id']]
+            _s['episodes'] = [{'n': _i + 1, 'id': _v, 'titre': '%s %d. Bölüm' % (_s.get('titre') or _s['id'], _i + 1)} for _i, _v in enumerate(_ids)]
     applique_langues(cat)
     # nouveautés : ajouts récents (45 j) sinon ancien bloc, sinon plus grosses séries
     auj = datetime.now().date()
