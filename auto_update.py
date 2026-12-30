@@ -3010,12 +3010,15 @@ def main():
     # publié même sans nouvel épisode (sinon le site en ligne reste figé).
     # Le modèle complet est photographié AVANT régénération : le générateur ne
     # produit que la base du site, le modèle réinjecte affiches + page Séries.
-    modele_txt = _texte_modele()
-    b = subprocess.run([sys.executable, os.path.join(BASE, 'build_site.py')],
+    _builder_v3 = os.path.join(BASE, 'build_site_v3.py')
+    _mode_v3 = os.path.exists(_builder_v3)
+    modele_txt = None if _mode_v3 else _texte_modele()
+    _builder = _builder_v3 if _mode_v3 else os.path.join(BASE, 'build_site.py')
+    b = subprocess.run([sys.executable, _builder],
                        capture_output=True, text=True, cwd=BASE, timeout=240)
-    log("Site régénéré : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
+    log("Site régénéré (" + ("v3" if _mode_v3 else "classique") + ") : " + (b.stdout.strip().splitlines() or ['(sans sortie)'])[-1])
     if b.returncode != 0:
-        log(f"ERREUR build_site.py : {b.stderr[-2000:]}")
+        log(f"ERREUR générateur ({os.path.basename(_builder)}) : {b.stderr[-2000:]}")
         return 1
     # Modèle complet : recoudre les données fraîches dans le modèle (affiches,
     # page Séries, badges manquants) pour ne jamais les perdre.
@@ -3050,13 +3053,13 @@ def main():
     # Thème v42 (29/12) : appliqué au site régénéré à chaque passage pour ne
     # plus être écrasé par la régénération (le dépôt manuel dans public/ l'était).
     try:
-        if applique_theme_v42(os.path.join(BASE, 'site', 'index.html')):
+        if not _mode_v3 and applique_theme_v42(os.path.join(BASE, 'site', 'index.html')):
             changed = True
     except Exception as e:
         log(f"Thème v42 ignoré ({e}) — le site reste tel que régénéré.")
     # Refonte v2 (29/12) : accueil épurée + navigation unifiée, après le thème.
     try:
-        if applique_refonte_v2(os.path.join(BASE, 'site', 'index.html')):
+        if not _mode_v3 and applique_refonte_v2(os.path.join(BASE, 'site', 'index.html')):
             changed = True
     except Exception as e:
         log(f"Refonte v2 ignorée ({e}) — le site reste tel que régénéré.")
