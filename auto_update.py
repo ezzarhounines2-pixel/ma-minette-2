@@ -495,7 +495,7 @@ def maybe_run_discovery():
     log("Passage de découverte de nouvelles séries turques…")
     try:
         r = subprocess.run([sys.executable, os.path.join(BASE, 'discover_series.py')],
-                           capture_output=True, text=True, timeout=max(30, min(600, _reste_pass())), cwd=BASE)
+                           capture_output=True, text=True, timeout=max(30, min(240, _reste_pass())), cwd=BASE)
         for line in (r.stdout + r.stderr).splitlines()[-6:]:
             log("  [découverte] " + line)
     except Exception as e:
@@ -520,13 +520,13 @@ def _web_scanner(env):
     if PASS_DEADLINE is not None and reste < 150:
         log("Scanner web sauté ce passage (budget global presque épuisé).")
         return 0
-    budget = min(210, reste - 60) if PASS_DEADLINE is not None else 210
+    budget = min(270, reste - 60) if PASS_DEADLINE is not None else 270
     if budget < 45:
         return 0
     ajoutes = 0
     try:
         r = subprocess.run([sys.executable, path, '--write-auto',
-                            '--max-investigations', '4',
+                            '--max-investigations', '6',
                             '--budget-seconds', str(int(budget))],
                            capture_output=True, text=True, timeout=int(budget) + 45,
                            cwd=BASE, env=env)
@@ -540,16 +540,129 @@ def _web_scanner(env):
     return ajoutes
 
 
-def _tracked_list():
+def _tvmaze_resout(titre, deadline):
+    """Identifiant TVMaze d'une série par nom exact (pays TR si précisé).
+    None si introuvable ou délai dépassé — jamais d'exception propagée."""
+    if time.time() > deadline:
+        return None
+    try:
+        req = urllib.request.Request(
+            'https://api.tvmaze.com/search/shows?q=' + urllib.parse.quote(titre),
+            headers={'User-Agent': 'Mozilla/5.0'})
+        res = json.load(urllib.request.urlopen(req, timeout=12))
+    except Exception:
+        return None
+    cle = _nom_normalise(titre)
+    for item in res or []:
+        sh = (item or {}).get('show') or {}
+        if _nom_normalise(sh.get('name')) != cle:
+            continue
+        pays = (((sh.get('network') or {}).get('country') or {}).get('code')
+                or (((sh.get('webChannel') or {}).get('country') or {}).get('code')))
+        if pays and pays != 'TR':
+            continue
+        if sh.get('id'):
+            return sh.get('id')
+    return None
+
+
+def _tracked_list(env=None, deadline=None):
+    """Séries suivies pour les nouveaux épisodes (track_one) :
+    Karakuyu (historique), séries auto-ajoutées (Elisa/scanner), ET toutes
+    les séries du catalogue de base en cours ou incomplètes (30/12 :
+    auparavant, seuls Karakuyu et les ajouts auto étaient suivis — les
+    séries du catalogue de base ne recevaient jamais leurs nouveaux
+    épisodes). Pour le catalogue de base, l'identifiant TVMaze est résolu
+    par nom exact (borné : 5 résolutions/passage, deadline) puis persisté
+    (v3-catalogue.json + donnees/tracked-map.json) ; la chaîne YouTube
+    officielle est résolue via _elisa_find_channel seulement si absente.
+    Les films (type='film') ne sont jamais suivis épisode par épisode."""
     tracked = [('Karakuyu', '96366', os.path.join(DATA, 'karakuyu-episodes.json'), 'Kanal D')]
+    vus = {'karakuyu'}
     try:
         auto = json.load(open(os.path.join(DATA, 'auto-series.json'), encoding='utf-8'))
         for a in auto:
-            if a.get('tvmaze_id'):
-                tracked.append((a['titre'], str(a['tvmaze_id']),
-                                os.path.join(DATA, a['file']), a.get('chaine')))
+            try:
+                if a.get('tvmaze_id') and a.get('file') and a.get('type') != 'film':
+                    tracked.append((a['titre'], str(a['tvmaze_id']),
+                                    os.path.join(DATA, a['file']), a.get('chaine')))
+                    vus.add(a.get('slug') or os.path.basename(a['file']).replace('-episodes.json', ''))
+            except Exception:
+                continue
     except Exception:
         pass
+    # --- Catalogue de base : suivi des séries en cours ou incomplètes
+    try:
+        cat = json.load(open(os.path.join(DATA, 'v3-catalogue.json'), encoding='utf-8'))
+        if not isinstance(cat, list):
+            cat = []
+    except Exception:
+        cat = []
+    try:
+        tmap = json.load(open(os.path.join(DATA, 'tracked-map.json'), encoding='utf-8'))
+        if not isinstance(tmap, dict):
+            tmap = {}
+    except Exception:
+        tmap = {}
+    try:
+        cmap = json.load(open(os.path.join(DATA, 'channel-map.json'), encoding='utf-8'))
+        if not isinstance(cmap, dict):
+            cmap = {}
+    except Exception:
+        cmap = {}
+    resoudre = env is not None and deadline is not None
+    modif_cat = modif_maps = False
+    resolutions = 0
+    for s in cat:
+        if not isinstance(s, dict):
+            continue
+        slug = s.get('id')
+        if not slug or slug in vus or s.get('type') == 'film':
+            continue
+        statut = norm(s.get('statut') or '')
+        if statut not in ('en cours', '') and len(s.get('episodes') or []) >= 5:
+            continue  # terminée et complète : aucun nouvel épisode attendu
+        titre = s.get('titre') or s.get('titre_fr') or slug
+        sid = s.get('tvmaze_id') or (tmap.get(slug) or {}).get('tvmaze_id')
+        chaine = s.get('chaine') or ''
+        if not sid and resoudre and resolutions < 5 and time.time() < deadline:
+            sid = _tvmaze_resout(titre, deadline)
+            resolutions += 1
+            if sid:
+                s['tvmaze_id'] = sid
+                tmap[slug] = {'tvmaze_id': sid}
+                modif_cat = modif_maps = True
+                log(f"  [suivi] « {titre} » lié à TVMaze #{sid} — suivi des nouveaux épisodes activé.")
+        if not sid:
+            continue
+        if (not chaine or norm(chaine).startswith('a annoncer')) and slug not in cmap \
+                and resoudre and time.time() < deadline:
+            try:
+                _cid, _cname = _elisa_find_channel(titre, env, deadline)
+            except Exception:
+                _cid, _cname = None, ''
+            if _cid:
+                cmap[slug] = [_cid, _cname]
+                modif_maps = True
+                if _cname:
+                    chaine = _cname
+                log(f"  [suivi] « {titre} » : chaîne officielle reliée ({chaine}).")
+        vus.add(slug)
+        tracked.append((titre, str(sid), os.path.join(DATA, slug + '-episodes.json'), chaine or None))
+    if modif_maps:
+        try:
+            with open(os.path.join(DATA, 'tracked-map.json'), 'w', encoding='utf-8') as f:
+                json.dump(tmap, f, ensure_ascii=False, indent=1)
+            with open(os.path.join(DATA, 'channel-map.json'), 'w', encoding='utf-8') as f:
+                json.dump(cmap, f, ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+    if modif_cat:
+        try:
+            with open(os.path.join(DATA, 'v3-catalogue.json'), 'w', encoding='utf-8') as f:
+                json.dump(cat, f, ensure_ascii=False, indent=1)
+        except Exception:
+            pass
     return tracked
 
 def _load_site_nums(tracked):
@@ -2349,6 +2462,139 @@ def decouvre_series_media(max_ajouts=2):
     return ajouts
 
 
+def _decouvre_films_media(env, max_ajouts=1):
+    """Découverte de films turcs récents (30/12) : titres repérés dans les
+    actualités cinéma (Birsen Altuntaş), validés sur YouTube par une vidéo
+    COMPLÈTE officielle (chaîne réseau/producteur reconnue, intégrée,
+    ≥ 1 h) — jamais un simple fragman. Le film est ajouté au catalogue
+    comme type='film' avec donnees/<slug>-episodes.json {'1': …}, donc
+    publié dès le passage suivant avec les épisodes trouvés. Borné :
+    3 candidates au plus, deadline courte, n'ajoute jamais rien de douteux.
+    Retourne le nombre de films ajoutés."""
+    if _pass_depasse():
+        return 0
+    import html as _html
+    deadline = time.time() + 180
+    if PASS_DEADLINE is not None:
+        deadline = min(deadline, PASS_DEADLINE - 60)
+    titres_connus = set()
+    for _f in ('v3-catalogue.json', 'auto-series.json'):
+        try:
+            _d = json.load(open(os.path.join(DATA, _f), encoding='utf-8'))
+        except Exception:
+            continue
+        for _s in (_d if isinstance(_d, list) else []):
+            if isinstance(_s, dict):
+                for _k in ('titre', 'titre_fr', 'titre_en'):
+                    if _s.get(_k):
+                        titres_connus.add(_nom_normalise(_s[_k]))
+                if _s.get('slug'):
+                    titres_connus.add(_nom_normalise(_s['slug'].replace('-', ' ')))
+    candidats = {}
+    _pages = []
+    for _u in ('https://www.birsenaltuntas.com/dizi/', 'https://www.birsenaltuntas.com/'):
+        if time.time() > deadline:
+            break
+        try:
+            req = urllib.request.Request(_u, headers={'User-Agent': 'Mozilla/5.0'})
+            _pages.append(urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace'))
+        except Exception:
+            pass
+    try:
+        for m in re.finditer(r'<a[^>]+href="(https://www\.birsenaltuntas\.com/[^"]+)"[^>]*>(.*?)</a>', '\n'.join(_pages), re.S):
+            txt = _html.unescape(' '.join(re.sub('<[^>]+>', ' ', m.group(2)).split()))
+            for pat in (r'^“([^”]{2,45})”\s+filmi', r'^([^“”:,;()]{2,45}?)\s+filminin\b',
+                        r'^([^“”:,;()]{2,45}?)\s+filmiyle\b', r'^([^“”:,;()]{2,45}?)\s+filmi\b',
+                        r'^([^“”:,;()]{2,45}?)\s+adlı filminin?\b'):
+                mm = re.search(pat, txt)
+                if not mm:
+                    continue
+                cand = ' '.join(mm.group(1).split()).strip(' “”"\'')
+                mots = cand.split()
+                if not (1 <= len(mots) <= 5) or len(cand) < 3:
+                    continue
+                if cand.lower().startswith(('yeni ', 'bir ', 'bu ', 'şu ')) or 'dizi' in cand.lower():
+                    continue
+                cle = _nom_normalise(cand)
+                if cle and cle not in titres_connus and cle not in candidats:
+                    candidats[cle] = cand
+                break
+            if len(candidats) >= 3:
+                break
+    except Exception:
+        return 0
+    if not candidats:
+        return 0
+    aujourdhui = now_paris().date().isoformat()
+    auto_path = os.path.join(DATA, 'auto-series.json')
+    try:
+        auto = json.load(open(auto_path, encoding='utf-8'))
+        if not isinstance(auto, list):
+            auto = []
+    except Exception:
+        auto = []
+    ajouts = 0
+    for cle, cand in candidats.items():
+        if ajouts >= max_ajouts or time.time() > deadline:
+            break
+        mots = [w for w in cle.split() if len(w) > 2]
+        meilleur = None
+        for q in (f'{cand} filmi full izle', f'{cand} full film'):
+            if time.time() > deadline:
+                break
+            try:
+                _res = ytsearch(q, env, n=6)
+            except Exception:
+                _res = []
+            for d in _res:
+                t = d.get('title') or ''
+                dur = d.get('duration') or 0
+                if dur < 3600 or dur > 14400:
+                    continue  # film complet seulement (pas de fragman)
+                if any(k.lower() in t.lower() for k in _ELISA_EXCL_KW):
+                    continue
+                nt = norm(t)
+                if mots and sum(1 for w in mots if w in nt) < max(1, len(mots) // 2):
+                    continue
+                ch = d.get('channel') or ''
+                nch = norm(ch)
+                score = 0
+                if nch in _ELISA_NETWORKS:
+                    score += 2
+                if 'resmi' in nch or 'official' in nch:
+                    score += 2
+                if 'yapim' in nch:
+                    score += 1
+                if score >= 2:
+                    meilleur = (d, ch)
+                    break
+            if meilleur:
+                break
+        if not meilleur:
+            log(f"[films-auto] « {cand} » : aucun film complet officiel intégré trouvé — rien ajouté, on essaiera un autre titre.")
+            continue
+        d, ch = meilleur
+        if oembed_code(d['id']) != 200:
+            log(f"[films-auto] « {cand} » : vidéo complète non intégrable — rien ajouté.")
+            continue
+        slug = _mm_slug(cand) or 'film-auto'
+        if os.path.exists(os.path.join(DATA, slug + '-episodes.json')) or any(isinstance(a, dict) and a.get('slug') == slug for a in auto):
+            slug = slug + '-film'
+        ep = {'1': {'id': d['id'], 'titre': f'{cand} — Film complet', 'oembed': 200}}
+        with open(os.path.join(DATA, slug + '-episodes.json'), 'w', encoding='utf-8') as f:
+            json.dump(ep, f, ensure_ascii=False, indent=1)
+        auto.append({'slug': slug, 'titre': cand, 'titre_fr': cand, 'titre_en': cand,
+                     'type': 'film', 'pays': 'Turquie', 'categorie': 'Film',
+                     'chaine': ch, 'genre': [], 'casting': [], 'synopsis': '',
+                     'statut': 'Film', 'note': '', 'affiche': '', 'annees': '',
+                     'added': aujourdhui, 'maj': aujourdhui, 'badge': 'NOUVEAU',
+                     'file': slug + '-episodes.json'})
+        with open(auto_path, 'w', encoding='utf-8') as f:
+            json.dump(auto, f, ensure_ascii=False, indent=1)
+        ajouts += 1
+        log(f"[films-auto] Film ajouté au catalogue : « {cand} » ({ch}) — vidéo complète officielle intégrée.")
+    return ajouts
+
 def enrichit_actu():
     """Fil d'actualité des séries annoncées : les pages d'actualité (Dizilah,
     Birsen Altuntaş) sont relues à chaque passage ; les nouveautés sont
@@ -2900,7 +3146,7 @@ def main():
     espace_ok = disk_guard()
     env = ensure_env()
     today_iso = now_paris().date().isoformat()
-    tracked = _tracked_list()
+    tracked = _tracked_list(env, time.time() + 150)
     changed = False
     global SEARCH_DEADLINE, PASS_DEADLINE
     SEARCH_DEADLINE = time.time() + SEARCH_BUDGET_SECONDS
@@ -2915,6 +3161,15 @@ def main():
             log(f"[elisa-ajouts] {_aj_elisa} série(s) Elisa ajoutée(s) au catalogue ce passage.")
     except Exception as e:
         log(f"Ajout des séries Elisa interrompu ({e}) — nouvel essai au prochain passage.")
+    # Découverte hebdomadaire (30/12) : lancée maintenant, en début de
+    # passage. Auparavant elle tournait en toute fin, après les
+    # sous-titres : le budget global (480 s) était déjà épuisé et elle
+    # était presque toujours sautée — d'où l'impression de catalogue figé.
+    if espace_ok:
+        try:
+            maybe_run_discovery()
+        except Exception as e:
+            log(f"Découverte hebdomadaire interrompue ({e}) — nouvel essai au prochain passage.")
     for title, show_id, path, channel in tracked:
         if _budget_depasse():
             log("Budget temps du passage atteint : on arrête les recherches et on publie le travail fait.")
@@ -2971,6 +3226,22 @@ def main():
             log("Sous-titres : %d nouvelle(s) piste(s) détectée(s) — le site sera mis à jour." % _nouvelles_pistes)
     except Exception as e:
         log("Sonde sous-titres interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Nouvelles séries en production repérées dans les médias (auto) :
+    # validées sur TVMaze puis ajoutées à la veille avant enrichissement.
+    # Placé AVANT les sous-titres maison (30/12) : auparavant il tournait
+    # après eux et le budget du passage était déjà consommé.
+    try:
+        if _reste_pass() > 240 and decouvre_series_media():
+            changed = True
+    except Exception as e:
+        log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
+    # Films turcs récents repérés dans les médias (auto, 30/12) : ajoutés au
+    # catalogue seulement si le film complet officiel est sur YouTube.
+    try:
+        if _reste_pass() > 240 and _decouvre_films_media(env):
+            changed = True
+    except Exception as e:
+        log("Découverte de films interrompue (%s) — nouvel essai au prochain passage." % e)
     # Sous-titres maison : génération des fichiers FR pour les épisodes
     # qui n'en ont pas encore — présents et futurs, automatiquement.
     try:
@@ -3009,13 +3280,6 @@ def main():
             changed = True
     except Exception as e:
         log("Récupération Elisa interrompue (%s) — nouvel essai au prochain passage." % e)
-    # Nouvelles séries en production repérées dans les médias (auto) :
-    # validées sur TVMaze puis ajoutées à la veille avant enrichissement.
-    try:
-        if _reste_pass() > 240 and decouvre_series_media():
-            changed = True
-    except Exception as e:
-        log("Découverte média interrompue (%s) — nouvel essai au prochain passage." % e)
     # Scanner web : découverte de nouvelles séries sur les sources du web
     # (TVMaze, DiziLuma, Elisa, AHS, actualités) — enregistrement des inconnues,
     # enquête TVMaze + chaîne officielle, ajout auto si prête. Borné (4 enquêtes).
@@ -3103,11 +3367,7 @@ def main():
             log(f"Site redéployé automatiquement : {rec['url']} (expire le {rec.get('expires_at')})")
     else:
         log("Aucun nouvel épisode — site régénéré à l'identique.")
-    if espace_ok:
-        maybe_run_discovery()
-    else:
-        log("Découverte sautée ce passage (garde-fou espace disque).")
-    return 0
+    # Découverte hebdomadaire : lancée en début de passage (voir plus haut).    return 0
 
 def run_loop():
     """Boucle de veille : un passage, puis attente jusqu'au prochain contrôle,
