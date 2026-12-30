@@ -1789,6 +1789,7 @@ def _series_pour_sous_titres():
                     pass
                 series.append(_ent)
                 par_id[_a['slug']] = _ent
+        series = [s for s in series if not (isinstance(s, dict) and s.get('categorie') == 'FR')]
         return series
 
     txt = _texte_modele()
