@@ -364,7 +364,8 @@ function renderSeries(){
     var h='<div class="frow">'
       +'<button type="button" class="fchip" data-u="" aria-pressed="'+(!selU)+'">Toutes</button>'
       +'<button type="button" class="fchip" data-u="TR" aria-pressed="'+(selU==='TR')+'">Turques</button>'
-      +'<button type="button" class="fchip" data-u="ASIA" aria-pressed="'+(selU==='ASIA')+'">Asiatiques</button></div>'
+      +'<button type="button" class="fchip" data-u="ASIA" aria-pressed="'+(selU==='ASIA')+'">Asiatiques</button>'
+      +'<button type="button" class="fchip" data-u="FR" aria-pressed="'+(selU==='FR')+'">Françaises</button></div>'
       +'<div class="frow">'
       +'<button type="button" class="fbtn" id="mmGenreBtnS">Genre : '+esc(selGenre||'Tous genres')+' <span class="chev">▾</span></button>'
       +'<button type="button" class="ftog" id="mmFrChipS" aria-pressed="'+selFR+'">🇫🇷 FR uniquement</button>'
@@ -373,13 +374,15 @@ function renderSeries(){
   }
   function optsGenre(){ return [{v:'',label:'Tous les genres'}].concat(genres.map(g=>({v:g,label:g}))); }
   function draw(){
-    const filt=s=>{ if(isFilm(s)) return false; if(selU==='TR'&&s.categorie==='ASIA') return false; if(selU==='ASIA'&&s.categorie!=='ASIA') return false; if(selFR&&!seriesFR(s)) return false; if(selGenre&&!(Array.isArray(s.genre)&&s.genre.indexOf(selGenre)>=0)) return false; return true; };
-    const turques=SERIES3.filter(s=>s.categorie!=='ASIA'&&filt(s)).sort(tri);
+    const filt=s=>{ if(isFilm(s)) return false; if(selU==='TR'&&(s.categorie==='ASIA'||s.categorie==='FR')) return false; if(selU==='ASIA'&&s.categorie!=='ASIA') return false; if(selU==='FR'&&s.categorie!=='FR') return false; if(selFR&&!seriesFR(s)) return false; if(selGenre&&!(Array.isArray(s.genre)&&s.genre.indexOf(selGenre)>=0)) return false; return true; };
+    const turques=SERIES3.filter(s=>s.categorie!=='ASIA'&&s.categorie!=='FR'&&filt(s)).sort(tri);
     const asia=SERIES3.filter(s=>s.categorie==='ASIA'&&filt(s)).sort(tri);
-    var h='<div class="wrap"><h1>Séries</h1><p class="lead">Séries turques et séries asiatiques, bien séparées. Filtre par univers, par genre ou par français.</p>'
+    const francaises=SERIES3.filter(s=>s.categorie==='FR'&&filt(s)).sort(tri);
+    var h='<div class="wrap"><h1>Séries</h1><p class="lead">Séries turques, asiatiques et françaises, bien séparées. Filtre par univers, par genre ou par français.</p>'
       +'<div id="mmChips">'+filtersHTML()+'</div>';
-    if(selU!=='ASIA') h+='<h2 style="margin-top:28px">Séries turques ('+turques.length+')</h2><div class="grid" style="margin-top:14px">'+(turques.length?turques.map(s=>card(s,badgeOf(s))).join(''):'<div class="empty">Aucune série dans ce filtre.</div>')+'</div>';
-    if(selU!=='TR') h+='<h2 style="margin-top:38px">Séries asiatiques ('+asia.length+')</h2>'+(asia.length?'<div class="grid" style="margin-top:14px">'+asia.map(s=>card(s,badgeOf(s))).join('')+'</div>':'<div class="empty" style="margin-top:14px">Aucun drama asiatique référencé pour le moment.</div>');
+    if(selU===''||selU==='TR') h+='<h2 style="margin-top:28px">Séries turques ('+turques.length+')</h2><div class="grid" style="margin-top:14px">'+(turques.length?turques.map(s=>card(s,badgeOf(s))).join(''):'<div class="empty">Aucune série dans ce filtre.</div>')+'</div>';
+    if(selU===''||selU==='ASIA') h+='<h2 style="margin-top:38px">Séries asiatiques ('+asia.length+')</h2>'+(asia.length?'<div class="grid" style="margin-top:14px">'+asia.map(s=>card(s,badgeOf(s))).join('')+'</div>':'<div class="empty" style="margin-top:14px">Aucun drama asiatique référencé pour le moment.</div>');
+    if(selU===''||selU==='FR') h+='<h2 style="margin-top:38px">Séries françaises ('+francaises.length+')</h2>'+(francaises.length?'<div class="grid" style="margin-top:14px">'+francaises.map(s=>card(s,badgeOf(s))).join('')+'</div>':'<div class="empty" style="margin-top:14px">Aucune série française référencée pour le moment.</div>');
     h+=sheetHTML();
     h+='</div>';
     app.innerHTML=h;
@@ -482,7 +485,7 @@ function renderDetail(id){
     (list.length?'<a class="btn" href="#/voir/'+esc(id)+'/'+next+'">Lecture</a>':'<span class="pill">Épisodes en cours de branchement — chaînes officielles</span><button class="btn dark" type="button" data-link-open="">🔗 Proposer un lien pour un épisode</button>')+
     (_resumeN?'<a class="btn" href="#/voir/'+esc(id)+'/'+_resumeN+'">↻ Reprendre — Épisode '+_resumeN+((_hh&&_hh.t&&!_hh.done)?' à '+fmtH(_hh.t):'')+'</a>':'')+'<button class="btn dark" type="button" data-follow="'+esc(id)+'">'+(isSuivi(id)?'✓ Dans ma liste':'+ Ma liste')+'</button></div></div></section>';
   html+='<div class="wrap" style="padding-top:10px"><h2>'+(isFilm(s)?'Film':'Épisodes')+'</h2><div class="eps">'+
-    list.map(e=>e.id?'<a class="epbtn" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+(vuEp(id,e.n)?'<span class="vu">✓</span>':'')+'</a>':'<div class="eprow"><span class="epbtn manquant"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span><span class="fr">manquant</span></span><button type="button" class="epbtn linkbtn" data-link-open="'+e.n+'" aria-label="Proposer un lien pour l’épisode '+e.n+'">🔗</button></div>').join('')+
+    list.map(e=>(e.id||e.embed||e.lien)?'<a class="epbtn" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+(vuEp(id,e.n)?'<span class="vu">✓</span>':'')+'</a>':'<div class="eprow"><span class="epbtn manquant"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span><span class="fr">manquant</span></span><button type="button" class="epbtn linkbtn" data-link-open="'+e.n+'" aria-label="Proposer un lien pour l’épisode '+e.n+'">🔗</button></div>').join('')+
     '</div>'+((s.note)?'<p class="lead" style="margin-top:18px">'+esc(s.note)+'</p>':'')+mmLinkPopupHTML()+'</div>';
   app.innerHTML=html;
   bindBackFollow();
@@ -499,6 +502,24 @@ function renderWatch(id,nStr){
   n=ep.n;
   var p=progress(); p[id]=Math.max(p[id]||0, list.indexOf(ep)); saveProgress(p);
   var prev=list[list.indexOf(ep)-1], next=list[list.indexOf(ep)+1];
+  if(ep.embed){
+    app.innerHTML='<div class="watchwrap"><button class="backbtn" type="button" data-back>← Retour</button>'
+    +'<h1 style="font-size:clamp(24px,4vw,40px)">'+esc(s.titre)+' — Épisode '+n+'</h1>'
+    +'<div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span>'+(hasFR(ep)?'<span class="pill">🇫🇷 Audio français</span>':'')+'</div>'
+    +'<div class="playerbox" id="player"><iframe src="'+esc(ep.embed)+'" title="'+esc(s.titre)+' épisode '+n+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    +(ep.resume?'<p class="lead" style="margin-top:16px">'+esc(ep.resume)+'</p>':'')
+    +'<h2>Épisodes</h2><div class="eps">'+list.map(e=>'<a class="epbtn '+(e.n===n?'cur':'')+'" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+(vuEp(id,e.n)?'<span class="vu">✓</span>':'')+'</a>').join('')+'</div></div>';
+    bindBackFollow(); return;
+  }
+  if(ep.lien){
+    app.innerHTML='<div class="watchwrap"><button class="backbtn" type="button" data-back>← Retour</button>'
+    +'<h1 style="font-size:clamp(24px,4vw,40px)">'+esc(s.titre)+' — Épisode '+n+'</h1>'
+    +'<div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span>'+(hasFR(ep)?'<span class="pill">🇫🇷 Audio français</span>':'')+'</div>'
+    +'<div class="playerbox" style="display:grid;place-items:center;background:#181820"><div style="text-align:center;padding:20px">'+(s.affiche?'<img src="'+esc(s.affiche)+'" alt="" style="max-height:200px;border-radius:10px;margin:0 auto 16px;display:block">':'')+'<p class="lead" style="margin:0 0 16px">Cette vidéo se lit sur '+esc(ep.lien_label||'la plateforme officielle')+' — elle s’ouvrira dans un nouvel onglet, votre site reste ouvert ici.</p><a class="btn red" href="'+esc(ep.lien)+'" target="_blank" rel="noopener noreferrer" style="font-size:17px;padding:14px 28px">▶ Lecture</a></div></div>'
+    +(ep.resume?'<p class="lead" style="margin-top:16px">'+esc(ep.resume)+'</p>':'')
+    +'<h2>Épisodes</h2><div class="eps">'+list.map(e=>'<a class="epbtn '+(e.n===n?'cur':'')+'" href="#/voir/'+esc(id)+'/'+e.n+'"><span class="epn">'+e.n+'</span><span class="ept">'+(isFilm(s)?'Film complet':'Épisode '+e.n)+'</span>'+(hasFR(e)?'<span class="fr">FR</span>':'')+(vuEp(id,e.n)?'<span class="vu">✓</span>':'')+'</a>').join('')+'</div></div>';
+    bindBackFollow(); return;
+  }
   if(!ep.id){
     app.innerHTML='<div class="watchwrap"><button class="backbtn" type="button" data-back>← Retour</button><h1 style="font-size:clamp(24px,4vw,40px)">'+esc(s.titre)+' — Épisode '+n+'</h1><div class="meta"><span>'+esc(s.chaine||'')+'</span><span>'+esc(s.annees||'')+'</span></div><p class="lead" style="margin-top:18px">Cet épisode n’a pas encore de vidéo dans la bibliothèque. Tu connais un lien où le regarder ? Propose-le : après vérification, le robot le classera ici et l’épisode deviendra lisible.</p><div style="margin-top:14px"><button type="button" class="btn" data-link-open="'+n+'">🔗 Proposer un lien pour cet épisode</button></div>'+mmLinkPopupHTML()+'</div>';
     bindBackFollow(); setupLinkPopup(s); return;
