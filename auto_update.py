@@ -1743,7 +1743,8 @@ def sonde_langues(env, max_n=None):
 # piste ASR turque traduite ; Whisper seulement si MA_MINETTE_ALLOW_WHISPER=1.
 # Plafonné par MA_MINETTE_COLLECTOR_MAX (240 s/épisode) et la deadline globale.
 # ---------------------------------------------------------------------------
-GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '12') or '12')
+GEN_MAX = int(os.environ.get('MA_MINETTE_GEN_MAX', '36') or '36')
+_SERIES_ST_PRIORITAIRES = ('zumruduanka', 'ask-laftan-anlamaz', 'ask-mantik-intikam', 'carpisma', 'atesbocegi', 'uyanis-buyuk-selcuklu')
 _SOUS_DIR = os.path.join(BASE, 'site', 'sous-titres')
 _EMBARQUES_ST = ('karakuyu-1', 'karakuyu-2')  # déjà écrits par build_site.py
 
@@ -1880,7 +1881,7 @@ def _genere_via_collecteur(vid, titre, n, env, dest):
         log("Collecteur de sous-titres indisponible (%s) — repli sauté ce passage." % e)
         return ('indisponible', 0, '')
     try:
-        cap = int(os.environ.get('MA_MINETTE_COLLECTOR_MAX', '90') or '90')
+        cap = int(os.environ.get('MA_MINETTE_COLLECTOR_MAX', '1800') or '1800')
     except Exception:
         cap = 90
     deadline = time.time() + max(30, cap)
@@ -1922,7 +1923,7 @@ def genere_sous_titres(env, max_n=None):
     if not series:
         return 0
     diag_global = _diag_charge()
-    il_y_a_30j = (now_paris().date() - timedelta(days=30)).isoformat()
+    il_y_a_30j = (now_paris().date() - timedelta(days=2)).isoformat()  # réessai à 2 jours
     a_faire = []
     for sr in series:
         if not isinstance(sr, dict):
@@ -1948,6 +1949,8 @@ def genere_sous_titres(env, max_n=None):
                 priorite = 2       # négatif ancien : réessayer doucement
             else:
                 continue
+            if sid in _SERIES_ST_PRIORITAIRES:
+                priorite = -10
             a_faire.append((priorite, sid, e.get('n'), e.get('id'), diag,
                             sr.get('title') or sr.get('name') or sid))
     if not a_faire:
@@ -1965,7 +1968,11 @@ def genere_sous_titres(env, max_n=None):
         dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
         etat, nb = _genere_fichier_fr(vid, env, dest)
         if etat == 'echec':
-            log("  [sous-titres maison] %s ép.%s : YouTube a refusé — réessai au prochain passage." % (sid, n))
+            log("  [sous-titres maison] %s ép.%s : YouTube a refusé — noté, réessai dans 2 jours." % (sid, n))
+            _ent_echec = dict(diag or {})
+            _ent_echec.update({'_vu': True, '_sonde': aujourdhui, '_fichier': False, '_echec': True})
+            diag_global.setdefault(sid, {})[str(n)] = _ent_echec
+            modifies = True
             continue
         source_st = ''
         if etat == 'absent':

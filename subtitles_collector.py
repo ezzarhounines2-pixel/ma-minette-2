@@ -275,6 +275,62 @@ def _traduit_mymemory(texte, src='tr'):
     return ''
 
 
+_CODES_FLORES = {'tr': 'tur_Latn', 'en': 'eng_Latn', 'fr': 'fra_Latn',
+                 'es': 'spa_Latn', 'pt': 'por_Latn', 'it': 'ita_Latn',
+                 'de': 'deu_Latn', 'ru': 'rus_Cyrl', 'ar': 'arb_Arab',
+                 'hi': 'hin_Deva'}
+
+_NLLB_SCRIPT = r"""
+import sys, json
+code, textes = json.loads(sys.stdin.read())
+import torch
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+torch.set_num_threads(4)
+tok = AutoTokenizer.from_pretrained('facebook/nllb-200-distilled-600M', src_lang=code)
+tok.tgt_lang = 'fra_Latn'
+model = AutoModelForSeq2SeqLM.from_pretrained('facebook/nllb-200-distilled-600M')
+model.eval()
+tgt = tok.convert_tokens_to_ids('fra_Latn')
+sortie = []
+with torch.no_grad():
+    for i in range(0, len(textes), 16):
+        lot = textes[i:i + 16]
+        enc = tok(lot, return_tensors='pt', padding=True, truncation=True, max_length=256)
+        gen = model.generate(**enc, forced_bos_token_id=tgt, num_beams=4, max_length=256)
+        sortie.extend(tok.batch_decode(gen, skip_special_tokens=True))
+sys.stdout.write(json.dumps(sortie, ensure_ascii=False))
+"""
+
+
+def _traduit_nllb_textes(textes, src='tr', timeout_s=None):
+    """Traduit src -> FR dans un sous-processus (RAM séparée).
+
+    Retourne la liste traduite, ou None si le moteur est indisponible
+    (torch/transformers absents, timeout, mémoire...) : l'appelant
+    retombe alors sur l'ancien traducteur en ligne, sans rien casser.
+    """
+    code = _CODES_FLORES.get((src or 'tr').lower()[:2])
+    textes = [str(t or '') for t in textes]
+    if not code or not textes:
+        return None
+    try:
+        r = subprocess.run([sys.executable, '-c', _NLLB_SCRIPT],
+                           input=json.dumps([code, textes], ensure_ascii=False),
+                           capture_output=True, text=True,
+                           timeout=int(timeout_s) if timeout_s else 1800)
+        if r.returncode != 0:
+            return None
+        lignes = (r.stdout or '').strip().splitlines()
+        if not lignes:
+            return None
+        sortie = json.loads(lignes[-1])
+        if isinstance(sortie, list) and len(sortie) == len(textes) and all(str(x).strip() for x in sortie):
+            return [str(x).strip() for x in sortie]
+    except Exception:
+        return None
+    return None
+
+
 def traduis_cues(cues, deadline=None, traducteur=None, pause=0.15, src='tr'):
     """Traduit les cues src -> FR par lots (MyMemory), avec repli par cue.
 
@@ -282,6 +338,12 @@ def traduis_cues(cues, deadline=None, traducteur=None, pause=0.15, src='tr'):
     source (à filtrer ensuite par detecte_fr).
     """
     if traducteur is None:
+        _dl = None
+        if deadline is not None:
+            _dl = max(60, int(deadline - time.time()))
+        _nllb = _traduit_nllb_textes([c[2] for c in cues], src=src, timeout_s=_dl)
+        if _nllb is not None:
+            return ([[c[0], c[1], t] for c, t in zip(cues, _nllb)], len(_nllb))
         traducteur = lambda texte: _traduit_mymemory(texte, src=src)
     textes = [c[2] for c in cues]
     traduits = [None] * len(textes)
@@ -383,6 +445,24 @@ def collecte_opensubtitles(titre, n_episode=None, env=None, timeout=30):
 # Générateur vocal de secours (Whisper) — seulement si installé
 # --------------------------------------------------------------------------
 
+def _decode_audio_corrige(input_file, sampling_rate=16000):
+    """Correctif validé : av.open SANS metadata_errors (PyAV 19 + fw 1.2.1)."""
+    import av
+    import numpy as np
+    container = av.open(input_file, mode='r')
+    stream = container.streams.audio[0]
+    resampler = av.AudioResampler(format='fltp', layout='mono', rate=sampling_rate)
+    morceaux = []
+    for frame in container.decode(stream):
+        frame.pts = None
+        for f in resampler.resample(frame):
+            morceaux.append(f.to_ndarray().ravel())
+    container.close()
+    if not morceaux:
+        return np.array([], dtype=np.float32)
+    return np.concatenate(morceaux).astype(np.float32)
+
+
 def genere_whisper(vid, env=None, timeout=1200):
     """Transcrit la bande-son (TR) en cues si whisper/faster-whisper est là."""
     moteur = None
@@ -411,6 +491,11 @@ def genere_whisper(vid, env=None, timeout=1200):
         if moteur == 'faster_whisper':
             from faster_whisper import WhisperModel
             modele = WhisperModel('small', device='cpu', compute_type='int8')
+            try:
+                import faster_whisper.audio as _fwa
+                _fwa.decode_audio = _decode_audio_corrige
+            except Exception:
+                pass
             segments, _info = modele.transcribe(audio, language='tr', vad_filter=True)
             for seg in segments:
                 txt = nettoie_texte(seg.text)
@@ -452,8 +537,9 @@ def collecte_episode(vid, titre='', n_episode=None, env=None, deadline=None,
         cues, etat, lang_reelle = telecharge_piste(vid, 'fr', env=env)
         if etat == 'ok':
             v = valide_cues(cues, duree_connue)
-            if lang_reelle == 'fr' and verdict_langue_cues(cues) == 'francais':
-                return {'etat': 'ok', 'source': 'youtube-fr', 'cues': cues, 'valid': v}
+            if verdict_langue_cues(cues) == 'francais' and lang_reelle.startswith('fr'):
+                _src = 'youtube-fr' if lang_reelle == 'fr' else 'youtube-fr-auto'
+                return {'etat': 'ok', 'source': _src, 'cues': cues, 'valid': v}
     # 2) Collecte web
     if reste():
         cues, etat = collecte_opensubtitles(titre, n_episode, env=env)
