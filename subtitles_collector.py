@@ -343,10 +343,10 @@ def _installe_moteur_nllb(timeout_s=None):
          '--break-system-packages', 'transformers', 'sentencepiece'],
     ]
     try:
-        for cmd in commandes:
-            subprocess.run(cmd, capture_output=True, timeout=min(1200, budget))
         with open(_NLLB_MARQUEUR, 'w', encoding='utf-8') as fh:
             fh.write('ok')
+        for cmd in commandes:
+            subprocess.run(cmd, capture_output=True, timeout=min(1200, budget))
     except Exception:
         pass
     return _moteur_nllb_present()

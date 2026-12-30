@@ -1823,14 +1823,19 @@ def _genere_fichier_fr(vid, env, dest):
         gabarit = os.path.join(tmp, 'cap.%(ext)s')
         url = 'https://www.youtube.com/watch?v=' + str(vid)
         dernier_rc = 1
+        _dl_rep = 120
+        if PASS_DEADLINE is not None:
+            _dl_rep = max(30, min(120, _reste_pass() - 60))
         for fmt in ('json3', 'vtt'):
+            if fmt == 'vtt' and PASS_DEADLINE is not None and _reste_pass() < 180:
+                break
             try:
                 r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--skip-download',
                                     '--no-warnings', '--no-playlist',
                                     '--write-auto-subs', '--write-subs',
                                     '--sub-format', fmt, '--sub-langs', 'fr',
                                     '-o', gabarit, url],
-                                   capture_output=True, text=True, timeout=120, env=env)
+                                   capture_output=True, text=True, timeout=_dl_rep, env=env)
             except Exception:
                 return ('echec', 0)
             dernier_rc = r.returncode
@@ -1962,8 +1967,8 @@ def genere_sous_titres(env, max_n=None):
     modifies = False
     aujourdhui = now_paris().date().isoformat()
     for _prio, sid, n, vid, diag, titre in selection:
-        if _pass_depasse():
-            log("Budget global atteint en cours de génération ST : arrêt propre, le reste au prochain passage.")
+        if PASS_DEADLINE is not None and _reste_pass() < 240:
+            log("Marge de publication atteinte en génération ST : arrêt propre (reste au prochain passage), le site sera régénéré.")
             break
         dest = os.path.join(_SOUS_DIR, '%s-%s.json' % (sid, n))
         etat, nb = _genere_fichier_fr(vid, env, dest)
