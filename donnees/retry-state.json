@@ -1,23 +1,23 @@
 {
  "aslan-ailem-16": {
   "dernier": "2026-12-30",
-  "tentatives": 33
+  "tentatives": 34
  },
  "aslan-ailem-17": {
   "dernier": "2026-12-30",
-  "tentatives": 33
+  "tentatives": 34
  },
  "aslan-ailem-20": {
   "dernier": "2026-12-30",
-  "tentatives": 33
+  "tentatives": 34
  },
  "aslan-ailem-23": {
   "dernier": "2026-12-30",
-  "tentatives": 33
+  "tentatives": 34
  },
  "aslan-ailem-29": {
   "dernier": "2026-12-30",
-  "tentatives": 33
+  "tentatives": 34
  },
  "sen-cal-kapimi-1": {
   "dernier": "2026-12-30",
@@ -42,5 +42,77 @@
  "sen-cal-kapimi-45": {
   "dernier": "2026-12-30",
   "tentatives": 2
+ },
+ "yeralti-1": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-10": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-11": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-12": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-13": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-14": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-15": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-16": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-17": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-18": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-20": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-3": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-4": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-5": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-6": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-7": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-8": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
+ },
+ "yeralti-9": {
+  "dernier": "2026-12-30",
+  "tentatives": 1
  }
 }
