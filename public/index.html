@@ -102,6 +102,19 @@ button.btn[data-link-open]{font-size:13px;padding:8px 12px;font-weight:600;borde
 .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .fchip{background:#1f1f1f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .fchip[aria-pressed="true"]{background:#e50914;border-color:#e50914;color:#fff}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.fbtn{flex:1 1 150px;min-width:0;background:#1f1f1f;border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:11px 16px;font-size:14px;font-weight:700;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbtn .chev{float:right;opacity:.75;font-weight:400}
+.ftog{flex:0 0 auto;background:#1f1f1f;border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:11px 14px;font-size:14px;font-weight:700}
+.ftog[aria-pressed="true"]{background:#e50914;border-color:#e50914}
+.mmsheetback{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80}
+.mmsheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:#1f1f1f;border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.14);padding:8px 18px calc(16px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;animation:mmSheetUp .18s ease-out}
+@keyframes mmSheetUp{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+.mmsheethead{display:flex;align-items:center;justify-content:space-between;padding:10px 0 12px;font-size:17px;font-weight:800}
+.mmsheetopt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:15px 2px;font-size:16px;font-family:inherit}
+.mmsheetopt .ck{color:#e50914;font-weight:900;visibility:hidden}
+.mmsheetopt.sel{font-weight:750}
+.mmsheetopt.sel .ck{visibility:visible}
 #mmFrChip[aria-pressed="true"],#mmFrChipS[aria-pressed="true"],#mmFrChipF[aria-pressed="true"]{background:#f5c518;border-color:#f5c518;color:#141414}
 .bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}
 .bottomnav svg{width:23px;height:23px;flex:0 0 auto}
@@ -289,24 +302,44 @@ function renderHome(){
   app.innerHTML=html;
   document.querySelectorAll('[data-hist-del]').forEach(function(btn){ btn.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); var hh=hist(); delete hh[btn.getAttribute('data-hist-del')]; saveHist(hh); render(); }); });
 }
+function sheetHTML(){
+  return '<div class="mmsheetback" id="mmSheetBack" hidden></div>'
+    +'<div class="mmsheet" id="mmSheet" hidden role="dialog" aria-modal="true" aria-label="Choix">'
+    +'<div class="mmsheethead"><span id="mmSheetTitle"></span><button type="button" class="iconbtn" id="mmSheetClose" aria-label="Fermer">✕</button></div>'
+    +'<div id="mmSheetList"></div></div>';
+}
+function fermeSheet(){ var b=document.getElementById('mmSheetBack'), s=document.getElementById('mmSheet'); if(b) b.hidden=true; if(s) s.hidden=true; }
+function ouvreSheet(titre, options, actuel, onChoix){
+  var back=document.getElementById('mmSheetBack'), sh=document.getElementById('mmSheet'), list=document.getElementById('mmSheetList'), ti=document.getElementById('mmSheetTitle');
+  if(!back||!sh||!list||!ti) return;
+  ti.textContent=titre;
+  list.innerHTML=options.map(o=>'<button type="button" class="mmsheetopt'+(o.v===actuel?' sel':'')+'" data-v="'+esc(o.v)+'"><span>'+esc(o.label)+'</span><span class="ck">✓</span></button>').join('');
+  back.hidden=false; sh.hidden=false;
+  list.querySelectorAll('.mmsheetopt').forEach(b=>b.addEventListener('click',()=>{ fermeSheet(); onChoix(b.getAttribute('data-v')); }));
+  var cl=document.getElementById('mmSheetClose'); if(cl) cl.onclick=fermeSheet;
+  back.onclick=fermeSheet;
+}
 function renderFilms(){
   const films=SERIES3.filter(isFilm);
   const genres=[]; films.forEach(s=>{(Array.isArray(s.genre)?s.genre:[]).forEach(g=>{ if(g&&genres.indexOf(g)<0) genres.push(g); });});
   const paysList=[]; films.forEach(s=>{ if(s.pays&&paysList.indexOf(s.pays)<0) paysList.push(s.pays); });
   paysList.sort((a,b)=>String(a).localeCompare(String(b),'fr'));
   let selGenre='', selPays='', selFR=false;
-  function chipsHTML(){
-    var h='';
-    if(paysList.length>1){ h+='<button type="button" class="fchip" data-p="" aria-pressed="'+(!selPays)+'">Tous pays</button>'; paysList.forEach(p=>{ h+='<button type="button" class="fchip" data-p="'+esc(p)+'" aria-pressed="'+(selPays===p)+'">'+esc(p)+'</button>'; }); }
-    if(genres.length){ h+='<button type="button" class="fchip" data-g="" aria-pressed="'+(!selGenre)+'">Tous genres</button>'; genres.forEach(g=>{ h+='<button type="button" class="fchip" data-g="'+esc(g)+'" aria-pressed="'+(selGenre===g)+'">'+esc(g)+'</button>'; }); }
-    h+='<button type="button" class="fchip" id="mmFrChipF" aria-pressed="'+selFR+'">🇫🇷 FR uniquement</button>';
+  function filtersHTML(){
+    var h='<div class="frow">';
+    if(paysList.length>1) h+='<button type="button" class="fbtn" id="mmPaysBtn">Pays : '+esc(selPays||'Tous pays')+' <span class="chev">▾</span></button>';
+    if(genres.length) h+='<button type="button" class="fbtn" id="mmGenreBtnF">Genre : '+esc(selGenre||'Tous genres')+' <span class="chev">▾</span></button>';
+    h+='<button type="button" class="ftog" id="mmFrChipF" aria-pressed="'+selFR+'">🇫🇷 FR uniquement</button>';
+    h+='</div>';
     return h;
   }
+  function optsGenre(){ return [{v:'',label:'Tous les genres'}].concat(genres.map(g=>({v:g,label:g}))); }
+  function optsPays(){ return [{v:'',label:'Tous les pays'}].concat(paysList.map(p=>({v:p,label:p}))); }
   function draw(){
     const filt=s=>{ if(!isFilm(s)) return false; if(selPays&&s.pays!==selPays) return false; if(selFR&&!seriesFR(s)) return false; if(selGenre&&!(Array.isArray(s.genre)&&s.genre.indexOf(selGenre)>=0)) return false; return true; };
     const list=SERIES3.filter(filt).sort((a,b)=>String(a.titre).localeCompare(String(b.titre),'fr'));
     var h='<div class="wrap"><h1>Films</h1><p class="lead">Des films de tous les pays, classés par pays et par genre.</p>'
-      +'<div class="chiprow" id="mmChipsF">'+chipsHTML()+'</div>';
+      +'<div id="mmChipsF">'+filtersHTML()+'</div>';
     if(!list.length){ h+='<div class="empty" style="margin-top:22px">🎬 Les films arrivent bientôt.<br>Ils seront classés ici par pays et par genre dès leur branchement via les chaînes officielles.</div>'; }
     else{
       const groups={}; list.forEach(s=>{ const k=s.pays||'Autres'; (groups[k]=groups[k]||[]).push(s); });
@@ -314,10 +347,11 @@ function renderFilms(){
         h+='<h2 style="margin-top:28px">'+esc(k)+' ('+groups[k].length+')</h2><div class="grid" style="margin-top:14px">'+groups[k].map(s=>card(s,badgeOf(s))).join('')+'</div>';
       });
     }
+    h+=sheetHTML();
     h+='</div>';
     app.innerHTML=h;
-    document.querySelectorAll('#mmChipsF .fchip[data-p]').forEach(b=>b.addEventListener('click',()=>{ selPays=b.getAttribute('data-p'); draw(); }));
-    document.querySelectorAll('#mmChipsF .fchip[data-g]').forEach(b=>b.addEventListener('click',()=>{ selGenre=b.getAttribute('data-g'); draw(); }));
+    var pb=document.getElementById('mmPaysBtn'); if(pb) pb.addEventListener('click',()=>{ ouvreSheet('Pays', optsPays(), selPays, v=>{ selPays=v; draw(); }); });
+    var gb=document.getElementById('mmGenreBtnF'); if(gb) gb.addEventListener('click',()=>{ ouvreSheet('Genre', optsGenre(), selGenre, v=>{ selGenre=v; draw(); }); });
     var f=document.getElementById('mmFrChipF'); if(f) f.addEventListener('click',()=>{ selFR=!selFR; draw(); });
   }
   draw();
@@ -326,27 +360,31 @@ function renderSeries(){
   const tri=(a,b)=>String(a.titre).localeCompare(String(b.titre),'fr');
   const genres=[]; SERIES3.forEach(s=>{ if(isFilm(s))return; (Array.isArray(s.genre)?s.genre:[]).forEach(g=>{ if(g&&genres.indexOf(g)<0) genres.push(g); });});
   let selGenre='', selFR=false, selU='';
-  function chipsHTML(){
-    var h='<button type="button" class="fchip" data-u="" aria-pressed="'+(!selU)+'">Toutes</button>'
+  function filtersHTML(){
+    var h='<div class="frow">'
+      +'<button type="button" class="fchip" data-u="" aria-pressed="'+(!selU)+'">Toutes</button>'
       +'<button type="button" class="fchip" data-u="TR" aria-pressed="'+(selU==='TR')+'">Turques</button>'
-      +'<button type="button" class="fchip" data-u="ASIA" aria-pressed="'+(selU==='ASIA')+'">Asiatiques</button>'
-      +'<button type="button" class="fchip" data-g="" aria-pressed="'+(!selGenre)+'">Tous genres</button>';
-    genres.forEach(g=>{ h+='<button type="button" class="fchip" data-g="'+esc(g)+'" aria-pressed="'+(selGenre===g)+'">'+esc(g)+'</button>'; });
-    h+='<button type="button" class="fchip" id="mmFrChipS" aria-pressed="'+selFR+'">🇫🇷 FR uniquement</button>';
+      +'<button type="button" class="fchip" data-u="ASIA" aria-pressed="'+(selU==='ASIA')+'">Asiatiques</button></div>'
+      +'<div class="frow">'
+      +'<button type="button" class="fbtn" id="mmGenreBtnS">Genre : '+esc(selGenre||'Tous genres')+' <span class="chev">▾</span></button>'
+      +'<button type="button" class="ftog" id="mmFrChipS" aria-pressed="'+selFR+'">🇫🇷 FR uniquement</button>'
+      +'</div>';
     return h;
   }
+  function optsGenre(){ return [{v:'',label:'Tous les genres'}].concat(genres.map(g=>({v:g,label:g}))); }
   function draw(){
     const filt=s=>{ if(isFilm(s)) return false; if(selU==='TR'&&s.categorie==='ASIA') return false; if(selU==='ASIA'&&s.categorie!=='ASIA') return false; if(selFR&&!seriesFR(s)) return false; if(selGenre&&!(Array.isArray(s.genre)&&s.genre.indexOf(selGenre)>=0)) return false; return true; };
     const turques=SERIES3.filter(s=>s.categorie!=='ASIA'&&filt(s)).sort(tri);
     const asia=SERIES3.filter(s=>s.categorie==='ASIA'&&filt(s)).sort(tri);
     var h='<div class="wrap"><h1>Séries</h1><p class="lead">Séries turques et séries asiatiques, bien séparées. Filtre par univers, par genre ou par français.</p>'
-      +'<div class="chiprow" id="mmChips">'+chipsHTML()+'</div>';
+      +'<div id="mmChips">'+filtersHTML()+'</div>';
     if(selU!=='ASIA') h+='<h2 style="margin-top:28px">Séries turques ('+turques.length+')</h2><div class="grid" style="margin-top:14px">'+(turques.length?turques.map(s=>card(s,badgeOf(s))).join(''):'<div class="empty">Aucune série dans ce filtre.</div>')+'</div>';
     if(selU!=='TR') h+='<h2 style="margin-top:38px">Séries asiatiques ('+asia.length+')</h2>'+(asia.length?'<div class="grid" style="margin-top:14px">'+asia.map(s=>card(s,badgeOf(s))).join('')+'</div>':'<div class="empty" style="margin-top:14px">Aucun drama asiatique référencé pour le moment.</div>');
+    h+=sheetHTML();
     h+='</div>';
     app.innerHTML=h;
     document.querySelectorAll('#mmChips .fchip[data-u]').forEach(b=>b.addEventListener('click',()=>{ selU=b.getAttribute('data-u'); draw(); }));
-    document.querySelectorAll('#mmChips .fchip[data-g]').forEach(b=>b.addEventListener('click',()=>{ selGenre=b.getAttribute('data-g'); draw(); }));
+    var gb=document.getElementById('mmGenreBtnS'); if(gb) gb.addEventListener('click',()=>{ ouvreSheet('Genre', optsGenre(), selGenre, v=>{ selGenre=v; draw(); }); });
     var f=document.getElementById('mmFrChipS'); if(f) f.addEventListener('click',()=>{ selFR=!selFR; draw(); });
   }
   draw();

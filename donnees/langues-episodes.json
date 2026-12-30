@@ -345,7 +345,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "12": {
    "audio": "tr",
@@ -353,7 +357,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "13": {
    "audio": "tr",
@@ -361,7 +369,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "14": {
    "audio": "tr",
@@ -369,7 +381,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "15": {
    "audio": "tr",
@@ -377,7 +393,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "16": {
    "audio": "tr",
@@ -385,7 +405,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "17": {
    "audio": "tr",
@@ -393,7 +417,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "18": {
    "audio": "tr",
@@ -401,7 +429,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "19": {
    "audio": "tr",
@@ -409,7 +441,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "2": {
    "audio": "tr",
@@ -429,7 +465,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "21": {
    "audio": null,
@@ -445,7 +485,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "23": {
    "audio": "tr",
@@ -453,7 +497,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "24": {
    "audio": "tr",
@@ -461,7 +509,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "25": {
    "audio": "tr",
@@ -469,7 +521,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "26": {
    "audio": "tr",
@@ -477,7 +533,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "27": {
    "audio": "tr",
@@ -485,7 +545,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "28": {
    "audio": "tr",
@@ -493,7 +557,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "29": {
    "audio": "tr",
@@ -501,7 +569,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "3": {
    "audio": "tr",
@@ -521,7 +593,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "31": {
    "audio": "tr",
@@ -529,7 +605,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "32": {
    "audio": "tr",
@@ -537,7 +617,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "33": {
    "audio": "tr",
@@ -545,7 +629,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "4": {
    "audio": "tr",
@@ -627,7 +715,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "10": {
    "audio": "tr",
@@ -639,7 +731,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "11": {
    "audio": "tr",
@@ -651,7 +747,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "12": {
    "audio": "tr",
@@ -663,7 +763,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "13": {
    "audio": "tr",
@@ -675,7 +779,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "14": {
    "audio": "tr",
@@ -687,7 +795,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "15": {
    "audio": "tr",
@@ -755,7 +867,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "20": {
    "audio": "tr",
@@ -883,7 +999,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "30": {
    "audio": "tr",
@@ -1011,7 +1131,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "40": {
    "audio": "tr",
@@ -1139,7 +1263,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "50": {
    "audio": "tr",
@@ -1219,7 +1347,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "7": {
    "audio": "tr",
@@ -1227,7 +1359,11 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "8": {
    "audio": "tr",
@@ -1239,7 +1375,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   },
   "9": {
    "audio": "tr",
@@ -1251,7 +1391,11 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_sonde": "2026-12-30",
+   "_fichier": false,
+   "_echec": true
   }
  },
  "guller-ve-gunahlar": {
