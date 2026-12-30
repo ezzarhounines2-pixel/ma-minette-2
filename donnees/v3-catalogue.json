@@ -2390,7 +2390,7 @@
    {
     "n": 34,
     "id": "3aZKfH4pzsM",
-    "titre": "Taşacak Bu Deniz 34. Bölüm @trt1",
+    "titre": "Taşacak Bu Deniz 34. Bölüm  @trt1",
     "duree": 9896,
     "resume": "",
     "subfr": null,
@@ -2425,9 +2425,9 @@
    },
    {
     "n": 38,
-    "id": "RFUS5r7fEjI",
-    "titre": "Taşacak Bu Deniz 38. Bölüm @trt1",
-    "duree": 8149,
+    "id": "Di3k55MA54Q",
+    "titre": "Taşacak Bu Deniz 38. Bölüm @trt1 | Koçari ve Furtuna ailelerinin amansız intikam | Personal Opinios",
+    "duree": 8679,
     "resume": "",
     "subfr": null,
     "lang": null
@@ -2443,9 +2443,9 @@
    },
    {
     "n": 40,
-    "id": "nF9A_h9AOsw",
-    "titre": "Taşacak Bu Deniz 40 Bölüm @trt1",
-    "duree": 9980,
+    "id": "gq4SDvtkhX8",
+    "titre": "Taşacak Bu Deniz 40. Bölüm @trt1 | HD Review",
+    "duree": 7307,
     "resume": "",
     "subfr": null,
     "lang": null
@@ -6703,7 +6703,8 @@
   ],
   "added": "2026-12-27",
   "maj": "2026-12-27",
-  "badge": "Nouveau"
+  "badge": "Nouveau",
+  "tvmaze_id": 93518
  },
  {
   "id": "halef",
