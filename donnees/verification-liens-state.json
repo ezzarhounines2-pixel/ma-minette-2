@@ -1,5 +1,5 @@
 {
- "curseur": 120,
+ "curseur": 180,
  "resultats": {
   "karakuyu-1": {
    "code": 200,
@@ -600,7 +600,307 @@
    "code": 200,
    "videoId": "i6GNEdGwc3I",
    "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-11": {
+   "code": 200,
+   "videoId": "dWBcw79SzyA",
+   "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-12": {
+   "code": 200,
+   "videoId": "cEmyoqr5OLM",
+   "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-13": {
+   "code": 200,
+   "videoId": "3t3BHmUlJ80",
+   "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-14": {
+   "code": 200,
+   "videoId": "bLeNZ_TEn20",
+   "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-15": {
+   "code": 200,
+   "videoId": "F_Q5KnTg_9o",
+   "date": "2026-12-31"
+  },
+  "sevdan-bir-ates-16": {
+   "code": 200,
+   "videoId": "tEtymCp86Z0",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-1": {
+   "code": 200,
+   "videoId": "TuEdRr-ZAVs",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-2": {
+   "code": 200,
+   "videoId": "MGY_4Qvo72o",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-3": {
+   "code": 200,
+   "videoId": "noPBNKkLFfw",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-4": {
+   "code": 200,
+   "videoId": "Rbie3P3b9O8",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-5": {
+   "code": 200,
+   "videoId": "gC19kLME-Hk",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-6": {
+   "code": 200,
+   "videoId": "J8SqF7NOS-s",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-7": {
+   "code": 200,
+   "videoId": "EHq8UmpPu84",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-8": {
+   "code": 200,
+   "videoId": "sh2WCyUy0h0",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-9": {
+   "code": 200,
+   "videoId": "b1Lm3yYs5Zg",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-10": {
+   "code": 200,
+   "videoId": "poIxPW7UA-E",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-11": {
+   "code": 200,
+   "videoId": "wLMdG41TynE",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-12": {
+   "code": 200,
+   "videoId": "jrQ0M_avEV8",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-13": {
+   "code": 200,
+   "videoId": "RtevEBkDy-w",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-14": {
+   "code": 200,
+   "videoId": "Tvs4S5FysVc",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-15": {
+   "code": 200,
+   "videoId": "4MZ0HcTN96I",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-16": {
+   "code": 200,
+   "videoId": "dU3f5GAdjKQ",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-17": {
+   "code": 200,
+   "videoId": "wvQdEN2djPM",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-18": {
+   "code": 200,
+   "videoId": "HxDtpbsyEi0",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-19": {
+   "code": 200,
+   "videoId": "6ScraVJVLn4",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-20": {
+   "code": 200,
+   "videoId": "DRaedmBNr7Q",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-21": {
+   "code": 200,
+   "videoId": "secZk2RJJ0w",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-22": {
+   "code": 200,
+   "videoId": "fPu99NK_XSU",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-23": {
+   "code": 200,
+   "videoId": "0DcJPPIRat0",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-24": {
+   "code": 200,
+   "videoId": "KYH8ptaontA",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-25": {
+   "code": 200,
+   "videoId": "JraNFP78WE8",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-26": {
+   "code": 200,
+   "videoId": "0O-8U1LpDG0",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-27": {
+   "code": 200,
+   "videoId": "8YVs17FVDMM",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-28": {
+   "code": 200,
+   "videoId": "iCIrTnRZQ5w",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-29": {
+   "code": 200,
+   "videoId": "WUHIvg0rQpc",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-30": {
+   "code": 200,
+   "videoId": "zew8cf5jacg",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-31": {
+   "code": 200,
+   "videoId": "kfZ714FXOA4",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-32": {
+   "code": 200,
+   "videoId": "00zr4UUe2K4",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-33": {
+   "code": 200,
+   "videoId": "PF0dHrbvuFo",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-34": {
+   "code": 200,
+   "videoId": "3aZKfH4pzsM",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-35": {
+   "code": 200,
+   "videoId": "_rRGZAWOmZg",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-36": {
+   "code": 200,
+   "videoId": "FZc_XS2ojWA",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-37": {
+   "code": 200,
+   "videoId": "cjt0DVH89zs",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-38": {
+   "code": 200,
+   "videoId": "Di3k55MA54Q",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-39": {
+   "code": 200,
+   "videoId": "Stn_6TL76Co",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-40": {
+   "code": 200,
+   "videoId": "gq4SDvtkhX8",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-41": {
+   "code": 200,
+   "videoId": "BWrnfktR5hM",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-42": {
+   "code": 200,
+   "videoId": "z1wPIG8FwNc",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-43": {
+   "code": 200,
+   "videoId": "9wnJ8eldmCY",
+   "date": "2026-12-31"
+  },
+  "tasacak-bu-deniz-44": {
+   "code": 200,
+   "videoId": "0R0F-B55rps",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-1": {
+   "code": 200,
+   "videoId": "zRR-WxH0qZ4",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-2": {
+   "code": 200,
+   "videoId": "sHmaLN6H_OM",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-3": {
+   "code": 200,
+   "videoId": "VS40PnbPQmo",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-4": {
+   "code": 200,
+   "videoId": "6pZTjCwcD8E",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-5": {
+   "code": 200,
+   "videoId": "_HOmYxMk3Uo",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-6": {
+   "code": 200,
+   "videoId": "Sn2KyGttwKQ",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-7": {
+   "code": 200,
+   "videoId": "3uSVndd-ztk",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-8": {
+   "code": 200,
+   "videoId": "MX7AqipHhUY",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-9": {
+   "code": 200,
+   "videoId": "NSc9RxK3fVE",
+   "date": "2026-12-31"
+  },
+  "kizil-goncalar-10": {
+   "code": 200,
+   "videoId": "XXEcl1q1jls",
+   "date": "2026-12-31"
   }
  },
- "dernier_passage": "2026-12-31T21:03:51.183634+00:00"
+ "dernier_passage": "2026-12-31T21:57:59.517709+00:00"
 }
