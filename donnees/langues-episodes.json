@@ -1,5 +1,141 @@
 {
- "adim-farah": {},
+ "adim-farah": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
  "alti-ustu-istanbul": {
   "1": {
    "_echec": true,
@@ -312,6 +448,11 @@
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
    "verifie": "2026-12-25"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  },
  "anne": {
@@ -477,7 +618,10 @@
    "fr_label": "",
    "fr_note": "",
    "kind": "audio-inconnu",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "22": {
    "_echec": true,
@@ -811,7 +955,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "16": {
    "audio": "tr",
@@ -823,7 +970,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "17": {
    "audio": "tr",
@@ -835,7 +985,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "18": {
    "audio": "tr",
@@ -847,7 +1000,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "19": {
    "audio": "tr",
@@ -859,7 +1015,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "2": {
    "_echec": true,
@@ -883,7 +1042,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "21": {
    "audio": "tr",
@@ -895,7 +1057,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "22": {
    "audio": "tr",
@@ -907,7 +1072,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "23": {
    "audio": "tr",
@@ -919,7 +1087,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "24": {
    "audio": "tr",
@@ -931,7 +1102,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "25": {
    "audio": "tr",
@@ -943,7 +1117,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "26": {
    "audio": "tr",
@@ -955,7 +1132,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "27": {
    "audio": "tr",
@@ -967,7 +1147,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "28": {
    "audio": "tr",
@@ -979,7 +1162,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "29": {
    "audio": "tr",
@@ -991,7 +1177,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "3": {
    "_echec": true,
@@ -1015,7 +1204,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "31": {
    "audio": "tr",
@@ -1027,7 +1219,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "32": {
    "audio": "tr",
@@ -1039,7 +1234,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "33": {
    "audio": "tr",
@@ -1051,7 +1249,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "34": {
    "audio": "tr",
@@ -1063,7 +1264,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "35": {
    "audio": "tr",
@@ -1075,7 +1279,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "36": {
    "audio": "tr",
@@ -1087,7 +1294,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "37": {
    "audio": "tr",
@@ -1099,7 +1309,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "38": {
    "audio": "tr",
@@ -1111,7 +1324,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "39": {
    "audio": "tr",
@@ -1123,7 +1339,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "4": {
    "_echec": true,
@@ -1147,7 +1366,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "41": {
    "audio": "tr",
@@ -1159,7 +1381,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "42": {
    "audio": "tr",
@@ -1171,7 +1396,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "43": {
    "audio": "tr",
@@ -1183,7 +1411,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "44": {
    "audio": "tr",
@@ -1195,7 +1426,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "45": {
    "audio": "tr",
@@ -1207,7 +1441,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "46": {
    "audio": "tr",
@@ -1219,7 +1456,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "47": {
    "audio": "tr",
@@ -1231,7 +1471,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "48": {
    "audio": "tr",
@@ -1243,7 +1486,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "49": {
    "audio": "tr",
@@ -1255,7 +1501,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "5": {
    "_echec": true,
@@ -1279,7 +1528,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "51": {
    "audio": "tr",
@@ -1291,7 +1543,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "52": {
    "audio": "tr",
@@ -1303,7 +1558,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "53": {
    "audio": "tr",
@@ -1315,7 +1573,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "54": {
    "audio": "tr",
@@ -1327,7 +1588,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "55": {
    "audio": "tr",
@@ -1339,7 +1603,10 @@
    "sq_kind": "trad-auto-sq",
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "6": {
    "_echec": true,
@@ -1396,6 +1663,116 @@
    "sq_label": "Sous-titres albanais automatiques disponibles",
    "sq_note": "🇦🇱 Sous-titres albanais automatiques (audio en turc, pas de français détecté) : CC → Paramètres → Sous-titres → Albanais.\nTitrat në shqip (përkthim automatik): CC → Cilësimet → Titrat → Shqip.",
    "verifie": "2026-12-25"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "72": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "73": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "74": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "75": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "76": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "79": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  },
  "guller-ve-gunahlar": {
@@ -1405,7 +1782,10 @@
    "fr_label": "",
    "fr_note": "",
    "kind": "audio-inconnu",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "10": {
    "audio": "tr",
@@ -1413,7 +1793,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "11": {
    "audio": "tr",
@@ -1421,7 +1804,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "12": {
    "audio": "tr",
@@ -1429,7 +1815,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "13": {
    "audio": "tr",
@@ -1437,7 +1826,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "14": {
    "audio": "tr",
@@ -1445,7 +1837,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "15": {
    "audio": "tr",
@@ -1453,7 +1848,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "16": {
    "audio": "tr",
@@ -1461,7 +1859,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "17": {
    "audio": "tr",
@@ -1469,7 +1870,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "18": {
    "audio": "tr",
@@ -1477,7 +1881,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "19": {
    "audio": "tr",
@@ -1485,7 +1892,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "2": {
    "audio": "tr",
@@ -1493,7 +1903,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "20": {
    "audio": "tr",
@@ -1501,7 +1914,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "21": {
    "audio": "tr",
@@ -1509,7 +1925,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "22": {
    "audio": "tr",
@@ -1517,7 +1936,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "23": {
    "audio": "tr",
@@ -1525,7 +1947,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "24": {
    "audio": "tr",
@@ -1533,7 +1958,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "25": {
    "audio": "tr",
@@ -1541,7 +1969,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "26": {
    "audio": "tr",
@@ -1549,7 +1980,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "27": {
    "audio": "tr",
@@ -1557,7 +1991,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "28": {
    "audio": "tr",
@@ -1565,7 +2002,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "29": {
    "audio": "tr",
@@ -1573,7 +2013,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "3": {
    "audio": "tr",
@@ -1581,7 +2024,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "30": {
    "audio": "tr",
@@ -1589,7 +2035,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "31": {
    "audio": "tr",
@@ -1597,7 +2046,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "32": {
    "audio": "tr",
@@ -1605,7 +2057,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "33": {
    "_echec": true,
@@ -1655,7 +2110,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "40": {
    "_echec": true,
@@ -1669,7 +2127,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "6": {
    "audio": "tr",
@@ -1677,7 +2138,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "7": {
    "audio": "tr",
@@ -1685,7 +2149,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "8": {
    "audio": "tr",
@@ -1693,7 +2160,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "9": {
    "audio": "tr",
@@ -1701,7 +2171,45 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  },
  "gunesin-dogdugu-yer": {
@@ -1711,7 +2219,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "10": {
    "audio": "tr",
@@ -1719,7 +2230,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "11": {
    "audio": "tr",
@@ -1727,7 +2241,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "12": {
    "audio": "tr",
@@ -1735,7 +2252,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "13": {
    "audio": "tr",
@@ -1743,7 +2263,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "14": {
    "audio": "tr",
@@ -1751,7 +2274,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "2": {
    "audio": "tr",
@@ -1759,7 +2285,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "3": {
    "audio": "tr",
@@ -1767,7 +2296,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "4": {
    "audio": "tr",
@@ -1775,7 +2307,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "5": {
    "audio": "tr",
@@ -1783,7 +2318,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "6": {
    "audio": "tr",
@@ -1791,7 +2329,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "7": {
    "audio": "tr",
@@ -1799,7 +2340,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "8": {
    "audio": "tr",
@@ -1807,7 +2351,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   },
   "9": {
    "audio": "tr",
@@ -1815,7 +2362,10 @@
    "fr_label": "Sous-titres français automatiques disponibles",
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
-   "verifie": "2026-12-25"
+   "verifie": "2026-12-25",
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  },
  "karakuyu": {
@@ -1834,6 +2384,11 @@
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
    "verifie": "2026-12-25"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  },
  "omur-usta": {
@@ -1974,6 +2529,5149 @@
    "fr_note": "🇫🇷 Sous-titres français automatiques (audio en turc) : touchez CC dans le lecteur, puis Paramètres → Sous-titres → Français.",
    "kind": "trad-auto-fr",
    "verifie": "2026-12-25"
+  }
+ },
+ "ask-laftan-anlamaz": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "ask-mantik-intikam": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "atesbocegi": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "carpisma": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "uyanis-buyuk-selcuklu": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "zumruduanka": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "akinci": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "alev-alev": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "aslan-ailem": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "bana-sevmeyi-anlat": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "bay-yanlis": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "bir-kucuk-gun-isigi": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "bu-sehir-arkandan-gelecek": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "cukur": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "72": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "73": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "74": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "75": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "76": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "77": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "78": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "79": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "80": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "81": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "82": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "83": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "84": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "85": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "86": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "87": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "88": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "89": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "90": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "91": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "92": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "93": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "94": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "95": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "96": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "97": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "98": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "99": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "100": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "101": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "102": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "103": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "104": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "105": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "106": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "107": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "108": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "109": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "110": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "111": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "112": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "113": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "114": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "115": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "116": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "117": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "118": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "119": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "120": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "121": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "122": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "123": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "124": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "125": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "126": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "127": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "128": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "129": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "130": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "131": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "dolunay": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "erkenci-kus": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "ezel": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "fatmagul": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "72": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "73": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "74": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "75": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "76": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "77": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "78": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "79": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "80": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "guvercin": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "halef": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "icerde": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "istanbullu-gelin": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "72": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "73": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "74": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "75": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "76": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "77": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "78": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "79": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "80": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "81": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "82": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "83": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "84": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "85": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "86": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "87": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "kara-sevda": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "62": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "63": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "64": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "65": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "66": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "67": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "68": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "69": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "70": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "71": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "72": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "73": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "74": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  }
+ },
+ "kiralik-ask": {
+  "1": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "2": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "3": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "4": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "5": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "6": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "7": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "8": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "9": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "10": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "11": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "12": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "13": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "14": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "15": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "16": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "17": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "18": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "19": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "20": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "21": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "22": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "23": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "24": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "25": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "26": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "27": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "28": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "29": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "30": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "31": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "32": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "33": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "34": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "35": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "36": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "37": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "38": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "39": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "40": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "41": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "42": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "43": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "44": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "45": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "46": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "47": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "48": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "49": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "50": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "51": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "52": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "53": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "54": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "55": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "56": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "57": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "58": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "59": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "60": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
+  },
+  "61": {
+   "_vu": true,
+   "_audio_echec": 1,
+   "_audio_date": "2026-12-31"
   }
  }
 }
