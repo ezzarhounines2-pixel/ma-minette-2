@@ -42,6 +42,9 @@ jobs:
           MA_MINETTE_CI: "1"
         run: python auto_update.py --ci
 
+      - name: Vérification disponibilité des liens (lot tournant, non bloquant)
+        run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
+
       - name: Langues FR/SQ (quotidien seulement, 40 épisodes max)
         if: github.event.schedule == '23 4 * * *'
         env:
