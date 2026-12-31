@@ -1,0 +1,115 @@
+# Ma Minette — Générateur de sous-titres FR à la demande (outil visiteurs, Phase 2)
+#
+# Déclenchement MANUEL uniquement (onglet Actions > "Générateur de sous-titres" >
+# Run workflow) ou automatiquement par le formulaire du site : le robot
+# transcrit (Whisper), traduit en FR, écrit .srt/.vtt/.json dans
+# site/sous-titres-generes/, met à jour donnees/sous-titres-generes.json (manifeste),
+# et génère si demandé une vidéo incrustée publiée en artefact téléchargeable du run.
+# Garde-fous automatiques dans le script : lien public (oEmbed), durée <= 4 h,
+# validation du français avant publication, anti-doublon par video_id dans le manifeste.
+name: Ma Minette — Générateur de sous-titres
+
+on:
+  # Déclenchement automatique par le formulaire du site (Cloudflare Pages Function
+  # functions/api/soumettre.js -> API GitHub dispatches) : AUCUNE validation
+  # manuelle. Le déclenchement manuel ci-dessous reste un secours ponctuel.
+  repository_dispatch:
+    types: [generer-sous-titres]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Lien YouTube de la vidéo publique (ou ID à 11 caractères)"
+        required: true
+        type: string
+      titre:
+        description: "Titre pour le nom des fichiers (optionnel)"
+        required: false
+        type: string
+        default: ""
+      langue:
+        description: "Langue de la vidéo : auto (recommandé), tr, en, es, ar..."
+        required: false
+        type: string
+        default: "auto"
+      sortie:
+        description: "Résultat voulu"
+        required: true
+        type: choice
+        options:
+          - les-deux
+          - srt
+          - video
+        default: les-deux
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generateur-sous-titres
+  cancel-in-progress: false
+
+jobs:
+  generateur:
+    name: Fabriquer les sous-titres FR
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dépendances (écoute + traduction, comme la fabrication)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install yt-dlp faster-whisper transformers sentencepiece
+
+      - name: Génération des sous-titres FR
+        env:
+          MA_MINETTE_ALLOW_WHISPER: '1'
+          URL_VIDEO: ${{ inputs.url || github.event.client_payload.url }}
+          TITRE: ${{ inputs.titre || github.event.client_payload.titre }}
+          LANGUE: ${{ inputs.langue || github.event.client_payload.langue || 'auto' }}
+          SORTIE: ${{ inputs.sortie || github.event.client_payload.sortie || 'les-deux' }}
+        run: |
+          python3 generateur_sous_titres.py \
+            --url "$URL_VIDEO" \
+            --titre "$TITRE" \
+            --langue "$LANGUE" \
+            --sortie "$SORTIE"
+
+      - name: Artefacts téléchargeables (sous-titres + vidéo incrustée)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sous-titres-generes
+          path: |
+            site/sous-titres-generes/
+            sorties/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Commit des sous-titres générés (avec rebase de sécurité)
+        run: |
+          git config user.name "Ma Minette Robot"
+          git config user.email "actions@github.com"
+          mkdir -p site/sous-titres-generes
+          git add site/sous-titres-generes donnees/sous-titres-generes.json
+          if git diff --cached --quiet; then
+            echo "Aucune nouveauté à committer."
+          else
+            git commit -m "Sous-titres générés (outil visiteurs) : nouveau fichier"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git checkout --theirs donnees/sous-titres-generes.json || true
+              git add donnees/sous-titres-generes.json || true
+              GIT_EDITOR=true git rebase --continue
+            fi
+            git push origin HEAD:main
+          fi
