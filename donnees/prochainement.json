@@ -4,20 +4,20 @@
   {
    "titre": "Adana Ayazı",
    "categorie": "série turque",
-   "diffuseur": "NOW",
+   "diffuseur": "atv",
    "maison": "",
    "casting_connu": [
     "Uğur Güneş",
     "Ebru Şahin"
    ],
-   "sortie_annoncee": "premiers mois de 2027 (précision presse, pas de date jour)",
-   "source_annonce": "roEvent 04/12/2026 (guide nouveautés 2027)",
+   "sortie_annoncee": "Date à confirmer (presse : premiers mois de 2027)",
+   "source_annonce": "atv (officiel) 19/12/2026 — première bande-annonce officielle publiée le 19/12/2026 sur la chaîne officielle de la série",
    "synopsis": "",
    "premiered_tvmaze": "",
    "premiered_precision": "",
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
-   "bande_annonce": null,
+   "bande_annonce": "vtzg7v-ci2A",
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
    "maj": "2026-12-31"
@@ -32,28 +32,29 @@
     "Fahriye Evcen",
     "Caner Cindoruk"
    ],
-   "sortie_annoncee": "en production depuis septembre 2026 ; date officielle non annoncée",
-   "source_annonce": "roEvent 04/12/2026 ; Onedio 22/11/2026",
+   "sortie_annoncee": "1er janvier 2027 à 20h00 (atv)",
+   "source_annonce": "atv (officiel) 21/12/2026 — date de première diffusion annoncée par la chaîne",
    "synopsis": "The Hamal series tells the story of a man who must confront a great sin from his past, a tale filled with revenge, justice, and love.",
    "premiered_tvmaze": "2027-01-01",
    "premiered_precision": "annee",
    "reseau_tvmaze": "ATV",
    "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633170.jpg",
-   "bande_annonce": null,
+   "bande_annonce": "p-wEtZjr1ko",
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
    "maj": "2026-12-31"
   },
   {
-   "titre": "Centilmen",
+   "titre": "Bir Gün Unutursam",
    "categorie": "série turque",
    "diffuseur": "NOW",
    "maison": "",
    "casting_connu": [
-    "Vahide Perçin"
+    "Vahide Perçin",
+    "Kaan Miraç Sezen"
    ],
-   "sortie_annoncee": "non précisée (dans les nouveautés préparées pour l'hiver)",
-   "source_annonce": "Onedio 22/11/2026",
+   "sortie_annoncee": "Date à confirmer (presse : février/mars 2027 ; série d'abord annoncée sous le nom « Centilmen », renommée « Bir Gün Unutursam »)",
+   "source_annonce": "Birsen Altuntaş via Onedio 13/12/2026 — nouveau titre et calendrier (tournage début janvier 2027 visé)",
    "synopsis": "",
    "premiered_tvmaze": "",
    "premiered_precision": "",
@@ -73,13 +74,13 @@
     "Elçin Sangu"
    ],
    "sortie_annoncee": "non précisée (nouveauté préparée)",
-   "source_annonce": "Onedio 22/11/2026 ; roEvent 04/12/2026",
+   "source_annonce": "Onedio 22/11/2026 ; roEvent 04/12/2026 ; Show TV (officiel) — première bande-annonce officielle YouTube vérifiée le 31/12/2026",
    "synopsis": "",
    "premiered_tvmaze": "",
    "premiered_precision": "",
    "reseau_tvmaze": "Show TV",
    "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631000.jpg",
-   "bande_annonce": null,
+   "bande_annonce": "7_QiI_clFyQ",
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
    "maj": "2026-12-31"

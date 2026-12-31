@@ -1,0 +1,75 @@
+[
+ {
+  "titreFr": "Karakuyu : ce soir, le Nouvel An sera en rouge pour Ferda",
+  "titre": "Karakuyu'da Ferda'nın rengi kırmızı!",
+  "resume": "Kanal D déploie ce soir une programmation spéciale du Nouvel An, et le nouvel épisode de Karakuyu y sera diffusé ; Ferda (Özge Törer) y apparaît en rouge vif.",
+  "categorie": "actu",
+  "source": "Milliyet Magazin",
+  "date": "31 décembre 2026",
+  "lien": "https://www.milliyet.com.tr/magazin/karakuyuda-ferdanin-rengi-kirmizi-7835495",
+  "series": "karakuyu",
+  "acteurs": [
+   "Özge Törer"
+  ],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+ },
+ {
+  "titreFr": "Karakuyu : les deux visages de Fikriye et Ferda",
+  "titre": "Karakuyu'nun iki yüzü",
+  "resume": "Deniz Bal, qui joue Fikriye, et Özge Törer, qui joue Ferda : le portrait des deux visages, passé et présent, de l'héroïne (Kanal D).",
+  "categorie": "actu",
+  "source": "Hürriyet Kelebek",
+  "date": "30 décembre 2026",
+  "lien": "https://www.hurriyet.com.tr/kelebek/televizyon/karakuyunun-iki-yuzu-43431428",
+  "series": "karakuyu",
+  "acteurs": [
+   "Özge Törer",
+   "Deniz Bal"
+  ],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+ },
+ {
+  "titreFr": "Susuz Yaz bat le record de la saison avec son 5e épisode",
+  "titre": "2026'nın rekoru Kanal D'den geldi, Susuz Yaz total rekorunu kırdı",
+  "resume": "L'épisode 5 de Susuz Yaz (Kanal D, Ay Yapım) a atteint 13,36 en audience totale, le meilleur score de la saison, selon Birsen Altuntaş.",
+  "categorie": "actu",
+  "source": "Birsen Altuntaş",
+  "date": "30 décembre 2026",
+  "lien": "https://www.birsenaltuntas.com/dizi/2026nin-rekoru-kanal-dden-geldi-susuz-yaz-total-rekorunu-kirdi/80928/",
+  "series": "susuz-yaz",
+  "acteurs": [
+   "Mert Ramazan Demir"
+  ],
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)"
+ },
+ {
+  "titreFr": "Rumeur : la série « Namahrem » d’Engin Akyürek repoussée à la rentrée ?",
+  "titre": "Engin Akyürek’li Namahrem dizisi yeni sezona ertelendi",
+  "resume": "Selon les coulisses rapportées par Birsen Altuntaş, le tournage de Namahrem (atv, NGM) à Urla serait repoussé et la diffusion glisserait à la saison de septembre. Non confirmé par la chaîne.",
+  "categorie": "rumeur",
+  "source": "Birsen Altuntaş",
+  "date": "30 décembre 2026",
+  "lien": "https://www.birsenaltuntas.com/dizi/engin-akyurekli-namehrem-dizisi-yeni-sezona-ertelendi/80933/",
+  "series": "",
+  "acteurs": [
+   "Engin Akyürek"
+  ],
+  "couleur": "linear-gradient(150deg,#4a2a6b,#170d24)"
+ },
+ {
+  "titreFr": "Karakuyu : la date de lancement annoncée, trois épisodes déjà tournés",
+  "titre": "Karakuyu dizisinin yayın tarihi açıklanıyor",
+  "resume": "Onur Tuna et Özge Törer en tête d'affiche ; première diffusion prévue le jeudi 17 décembre sur Kanal D, tournage à Tokat, trois épisodes déjà filmés (OGM Pictures).",
+  "categorie": "actu",
+  "source": "Birsen Altuntaş",
+  "date": "5 décembre 2026",
+  "lien": "https://www.birsenaltuntas.com/dizi/karakuyu-dizisinin-yayin-tarihi-aciklaniyor/80069/",
+  "series": "karakuyu",
+  "acteurs": [
+   "Özge Törer",
+   "Onur Tuna",
+   "Sermiyan Midyat"
+  ],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+ }
+]
