@@ -1,0 +1,65 @@
+# Fabrication des sous-titres FR par l'audio (mission 30/12/2026) :
+# job LONG dédié, séparé du passage principal (budget 8 min). Il lance
+# fabrication_audio.py : téléchargement de l'audio, transcription turque
+# (Whisper), traduction française, écriture des fichiers du site.
+# La piste française YouTube n'est utilisée qu'en secours si l'audio échoue.
+# Les commits de ce workflow (jeton GitHub) ne déclenchent pas les autres
+# workflows : le passage principal suivant régénère le site avec les
+# nouveaux fichiers, comme d'habitude.
+name: Ma Minette — fabrication sous-titres audio
+
+on:
+  schedule:
+    # Deux fois par jour (03:17 et 15:17 UTC) : les nouveaux épisodes
+    # passent en premier dans la file. Si GitHub signale un dépassement
+    # de minutes gratuites, espacer cette ligne (ex. une fois par jour).
+    - cron: '17 3,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrication-sous-titres
+  cancel-in-progress: false
+
+jobs:
+  fabrication:
+    name: Fabriquer les sous-titres (audio)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dépendances (écoute turque + traduction intégrée)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install yt-dlp faster-whisper transformers sentencepiece
+
+      - name: Fabrication audio (boîte temps bornée)
+        env:
+          MA_MINETTE_ALLOW_WHISPER: '1'
+        run: python3 fabrication_audio.py --minutes 60
+
+      - name: Commit des fichiers fabriqués
+        run: |
+          git config user.name "Ma Minette Robot"
+          git config user.email "actions@github.com"
+          mkdir -p site/sous-titres
+          git add site/sous-titres donnees/langues-episodes.json
+          if [ -d public/sous-titres ]; then git add public/sous-titres; fi
+          if git diff --cached --quiet; then
+            echo "Aucun nouveau fichier ce passage."
+          else
+            git commit -m "Sous-titres FR fabriqués (audio) : nouveau lot"
+            git push
+          fi
