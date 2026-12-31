@@ -1,0 +1,15 @@
+# Ma Minette — relais communauté (Cloudflare Workers Builds, déploiement GitHub)
+name = "ma-minette-2"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+[[kv_namespaces]]
+binding = "DB"
+id = "b2d3d885460c4f199b3d9c1e27586246"
+
+[triggers]
+crons = ["12 5 * * *", "0 9 * * 1"]
+
+# Secrets (ADMIN_PASSWORD, OWNER_EMAIL, RESEND_API_KEY) :
+# à poser dans Cloudflare -> Worker -> Settings -> Variables and Secrets.
+# Ne jamais les écrire dans ce fichier ni dans Git.
