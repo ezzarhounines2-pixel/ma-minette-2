@@ -355,6 +355,8 @@ def main():
     auj = datetime.now().date()
     recents = []
     for s in cat:
+        if s.get('categorie') == 'MANGA':
+            continue
         d = None
         for k in ('added', 'maj'):
             try:
@@ -369,12 +371,12 @@ def main():
     if len(nouv) < 5:
         anciennes = parse_array_after(SITE, 'const NOUVEAUTES_IDS = ')
         for i in anciennes:
-            if i in by_id and i not in nouv:
+            if i in by_id and i not in nouv and by_id[i].get('categorie') != 'MANGA':
                 nouv.append(i)
             if len(nouv) >= 10:
                 break
     if len(nouv) < 5:
-        for s in sorted(cat, key=lambda x: len(x.get('episodes') or []), reverse=True):
+        for s in sorted([x for x in cat if x.get('categorie') != 'MANGA'], key=lambda x: len(x.get('episodes') or []), reverse=True):
             if s['id'] not in nouv:
                 nouv.append(s['id'])
             if len(nouv) >= 10:
