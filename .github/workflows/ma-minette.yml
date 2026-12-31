@@ -36,6 +36,11 @@ jobs:
       - name: Installer yt-dlp
         run: python -m pip install -r requirements.txt
 
+      - name: Actus Ma Minette (collecteur sources officielles/magazines, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python collecteur_actus.py || echo "Collecteur d'actus en échec — le site continue sans lui ce passage."
+
       - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
         env:
           PYTHONUNBUFFERED: "1"
