@@ -1043,6 +1043,49 @@ async function handleAdmin(env, request, url) {
 
 /* ---------------- entrée du Worker ---------------- */
 
+
+/* Lot1 (31/12) : demande de génération de sous-titres par lien — 100 % automatique.
+   Le formulaire Outils du site POST ici ; on contrôle (lien, droits, débit KV)
+   puis on déclenche le workflow GitHub « generateur-sous-titres » avec le
+   GH_TOKEN déjà configuré dans le Worker. Aucune validation manuelle. */
+async function handleDemandeGen(env, request) {
+  let data;
+  try { data = await request.json(); } catch (e) { return json({ ok: false, message: 'Requête invalide.' }, 400, cors()); }
+  const url = String(data.url || '').trim();
+  const titre = String(data.titre || '').slice(0, 120);
+  const LANGUES = ['auto', 'tr', 'en', 'es', 'ar', 'de', 'it', 'pt', 'ru', 'ko', 'fr'];
+  const SORTIES = ['les-deux', 'srt', 'video'];
+  const langue = LANGUES.includes(data.langue) ? data.langue : 'auto';
+  const sortie = SORTIES.includes(data.sortie) ? data.sortie : 'les-deux';
+  if (!/(youtube\.com|youtu\.be)/i.test(url) && !/^[A-Za-z0-9_-]{11}$/.test(url)) {
+    return json({ ok: false, message: 'Lien invalide : collez un lien YouTube public complet (ou un ID à 11 caractères).' }, 400, cors());
+  }
+  if (data.droits !== true) {
+    return json({ ok: false, message: 'Cochez d’abord la confirmation des droits pour continuer.' }, 400, cors());
+  }
+  try {
+    const ip = request.headers.get('CF-Connecting-IP') || 'inconnue';
+    const cle = 'gen:' + ip + ':' + new Date().toISOString().slice(0, 16);
+    const actuel = parseInt((await env.DB.get(cle)) || '0', 10);
+    if (actuel >= 5) return json({ ok: false, message: 'Trop de demandes à la fois : patientez quelques minutes.' }, 429, cors());
+    await env.DB.put(cle, String(actuel + 1), { expirationTtl: 120 });
+  } catch (e) { /* débit en best effort */ }
+  if (!env.GH_TOKEN) {
+    return json({ ok: false, message: 'Robot pas encore branché (secret GH_TOKEN manquant dans le Worker).' }, 503, cors());
+  }
+  const repo = env.GH_REPO || 'ezzarhounines2-pixel/ma-minette-2';
+  const branch = env.GH_BRANCH || 'main';
+  const r = await githubRequest(env, '/repos/' + repo + '/actions/workflows/generateur-sous-titres.yml/dispatches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: branch, inputs: { url: url, titre: titre, langue: langue, sortie: sortie } }),
+  });
+  if (!r || r.status !== 204) {
+    return json({ ok: false, message: 'Le robot n’a pas pu être lancé (HTTP ' + (r ? r.status : '?') + '). Réessayez dans quelques minutes.' }, 502, cors());
+  }
+  return json({ ok: true, message: 'Demande envoyée au robot : il fabrique vos sous-titres en français et les range dans la bibliothèque du site.' }, 200, cors());
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1051,10 +1094,11 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors() });
       if (!env.DB && path !== '/') return json({ error: 'KV non branché (binding DB manquant)' }, 500, cors());
 
-      if (path === '/' || path === '/api/health') return json({ ok: true, service: 'ma-minette-relais', version: 2 }, 200, cors());
+      if (path === '/' || path === '/api/health') return json({ ok: true, service: 'ma-minette-relais', version: 3 }, 200, cors());
       if (path === '/api/episode' && request.method === 'GET') return await handleEpisode(env, url);
       if (path === '/api/submit' && request.method === 'POST') return await handleSubmit(env, request);
       if (path === '/api/submit-subs' && request.method === 'POST') return await handleSubmitSubs(env, request);
+      if (path === '/api/demande-gen' && request.method === 'POST') return await handleDemandeGen(env, request);
       if (path === '/api/report' && request.method === 'POST') return await handleReport(env, request);
       if (path === '/api/comments' && request.method === 'GET') return await handleEpisode(env, url); // compat v12
       if (path === '/api/comments' && request.method === 'POST') return await handleSubmit(env, request); // compat v12

@@ -1,0 +1,35 @@
+LOT 1 — TEST RÉEL (reconstruction + Outils + générateur automatique)
+====================================================================
+À déposer depuis votre téléphone sur GitHub, dans le dépôt
+ezzarhounines2-pixel/ma-minette-2. Dézippez ce pack sur votre téléphone
+(application Fichiers), puis envoyez les fichiers comme suit :
+
+ÉTAPE 1 — À LA RACINE DU DÉPÔT (6 fichiers, en un seul envoi si possible)
+  build_site_v3.py        (remplace l'ancien)
+  template.html           (remplace l'ancien)
+  worker.js               (remplace l'ancien : ajoute l'envoi automatique)
+  wrangler.toml           (remplace l'ancien)
+  generateur_sous_titres.py
+  catalogue-anime.json    (pack mangas v2 inclus : 118 séries / 158 épisodes)
+  Lien d'envoi direct : https://github.com/ezzarhounines2-pixel/ma-minette-2/upload/main
+
+ÉTAPE 2 — DANS LE DOSSIER DES AUTOMATISATIONS
+  .github/workflows/generateur-sous-titres.yml
+  Lien d'envoi direct : https://github.com/ezzarhounines2-pixel/ma-minette-2/upload/main/.github/workflows
+
+APRÈS LE DÉPÔT (automatique, ~10 minutes)
+  - Le robot reconstruit le site tout seul (déclenchement après dépôt).
+  - Le relais Cloudflare se redéploie tout seul (Workers Builds).
+  - Vérification par l'assistante : relais version 3 + site en ligne.
+
+VOTRE TEST SUR LE TÉLÉPHONE ENSUITE
+  1. Ouvrez le site -> onglet Outils en bas.
+  2. Studio : déposez une courte vidéo, ajoutez une ligne, téléchargez le .srt.
+  3. Par lien : collez le lien d'une courte vidéo publique, cochez les droits,
+     Envoyer -> le robot fabrique (quelques minutes) ; les sous-titres arrivent
+     dans la bibliothèque du site (badge FR sur la fiche si la vidéo y est).
+
+Aucun secret à créer : le relais utilise le GH_TOKEN déjà configuré dans
+Cloudflare. En cas de souci, le retour arrière = redéposer l'ancien builder
+et l'ancien template (pack mangas v2 : build_site_v3.py + template.html +
+catalogue-anime.json) et l'ancien worker.js.
