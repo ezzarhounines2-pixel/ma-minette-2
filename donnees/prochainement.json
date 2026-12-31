@@ -1,34 +1,351 @@
-[
- {
-  "slug": "alti-ustu-istanbul",
-  "titre": "Altı Üstü İstanbul",
-  "chaine": "ATV",
-  "ep_global": 27,
-  "ep_tvmaze": "S1E27",
-  "date": "2026-12-28T17:00:00+00:00"
- },
- {
-  "slug": "uzak-sehir",
-  "titre": "Uzak Şehir",
-  "chaine": "Kanal D",
-  "ep_global": 79,
-  "ep_tvmaze": "S3E16",
-  "date": "2026-12-28T17:00:00+00:00"
- },
- {
-  "slug": "susuz-yaz",
-  "titre": "Susuz Yaz",
-  "chaine": "Kanal D",
-  "ep_global": 5,
-  "ep_tvmaze": "S1E5",
-  "date": "2026-12-29T17:00:00+00:00"
- },
- {
-  "slug": "kizilcik-serbeti",
-  "titre": "Kızılcık Şerbeti",
-  "chaine": "Show TV",
-  "ep_global": 153,
-  "ep_tvmaze": "S5E15",
-  "date": "2027-01-08T17:00:00+00:00"
- }
-]
+{
+ "maj": "2026-12-31",
+ "titres": [
+  {
+   "titre": "Adana Ayazı",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [
+    "Uğur Güneş",
+    "Ebru Şahin"
+   ],
+   "sortie_annoncee": "premiers mois de 2027 (précision presse, pas de date jour)",
+   "source_annonce": "roEvent 04/12/2026 (guide nouveautés 2027)",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Hamal",
+   "categorie": "série turque",
+   "diffuseur": "atv",
+   "maison": "KYN Yapım",
+   "casting_connu": [
+    "Oktay Kaynarca",
+    "Fahriye Evcen",
+    "Caner Cindoruk"
+   ],
+   "sortie_annoncee": "en production depuis septembre 2026 ; date officielle non annoncée",
+   "source_annonce": "roEvent 04/12/2026 ; Onedio 22/11/2026",
+   "synopsis": "The Hamal series tells the story of a man who must confront a great sin from his past, a tale filled with revenge, justice, and love.",
+   "premiered_tvmaze": "2027-01-01",
+   "premiered_precision": "annee",
+   "reseau_tvmaze": "ATV",
+   "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633170.jpg",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Centilmen",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [
+    "Vahide Perçin"
+   ],
+   "sortie_annoncee": "non précisée (dans les nouveautés préparées pour l'hiver)",
+   "source_annonce": "Onedio 22/11/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Cevher",
+   "categorie": "série turque",
+   "diffuseur": "Show TV",
+   "maison": "",
+   "casting_connu": [
+    "Elçin Sangu"
+   ],
+   "sortie_annoncee": "non précisée (nouveauté préparée)",
+   "source_annonce": "Onedio 22/11/2026 ; roEvent 04/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "Show TV",
+   "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631000.jpg",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Şapkacı Kadınlar",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "première en janvier 2027 (presse)",
+   "source_annonce": "roEvent 04/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Bir Hayat Hikâyesi",
+   "categorie": "série turque",
+   "diffuseur": "atv",
+   "maison": "",
+   "casting_connu": [
+    "Hazal Subaşı"
+   ],
+   "sortie_annoncee": "2027 (guide presse, date jour non annoncée)",
+   "source_annonce": "roEvent 04/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Yörük Kızı",
+   "categorie": "série turque",
+   "diffuseur": "TRT 1",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "2027 (guide presse, date jour non annoncée)",
+   "source_annonce": "Onedio 22/11/2026 ; roEvent 04/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Kaderin Cilvesi",
+   "categorie": "série turque",
+   "diffuseur": "non précisé dans la source",
+   "maison": "",
+   "casting_connu": [
+    "Neslihan Atagül (série de retour)"
+   ],
+   "sortie_annoncee": "guide 2027, date non annoncée",
+   "source_annonce": "roEvent 04/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Love & War",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Bhansali Productions",
+   "casting_connu": [
+    "Ranbir Kapoor",
+    "Alia Bhatt",
+    "Vicky Kaushal"
+   ],
+   "sortie_annoncee": "21 janvier 2027 (calendriers publiés)",
+   "source_annonce": "Wikipedia 'List of Hindi films of 2027' 30/12/2026 ; BollywoodMDB calendrier 2027 ; NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Golmaal 5",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Rohit Shetty Picturez",
+   "casting_connu": [
+    "Ajay Devgn",
+    "Akshay Kumar",
+    "Arshad Warsi"
+   ],
+   "sortie_annoncee": "8 janvier 2027",
+   "source_annonce": "BollywoodMDB calendrier 2027 ; NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Naagzilla",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Dharma Productions + Mahaveer Jain Films",
+   "casting_connu": [
+    "Kartik Aaryan"
+   ],
+   "sortie_annoncee": "12 février 2027 (tableau Wikipedia)",
+   "source_annonce": "Wikipedia 30/12/2026 ; NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Baawri",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Benaras Media Works",
+   "casting_connu": [
+    "Taapsee Pannu",
+    "Saakshi Tanwar",
+    "Saurabh Shukla"
+   ],
+   "sortie_annoncee": "8 janvier 2027 (calendrier publié)",
+   "source_annonce": "BollywoodMDB calendrier 2027",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Bayaan",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Platoon One Films + Summit Studios",
+   "casting_connu": [
+    "Huma Qureshi"
+   ],
+   "sortie_annoncee": "8 janvier 2027 (calendrier publié)",
+   "source_annonce": "BollywoodMDB calendrier 2027",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Circle",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Trident Arts",
+   "casting_connu": [
+    "Kangana Ranaut",
+    "R. Madhavan"
+   ],
+   "sortie_annoncee": "29 janvier 2027 (calendrier publié)",
+   "source_annonce": "BollywoodMDB calendrier 2027",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Ramayana : Part 2",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "visée pour Diwali 2027 ; aucune date officielle annoncée",
+   "source_annonce": "NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Tumbbad 2",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Sohum Shah Films + Pen Studios",
+   "casting_connu": [
+    "Sohum Shah",
+    "Nawazuddin Siddiqui",
+    "Alia Bhatt"
+   ],
+   "sortie_annoncee": "sortie mondiale attendue le 3 décembre 2027 (presse)",
+   "source_annonce": "NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  },
+  {
+   "titre": "Spirit",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "",
+   "casting_connu": [
+    "Prabhas"
+   ],
+   "sortie_annoncee": "probablement fin octobre 2027 (Diwali) selon la presse ; non confirmé",
+   "source_annonce": "NationPress 22/12/2026",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-31"
+  }
+ ]
+}
