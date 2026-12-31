@@ -263,7 +263,7 @@ def applique_langues(cat):
             if not vid:
                 continue
             for e in by_slug[slug].get('episodes') or []:
-                if isinstance(e, dict) and str(e.get('n')) == n and not e.get('id'):
+                if isinstance(e, dict) and str(e.get('n')) == n and (not e.get('id') or data.get('remplaceId')):
                     e['id'] = vid
                     e['remplacee'] = True
 
