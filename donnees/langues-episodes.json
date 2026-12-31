@@ -2793,12 +2793,18 @@
   "1": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "2": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "3": {
    "_vu": true,
@@ -3563,52 +3569,82 @@
   "25": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "26": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "27": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "28": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "29": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "30": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "31": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "32": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "33": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   },
   "34": {
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2026-12-31"
+   "_audio_date": "2026-12-31",
+   "_sonde": "2026-12-31",
+   "_fichier": false,
+   "_echec": true
   }
  },
  "zumruduanka": {
