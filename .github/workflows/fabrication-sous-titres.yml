@@ -61,5 +61,11 @@ jobs:
             echo "Aucun nouveau fichier ce passage."
           else
             git commit -m "Sous-titres FR fabriqués (audio) : nouveau lot"
-            git push
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git checkout --theirs donnees/langues-episodes.json || true
+              git add donnees/langues-episodes.json || true
+              GIT_EDITOR=true git rebase --continue
+            fi
+            git push origin HEAD:main
           fi
