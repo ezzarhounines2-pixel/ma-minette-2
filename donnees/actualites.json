@@ -1,5 +1,28 @@
 [
  {
+  "titreFr": "Mehmet Ali Nuroğlu dans la série « Kaderin Cilvesi »",
+  "titre": "Mehmet Ali Nuroğlu “Kaderin Cilvesi” dizisinde",
+  "categorie": "actu",
+  "source": "Birsen Altuntaş",
+  "date": "21 décembre 2026",
+  "lien": "https://www.birsenaltuntas.com/dizi/mehmet-ali-nuroglu-kaderin-cilvesi-dizisinde/80620/",
+  "series": "",
+  "serie_titre": "",
+  "acteurs": [
+   "Mehmet Ali Nuroglu"
+  ],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "auto": true,
+  "texteFr": [
+   "La série « Kaderin Cilvesi », qui réunit Neslihan Atagül et Halit Özgür Sarı dans les rôles principaux, commence son tournage cette semaine. La série, dont les acteurs se réuniront pour la première fois lors de la répétition de lecture d’aujourd’hui, comptera un casting solide. Un nom très talentueux a rejoint cette distribution.",
+   "La série « Kaderin Cilvesi », qui réunit Neslihan Atagül et Halit Özgür Sarı dans les rôles principaux, commence son tournage cette semaine. Les acteurs de la série se réuniront pour la première fois lors de la répétition de lecture qui aura lieu aujourd'hui. Enfin, un acteur très talentueux a rejoint le casting.",
+   "Mehmet Ali Nuroğlu a signé pour la série « Kaderin Cilvesi ». Dans la série très attendue, le célèbre acteur apparaîtra devant le public dans le rôle de Galip, le propriétaire du cabaret où danse Peri (Neslihan Atagül). « Kaderin Cilvesi » racontera de manière saisissante l’histoire de la vie familiale de l’ancien juge Salah (Uğur Polat), fondée sur l’honnêteté, qui est bouleversée par les intrigues du monde extérieur. Adem (Halit Özgür Sarı), le fils de Salah, tombera amoureux de Peri (Neslihan Atagül).",
+   "Neslihan Atagül et Halit Özgür Sarı seront accompagnés dans la série par un casting solide composé d'Uğur Polat (Salah), Emel Göksu (Halise), Veda Yurtsever (Kadriye), Zeyno Eracer (Şahende), Mehmet Çepiç (Mithat), Goncagül Sunar (Nükhet), Erdem Şenocak (Harun), Zamire Zeynep Özdemir (Saime), Sude Kayın (Gülcan), Aleyna Akdemir (Mihriban), Mehmet Şeker (Tolga), Zeynep Kaptan (Şükran), Emirhan Dönmez (Rıdvan) et Şevki Özcan (garde du corps).",
+   "Restez informé de l'actualité des magazines, des séries et de la culture et des arts.",
+   "Les actualités les plus récentes du monde du divertissement, des séries, de la culture, de l'art et du style de vie."
+  ]
+ },
+ {
   "titreFr": "La première grande compétition de l'année est à l'écran : Taşacak Bu Deniz contre Hamal.",
   "titre": "Ekranda yılın ilk büyük rekabeti; Taşacak Bu Deniz, Hamal’a karşı",
   "categorie": "actu",
@@ -615,7 +638,10 @@
   "acteurs": [
    "Özge Törer"
   ],
-  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "texteFr": [
+   "Kanal D déploie ce soir une programmation spéciale du Nouvel An, et le nouvel épisode de Karakuyu y sera diffusé ; Ferda (Özge Törer) y apparaît en rouge vif."
+  ]
  },
  {
   "titreFr": "Karakuyu : les deux visages de Fikriye et Ferda",
@@ -630,7 +656,10 @@
    "Özge Törer",
    "Deniz Bal"
   ],
-  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "texteFr": [
+   "Deniz Bal, qui joue Fikriye, et Özge Törer, qui joue Ferda : le portrait des deux visages, passé et présent, de l'héroïne (Kanal D)."
+  ]
  },
  {
   "titreFr": "Susuz Yaz bat le record de la saison avec son 5e épisode",
@@ -644,7 +673,10 @@
   "acteurs": [
    "Mert Ramazan Demir"
   ],
-  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)"
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)",
+  "texteFr": [
+   "L'épisode 5 de Susuz Yaz (Kanal D, Ay Yapım) a atteint 13,36 en audience totale, le meilleur score de la saison, selon Birsen Altuntaş."
+  ]
  },
  {
   "titreFr": "Rumeur : la série « Namahrem » d’Engin Akyürek repoussée à la rentrée ?",

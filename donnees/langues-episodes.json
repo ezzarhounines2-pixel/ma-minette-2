@@ -8112,7 +8112,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "10": {
    "audio": "tr",
@@ -8123,7 +8126,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "11": {
    "audio": "tr",
@@ -8134,7 +8140,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "12": {
    "audio": "tr",
@@ -8145,7 +8154,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "13": {
    "audio": null,
@@ -8167,7 +8179,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "3": {
    "audio": "tr",
@@ -8178,7 +8193,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "4": {
    "audio": "tr",
@@ -8189,7 +8207,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "5": {
    "audio": "tr",
@@ -8200,7 +8221,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "6": {
    "audio": "tr",
@@ -8211,7 +8235,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "7": {
    "audio": "tr",
@@ -8222,7 +8249,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "8": {
    "audio": "tr",
@@ -8233,7 +8263,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "9": {
    "audio": null,
@@ -8262,7 +8295,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "2": {
    "audio": "tr",
@@ -8273,7 +8309,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "3": {
    "audio": "tr",
@@ -8284,7 +8323,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "4": {
    "audio": "tr",
@@ -8295,7 +8337,10 @@
    "verifie": "2026-12-25",
    "_vu": true,
    "_audio_echec": 1,
-   "_audio_date": "2027-01-01"
+   "_audio_date": "2027-01-01",
+   "_sonde": "2027-01-01",
+   "_fichier": false,
+   "_echec": true
   },
   "5": {
    "_vu": true,
