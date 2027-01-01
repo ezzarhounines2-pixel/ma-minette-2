@@ -126,6 +126,7 @@ def titres_album(collection_id):
             "titre": (r.get("trackName") or "").strip(),
             "artiste": (r.get("artistName") or "").strip(),
             "preview": r.get("previewUrl") or "",
+            "pochette": (r.get("artworkUrl100") or "").replace("100x100bb", "600x600bb"),
             "_disc": r.get("discNumber") or 1,
             "_n": r.get("trackNumber") or 99,
         })
@@ -135,9 +136,69 @@ def titres_album(collection_id):
     return [c for c in chansons if c["titre"]]
 
 
+def cherche_clip(titre, artiste):
+    """Clip officiel YouTube d'une chanson (yt-dlp, recherche bornée).
+
+    On garde la meilleure candidate : titre de la vidéo contenant le nom de
+    la chanson, chaîne officielle (vérifiée, « - Topic » de l'artiste, ou
+    nom de l'artiste dans la chaîne/le titre), durée réaliste pour un clip.
+    Les versions karaoke/cover/lyrics ne sont prises qu'en dernier repli.
+    Retourne (video_id, miniature) ou (None, None). Rien n'est inventé :
+    seuls des identifiants réellement trouvés sont retournés."""
+    import shutil as _sh, subprocess as _sp
+    if not _sh.which("yt-dlp"):
+        return None, None
+    q = f"{titre} {artiste} official video"
+    try:
+        r = _sp.run(["yt-dlp", "--flat-playlist", "-J", f"ytsearch5:{q}"],
+                    capture_output=True, text=True, timeout=30)
+        data = json.loads(r.stdout or "{}")
+    except Exception:
+        return None, None
+    nt = norm(titre)
+    mots = [m for m in nt.split() if len(m) >= 3]
+    na = norm(artiste)
+    meilleur, meilleur_score = None, -1
+    for e in data.get("entries") or []:
+        vid = e.get("id")
+        if not vid:
+            continue
+        titre_v = norm(e.get("title") or "")
+        chaine = e.get("channel") or ""
+        chaine_n = norm(chaine)
+        duree = e.get("duration") or 0
+        if duree and not (40 <= duree <= 1200):
+            continue
+        score = 0
+        if mots and all(m in titre_v for m in mots[:3]):
+            score += 4
+        elif any(m in titre_v for m in mots):
+            score += 2
+        if e.get("channel_is_verified"):
+            score += 3
+        if chaine.rstrip().endswith("- Topic"):
+            score += 3
+        if na and (na in chaine_n or na.split()[0] in chaine_n):
+            score += 2
+        if any(x in titre_v for x in ("official", "clip", "music video", "video oficial")):
+            score += 1
+        if any(x in titre_v for x in ("karaoke", "cover", "nightcore", "lyrics", "instrumental")):
+            score -= 3
+        if score > meilleur_score:
+            meilleur, meilleur_score = e, score
+    if meilleur is None or meilleur_score < 3:
+        return None, None
+    vignette = ""
+    thumbs = meilleur.get("thumbnails") or []
+    if thumbs:
+        vignette = thumbs[-1].get("url") or ""
+    return meilleur.get("id"), vignette
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=12)
+    ap.add_argument("--max-clips", type=int, default=40)
     ap.add_argument("--only", default=None)
     args = ap.parse_args()
 
@@ -204,6 +265,36 @@ def main():
             faites += 1
         except Exception as e:
             print(f"  ÉCHEC {slug} (on continue) : {str(e)[:150]}", flush=True)
+    # Passe clips : pour les titres sans clip officiel, on cherche le clip
+    # YouTube (borné par passage, non bloquant). Les pochettes par titre déjà
+    # présentes dans les anciennes données sont complétées au passage.
+    try:
+        cherches = 0
+        for slug, entree in musiques.items():
+            if cherches >= args.max_clips:
+                break
+            for album in entree.get("albums") or []:
+                if cherches >= args.max_clips:
+                    break
+                for t in album.get("titres") or []:
+                    if cherches >= args.max_clips:
+                        break
+                    if not t.get("pochette") and album.get("pochette"):
+                        t["pochette"] = album["pochette"]
+                    if t.get("clip") or t.get("_noclip"):
+                        continue
+                    cherches += 1
+                    vid, vign = cherche_clip(t.get("titre") or "", t.get("artiste") or "")
+                    if vid:
+                        t["clip"] = vid
+                        if vign:
+                            t["vignette"] = vign
+                    else:
+                        t["_noclip"] = "1"
+        if cherches:
+            print(f"Clips cherchés ce passage : {cherches}", flush=True)
+    except Exception as e:
+        print("Passe clips KO (on continue) :", str(e)[:150], flush=True)
     save_json(OUT_PATH, musiques)
     save_json(ETAT_PATH, etat)
     print(f"Musiques : {faites} série(s) traitée(s), {len(musiques)} avec albums.", flush=True)

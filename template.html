@@ -878,6 +878,8 @@ body.mm-light .sitefoot a{color:#87600F}
 </style><style>/* mm-v25 : soleil et intro retires, lecteur video d'actu, rubrique Musiques */
 .amag-sun{display:none!important}
 .mmintro{display:none!important}
+#introLayer{display:none!important}
+#dailyLayer{display:none!important}
 .avv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .avv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(8,4,4,.62);border:1px solid rgba(232,199,102,.65);color:#fff;border-radius:999px;padding:16px 24px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .avv-play .tri{width:0;height:0;border-left:24px solid #E50914;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:5px}
@@ -896,6 +898,12 @@ body.mm-light .sitefoot a{color:#87600F}
 .mmus-row.on{background:rgba(229,9,20,.13)}
 .mmus-play{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:14px;flex:0 0 auto;cursor:pointer}
 .mmus-row.on .mmus-play{background:var(--acc);border-color:var(--acc)}
+.mmus-poch{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg2);flex:0 0 auto}
+.mmus-clip{flex:0 0 auto;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.45);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:8px 13px;white-space:nowrap}
+.mmus-clip:active{background:var(--acc)}
+.mmus-sous{margin:22px 0 8px;font-size:18px}
+.mmus-cliprow{text-decoration:none}
+.mmus-clipic{font-size:17px;flex:0 0 auto}
 .mmus-tt{flex:1;min-width:0}
 .mmus-tt .tt{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mmus-tt .ta{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -913,6 +921,16 @@ body.mm-light .sitefoot a{color:#87600F}
 .mmus-bbtn{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;border:0;font-size:16px;flex:0 0 auto;cursor:pointer}
 .mmus-bx{background:none;border:0;color:var(--mut);font-size:18px;flex:0 0 auto;cursor:pointer}
 @media(max-width:760px){.mmus-bar{bottom:78px}}
+/* mm-fiches-v26 : lisibilite maximale des fiches (affiche adoucie + voile de lecture) */
+.detailhero img.bg{filter:blur(2.5px) brightness(.52) saturate(1.06)!important;opacity:1!important}
+.detailhero:after{background:linear-gradient(180deg,rgba(8,8,10,.66) 0%,rgba(8,8,10,.84) 34%,rgba(9,9,11,.95) 64%,var(--bg) 100%),linear-gradient(90deg,rgba(8,8,10,.5) 0%,rgba(8,8,10,0) 72%)!important}
+.detailhero .inner{max-width:780px}
+.detailhero .backbtn{display:block;width:max-content;margin:0 0 14px}
+.detailhero .mmtype{display:flex;align-items:center;margin:0 0 10px}
+.detailhero .kicker{display:block}
+.detailhero .kicker{margin-bottom:8px}
+.detailhero .lead{font-size:16.5px;line-height:1.62;color:#F3EFE8;max-width:70ch}
+.detailhero .lead a{color:#F0C75E;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(240,199,94,.55)}
 </style>
 </head>
 <body><div class="intro" id="introLayer">
@@ -2643,7 +2661,7 @@ function render(){
   else if(r[0]==='voir') renderWatch(r[1],r[2]);
   else if(r[0]==='mes-series') renderMesSeries();
   else if(r[0]==='outils') renderOutils();
-  else if(r[0]==='musiques'&&window.renderMusiques) renderMusiques();   else if(r[0]==='musique'&&window.renderMusique) renderMusique(r[1]);   else if(r[0]==='recherche') renderRecherche();
+  else if(r[0]==='clip'&&window.renderClip) renderClip(r[1],r[2]);   else if(r[0]==='musiques'&&window.renderMusiques) renderMusiques();   else if(r[0]==='musique'&&window.renderMusique) renderMusique(r[1]);   else if(r[0]==='recherche') renderRecherche();
   else renderHome();
   navState();
 }
@@ -2924,12 +2942,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   var mmrEnter=document.getElementById('mmrEnter');
   if(mmrEnter) mmrEnter.addEventListener('click',function(){ endDaily(); });
   daily.addEventListener('click',function(ev){ if(ev.target===daily) endDaily(); });
-        if(!getSeen()) show(0);
-  else {
-    var _its=mmrCompute();
-    if(_its.length || getDay()!==todayStr()) showDaily(_its);
-    else { layer.classList.add('done'); replay.hidden=false; mmrStoreVisit(); }
-  }
+        layer.classList.add('done'); try{ mmrStoreVisit(); }catch(e){} /* entree directe : ni intro, ni brief automatique */
 })();
 </script>
 <script>
@@ -3403,8 +3416,10 @@ document.addEventListener('click',function(ev){
       h += '<div><div class="at">'+escM(a.titre)+'</div><div class="am">'+escM(a.annee||'')+' · '+((a.titres||[]).length)+' titres</div></div></div>';
       (a.titres||[]).forEach(function(t){
         var idx = liste.length;
-        liste.push({ titre:t.titre||'', artiste:t.artiste||'', preview:t.preview||'', pochette:a.pochette||e.affiche||'' });
-        h += '<div class="mmus-row" data-i="'+idx+'"><button type="button" class="mmus-play" data-i="'+idx+'" aria-label="Écouter le titre">▶</button><div class="mmus-tt"><div class="tt">'+escM(t.titre)+'</div><div class="ta">'+escM(t.artiste)+'</div></div></div>';
+        liste.push({ titre:t.titre||'', artiste:t.artiste||'', preview:t.preview||'', pochette:t.pochette||a.pochette||e.affiche||'' });
+        var poch = t.pochette || a.pochette || '';
+        var clipBtn = t.clip ? '<a class="mmus-clip" href="#/clip/'+encodeURIComponent(t.clip)+'/'+encodeURIComponent(slug)+'">🎬 Clip</a>' : '';
+        h += '<div class="mmus-row" data-i="'+idx+'">' + (poch ? '<img class="mmus-poch" loading="lazy" src="'+escM(poch)+'" alt="">' : '') + '<button type="button" class="mmus-play" data-i="'+idx+'" aria-label="Écouter le titre">▶</button><div class="mmus-tt"><div class="tt">'+escM(t.titre)+'</div><div class="ta">'+escM(t.artiste)+'</div></div>' + clipBtn + '</div>';
       });
       h += '<div class="mmus-extrow">';
       if(a.apple) h += '<a class="mmus-ext" href="'+escM(a.apple)+'" target="_blank" rel="noopener">Apple Music ↗</a>';
@@ -3420,6 +3435,41 @@ document.addEventListener('click',function(ev){
     var back = document.getElementById('mmusBack');
     if(back) back.addEventListener('click', function(){ history.back(); });
     document.querySelectorAll('.mmus-play').forEach(function(b){ b.addEventListener('click', function(){ toggle(+b.getAttribute('data-i')); }); });
+  };
+
+  /* ---------- page clip (video officielle integree, lecteur du site) ---------- */
+  window.renderClip = function(id, slug){
+    var e = MO[slug] || {};
+    var trouve = null, albumClip = null;
+    (e.albums||[]).forEach(function(a){
+      (a.titres||[]).forEach(function(t){
+        if(t.clip === id){ trouve = t; albumClip = a; }
+      });
+    });
+    var titre = trouve ? (trouve.titre||'') : 'Clip musical';
+    var artiste = trouve ? (trouve.artiste||'') : '';
+    var h = '<div class="wrap"><button class="backbtn" id="mmusBackClip">← Retour aux musiques</button>';
+    h += '<div class="mmtype" data-t="musique"><i></i>CLIP OFFICIEL</div><h1>'+escM(titre)+'</h1>';
+    if(artiste) h += '<p class="lead">'+escM(artiste)+'</p>';
+    h += '<div class="playerbox"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&playsinline=1" title="Clip officiel : '+escM(titre)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    if(albumClip){
+      h += '<div class="mmus-album">' + (albumClip.pochette ? '<img loading="lazy" src="'+escM(albumClip.pochette)+'" alt="">' : '') + '<div><div class="at">'+escM(albumClip.titre)+'</div><div class="am">'+escM(albumClip.annee||'')+'</div></div></div>';
+      h += '<div class="mmus-extrow">';
+      if(albumClip.apple) h += '<a class="mmus-ext" href="'+escM(albumClip.apple)+'" target="_blank" rel="noopener">Apple Music ↗</a>';
+      h += '<a class="mmus-ext" href="https://open.spotify.com/search/'+encodeURIComponent(albumClip.titre||titre)+'" target="_blank" rel="noopener">Spotify ↗</a></div>';
+      var autres = (albumClip.titres||[]).filter(function(t){ return t.clip && t.clip !== id; });
+      if(autres.length){
+        h += '<h2 class="mmus-sous">Autres clips de cet album</h2>';
+        autres.forEach(function(t){
+          h += '<a class="mmus-row mmus-cliprow" href="#/clip/'+encodeURIComponent(t.clip)+'/'+encodeURIComponent(slug)+'"><span class="mmus-clipic">🎬</span><div class="mmus-tt"><div class="tt">'+escM(t.titre)+'</div><div class="ta">'+escM(t.artiste)+'</div></div><span class="mmus-ext">Voir →</span></a>';
+        });
+      }
+    }
+    h += '</div>';
+    document.getElementById('app').innerHTML = h;
+    window.scrollTo(0,0);
+    var back = document.getElementById('mmusBackClip');
+    if(back) back.addEventListener('click', function(){ location.hash = '#/musique/' + encodeURIComponent(slug||''); });
   };
 
   /* ---------- encart sur la fiche série ---------- */
@@ -3445,11 +3495,11 @@ document.addEventListener('click',function(ev){
   window.addEventListener('hashchange', function(){
     scanSerie();
     var p = routeParts();
-    if((p[0]==='musiques' || p[0]==='musique') && window.render){ try{ render(); }catch(e){} }
+    if((p[0]==='musiques' || p[0]==='musique' || p[0]==='clip') && window.render){ try{ render(); }catch(e){} }
   });
   scanSerie();
   var p0 = routeParts();
-  if((p0[0]==='musiques' || p0[0]==='musique') && window.render){
+  if((p0[0]==='musiques' || p0[0]==='musique' || p0[0]==='clip') && window.render){
     setTimeout(function(){ try{ render(); }catch(e){} }, 0);
   }
 })();
