@@ -228,6 +228,22 @@ button.btn[data-link-open]{font-size:13px;padding:8px 12px;font-weight:600;borde
   .poster{position:relative}
   .poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 100%);pointer-events:none;z-index:1}
   .poster .ptitre{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;color:#fff;font-weight:800;font-size:15px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+  .actu-initiale{position:absolute;inset:0;display:grid;place-items:center;font-size:92px;font-weight:900;color:rgba(255,255,255,.30)}
+  .prochvisuel{position:relative;height:150px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#26303f,#11141a);margin-bottom:12px}
+  .prochvisuel img{width:100%;height:100%;object-fit:cover;display:block}
+  .prochvisuel .prochdate{position:absolute;top:8px;left:8px;z-index:2;max-width:calc(100% - 16px);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .proch-initiale{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;font-weight:900;color:rgba(255,255,255,.28)}
+  .actu-card .m{margin-top:6px}
+  .prochvisuel-link{display:block;text-decoration:none}
+  .prochcard h3 a{text-decoration:none;color:inherit}
+  .prochback{display:inline-block;text-decoration:none}
+  .prochfiche-head{display:flex;gap:22px;align-items:flex-start;margin:4px 0 6px}
+  .prochfiche-poster{flex:0 0 auto;width:190px;aspect-ratio:2/3;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(150deg,#26303f,#11141a)}
+  .prochfiche-poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .prochfiche-infos{min-width:0;flex:1}
+  .prochfiche-infos h1{margin-top:2px}
+  @media(max-width:820px){.prochfiche-head{flex-direction:column}.prochfiche-poster{width:150px}}
+  .detailhero .kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);font-weight:900;font-size:12px}
 </style>
 </head>
 <body>
@@ -332,10 +348,54 @@ function rowProch(){
     var txt=x.synopsis||'';
     if(!txt){var cast=(x.casting_connu||[]).slice(0,3).join(', ');txt=cast?('Avec '+cast+'. Résumé complet à venir dès l’annonce officielle.'):'Résumé à venir dès l’annonce officielle.';}
     var on=soonSet[x.titre];
-    html+='<article class="prochcard"><span class="prochdate">'+esc(x.sortie_annoncee||'Date non annoncée')+'</span><h3>'+esc(x.titre)+'</h3><div class="prochmeta">'+esc(x.diffuseur||x.categorie||'')+'</div><p>'+esc(txt.slice(0,220))+'</p>'+(x.bande_annonce?'<a class="prochba" href="https://www.youtube.com/watch?v='+esc(x.bande_annonce)+'" target="_blank" rel="noopener">▶ Bande-annonce officielle — ce n’est pas l’épisode</a>':'')+'<button type="button" class="prochbtn'+(on?' on':'')+'" data-soon="'+esc(x.titre)+'">'+(on?'✓ Tu seras prévenu(e)':'🔔 Me prévenir')+'</button></article>';
+    var lienFiche='#/prochainement/'+encodeURIComponent(x.titre||'');
+    html+='<article class="prochcard"><a class="prochvisuel-link" href="'+lienFiche+'"><div class="prochvisuel">'+(x.affiche_tvmaze?'<img loading="lazy" src="'+esc(x.affiche_tvmaze)+'" alt="">':'<span class="proch-initiale">'+esc((x.titre||'?').charAt(0))+'</span>')+'<span class="prochdate">'+esc(x.sortie_annoncee||'Date non annoncée')+'</span></div></a><h3><a href="'+lienFiche+'">'+esc(x.titre)+'</a></h3><div class="prochmeta">'+esc(x.diffuseur||x.categorie||'')+'</div><p>'+esc(txt.slice(0,220))+'</p>'+(x.bande_annonce?'<a class="prochba" href="'+lienFiche+'">▶ Bande-annonce officielle sur Ma Minette — ce n’est pas l’épisode</a>':'<a class="prochba" href="'+lienFiche+'">📄 Voir la fiche complète →</a>')+'<button type="button" class="prochbtn'+(on?' on':'')+'" data-soon="'+esc(x.titre)+'">'+(on?'✓ Tu seras prévenu(e)':'🔔 Me prévenir')+'</button></article>';
   });
   html+='</div>';
   return html;
+}
+function _actusPourProch(x){
+  var cast=(x.casting_connu||[]).map(function(n){ return String(n).replace(/\s*\([^)]*\)\s*$/,'').trim(); });
+  return (ACTUS3||[]).filter(function(a){
+    if(x.id&&a.series===x.id) return true;
+    var t=(a.titreFr||a.titre||'');
+    if(x.titre&&t.toLowerCase().indexOf(x.titre.toLowerCase())>=0) return true;
+    if(a.acteurs&&cast.length){ for(var i=0;i<a.acteurs.length;i++){ if(cast.indexOf(a.acteurs[i])>=0) return true; } }
+    return false;
+  });
+}
+function renderProchDetail(titre){
+  titre=decodeURIComponent(titre||'');
+  var x=null;
+  (PROCH3||[]).forEach(function(p){ if(p.titre===titre) x=p; });
+  if(!x){ app.innerHTML='<div class="wrap"><h1>Prochainement</h1><p class="lead">Cette fiche n’est plus dans le Prochainement — la série est peut-être déjà arrivée au catalogue.</p><p><a class="btn" href="#/">← Retour à l’accueil</a></p></div>'; return; }
+  var soonSet={}; try{ soonSet=JSON.parse(localStorage.getItem('mm3-soon')||'{}'); }catch(e){}
+  var on=soonSet[x.titre];
+  var cast=(x.casting_connu||[]).slice();
+  var castPropres=cast.map(function(n){ return String(n).replace(/\s*\([^)]*\)\s*$/,'').trim(); });
+  var txt=x.synopsis||(castPropres.length?('Avec '+castPropres.slice(0,6).join(', ')+'. Résumé complet à venir dès l’annonce officielle.'):'Résumé complet à venir dès l’annonce officielle.');
+  var html='<section class="detailhero">'+(x.affiche_tvmaze?'<img class="bg" src="'+esc(x.affiche_tvmaze)+'" alt="">':'')+'<div class="inner"><button class="backbtn" type="button" data-back>← Retour</button><div class="kicker">Prochainement</div><h1>'+esc(x.titre)+'</h1>';
+  html+='<div class="meta"><span class="match">Bientôt</span><span>🗓️ '+esc(x.sortie_annoncee||'Date non annoncée')+'</span>'+(x.diffuseur?'<span>'+esc(x.diffuseur)+'</span>':'')+'</div>';
+  html+='<div class="meta">'+(x.categorie?'<span class="pill">'+esc(x.categorie)+'</span>':'')+(x.maison?'<span class="pill">Production : '+esc(x.maison)+'</span>':'')+(x.bande_annonce?'<span class="pill">▶ Bande-annonce officielle disponible</span>':'<span class="pill">Bande-annonce pas encore publiée</span>')+(castPropres.length?'<span class="pill">'+castPropres.map(function(n){ return '<a href="#/acteur/'+encodeURIComponent(n)+'">'+esc(n)+'</a>'; }).join(', ')+'</span>':'')+'</div>';
+  html+='<div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+(x.bande_annonce?'<button class="btn" type="button" id="prochBaBtn">▶ Bande-annonce</button>':'')+'<button type="button" class="btn dark" data-soon="'+esc(x.titre)+'">'+(on?'✓ Tu seras prévenu(e)':'🔔 Me prévenir')+'</button></div></div></section>';
+  html+='<div class="wrap" style="padding-top:10px">';
+  if(x.bande_annonce){
+    html+='<div id="proch-player"><h2>▶ Bande-annonce officielle</h2><div class="playerbox"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(x.bande_annonce)+'?rel=0&modestbranding=1&playsinline=1" title="Bande-annonce officielle de '+esc(x.titre)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="lead" style="margin-top:10px">Extrait officiel, lu ici dans le lecteur de Ma Minette depuis la chaîne officielle. Ce n’est pas l’épisode : l’épisode 1 arrivera à la date annoncée ci-dessus.</p></div>';
+  }else{
+    html+='<div id="proch-player"><h2>▶ Bande-annonce officielle</h2><div class="empty">Aucune bande-annonce officielle publiée pour le moment. Dès que '+(x.diffuseur?esc(x.diffuseur):'la chaîne')+' en publiera une, elle apparaîtra ici, sur le site.</div></div>';
+  }
+  html+='<h2>Résumé</h2><p class="lead">'+esc(txt)+'</p><div class="meta"><span class="pill">📅 Sortie annoncée : '+esc(x.sortie_annoncee||'Date non annoncée')+'</span>'+(x.diffuseur?'<span class="pill">Chaîne : '+esc(x.diffuseur)+'</span>':'')+'</div>';
+  var liees=_actusPourProch(x);
+  html+='<h2>📰 Actualités sur cette série</h2>';
+  if(liees.length){ html+='<div class="grid">'+liees.map(_actuCard).join('')+'</div>'; }
+  else{ html+='<p class="lead">Aucune actualité pour cette série pour le moment. Le robot ajoutera ici celles des sources validées dès leur publication — toujours avec la source et la date.</p>'; }
+  if(x.source_annonce){ html+='<p class="lead" style="margin-top:16px;font-size:13px">Source de l’annonce : '+esc(x.source_annonce)+'.</p>'; }
+  html+='</div>';
+  app.innerHTML=html;
+  bindBackFollow();
+  document.querySelectorAll('[data-soon]').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-soon'); var m={}; try{m=JSON.parse(localStorage.getItem('mm3-soon')||'{}');}catch(e){} if(m[t]){delete m[t];b.classList.remove('on');b.textContent='🔔 Me prévenir';}else{m[t]=1;b.classList.add('on');b.textContent='✓ Tu seras prévenu(e)';} try{localStorage.setItem('mm3-soon',JSON.stringify(m));}catch(e){} }); });
+  var _bab=document.getElementById('prochBaBtn');
+  if(_bab){ _bab.addEventListener('click',function(){ var _p=document.getElementById('proch-player'); if(_p&&_p.scrollIntoView) _p.scrollIntoView({behavior:'smooth',block:'start'}); }); }
 }
 function renderHome(){
   var h=heroSeries(); var he=eps(h); var last=he.length?he[he.length-1].n:1;
@@ -357,8 +417,7 @@ function renderHome(){
   html+=rowContinue(continuer);
   html+=row('Nouveautés', nouv, '#/series');
   html+=rowProch();
-  html+=rowActus('Actualité VIP', (ACTUS3||[]).filter(function(a){return a.categorie!=='rumeur';}), '#/actualites');
-  html+=rowActus('Rumeurs & People', (ACTUS3||[]).filter(function(a){return a.categorie==='rumeur';}), '#/actualites');
+  html+=rowActus('Actualités', ACTUS3||[], '#/actualites');
   html+=row('Sélection Ma Minette', POP_IDS.map(id=>byId[id]).filter(Boolean));
   html+=row('En cours en ce moment', encours);
   html+=row('Séries terminées', terminees.slice(0,18));
@@ -1472,7 +1531,11 @@ function _actuCard(a){
   var ext=/^https?:\/\//.test(lien);
   var badge=a.categorie==='rumeur'?'RUMEUR · NON CONFIRMÉE':'Actu Ma Minette';
   var meta='Actu Ma Minette · '+(a.source?('selon '+a.source+' · '):'')+(a.date||'');
-  return '<a class="card actu-card" href="'+esc(lien)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><div class="poster actu-poster" style="background:'+esc(a.couleur||'linear-gradient(150deg,#26303f,#11141a)')+'"><span class="badge actu-badge'+(a.categorie==='rumeur'?' rum':'')+'">'+badge+'</span><div class="ptitre">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</div></div><div class="t">'+esc(a.titreFr||a.titre||'')+'</div><div class="m">'+esc(meta)+'</div></a>';
+  var affiche='';
+  if(a.series&&byId[a.series]&&byId[a.series].affiche) affiche=byId[a.series].affiche;
+  if(!affiche&&a.acteurs&&a.acteurs.length){ for(var i=0;i<SERIES3.length;i++){ if(_castingNoms(SERIES3[i]).indexOf(a.acteurs[0])>=0&&SERIES3[i].affiche){ affiche=SERIES3[i].affiche; break; } } }
+  var visuel=affiche?'<img loading="lazy" src="'+esc(affiche)+'" alt="">':'<span class="actu-initiale">'+esc((a.titreFr||a.titre||'A').charAt(0))+'</span>';
+  return '<a class="card actu-card" href="'+esc(lien)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><div class="poster actu-poster" style="background:'+esc(a.couleur||'linear-gradient(150deg,#26303f,#11141a)')+'">'+visuel+'<span class="badge actu-badge'+(a.categorie==='rumeur'?' rum':'')+'">'+badge+'</span><div class="ptitre">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</div></div><div class="m">'+esc(meta)+'</div></a>';
 }
 function rowActus(titre, list, href){
   if(!list||!list.length) return '';
@@ -1515,6 +1578,7 @@ function render(){
   else if(r[0]==='acteur') renderActeur(r[1]);
   else if(r[0]==='tag') renderTag(r[1]);
   else if(r[0]==='serie') renderDetail(r[1]);
+  else if(r[0]==='prochainement') renderProchDetail(r[1]);
   else if(r[0]==='voir') renderWatch(r[1],r[2]);
   else if(r[0]==='mes-series') renderMesSeries();
   else if(r[0]==='outils') renderOutils();
@@ -1529,5 +1593,5 @@ render();
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72dc7f1ae0bace6',t:'MTc5ODc2NzI2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72dc7f1ae0bace6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
