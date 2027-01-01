@@ -81,6 +81,30 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python horodatage_nouveautes.py || echo "Horodatage en échec — le site continue sans lui ce passage."
 
+      # v3 : brief du jour (module « En bref ») — compose a partir des nouveautes
+      # horodater ci-dessus ; le builder du passage suivant l'embarque dans le site.
+      - name: Brief du jour (nouveautes du jour, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python brief_jour.py || echo "Brief du jour en échec — le site continue sans lui ce passage."
+
+      # v25 : vidéos d'actus (affiche animée + voix de femme qui lit l'article) —
+      # chaque passage fabrique jusqu'à 4 vidéos pour les actus qui n'en ont pas
+      # encore ; le builder les embarque au passage suivant. + image de repli par actu.
+      - name: Vidéos d'actus (voix + affiches animées, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m pip install -q edge-tts pillow || true
+          python actu_video.py --max 4 || echo "Vidéos d'actus en échec — le site continue sans elles ce passage."
+
+      # v25 : musiques des séries (bandes-son officielles iTunes, aperçu 30 s) —
+      # rotation bornée : 12 séries traitées par passage, jamais traitées d'abord.
+      - name: Musiques des séries (bandes-son officielles, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python musiques_collector.py --max 12 || echo "Musiques en échec — le site continue sans elles ce passage."
+
       - name: Vérification disponibilité des liens (lot tournant, non bloquant)
         run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
 
@@ -101,6 +125,7 @@ jobs:
           mkdir -p public
           cp site/index.html site/manifest.webmanifest site/sw.js site/icon-180.png site/icon-192.png site/icon-512.png public/
           if [ -d site/sous-titres ]; then cp -r site/sous-titres public/; fi
+          if [ -d site/videos ]; then cp -r site/videos public/; fi
 
       # v2 : horodatage visible du passage (verification d'un coup d'oeil :
       # si ce fichier ne bouge plus, le robot ne tourne plus).
