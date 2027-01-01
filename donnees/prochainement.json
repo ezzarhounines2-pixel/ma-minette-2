@@ -354,17 +354,7 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
-   "bande_annonce_candidate": {
-    "youtube_id": "a4C2VwN8aaw",
-    "titre": "Tumbbad 2 - Hindi Trailer|2025 | Ranveer Singh | Mohammad Samad | Sohum Shah | Tumbbad Trailer",
-    "chaine": "T-Series One • 3M views • 1 hours ago...",
-    "duree_secondes": 72,
-    "score_confiance": 8,
-    "oembed_ok": true,
-    "a_verifier": true,
-    "lien": "https://www.youtube.com/watch?v=a4C2VwN8aaw",
-    "note": "Candidat repéré par recherche : officialité et disponibilité France à confirmer avant publication (contrôles robot habituels)."
-   },
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
    "maj": "2027-01-01",
