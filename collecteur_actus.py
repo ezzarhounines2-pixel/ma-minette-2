@@ -15,6 +15,7 @@
     AUCUN contenu n'est jamais inventé. Sortie toujours 0 (étape non bloquante).
 """
 import datetime
+import email.utils
 import hashlib
 import html as htmlmod
 import json
@@ -83,6 +84,11 @@ def extraire_date_article(html):
         m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html or '')
     if m:
         return date_fr(m.group(1))
+    m = re.search(r'\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b', html or '')
+    if m:
+        d = date_fr('%s-%s-%s' % (m.group(3), m.group(2).zfill(2), m.group(1).zfill(2)))
+        if d:
+            return d
     m = re.search(r'\b(\d{1,2})\s+' + MOIS_RE + r'\s+(\d{4})\b', html or '', re.I)
     if m:
         mois = norm(m.group(2))
@@ -136,19 +142,97 @@ TAG_RE = re.compile(r'<[^>]+>')
 ALT_RE = re.compile(r'alt="([^"]+)"', re.I)
 
 
+def nettoyer_titre(texte):
+    t = re.sub(r'\s+', ' ', htmlmod.unescape(texte or '')).strip()
+    # Titre répété à l'identique collé à lui-même (texte + alt, doubles spans…) :
+    # si la suite de mots est exactement deux fois la même moitié, garder la première.
+    while len(t) >= 24:
+        mots_t = t.split()
+        mots_n = norm(t).split()
+        if len(mots_n) >= 6 and len(mots_n) % 2 == 0:
+            h = len(mots_n) // 2
+            if mots_n[:h] == mots_n[h:]:
+                t = ' '.join(mots_t[:h]).strip()
+                continue
+        break
+    return t
+
+
 def relever(html, url_base):
     par_lien = {}
     for href, inner in ANCHOR_RE.findall(html or ''):
         lien = urllib.parse.urljoin(url_base, href)
         if any(x in lien for x in LIENS_EXCLUS) or '#' in lien.split('/')[-1]:
             continue
-        texte = htmlmod.unescape(re.sub(r'\s+', ' ', TAG_RE.sub(
-            ' ', inner + ' ' + ' '.join(ALT_RE.findall(inner)))).strip())
-        if len(texte) < 14 or 'function' in texte.lower() or '{' in texte[:25] or texte.startswith('#'):
+        texte_plain = htmlmod.unescape(re.sub(r'\s+', ' ', TAG_RE.sub(' ', inner)).strip())
+        candidats = [texte_plain] + [htmlmod.unescape(a) for a in ALT_RE.findall(inner)]
+        candidats = [nettoyer_titre(c) for c in candidats]
+        candidats = [c for c in candidats if len(c) >= 14]
+        if not candidats:
             continue
-        if lien not in par_lien or len(texte) > len(par_lien[lien]):
-            par_lien[lien] = texte
-    return par_lien
+        candidats = [c for c in candidats if not (c.endswith('…') or c.endswith('...'))]
+        if not candidats:
+            continue
+        texte = None
+        for c in candidats:
+            nc = norm(c)
+            if nc and any(norm(o).startswith(nc) and len(o) > len(c) for o in candidats):
+                texte = c  # titre seul (alt) plutôt que titre + bout de résumé
+                break
+        if texte is None:
+            texte = max(candidats, key=len)
+        if 'function' in texte.lower() or '{' in texte[:25] or texte.startswith('#'):
+            continue
+        par_lien.setdefault(lien, []).append(texte)
+    out = {}
+    for lien, cands in par_lien.items():
+        choix = None
+        for c in sorted(cands, key=len):
+            nc = norm(c)
+            if nc and any(norm(o).startswith(nc) and len(o) > len(c) for o in cands):
+                choix = c
+                break
+        out[lien] = choix if choix is not None else max(cands, key=len)
+    return out
+
+
+def titre_article(html):
+    """Titre propre de l'article lui-même (og:title), quand il est récupérable."""
+    m = re.search(r'property="og:title" content="([^"]+)"', html or '')
+    if not m:
+        return None
+    t = nettoyer_titre(htmlmod.unescape(m.group(1)))
+    for _ in range(3):  # suffixes du site ("- Sözcü Gazetesi", "| Video"…), parfois empilés
+        t2 = re.sub(r'\s+[-|]\s+[^-|]{2,32}$', '', t).strip()
+        if t2 == t:
+            break
+        t = t2
+    return t if len(t) >= 14 else None
+
+
+def relever_rss(xml):
+    """Items d'un flux RSS (titre, lien, date publiée) — dates du flux, jamais devinées."""
+    out = []
+    for bloc in re.findall(r'<item>(.*?)</item>', xml or '', re.S | re.I):
+        def champ(tag):
+            mm = re.search(r'<%s>(.*?)</%s>' % (tag, tag), bloc, re.S | re.I)
+            if not mm:
+                return ''
+            v = re.sub(r'<!\[CDATA\[|\]\]>', '', mm.group(1))
+            return htmlmod.unescape(re.sub(r'\s+', ' ', TAG_RE.sub(' ', v)).strip())
+        titre = nettoyer_titre(champ('title'))
+        lien = champ('link')
+        date = None
+        pub = champ('pubDate')
+        if pub:
+            try:
+                dt = email.utils.parsedate_to_datetime(pub)
+                date = date_fr(dt.date().isoformat()) if dt else None
+            except Exception:
+                date = None
+        if titre and lien.startswith('http'):
+            out.append((titre, lien, date))
+    return out
 
 
 def main():
@@ -190,7 +274,7 @@ def main():
 
     nouvelles = []
 
-    def ajouter(source, texte, lien, serie_id=None, serie_titre=None, acts=None):
+    def ajouter(source, texte, lien, serie_id=None, serie_titre=None, acts=None, date_connue=None):
         if lien in vus or len(nouvelles) >= 8:
             return
         vus.add(lien)
@@ -200,17 +284,33 @@ def main():
         acts = acts if acts is not None else acts2
         if not serie_id and not acts:
             return
+        if serie_titre and norm(texte) == norm(serie_titre):
+            return  # simple lien de fiche série (menus officiels), pas un article
+        cle = norm(texte)
+        if len(cle) >= 20:
+            for a0 in list(actu_list) + list(nouvelles):
+                for champ0 in ('titre', 'titreFr'):
+                    cle0 = norm(a0.get(champ0) or '')
+                    if cle0 and (cle == cle0 or (len(cle0) >= 20 and (cle in cle0 or cle0 in cle))):
+                        return  # même info déjà présente (autre source), pas de doublon
         if not serie_id and acts:
             # Acteur seul : uniquement du contenu "carrière" (pas de vie privée/famille).
             marqueurs = ('dizi', 'film', 'bolum', 'bölüm', 'sezon', 'cekim', 'çekim', 'kadro',
                          'reyting', 'rekor', 'yayin', 'yayın', 'ertelendi', 'basrol', 'başrol')
             if not any(m in norm(texte) for m in marqueurs):
                 return
-        page = fetch(lien)
-        d = extraire_date_article(page.get('html', '')) if page.get('ok') and not mur(page.get('html', '')) else None
+        if date_connue:
+            d = date_connue
+        else:
+            page = fetch(lien)
+            html_page = page.get('html', '') if page.get('ok') and not mur(page.get('html', '')) else ''
+            d = extraire_date_article(html_page)
+            if d:
+                t_art = titre_article(html_page)
+                if t_art:
+                    texte = t_art  # titre propre de l'article plutôt que l'extrait de la liste
         if not d:
-            auj = datetime.date.today()
-            d = '%d %s %d' % (auj.day, MOIS_FR[auj.month - 1], auj.year)
+            return  # date introuvable dans la source : on ignore, jamais de date devinée
         bas = texte.lower()
         cat_u = 'rumeur' if any(m in bas for m in MARQUEURS_RUMEUR) else 'actu'
         nouvelles.append({
@@ -242,11 +342,24 @@ def main():
             # les actus datées viennent des sections magazines ci-dessous.
 
     # 2) Sections magazines / spécialisées.
+    # 2a) Flux RSS Birsen Altuntaş : passe là où le site HTML est souvent bloqué.
+    r_rss = fetch('https://www.birsenaltuntas.com/category/dizi/feed/')
+    if r_rss.get('ok') and not mur(r_rss.get('html', '')):
+        for titre_r, lien_r, date_r in relever_rss(r_rss.get('html', '')):
+            ajouter('Birsen Altuntaş', titre_r, lien_r, date_connue=date_r)
+
     sections = [
-        ('Milliyet Magazin', 'https://www.milliyet.com.tr/magazin/'),
-        ('Hürriyet Kelebek', 'https://www.hurriyet.com.tr/kelebek-magazin/'),
         ('Birsen Altuntaş', 'https://www.birsenaltuntas.com/category/dizi/'),
         ('Birsen Altuntaş', 'https://www.birsenaltuntas.com/'),
+        ('Milliyet Magazin', 'https://www.milliyet.com.tr/magazin/'),
+        ('Hürriyet Kelebek', 'https://www.hurriyet.com.tr/kelebek-magazin/'),
+        ('Sabah Günaydın', 'https://www.sabah.com.tr/gunaydin'),
+        ('Posta Magazin', 'https://www.posta.com.tr/magazin'),
+        ('Takvim Magazin', 'https://www.takvim.com.tr/magazin'),
+        ('Sözcü Magazin', 'https://www.sozcu.com.tr/magazin/'),
+        ('CNN Türk Magazin', 'https://www.cnnturk.com/magazin'),
+        ('atv (officiel)', 'https://www.atv.com.tr/haberler'),
+        ('NOW (officiel)', 'https://www.nowtv.com.tr/haberler'),
     ]
     for nom, url in sections:
         r = fetch(url)
