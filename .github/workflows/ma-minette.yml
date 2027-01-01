@@ -41,6 +41,11 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python collecteur_actus.py || echo "Collecteur d'actus en échec — le site continue sans lui ce passage."
 
+      - name: Acteurs Ma Minette (fiches sourcées TVmaze/Wikipédia, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python collecteur_acteurs.py || echo "Collecteur d'acteurs en échec — le site continue sans lui ce passage."
+
       - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
         env:
           PYTHONUNBUFFERED: "1"
