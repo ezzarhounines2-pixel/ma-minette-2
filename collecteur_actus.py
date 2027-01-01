@@ -21,6 +21,7 @@ import html as htmlmod
 import json
 import os
 import re
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -113,6 +114,118 @@ def traduire_tr_fr(texte):
     except Exception:
         pass
     return texte
+
+
+MAX_TEXTE_PAR_PASSAGE = 4
+BOILERPLATE = ('©', 'tüm hakları saklıdır', 'tous droits réservés', 'demirören',
+               'warner media', 'çerez politikası', 'cookies', 'gizlilik politikası')
+
+
+class _CollecteurP:
+    """Collecte le texte des balises <p> (HTMLParser, bibliothèque standard)."""
+
+    def __init__(self):
+        from html.parser import HTMLParser as _HP
+
+        class _P(_HP):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.paras = []
+                self._buf = None
+                self._prof = 0
+
+            def handle_starttag(self, tag, attrs):
+                if tag == 'p':
+                    self._buf = []
+                    self._prof = 1
+                elif self._buf is not None:
+                    self._prof += 1
+
+            def handle_endtag(self, tag):
+                if self._buf is not None:
+                    self._prof -= 1
+                    if tag == 'p' or self._prof <= 0:
+                        self.paras.append(''.join(self._buf))
+                        self._buf = None
+
+            def handle_data(self, data):
+                if self._buf is not None:
+                    self._buf.append(data)
+
+        self._p = _P()
+
+    def feed(self, htmltxt):
+        self._p.feed(htmltxt or '')
+
+    @property
+    def paras(self):
+        return self._p.paras
+
+
+def extraire_paragraphes_tr(htmltxt):
+    """Paragraphes éditoriaux turcs (>=45 car.), dédoublonnés, boilerplate retiré."""
+    c = _CollecteurP()
+    try:
+        c.feed(htmltxt)
+    except Exception:
+        return []
+    out, total = [], 0
+    for t in c.paras:
+        t2 = re.sub(r'\s+', ' ', t).strip()
+        if len(t2) < 45:
+            continue
+        bas = t2.lower()
+        if any(x in bas for x in BOILERPLATE):
+            continue
+        if t2 in out:
+            continue
+        out.append(t2)
+        total += len(t2)
+        if len(out) >= 6 or total >= 5200:
+            break
+    return out
+
+
+def traduire_para_fr(paragraphe):
+    """Traduit un paragraphe (morceaux <=440 car. pour MyMemory). None si échec."""
+    morceaux, cur = [], ''
+    for phrase in re.split(r'(?<=[.!?])\s+', paragraphe or ''):
+        if cur and len(cur) + 1 + len(phrase) > 440:
+            morceaux.append(cur)
+            cur = phrase
+        else:
+            cur = (cur + ' ' + phrase).strip()
+    if cur:
+        morceaux.append(cur)
+    fr = []
+    for m in morceaux:
+        t = traduire_tr_fr(m)
+        if not t or t.strip() == m.strip():
+            return None  # repli MyMemory = échec, on réessaiera au passage suivant
+        fr.append(t.strip())
+        time.sleep(0.4)
+    return ' '.join(fr)
+
+
+def enrichir_actu(a):
+    """Remplit a['texteFr'] depuis l'article source. True si texte obtenu."""
+    if a.get('texteFr') or not a.get('lien'):
+        return False
+    page = fetch(a['lien'])
+    if not page.get('ok') or mur(page.get('html', '')):
+        return False
+    paras = extraire_paragraphes_tr(page.get('html', ''))
+    if len(paras) < 2:
+        return False
+    trad = []
+    for p in paras:
+        t = traduire_para_fr(p)
+        if t:
+            trad.append(t)
+    if len(trad) >= 2:
+        a['texteFr'] = trad
+        return True
+    return False
 
 
 def load_json(path, defaut):
@@ -375,14 +488,34 @@ def main():
         for lien, texte in relever(html, r['url']).items():
             ajouter(nom, texte, lien)
 
-    # 3) Écriture : nouveautés en tête, entrées curatées préservées, état sauvegardé.
     merged = nouvelles + [a for a in actu_list if a not in nouvelles]
+
+    # 3) Texte FR des actus (lecture sur le site) : enrichissement doux, plus
+    #    récentes d'abord, échecs laissés en attente pour le passage suivant.
+    enrichies = 0
+    for a in merged:
+        if enrichies >= MAX_TEXTE_PAR_PASSAGE:
+            break
+        if a.get('texteFr') or not a.get('lien'):
+            continue
+        try:
+            if a.get('resume') and not a.get('auto'):
+                a['texteFr'] = [a['resume']]
+                enrichies += 1
+                continue
+            if enrichir_actu(a):
+                enrichies += 1
+                print('[collecteur] texte FR ajouté:', (a.get('titreFr') or '')[:60], flush=True)
+        except Exception:
+            pass
+
+    # 4) Écriture : nouveautés en tête, entrées curatées préservées, état sauvegardé.
     with open(actus_path, 'w', encoding='utf-8') as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
     with open(state_path, 'w', encoding='utf-8') as f:
         json.dump({'vus': sorted(vus)}, f, ensure_ascii=False, indent=1)
-    print('[collecteur] %d nouvelle(s) actu(s) ajoutée(s), total %d, URLs vues %d'
-          % (len(nouvelles), len(merged), len(vus)))
+    print('[collecteur] %d nouvelle(s) actu(s) ajoutée(s), %d texte(s) FR enrichi(s), total %d, URLs vues %d'
+          % (len(nouvelles), enrichies, len(merged), len(vus)))
     return 0
 
 
