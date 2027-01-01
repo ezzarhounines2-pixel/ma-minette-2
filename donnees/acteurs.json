@@ -970,6 +970,28 @@
   "source_tvmaze": "https://www.tvmaze.com/people/152922/onur-tuna"
  },
  {
+  "nom": "Oya Unustası",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/213/534351.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/126321/oya-unustasi",
+  "bio": "Oya Unustası Taşanlar (née le 31 mars 1988, Istanbul) est une actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Oya_Unustas%C4%B1"
+ },
+ {
+  "nom": "Ozan Akbaba",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/422/1055411.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/113568/ozan-akbaba",
+  "bio": "Ozan Akbaba (né le 9 juin 1982 à Kars) est un acteur turc.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Ozan_Akbaba"
+ },
+ {
   "nom": "Özcan Deniz",
   "maj": "2027-01-01",
   "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/161502.jpg",
@@ -979,6 +1001,15 @@
   "source_tvmaze": "https://www.tvmaze.com/people/137378/ozcan-deniz"
  },
  {
+  "nom": "Özcan Tekdemir",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/74/185494.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1987-03-27",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/135584/ozcan-tekdemir"
+ },
+ {
   "nom": "Özge Gürel",
   "maj": "2027-01-01",
   "photo": "https://static.tvmaze.com/uploads/images/original_untouched/201/502829.jpg",
@@ -986,5 +1017,176 @@
   "naissance": "1987-02-05",
   "pays": "Turkey",
   "source_tvmaze": "https://www.tvmaze.com/people/159806/ozge-gurel"
+ },
+ {
+  "nom": "Özge Özacar",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/213/534932.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1993-11-20",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/247320/ozge-ozacar",
+  "bio": "Özge Özacar (née le 22 avril 1995 à Istanbul) est une actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/%C3%96zge_%C3%96zacar"
+ },
+ {
+  "nom": "Özge Törer",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/567/1417871.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1998-08-16",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/329188/ozge-torer",
+  "bio": "Özge Törer (née le 16 août 1999) est une actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/%C3%96zge_T%C3%B6rer"
+ },
+ {
+  "nom": "Özgü Namal",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/162367.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1978-12-28",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/137627/ozgu-namal",
+  "bio": "Özgü Namal ou, sous son nom de naissance, Melahat Özgü Namal (née le 28 décembre 1978, Istanbul), actrice et animatrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/%C3%96zg%C3%BC_Namal"
+ },
+ {
+  "nom": "Perihan Savaş",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/407/1017724.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1954-06-14",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/190714/perihan-savas",
+  "bio": "Perihan Savaş, de son vrai nom Şerife Perihan (née le 14 juin 1957 à Istanbul), est une actrice turque de cinéma et de télévision.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Perihan_Sava%C5%9F"
+ },
+ {
+  "nom": "Philippe Rebbot",
+  "maj": "2027-01-01",
+  "source_tvmaze": "https://www.tvmaze.com/people/236270/philippe-rebbot",
+  "bio": "Philippe Rebbot (né le 30 novembre 1964) est un acteur français. Au cours de sa carrière d'acteur, qu'il a débutée en 1998, Rebbot a joué dans plus de 80 productions, parmi lesquelles « The Aquatic Effect », « Une famille à louer » et « Northern Wind ».",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Philippe_Rebbot",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Philippe_Rebbot_Cabourg_2015.jpg/500px-Philippe_Rebbot_Cabourg_2015.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "photo_source": "Wikipédia (tr)"
+ },
+ {
+  "nom": "Pınar Deniz",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/590/1477187.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1993-11-04",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/150539/pinar-deniz",
+  "bio": "Pınar Deniz Yıldırım (née le 4 novembre 1993, Adana), actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/P%C4%B1nar_Deniz"
+ },
+ {
+  "nom": "Ragıp Savaş",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/567/1417869.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/162166/ragip-savas"
+ },
+ {
+  "nom": "Rastin Paknahad",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/460/1151432.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "2015-05-04",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/377679/rastin-paknahad"
+ },
+ {
+  "nom": "Rıza Kocaoğlu",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456183.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1979-03-19",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/148324/riza-kocaoglu"
+ },
+ {
+  "nom": "Samir Guesmi",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/16/42213.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1967-10-07",
+  "pays": "France",
+  "source_tvmaze": "https://www.tvmaze.com/people/83758/samir-guesmi"
+ },
+ {
+  "nom": "Seçkin Özdemir",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/119/299076.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1981-08-25",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/137253/seckin-ozdemir"
+ },
+ {
+  "nom": "Seda Bakan",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/61/153198.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1985-10-10",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/134824/seda-bakan"
+ },
+ {
+  "nom": "Seda Güven",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/54/136600.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1984-08-28",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/128959/seda-guven"
+ },
+ {
+  "nom": "Selim Bayraktar",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/63/159470.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1975-06-17",
+  "pays": "Iraq",
+  "source_tvmaze": "https://www.tvmaze.com/people/136955/selim-bayraktar"
+ },
+ {
+  "nom": "Seray Kaya",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/67/168202.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1991-02-04",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/139177/seray-kaya"
+ },
+ {
+  "nom": "Sermiyan Midyat",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/656/1642165.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/510831/sermiyan-midyat"
+ },
+ {
+  "nom": "Sibel Taşçıoğlu",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/581/1454041.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1976-07-28",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/417759/sibel-tascioglu"
  }
 ]

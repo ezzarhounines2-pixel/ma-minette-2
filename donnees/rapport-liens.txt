@@ -1,5 +1,5 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 720 | liens morts en alerte : 93
+Controles ce passage : 60 | total suivi : 780 | liens morts en alerte : 93
 
 MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
 MORT [401] halef-10 (5TmQnt1rgNE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 10. Bölüm
