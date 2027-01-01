@@ -1,5 +1,18 @@
 [
  {
+  "titreFr": "Ferda est devenue une « héroïne » ! Elle a défié la mort en portant sa robe de mariée à Karakuyu.",
+  "titre": "Ferda 'Kahraman' Oldu! Karakuyu'da Gelinliğiyle Ölüme Meydan Okudu",
+  "categorie": "actu",
+  "source": "CNN Türk Magazin",
+  "date": "1 janvier 2027",
+  "lien": "https://www.cnnturk.com/magazin/ferda-kahraman-oldu-karakuyuda-gelinligiyle-olume-meydan-okudu-3519663",
+  "series": "karakuyu",
+  "serie_titre": "Karakuyu",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)",
+  "auto": true
+ },
+ {
   "titreFr": "C'est arrivé juste après sa séparation avec Emirhan Topçu ! Lucas Torreira fait un pas vers Cemre Baysel",
   "titre": "Emirhan Topçu ile ayrılığın hemen ardından geldi! Lucas Torreira’dan Cemre Baysel hamlesi",
   "categorie": "actu",
