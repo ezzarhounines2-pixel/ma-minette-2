@@ -1,5 +1,329 @@
 [
  {
+  "episode": "halef-1",
+  "slug": "halef",
+  "n": 1,
+  "videoId": "HJeQd3xGT2U",
+  "titre": "Halef: Köklerin Çağrısı 1. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-10",
+  "slug": "halef",
+  "n": 10,
+  "videoId": "5TmQnt1rgNE",
+  "titre": "Halef: Köklerin Çağrısı 10. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-11",
+  "slug": "halef",
+  "n": 11,
+  "videoId": "MB0N7OFop0M",
+  "titre": "Halef: Köklerin Çağrısı 11. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-12",
+  "slug": "halef",
+  "n": 12,
+  "videoId": "dML_UNmipeM",
+  "titre": "Halef: Köklerin Çağrısı 12. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-13",
+  "slug": "halef",
+  "n": 13,
+  "videoId": "NFDk5AOdauU",
+  "titre": "Halef: Köklerin Çağrısı 13. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-14",
+  "slug": "halef",
+  "n": 14,
+  "videoId": "mkKTY1R7CjA",
+  "titre": "Halef: Köklerin Çağrısı 14. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-15",
+  "slug": "halef",
+  "n": 15,
+  "videoId": "k-Q99yfHAgY",
+  "titre": "Halef: Köklerin Çağrısı 15. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-16",
+  "slug": "halef",
+  "n": 16,
+  "videoId": "0TivP987ToI",
+  "titre": "Halef: Köklerin Çağrısı 16. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-17",
+  "slug": "halef",
+  "n": 17,
+  "videoId": "jOhYQfiPfSM",
+  "titre": "Halef: Köklerin Çağrısı 17. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-18",
+  "slug": "halef",
+  "n": 18,
+  "videoId": "vRnQbESKnKE",
+  "titre": "Halef: Köklerin Çağrısı 18. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-19",
+  "slug": "halef",
+  "n": 19,
+  "videoId": "Fkpp85YvTPM",
+  "titre": "Halef: Köklerin Çağrısı 19. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-2",
+  "slug": "halef",
+  "n": 2,
+  "videoId": "sxWRPBvfRW8",
+  "titre": "Halef: Köklerin Çağrısı 2. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-20",
+  "slug": "halef",
+  "n": 20,
+  "videoId": "w6Z1JqNz18Q",
+  "titre": "Halef: Köklerin Çağrısı 20. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-21",
+  "slug": "halef",
+  "n": 21,
+  "videoId": "UthS1As4izA",
+  "titre": "Halef: Köklerin Çağrısı 21. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-22",
+  "slug": "halef",
+  "n": 22,
+  "videoId": "6OnUsfmJbBw",
+  "titre": "Halef: Köklerin Çağrısı 22. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-23",
+  "slug": "halef",
+  "n": 23,
+  "videoId": "DRFCeX6RASc",
+  "titre": "Halef: Köklerin Çağrısı 23. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-24",
+  "slug": "halef",
+  "n": 24,
+  "videoId": "DyoqCnf5L0g",
+  "titre": "Halef: Köklerin Çağrısı 24. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-25",
+  "slug": "halef",
+  "n": 25,
+  "videoId": "ALZ8suUzw6s",
+  "titre": "Halef: Köklerin Çağrısı 25. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-26",
+  "slug": "halef",
+  "n": 26,
+  "videoId": "Yn8-tjyQZqE",
+  "titre": "Halef: Köklerin Çağrısı 26. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-27",
+  "slug": "halef",
+  "n": 27,
+  "videoId": "ZW0sViWLm7U",
+  "titre": "Halef: Köklerin Çağrısı 27. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-28",
+  "slug": "halef",
+  "n": 28,
+  "videoId": "31m4YQQpvt4",
+  "titre": "Halef: Köklerin Çağrısı 28. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-29",
+  "slug": "halef",
+  "n": 29,
+  "videoId": "feuhNY8e81Q",
+  "titre": "Halef: Köklerin Çağrısı 29. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-3",
+  "slug": "halef",
+  "n": 3,
+  "videoId": "pE3uDtefkg4",
+  "titre": "Halef: Köklerin Çağrısı 3. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-30",
+  "slug": "halef",
+  "n": 30,
+  "videoId": "1q-n0-ZLheQ",
+  "titre": "Halef: Köklerin Çağrısı 30. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-31",
+  "slug": "halef",
+  "n": 31,
+  "videoId": "pllZfFNl62A",
+  "titre": "Halef: Köklerin Çağrısı 31. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-32",
+  "slug": "halef",
+  "n": 32,
+  "videoId": "Gb3gdzBvb4Y",
+  "titre": "Halef: Köklerin Çağrısı 32. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-33",
+  "slug": "halef",
+  "n": 33,
+  "videoId": "Y17M-B85B4w",
+  "titre": "Halef: Köklerin Çağrısı 33. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-34",
+  "slug": "halef",
+  "n": 34,
+  "videoId": "azN3MPjy9o4",
+  "titre": "Halef: Köklerin Çağrısı 34. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-35",
+  "slug": "halef",
+  "n": 35,
+  "videoId": "xH7aTBqJnpY",
+  "titre": "Halef: Köklerin Çağrısı 35. Bölüm (SEZON FİNALİ)",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-36",
+  "slug": "halef",
+  "n": 36,
+  "videoId": "eh9A4b5Hfi8",
+  "titre": "Halef: Köklerin Çağrısı 36. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-4",
+  "slug": "halef",
+  "n": 4,
+  "videoId": "jIjax76kzQM",
+  "titre": "Halef: Köklerin Çağrısı 4. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-5",
+  "slug": "halef",
+  "n": 5,
+  "videoId": "BvGEDn84DZY",
+  "titre": "Halef: Köklerin Çağrısı 5. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-6",
+  "slug": "halef",
+  "n": 6,
+  "videoId": "59Lhd0Mv9cg",
+  "titre": "Halef: Köklerin Çağrısı 6. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-7",
+  "slug": "halef",
+  "n": 7,
+  "videoId": "HuLARkxwmak",
+  "titre": "Halef: Köklerin Çağrısı 7. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-8",
+  "slug": "halef",
+  "n": 8,
+  "videoId": "nClMdiEeqBw",
+  "titre": "Halef: Köklerin Çağrısı 8. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "halef-9",
+  "slug": "halef",
+  "n": 9,
+  "videoId": "iHOl83SLDF8",
+  "titre": "Halef: Köklerin Çağrısı 9. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
   "episode": "karakuyu-3",
   "slug": "karakuyu",
   "n": 3,
@@ -366,6 +690,24 @@
   "videoId": "F31g2vrWogc",
   "titre": "Yeraltı 22. Bölüm",
   "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "yeralti-23",
+  "slug": "yeralti",
+  "n": 23,
+  "videoId": "otKUhTC_mP0",
+  "titre": "Yeraltı 23. Bölüm",
+  "code": 401,
+  "constate_le": "2027-01-01"
+ },
+ {
+  "episode": "yeralti-29",
+  "slug": "yeralti",
+  "n": 29,
+  "videoId": "q7bfCgnSg3I",
+  "titre": "Yeraltı 29. Bölüm  || FULL HDR REVIEWS",
+  "code": 403,
   "constate_le": "2027-01-01"
  },
  {

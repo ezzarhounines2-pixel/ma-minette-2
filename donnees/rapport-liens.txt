@@ -1,6 +1,42 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 600 | liens morts en alerte : 48
+Controles ce passage : 60 | total suivi : 660 | liens morts en alerte : 86
 
+MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
+MORT [401] halef-10 (5TmQnt1rgNE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 10. Bölüm
+MORT [401] halef-11 (MB0N7OFop0M) constate le 2027-01-01 — Halef: Köklerin Çağrısı 11. Bölüm
+MORT [401] halef-12 (dML_UNmipeM) constate le 2027-01-01 — Halef: Köklerin Çağrısı 12. Bölüm
+MORT [401] halef-13 (NFDk5AOdauU) constate le 2027-01-01 — Halef: Köklerin Çağrısı 13. Bölüm
+MORT [401] halef-14 (mkKTY1R7CjA) constate le 2027-01-01 — Halef: Köklerin Çağrısı 14. Bölüm
+MORT [401] halef-15 (k-Q99yfHAgY) constate le 2027-01-01 — Halef: Köklerin Çağrısı 15. Bölüm
+MORT [401] halef-16 (0TivP987ToI) constate le 2027-01-01 — Halef: Köklerin Çağrısı 16. Bölüm
+MORT [401] halef-17 (jOhYQfiPfSM) constate le 2027-01-01 — Halef: Köklerin Çağrısı 17. Bölüm
+MORT [401] halef-18 (vRnQbESKnKE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 18. Bölüm
+MORT [401] halef-19 (Fkpp85YvTPM) constate le 2027-01-01 — Halef: Köklerin Çağrısı 19. Bölüm
+MORT [401] halef-2 (sxWRPBvfRW8) constate le 2027-01-01 — Halef: Köklerin Çağrısı 2. Bölüm
+MORT [401] halef-20 (w6Z1JqNz18Q) constate le 2027-01-01 — Halef: Köklerin Çağrısı 20. Bölüm
+MORT [401] halef-21 (UthS1As4izA) constate le 2027-01-01 — Halef: Köklerin Çağrısı 21. Bölüm
+MORT [401] halef-22 (6OnUsfmJbBw) constate le 2027-01-01 — Halef: Köklerin Çağrısı 22. Bölüm
+MORT [401] halef-23 (DRFCeX6RASc) constate le 2027-01-01 — Halef: Köklerin Çağrısı 23. Bölüm
+MORT [401] halef-24 (DyoqCnf5L0g) constate le 2027-01-01 — Halef: Köklerin Çağrısı 24. Bölüm
+MORT [401] halef-25 (ALZ8suUzw6s) constate le 2027-01-01 — Halef: Köklerin Çağrısı 25. Bölüm
+MORT [401] halef-26 (Yn8-tjyQZqE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 26. Bölüm
+MORT [401] halef-27 (ZW0sViWLm7U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 27. Bölüm
+MORT [401] halef-28 (31m4YQQpvt4) constate le 2027-01-01 — Halef: Köklerin Çağrısı 28. Bölüm
+MORT [401] halef-29 (feuhNY8e81Q) constate le 2027-01-01 — Halef: Köklerin Çağrısı 29. Bölüm
+MORT [401] halef-3 (pE3uDtefkg4) constate le 2027-01-01 — Halef: Köklerin Çağrısı 3. Bölüm
+MORT [401] halef-30 (1q-n0-ZLheQ) constate le 2027-01-01 — Halef: Köklerin Çağrısı 30. Bölüm
+MORT [401] halef-31 (pllZfFNl62A) constate le 2027-01-01 — Halef: Köklerin Çağrısı 31. Bölüm
+MORT [401] halef-32 (Gb3gdzBvb4Y) constate le 2027-01-01 — Halef: Köklerin Çağrısı 32. Bölüm
+MORT [401] halef-33 (Y17M-B85B4w) constate le 2027-01-01 — Halef: Köklerin Çağrısı 33. Bölüm
+MORT [401] halef-34 (azN3MPjy9o4) constate le 2027-01-01 — Halef: Köklerin Çağrısı 34. Bölüm
+MORT [401] halef-35 (xH7aTBqJnpY) constate le 2027-01-01 — Halef: Köklerin Çağrısı 35. Bölüm (SEZON FİNALİ)
+MORT [401] halef-36 (eh9A4b5Hfi8) constate le 2027-01-01 — Halef: Köklerin Çağrısı 36. Bölüm
+MORT [401] halef-4 (jIjax76kzQM) constate le 2027-01-01 — Halef: Köklerin Çağrısı 4. Bölüm
+MORT [401] halef-5 (BvGEDn84DZY) constate le 2027-01-01 — Halef: Köklerin Çağrısı 5. Bölüm
+MORT [401] halef-6 (59Lhd0Mv9cg) constate le 2027-01-01 — Halef: Köklerin Çağrısı 6. Bölüm
+MORT [401] halef-7 (HuLARkxwmak) constate le 2027-01-01 — Halef: Köklerin Çağrısı 7. Bölüm
+MORT [401] halef-8 (nClMdiEeqBw) constate le 2027-01-01 — Halef: Köklerin Çağrısı 8. Bölüm
+MORT [401] halef-9 (iHOl83SLDF8) constate le 2027-01-01 — Halef: Köklerin Çağrısı 9. Bölüm
 MORT [404] karakuyu-3 (2-mze2fL-1Q) constate le 2026-12-31 — Karakuyu 3. Bölüm - Full Bölüm
 MORT [401] sevdigim-sensin-1 (_bQaK14Cavs) constate le 2027-01-01 — Sevdiğim Sensin 1. Bölüm
 MORT [401] sevdigim-sensin-10 (C1Lt63LTCJw) constate le 2027-01-01 — Sevdiğim Sensin 10. Bölüm
@@ -42,6 +78,8 @@ MORT [401] yeralti-18 (XOmoPnWOve4) constate le 2027-01-01 — Yeraltı 18. Böl
 MORT [401] yeralti-20 (hthtghc4xmI) constate le 2027-01-01 — Yeraltı 20. Bölüm
 MORT [401] yeralti-21 (23mAJLrcloM) constate le 2027-01-01 — Yeraltı 21. Bölüm
 MORT [401] yeralti-22 (F31g2vrWogc) constate le 2027-01-01 — Yeraltı 22. Bölüm
+MORT [401] yeralti-23 (otKUhTC_mP0) constate le 2027-01-01 — Yeraltı 23. Bölüm
+MORT [403] yeralti-29 (q7bfCgnSg3I) constate le 2027-01-01 — Yeraltı 29. Bölüm  || FULL HDR REVIEWS
 MORT [401] yeralti-3 (0xSTJ_0Vfio) constate le 2027-01-01 — Yeraltı 3. Bölüm
 MORT [401] yeralti-4 (B2dMwrc117w) constate le 2027-01-01 — Yeraltı 4. Bölüm
 MORT [401] yeralti-5 (IMsKkxu-sBY) constate le 2027-01-01 — Yeraltı 5. Bölüm
