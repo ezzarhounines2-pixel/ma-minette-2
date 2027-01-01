@@ -690,7 +690,10 @@
   "acteurs": [
    "Engin Akyürek"
   ],
-  "couleur": "linear-gradient(150deg,#4a2a6b,#170d24)"
+  "couleur": "linear-gradient(150deg,#4a2a6b,#170d24)",
+  "texteFr": [
+   "Selon les coulisses rapportées par Birsen Altuntaş, le tournage de Namahrem (atv, NGM) à Urla serait repoussé et la diffusion glisserait à la saison de septembre. Non confirmé par la chaîne."
+  ]
  },
  {
   "titreFr": "Karakuyu : la date de lancement annoncée, trois épisodes déjà tournés",
@@ -706,6 +709,9 @@
    "Onur Tuna",
    "Sermiyan Midyat"
   ],
-  "couleur": "linear-gradient(150deg,#6b1428,#170a10)"
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "texteFr": [
+   "Onur Tuna et Özge Törer en tête d'affiche ; première diffusion prévue le jeudi 17 décembre sur Kanal D, tournage à Tokat, trois épisodes déjà filmés (OGM Pictures)."
+  ]
  }
 ]
