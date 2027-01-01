@@ -2,6 +2,9 @@ name: Ma Minette — mises à jour automatiques
 
 # Passage normal toutes les 30 min (minutes décalées : moins de congestion GitHub),
 # plus un passage quotidien qui lance aussi la vérification des langues FR/SQ (bornée).
+# GitHub lit les cron en UTC : "17,47 * * * *" = toutes les 30 min, heure de Paris
+# décalée d'1 h l'été (cadence horaire inchangée) ; "23 4 * * *" = 05:23 Paris
+# l'hiver / 06:23 l'été (passage de nuit, avant ton café du matin).
 on:
   schedule:
     - cron: "17,47 * * * *"
@@ -14,6 +17,8 @@ permissions:
   contents: write
 
 # Un seul passage à la fois écrit dans le dépôt (évite les conflits de push).
+# cancel-in-progress: false = jamais d'annulation d'un passage en cours
+# (un robot de données doit finir ce qu'il a commencé, le suivant attend).
 concurrency:
   group: ma-minette-ecriture
   cancel-in-progress: false
@@ -57,6 +62,25 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python collecteur_acteurs.py || echo "Collecteur d'acteurs en échec — le site continue sans lui ce passage."
 
+      # v2 : donnees/prochainement.json n'etait ecrit par aucun passage
+      # (collecteur jamais lance) -> les annonces "Bientot" ne se
+      # rafraichissaient plus toutes seules. Passage quotidien borne,
+      # testable a la main via "Run workflow".
+      - name: Prochainement (premieres TVmaze, quotidien borne, non bloquant)
+        if: github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python prochainement_collector.py || echo "Collecteur Prochainement en échec — le site continue sans lui ce passage."
+
+      # v2 : horodatage "vu le" des nouveautes (episodes + annonces).
+      # Alimente le Salam du matin : "depuis ta derniere visite".
+      # Marqueur durable (donnees/robot-vu.json) : un passage en retard
+      # rattrape depuis le marqueur au lieu de sauter une fenetre.
+      - name: Horodatage des nouveautés (Salam récapitulatif, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python horodatage_nouveautes.py || echo "Horodatage en échec — le site continue sans lui ce passage."
+
       - name: Vérification disponibilité des liens (lot tournant, non bloquant)
         run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
 
@@ -77,6 +101,20 @@ jobs:
           mkdir -p public
           cp site/index.html site/manifest.webmanifest site/sw.js site/icon-180.png site/icon-192.png site/icon-512.png public/
           if [ -d site/sous-titres ]; then cp -r site/sous-titres public/; fi
+
+      # v2 : horodatage visible du passage (verification d'un coup d'oeil :
+      # si ce fichier ne bouge plus, le robot ne tourne plus).
+      - name: Statut horodaté du passage (public/statut-robot.txt)
+        run: |
+          python3 -c "
+          import json,datetime,pathlib
+          def nb(p):
+              try: return len(json.loads(pathlib.Path(p).read_text()))
+              except Exception: return '?'
+          lignes=['Ma Minette — robot','UTC : '+datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')+'Z','Series au catalogue : '+str(nb('donnees/v3-catalogue.json')),'Annonces Prochainement : '+str(nb('donnees/prochainement.json')),'Actus en base : '+str(nb('donnees/actualites.json'))]
+          pathlib.Path('public').mkdir(exist_ok=True)
+          pathlib.Path('public/statut-robot.txt').write_text('\n'.join(lignes)+'\n')
+          "
 
       - name: Commettre les changements
         run: |
