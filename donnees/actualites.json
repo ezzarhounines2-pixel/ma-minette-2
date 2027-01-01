@@ -1,5 +1,115 @@
 [
  {
+  "titreFr": "Derrière son air sérieux à l'écran se cache cette photo ! La photo d'enfance de Lizge Cömert nous a fait sourire",
+  "titre": "Ekrandaki ciddi duruşunun ardında bu kare var! Lizge Cömert’in çocukluk hali gülümsetti",
+  "categorie": "actu",
+  "source": "Takvim Magazin",
+  "date": "29 décembre 2026",
+  "lien": "https://www.takvim.com.tr/galeri/magazin/susuz-yazin-bahari-lizge-comertin-cocukluk-fotografi",
+  "series": "susuz-yaz",
+  "serie_titre": "Susuz Yaz",
+  "acteurs": [
+   "Lizge Cömert"
+  ],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "auto": true
+ },
+ {
+  "titreFr": "Emir et Naz ont entendu l'aveu bouleversant ! Galip, qui a fait tuer Tarık dans Altı Üstü İstanbul, a été démasqué",
+  "titre": "Emir ve Naz sarsıcı itirafı duydu! Altı Üstü İstanbul’da Tarık’ı öldürten Galip ifşa oldu",
+  "categorie": "actu",
+  "source": "Takvim Magazin",
+  "date": "29 décembre 2026",
+  "lien": "https://www.takvim.com.tr/galeri/televizyon/alti-ustu-istanbul-27-bolum-tarik-cinayetinde-galip-detayi",
+  "series": "alti-ustu-istanbul",
+  "serie_titre": "Altı Üstü İstanbul",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)",
+  "auto": true
+ },
+ {
+  "titreFr": "Une page se tourne au Tuzlu Kahve : l'acteur chevronné a confirmé son départ par ces mots.",
+  "titre": "Tuzlu Kahve'de bir devir kapandı: Usta oyuncu ayrılığı bu sözlerle doğruladı",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "31 décembre 2026",
+  "lien": "https://www.sozcu.com.tr/tuzlu-kahve-ye-veda-eden-isim-aciklama-yapti-ayriligi-dogruladi-p395244",
+  "series": "tuzlu-kahve",
+  "serie_titre": "Tuzlu Kahve",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#7c2d12,#1a0d08)",
+  "auto": true
+ },
+ {
+  "titreFr": "L'acteur célèbre fait ses adieux à la série « Underground » : « Certaines histoires restent inachevées »",
+  "titre": "Ünlü oyuncu Yeraltı dizisine veda etti: 'Bazı hikayeler yarım kalır'",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "31 décembre 2026",
+  "lien": "https://www.sozcu.com.tr/unlu-oyuncu-yeralti-dizisine-veda-etti-bazi-hikayeler-yarim-kalir-p395230",
+  "series": "yeralti",
+  "serie_titre": "Yeraltı",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#26303f,#11141a)",
+  "auto": true
+ },
+ {
+  "titreFr": "Qui participe à l'édition du Nouvel An 2024 de The Voice Turquie ? À quelle heure commence l'émission spéciale du Nouvel An de The Voice Turquie ?",
+  "titre": "O Ses Türkiye yılbaşı 2027 kimler var, O Ses Türkiye yılbaşı özel saat kaçta başlıyor?",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "31 décembre 2026",
+  "lien": "https://www.sozcu.com.tr/o-ses-turkiye-yilbasi-2027-kimler-var-o-ses-turkiye-yilbasi-ozel-saat-kacta-basliyor-p395141",
+  "series": "dolunay",
+  "serie_titre": "Dolunay",
+  "acteurs": [
+   "Bülent Inal",
+   "Dolunay Soysert",
+   "Ekin Koç"
+  ],
+  "couleur": "linear-gradient(150deg,#26303f,#11141a)",
+  "auto": true
+ },
+ {
+  "titreFr": "Mauvaise nouvelle pour les fans de « Sevdan Bir Ateş » : le nouvel épisode a été annulé au dernier moment.",
+  "titre": "Sevdan Bir Ateş izleyicilerine kötü haber: Yeni bölüm son anda iptal edildi",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "30 décembre 2026",
+  "lien": "https://www.sozcu.com.tr/sevdan-bir-ates-izleyicilerine-kotu-haber-yeni-bolum-son-anda-iptal-edildi-p394992",
+  "series": "sevdan-bir-ates",
+  "serie_titre": "Sevdan Bir Ateş",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)",
+  "auto": true
+ },
+ {
+  "titreFr": "Le vent de « La Ville Lointaine » souffle sur Mardin",
+  "titre": "Mardin'de \"Uzak Şehir\" rüzgarı esiyor",
+  "categorie": "actu",
+  "source": "CNN Türk Magazin",
+  "date": "1 janvier 2027",
+  "lien": "https://www.cnnturk.com/video/magazin/dizi/mardinde-uzak-sehir-ruzgari-esiyor-3518594",
+  "series": "uzak-sehir",
+  "serie_titre": "Uzak Şehir",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#14532d,#0a1a10)",
+  "auto": true
+ },
+ {
+  "titreFr": "Message du Nouvel An des acteurs de Karakuyu",
+  "titre": "Karakuyu oyuncularından yeni yıl mesajı",
+  "categorie": "actu",
+  "source": "CNN Türk Magazin",
+  "date": "31 décembre 2026",
+  "lien": "https://www.cnnturk.com/video/magazin/karakuyu-oyuncularindan-yeni-yil-mesaji-3517627",
+  "series": "karakuyu",
+  "serie_titre": "Karakuyu",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#26303f,#11141a)",
+  "auto": true
+ },
+ {
   "titreFr": "Le dernier regard de Hande Erçel sur l'année 2023 ! Sa publication a été inondée de « J’aime ». La célèbre actrice Hande Erçel a dit au revoir à 2026 avec une publication humoristique. La publication de la belle actrice, qui a comparé l’année écoulée à une saison de série, a suscité une avalanche de « J’aime » et de commentaires. Le dernier regard de Hande Erçel sur 2026 ! Sa publication a été submergée de « J’aime ».",
   "titre": "Hande Erçel'den 2026'ya son bakış! Paylaşımına beğeni yağdı Ünlü oyuncu Hande Erçel, 2026'ya esprili bir paylaşımla veda etti. Geride bıraktığı yılı bir dizi sezonuna benzeten güzel oyuncunun paylaşımına beğeni ve yorum yağdı. Hande Erçel'den 2026'ya son bakış! Paylaşımına beğeni yağdı",
   "categorie": "actu",
