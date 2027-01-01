@@ -1,5 +1,33 @@
 [
  {
+  "titreFr": "Un transfert sensationnel pour la série « Evlat » ! Berk Oktay retourne sur les plateaux de tournage",
+  "titre": "Evlat dizisine bomba transfer! Berk Oktay setlere dönüyor",
+  "categorie": "actu",
+  "source": "Birsen Altuntaş",
+  "date": "18 décembre 2026",
+  "lien": "https://www.birsenaltuntas.com/dizi/evlat-dizisine-bomba-transfer-berk-oktay-setlere-donuyor/80512/",
+  "series": "",
+  "serie_titre": "",
+  "acteurs": [
+   "Berk Oktay"
+  ],
+  "couleur": "linear-gradient(150deg,#173a5e,#0a1220)",
+  "auto": true
+ },
+ {
+  "titreFr": "À Istanbul, les vérités se révèlent une à une !",
+  "titre": "Altı Üstü İstanbul’da gerçekler tek tek dökülüyor!",
+  "categorie": "actu",
+  "source": "atv (officiel)",
+  "date": "29 décembre 2026",
+  "lien": "https://www.atv.com.tr/haberler/2026/12/29/alti-ustu-istanbulda-gercekler-tek-tek-dokuluyor",
+  "series": "alti-ustu-istanbul",
+  "serie_titre": "Altı Üstü İstanbul",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "auto": true
+ },
+ {
   "titreFr": "L'avant-première de « Susuz Yaz » a brisé les cœurs ! Osman est parti, mais il a laissé une trace dans le cœur de Bahar",
   "titre": "'Susuz Yaz'ın Ön İzlemesi Yürekleri Dağladı! Osman Gitti, Bahar'ın Yüreğinde İzi Kaldı",
   "categorie": "actu",
