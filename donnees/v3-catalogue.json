@@ -31135,5 +31135,3489 @@
   "categorie": "MANGA",
   "added": "2026-12-31",
   "affiche": "https://i.ytimg.com/vi/f0mZ5hPPZ2M/hqdefault.jpg"
+ },
+ {
+  "id": "teskilat",
+  "titre": "Teşkilat",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "",
+  "chaine": "TRT 1",
+  "genre": [],
+  "casting": "",
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": [
+   {
+    "n": 1,
+    "id": "783_OJX_1fA",
+    "titre": "Teşkilat 1. Bölüm",
+    "duree": 7547,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 2,
+    "id": "Q5CUmF_-_ik",
+    "titre": "Teşkilat 2. Bölüm",
+    "duree": 8072,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 3,
+    "id": "EDlVagqTyPg",
+    "titre": "Teşkilat 3. Bölüm",
+    "duree": 7652,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 4,
+    "id": "iUm3O4pWCuI",
+    "titre": "Teşkilat 4. Bölüm",
+    "duree": 7725,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 5,
+    "id": "pKci6DAdcr4",
+    "titre": "Teşkilat 5. Bölüm",
+    "duree": 7318,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 6,
+    "id": "8XoiCcKZUm8",
+    "titre": "Teşkilat 6. Bölüm",
+    "duree": 7720,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 7,
+    "id": "92UsM2MfwVc",
+    "titre": "Teşkilat 7. Bölüm",
+    "duree": 8089,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 8,
+    "id": "Ty3NlxNk6kg",
+    "titre": "Teşkilat 8. Bölüm",
+    "duree": 7999,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 9,
+    "id": "4gdY4fdPPNo",
+    "titre": "Teşkilat 9. Bölüm",
+    "duree": 7278,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 10,
+    "id": "gRhFgGcE90M",
+    "titre": "Teşkilat 10. Bölüm",
+    "duree": 7742,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 11,
+    "id": "ByD4RkEav0s",
+    "titre": "Teşkilat 11. Bölüm",
+    "duree": 7216,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 12,
+    "id": "R-zwHqwCcA4",
+    "titre": "Teşkilat 12. Bölüm",
+    "duree": 7297,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 13,
+    "id": "VE5D-5VpyIc",
+    "titre": "Teşkilat 13. Bölüm",
+    "duree": 7578,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 14,
+    "id": "yx-o49VsGwI",
+    "titre": "Teşkilat 14. Bölüm (Sezon Finali)",
+    "duree": 8072,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 15,
+    "id": "qV6ly0Z2_eo",
+    "titre": "Teşkilat 15. Bölüm",
+    "duree": 8966,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 16,
+    "id": "g-j5NzGZtFo",
+    "titre": "Teşkilat 16. Bölüm",
+    "duree": 7984,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 17,
+    "id": "_gFF2WxgYMo",
+    "titre": "Teşkilat 17. Bölüm",
+    "duree": 8400,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 18,
+    "id": "XPd8qjXKlWI",
+    "titre": "Teşkilat 18. Bölüm",
+    "duree": 8369,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 19,
+    "id": "AoUrIbmxVsQ",
+    "titre": "Teşkilat 19. Bölüm",
+    "duree": 8234,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 20,
+    "id": "SAbGJW8GoE4",
+    "titre": "Teşkilat 20. Bölüm",
+    "duree": 8097,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 21,
+    "id": "ht0WYkW0dNk",
+    "titre": "Teşkilat 21. Bölüm",
+    "duree": 8094,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 22,
+    "id": "K15bBf4Ef78",
+    "titre": "Teşkilat 22. Bölüm",
+    "duree": 8181,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 23,
+    "id": "4ke3AR38Mt4",
+    "titre": "Teşkilat 23. Bölüm",
+    "duree": 8555,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 24,
+    "id": "YAmxKslxIu0",
+    "titre": "Teşkilat 24. Bölüm",
+    "duree": 8235,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 25,
+    "id": "zv59in7xIyM",
+    "titre": "Teşkilat 25. Bölüm",
+    "duree": 8581,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 26,
+    "id": "fc5b7gdcgJE",
+    "titre": "Teşkilat 26. Bölüm",
+    "duree": 8482,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 27,
+    "id": "1-rNIcCA_DY",
+    "titre": "Teşkilat 27. Bölüm",
+    "duree": 8207,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 28,
+    "id": "EW9iZDkbc4I",
+    "titre": "Teşkilat 28. Bölüm",
+    "duree": 7575,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 29,
+    "id": "8_SpNJf_dEA",
+    "titre": "Teşkilat 29. Bölüm",
+    "duree": 8350,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 30,
+    "id": "49iOhBvX3ek",
+    "titre": "Teşkilat 30. Bölüm",
+    "duree": 8400,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 31,
+    "id": "2RAsrMuNTTY",
+    "titre": "Teşkilat 31. Bölüm",
+    "duree": 9338,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 32,
+    "id": "B4INcHmMqRA",
+    "titre": "Teşkilat 32. Bölüm",
+    "duree": 8754,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 33,
+    "id": "MFqGXEEEpxQ",
+    "titre": "Teşkilat 33. Bölüm",
+    "duree": 8660,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 34,
+    "id": "waE0ju9PfzE",
+    "titre": "Teşkilat 34. Bölüm",
+    "duree": 8267,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 35,
+    "id": "C_7kNsbGXZc",
+    "titre": "Teşkilat 35. Bölüm",
+    "duree": 8482,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 36,
+    "id": "LmmK5v5v5r0",
+    "titre": "Teşkilat 36. Bölüm",
+    "duree": 8093,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 37,
+    "id": "mPo3B0SL0_g",
+    "titre": "Teşkilat 37. Bölüm",
+    "duree": 8286,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 38,
+    "id": "uiWPXVp2qWA",
+    "titre": "Teşkilat 38. Bölüm",
+    "duree": 8572,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 39,
+    "id": "18x5hnEDtAA",
+    "titre": "Teşkilat 39. Bölüm",
+    "duree": 8500,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 40,
+    "id": "qiYw_YnmFe0",
+    "titre": "Teşkilat 40. Bölüm",
+    "duree": 9085,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 41,
+    "id": "I1YOl5vPhPg",
+    "titre": "Teşkilat 41. Bölüm",
+    "duree": 8769,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 42,
+    "id": "bzSgN7PkNHU",
+    "titre": "Teşkilat 42. Bölüm",
+    "duree": 8088,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 43,
+    "id": "c9XKBPreBgQ",
+    "titre": "Teşkilat 43. Bölüm",
+    "duree": 8283,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 44,
+    "id": "c6y0bXTSCk0",
+    "titre": "Teşkilat 44. Bölüm",
+    "duree": 8484,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 45,
+    "id": "PFqp9oP4PhE",
+    "titre": "Teşkilat 45. Bölüm",
+    "duree": 8260,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 46,
+    "id": "hm-L--rS2jE",
+    "titre": "Teşkilat 46. Bölüm",
+    "duree": 8582,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 47,
+    "id": "ivAzHqFfdE8",
+    "titre": "Teşkilat 47. Bölüm",
+    "duree": 8016,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 48,
+    "id": "SSyUUeDccl4",
+    "titre": "Teşkilat 48. Bölüm (Sezon Finali)",
+    "duree": 9168,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 49,
+    "id": "C0Tuxe-JYrw",
+    "titre": "Teşkilat 49. Bölüm",
+    "duree": 9706,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 50,
+    "id": "Zfae8wCfP-M",
+    "titre": "Teşkilat 50. Bölüm",
+    "duree": 8569,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 51,
+    "id": "Y3zupwjVqWU",
+    "titre": "Teşkilat 51. Bölüm",
+    "duree": 8924,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 52,
+    "id": "0NBXMJbmkU8",
+    "titre": "Teşkilat 52. Bölüm",
+    "duree": 8351,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 53,
+    "id": "iSt7c4589O4",
+    "titre": "Teşkilat 53. Bölüm",
+    "duree": 8989,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 54,
+    "id": "hhGlzNwBsB4",
+    "titre": "Teşkilat 54. Bölüm",
+    "duree": 8996,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 55,
+    "id": "QHJNZymYLBU",
+    "titre": "Teşkilat 55. Bölüm",
+    "duree": 9021,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 56,
+    "id": "b10XzAZ3o9o",
+    "titre": "Teşkilat 56. Bölüm",
+    "duree": 8645,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 57,
+    "id": "oMIYQBeyHIc",
+    "titre": "Teşkilat 57. Bölüm",
+    "duree": 8706,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 58,
+    "id": "xGQGJ25mKQg",
+    "titre": "Teşkilat 58. Bölüm",
+    "duree": 8727,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 59,
+    "id": "KvPm0-6wBvg",
+    "titre": "Teşkilat 59. Bölüm",
+    "duree": 8887,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 60,
+    "id": "qHojliEqtx8",
+    "titre": "Teşkilat 60. Bölüm",
+    "duree": 8719,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 61,
+    "id": "nSKlPW1ABBI",
+    "titre": "Teşkilat 61. Bölüm",
+    "duree": 8968,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 62,
+    "id": "ggExKmEcCnU",
+    "titre": "Teşkilat 62. Bölüm",
+    "duree": 8466,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 63,
+    "id": "yZdU_NbjACM",
+    "titre": "Teşkilat 63. Bölüm",
+    "duree": 7991,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 64,
+    "id": "9-BZc4ZKno0",
+    "titre": "Teşkilat 64. Bölüm",
+    "duree": 8922,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 65,
+    "id": "D-oYsq8jLlc",
+    "titre": "Teşkilat 65. Bölüm",
+    "duree": 8906,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 66,
+    "id": "0NXegXU_QmQ",
+    "titre": "Teşkilat 66. Bölüm",
+    "duree": 9330,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 67,
+    "id": "Vj0a92BkBkU",
+    "titre": "Teşkilat 67. Bölüm",
+    "duree": 9085,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 68,
+    "id": "5euEpcjQqZg",
+    "titre": "Teşkilat 68. Bölüm",
+    "duree": 9027,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 69,
+    "id": "T7a-hoj-VSI",
+    "titre": "Teşkilat 69. Bölüm",
+    "duree": 7983,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 70,
+    "id": "AZvxaD7QBd8",
+    "titre": "Teşkilat 70. Bölüm",
+    "duree": 8045,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 71,
+    "id": "NtaNNQctHs8",
+    "titre": "Teşkilat 71. Bölüm",
+    "duree": 8041,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 72,
+    "id": "AvPoe3T50ok",
+    "titre": "Teşkilat 72. Bölüm",
+    "duree": 8044,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 73,
+    "id": "qWFQKocTcp0",
+    "titre": "Teşkilat 73. Bölüm",
+    "duree": 8073,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 74,
+    "id": "-s8oRRWfIts",
+    "titre": "Teşkilat 74. Bölüm",
+    "duree": 8820,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 75,
+    "id": "l-E-dKTqmNs",
+    "titre": "Teşkilat 75. Bölüm",
+    "duree": 9145,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 76,
+    "id": "sGt4WCmgLTE",
+    "titre": "Teşkilat 76. Bölüm @TeskilatTRT",
+    "duree": 8239,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 77,
+    "id": "5oOfE4rfFak",
+    "titre": "Teşkilat 77. Bölüm @TeskilatTRT",
+    "duree": 8179,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 78,
+    "id": "2w2miQOx7Z0",
+    "titre": "Teşkilat 78. Bölüm @TeskilatTRT",
+    "duree": 7476,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 79,
+    "id": "wwQCqfaoiZk",
+    "titre": "Teşkilat 79. Bölüm @TeskilatTRT (Sezon Finali)",
+    "duree": 8564,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 80,
+    "id": "AJUdgRXcH44",
+    "titre": "Teşkilat 80. Bölüm (Yeni Sezon)",
+    "duree": 9441,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 81,
+    "id": "F2qa2Co3Nr4",
+    "titre": "Teşkilat 81. Bölüm @trt1",
+    "duree": 7908,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 82,
+    "id": "Rd7B-URSlTE",
+    "titre": "Teşkilat 82. Bölüm @trt1",
+    "duree": 8108,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 83,
+    "id": "f6D4ICNj8BM",
+    "titre": "Teşkilat 83. Bölüm @trt1",
+    "duree": 8391,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 84,
+    "id": "bFSHPRnpRLI",
+    "titre": "Teşkilat 84. Bölüm @trt1",
+    "duree": 9035,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 85,
+    "id": "fJ2CunJktgA",
+    "titre": "Teşkilat 85. Bölüm @trt1",
+    "duree": 8943,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 86,
+    "id": "xCROwkAtXRA",
+    "titre": "Teşkilat 86. Bölüm @trt1",
+    "duree": 8041,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 87,
+    "id": "y_iH2A7YrTc",
+    "titre": "Teşkilat 87. Bölüm @trt1",
+    "duree": 8194,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 88,
+    "id": "dX8BP0q7sFE",
+    "titre": "Teşkilat 88. Bölüm @trt1",
+    "duree": 8194,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 89,
+    "id": "9UBkq6dY-ag",
+    "titre": "Teşkilat 89. Bölüm @trt1",
+    "duree": 8941,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 90,
+    "id": "lVFcTjwJSJ4",
+    "titre": "Teşkilat 90. Bölüm @trt1",
+    "duree": 8884,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 91,
+    "id": "tw6uu-8n4aY",
+    "titre": "Teşkilat 91. Bölüm @trt1",
+    "duree": 8534,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 92,
+    "id": "42FDmJSPLCk",
+    "titre": "Teşkilat 92. Bölüm @trt1",
+    "duree": 9000,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 93,
+    "id": "KRt64oSdenY",
+    "titre": "Teşkilat 93. Bölüm @trt1",
+    "duree": 8484,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 94,
+    "id": "fFtVlevch-M",
+    "titre": "Teşkilat 94. Bölüm @trt1",
+    "duree": 8861,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 95,
+    "id": "Ezwv5MecsL0",
+    "titre": "Teşkilat 95. Bölüm @trt1",
+    "duree": 8660,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 96,
+    "id": "lKLLDwU1Ttw",
+    "titre": "Teşkilat 96. Bölüm @trt1",
+    "duree": 8554,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 97,
+    "id": "Y-phySiPat0",
+    "titre": "Teşkilat 97. Bölüm @trt1",
+    "duree": 9475,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 98,
+    "id": "BLgM_bs7HuE",
+    "titre": "Teşkilat 98. Bölüm @trt1",
+    "duree": 8758,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 99,
+    "id": "dwcgNnysGe8",
+    "titre": "Teşkilat 99. Bölüm @trt1",
+    "duree": 8755,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 100,
+    "id": "jzjdxDrssr4",
+    "titre": "Teşkilat 100. Bölüm @trt1",
+    "duree": 9073,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 101,
+    "id": "6JL9YxpgFRI",
+    "titre": "Teşkilat 101. Bölüm @trt1",
+    "duree": 9148,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 102,
+    "id": "K6WaETFCChQ",
+    "titre": "Teşkilat 102. Bölüm @trt1",
+    "duree": 8609,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 103,
+    "id": "d4ueUf0UwUU",
+    "titre": "Teşkilat 103.Bölüm @trt1",
+    "duree": 8816,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 104,
+    "id": "t3cmeDiK_Y4",
+    "titre": "Teşkilat 104. Bölüm @trt1",
+    "duree": 8877,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 105,
+    "id": "IuMMyHirkwk",
+    "titre": "Teşkilat 105. Bölüm @trt1",
+    "duree": 9129,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 106,
+    "id": "dyc08bb3TzE",
+    "titre": "Teşkilat 106. Bölüm @trt1",
+    "duree": 8514,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 107,
+    "id": "IbT7PYLlmRg",
+    "titre": "Teşkilat 107. Bölüm @trt1",
+    "duree": 8503,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 108,
+    "id": "bXFJdyFF7ts",
+    "titre": "Teşkilat 108. Bölüm @trt1",
+    "duree": 8148,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 109,
+    "id": "ennSGUe_464",
+    "titre": "Teşkilat 109. Bölüm @trt1",
+    "duree": 8105,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 110,
+    "id": "9xqWJxoe36U",
+    "titre": "Teşkilat 110. Bölüm @trt1",
+    "duree": 7952,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 111,
+    "id": "ppIikuHZ1Rw",
+    "titre": "Teşkilat 111. Bölüm | SEZON FİNALİ @trt1",
+    "duree": 9454,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 112,
+    "id": "OvyM-J2GrCc",
+    "titre": "Teşkilat 112. Bölüm @trt1",
+    "duree": 9213,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 113,
+    "id": "4hVOGVGOknc",
+    "titre": "Teşkilat 113. Bölüm @trt1",
+    "duree": 7800,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 114,
+    "id": "MdrVp0uYSD4",
+    "titre": "Teşkilat 114. Bölüm @trt1",
+    "duree": 7799,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 115,
+    "id": "h4sFEm7lwK0",
+    "titre": "Teşkilat 115. Bölüm @trt1",
+    "duree": 8167,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 116,
+    "id": "3R-oYG5SEuI",
+    "titre": "Teşkilat 116. Bölüm @trt1",
+    "duree": 7974,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 117,
+    "id": "hKxiCYujF8A",
+    "titre": "Teşkilat 117. Bölüm @trt1",
+    "duree": 8492,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 118,
+    "id": "Ec3U7sY4-vU",
+    "titre": "Teşkilat 118. Bölüm @trt1",
+    "duree": 8675,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 119,
+    "id": "SrpoalBCo1A",
+    "titre": "Teşkilat 119. Bölüm @trt1",
+    "duree": 8329,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 120,
+    "id": "UMnYc7dCdo0",
+    "titre": "Teşkilat 120. Bölüm @trt1",
+    "duree": 8287,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 121,
+    "id": "nlctK3LQYRM",
+    "titre": "Teşkilat 121. Bölüm @trt1",
+    "duree": 8525,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 122,
+    "id": "Cu-ZhsHawjg",
+    "titre": "Teşkilat 122. Bölüm @trt1",
+    "duree": 8683,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 123,
+    "id": "gCuhRStZsnE",
+    "titre": "Teşkilat 123. Bölüm @trt1",
+    "duree": 8669,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 124,
+    "id": "iHZhQG3gKBg",
+    "titre": "Teşkilat 124. Bölüm @trt1",
+    "duree": 8253,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 125,
+    "id": "iAYmhqb2lSw",
+    "titre": "Teşkilat 125. Bölüm @trt1",
+    "duree": 8640,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 126,
+    "id": "GOINC9_Swmk",
+    "titre": "Teşkilat 126. Bölüm @trt1",
+    "duree": 8760,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 127,
+    "id": "yJvCmtUtgMs",
+    "titre": "Teşkilat 127. Bölüm @trt1",
+    "duree": 8727,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 128,
+    "id": "P20zqXFiYuo",
+    "titre": "Teşkilat 128. Bölüm @trt1",
+    "duree": 8772,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 129,
+    "id": "rmUT1a_TGyo",
+    "titre": "Teşkilat 129. Bölüm @trt1",
+    "duree": 8724,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 130,
+    "id": "j0vAn5KvBjw",
+    "titre": "Teşkilat 130. Bölüm @trt1",
+    "duree": 8591,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 131,
+    "id": "UKKLR8aDjqA",
+    "titre": "Teşkilat 131. Bölüm @trt1",
+    "duree": 8578,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 132,
+    "id": "5cWYhLlork4",
+    "titre": "Teşkilat 132. Bölüm @trt1",
+    "duree": 8647,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 133,
+    "id": "LE0qScUkehY",
+    "titre": "Teşkilat 133. Bölüm @trt1",
+    "duree": 8473,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 134,
+    "id": "QwQtiyuCfww",
+    "titre": "Teşkilat 134. Bölüm @trt1",
+    "duree": 8470,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 135,
+    "id": "GovL-a2Kz94",
+    "titre": "Teşkilat 135. Bölüm @trt1",
+    "duree": 8422,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 136,
+    "id": "NL3_LbnCIiA",
+    "titre": "Teşkilat 136. Bölüm @trt1",
+    "duree": 8438,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 137,
+    "id": "K54WGtcGfz8",
+    "titre": "Teşkilat 137. Bölüm @trt1",
+    "duree": 8306,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 138,
+    "id": "64_K1A7Q34o",
+    "titre": "Teşkilat 138. Bölüm @trt1",
+    "duree": 8482,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 139,
+    "id": "tcAM9zaPhkg",
+    "titre": "Teşkilat 139. Bölüm @trt1",
+    "duree": 8302,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 140,
+    "id": "rTxg2sWGGCc",
+    "titre": "Teşkilat 140. Bölüm @trt1",
+    "duree": 8680,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 141,
+    "id": "1VP96tuetYA",
+    "titre": "Teşkilat 141. Bölüm @trt1",
+    "duree": 8645,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 142,
+    "id": "jbYZktullxk",
+    "titre": "Teşkilat 142. Bölüm @trt1",
+    "duree": 8405,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 143,
+    "id": "Zj-lvVY9XOI",
+    "titre": "Teşkilat 143. Bölüm @trt1",
+    "duree": 8287,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 144,
+    "id": "8y-jJSZAb4Y",
+    "titre": "Teşkilat 144. Bölüm @trt1",
+    "duree": 8315,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 145,
+    "id": "Tb7kNw5ewNM",
+    "titre": "Teşkilat 145. Bölüm @trt1",
+    "duree": 8294,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 146,
+    "id": "xXWoRxNQm1M",
+    "titre": "Teşkilat 146. Bölüm @trt1",
+    "duree": 8291,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 147,
+    "id": "6VBuzZpAQuk",
+    "titre": "Teşkilat 147. Bölüm @trt1",
+    "duree": 8448,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 148,
+    "id": "4SMY3wppoDI",
+    "titre": "Teşkilat 148. Bölüm - SEZON FİNALİ @trt1",
+    "duree": 8661,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 149,
+    "id": "VAum9AqpIjA",
+    "titre": "Teşkilat 149. Bölüm @trt1​",
+    "duree": 9812,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 150,
+    "id": "okiXe7Oa9qo",
+    "titre": "Teşkilat 150. Bölüm @trt1​",
+    "duree": 9096,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 151,
+    "id": "v86WGFjgpsM",
+    "titre": "Teşkilat 151. Bölüm @trt1​",
+    "duree": 8474,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 152,
+    "id": "BrHC_bGnH3s",
+    "titre": "Teşkilat 152. Bölüm @trt1​",
+    "duree": 9151,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 153,
+    "id": "Y362b8sjLYA",
+    "titre": "Teşkilat 153. Bölüm @trt1​",
+    "duree": 9146,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 154,
+    "id": "B7f0wxL4ykE",
+    "titre": "Teşkilat 154. Bölüm @trt1​",
+    "duree": 9210,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 155,
+    "id": "UsZ_2isweBc",
+    "titre": "Teşkilat 155. Bölüm @trt1​",
+    "duree": 8949,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 156,
+    "id": "QX4XCGFfJtA",
+    "titre": "Teşkilat 156. Bölüm @trt1​",
+    "duree": 9310,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 157,
+    "id": "zvjpexklIdE",
+    "titre": "Teşkilat 157. Bölüm @trt1​",
+    "duree": 9022,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 158,
+    "id": "ndTlGkIZGl4",
+    "titre": "Teşkilat 158. Bölüm @trt1​",
+    "duree": 9019,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 159,
+    "id": "gQPeOeoNZRo",
+    "titre": "Teşkilat 159. Bölüm @trt1​",
+    "duree": 9129,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 160,
+    "id": "hqeTAsn8U14",
+    "titre": "Teşkilat 160. Bölüm @trt1​",
+    "duree": 8905,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 161,
+    "id": "d_ClCQ20G0o",
+    "titre": "Teşkilat 161. Bölüm @trt1​",
+    "duree": 8652,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 162,
+    "id": "_L97JtycIpc",
+    "titre": "Teşkilat 162. Bölüm @trt1​",
+    "duree": 8468,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 163,
+    "id": "bTHv10p7cKU",
+    "titre": "Teşkilat 163. Bölüm @trt1​",
+    "duree": 8720,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 164,
+    "id": "vuRcLdAFOS4",
+    "titre": "Teşkilat 164. Bölüm @trt1​",
+    "duree": 8549,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 165,
+    "id": "HoLh87a7qL0",
+    "titre": "Teşkilat 165. Bölüm @trt1​",
+    "duree": 8644,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 166,
+    "id": "z5S2biboSmI",
+    "titre": "Teşkilat 166. Bölüm @trt1​",
+    "duree": 8343,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 167,
+    "id": "s1gUAu5b9wc",
+    "titre": "Teşkilat 167. Bölüm @trt1​",
+    "duree": 8290,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 168,
+    "id": "AOlGNJ_sGkI",
+    "titre": "Teşkilat 168. Bölüm @trt1​",
+    "duree": 8295,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 169,
+    "id": "2Jgz9C3aZrM",
+    "titre": "Teşkilat 169. Bölüm @trt1​",
+    "duree": 8299,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 170,
+    "id": "C7I51LbLA38",
+    "titre": "Teşkilat 170. Bölüm @trt1​",
+    "duree": 8413,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 171,
+    "id": "Q0J7gdN9wRQ",
+    "titre": "Teşkilat 171. Bölüm @trt1​",
+    "duree": 8675,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 172,
+    "id": "FqO9Po7bsXU",
+    "titre": "Teşkilat 172. Bölüm @trt1​",
+    "duree": 9010,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 173,
+    "id": "cRktmmxKKCM",
+    "titre": "Teşkilat 173. Bölüm @trt1​",
+    "duree": 9143,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 174,
+    "id": "RujN_qmmZaM",
+    "titre": "Teşkilat 174. Bölüm @trt1​",
+    "duree": 8438,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 175,
+    "id": "3pGumCkuzQs",
+    "titre": "Teşkilat 175. Bölüm @trt1​",
+    "duree": 8169,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 176,
+    "id": "PbDQjPHhvHU",
+    "titre": "Teşkilat 176. Bölüm @trt1​",
+    "duree": 8891,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 177,
+    "id": "n7p17a0V428",
+    "titre": "Teşkilat 177. Bölüm @trt1​",
+    "duree": 8642,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 178,
+    "id": "xPpJiPn-1Zg",
+    "titre": "Teşkilat 178. Bölüm @trt1​",
+    "duree": 9084,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 179,
+    "id": "Pl7PdJ_WmSg",
+    "titre": "Teşkilat 179. Bölüm @trt1​",
+    "duree": 8738,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 180,
+    "id": "lu8fPSrAqlM",
+    "titre": "Teşkilat 180. Bölüm @trt1​",
+    "duree": 8570,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 181,
+    "id": "I0N8W-DUAnE",
+    "titre": "Teşkilat 181. Bölüm @trt1​",
+    "duree": 8196,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 182,
+    "id": "b_KDfG3WA0k",
+    "titre": "Teşkilat 182. Bölüm @trt1​",
+    "duree": 8385,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 183,
+    "id": "cJZ0sfXR9oA",
+    "titre": "Teşkilat 183. Bölüm @trt1​",
+    "duree": 9032,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 184,
+    "id": "GmUeoMkZcYc",
+    "titre": "Teşkilat 184. Bölüm - Sezon Finali @trt1​",
+    "duree": 9128,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 185,
+    "id": "pxT19Fs92lc",
+    "titre": "Teşkilat 185. Bölüm @trt1",
+    "duree": 9329,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 186,
+    "id": "94OM-DRRlcA",
+    "titre": "Teşkilat 186. Bölüm @trt1",
+    "duree": 9135,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 187,
+    "id": "ITpxTMdv4Lc",
+    "titre": "Teşkilat 187. Bölüm @trt1",
+    "duree": 8508,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 188,
+    "id": "7HksSHviRL4",
+    "titre": "Teşkilat 188. Bölüm @trt1",
+    "duree": 8782,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 189,
+    "id": "INNpRBj9ZgY",
+    "titre": "Teşkilat 189. Bölüm @trt1",
+    "duree": 8100,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 190,
+    "id": "7rIIcSUGQ3o",
+    "titre": "Teşkilat 190. Bölüm @trt1",
+    "duree": 8214,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 191,
+    "id": "9l-R5Zx9QRQ",
+    "titre": "Teşkilat 191. Bölüm @trt1",
+    "duree": 8458,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 192,
+    "id": "kigK03vtRZk",
+    "titre": "Teşkilat 192. Bölüm @trt1",
+    "duree": 8526,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 193,
+    "id": "pDfrVOidc0o",
+    "titre": "Teşkilat 193. Bölüm @trt1",
+    "duree": 7658,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 194,
+    "id": "qbj9gaAVicY",
+    "titre": "Teşkilat 194. Bölüm @trt1",
+    "duree": 7553,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 195,
+    "id": "A3MBwhhNbwU",
+    "titre": "Teşkilat 195. Bölüm @trt1",
+    "duree": 7257,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 196,
+    "id": "JK7rbCrlXAA",
+    "titre": "Teşkilat 196. Bölüm @trt1",
+    "duree": 7329,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 197,
+    "id": "-A39E77tcC8",
+    "titre": "Teşkilat 197. Bölüm @trt1",
+    "duree": 7229,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 198,
+    "id": "a1AwuPJkQhY",
+    "titre": "Teşkilat 198. Bölüm @trt1",
+    "duree": 7210,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 199,
+    "id": "QZdrR9HwN58",
+    "titre": "Teşkilat 199. Bölüm @trt1",
+    "duree": 7646,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   }
+  ]
+ },
+ {
+  "id": "gonul-dagi",
+  "titre": "Gönül Dağı",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "",
+  "chaine": "TRT 1",
+  "genre": [],
+  "casting": "",
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": [
+   {
+    "n": 1,
+    "id": "di0agg0qRNk",
+    "titre": "Gönül Dağı 1. Bölüm @trt1",
+    "duree": 8317,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 2,
+    "id": "AdZoXjlfv7k",
+    "titre": "Gönül Dağı 2. Bölüm @trt1",
+    "duree": 8210,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 3,
+    "id": "BqnWOtQnylw",
+    "titre": "Gönül Dağı 3. Bölüm @trt1",
+    "duree": 8545,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 4,
+    "id": "c8Yjn1jVbfI",
+    "titre": "Gönül Dağı 4. Bölüm @trt1",
+    "duree": 9190,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 5,
+    "id": "oehVu8fXas8",
+    "titre": "Gönül Dağı 5. Bölüm @trt1",
+    "duree": 9329,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 6,
+    "id": "rtwzGCoLE6o",
+    "titre": "Gönül Dağı 6. Bölüm @trt1",
+    "duree": 9663,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 7,
+    "id": "GwdRtjWrtrM",
+    "titre": "Gönül Dağı 7. Bölüm @trt1",
+    "duree": 8903,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 8,
+    "id": "A2bPDcXJPcc",
+    "titre": "Gönül Dağı 8. Bölüm @trt1",
+    "duree": 9649,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 9,
+    "id": "7z6-_zCHiBA",
+    "titre": "Gönül Dağı 9. Bölüm @trt1",
+    "duree": 9982,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 10,
+    "id": "4_AOT1dokrI",
+    "titre": "Gönül Dağı 10. Bölüm @trt1",
+    "duree": 9532,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 11,
+    "id": "CNJCeeaqFt4",
+    "titre": "Gönül Dağı 11. Bölüm @trt1",
+    "duree": 9988,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 12,
+    "id": "ADgDhSABTtc",
+    "titre": "Gönül Dağı 12. Bölüm @trt1",
+    "duree": 9691,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 13,
+    "id": "PP0uy5iSHKU",
+    "titre": "Gönül Dağı 13. Bölüm @trt1",
+    "duree": 9752,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 14,
+    "id": "QJSZiqaWRAI",
+    "titre": "Gönül Dağı 14. Bölüm @trt1",
+    "duree": 8887,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 15,
+    "id": "eiiK75Z95F0",
+    "titre": "Gönül Dağı 15. Bölüm @trt1",
+    "duree": 9035,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 16,
+    "id": "dC7KNckVf1w",
+    "titre": "Gönül Dağı 16. Bölüm @trt1",
+    "duree": 9138,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 17,
+    "id": "Z7lBgSQJdfM",
+    "titre": "Gönül Dağı 17. Bölüm @trt1",
+    "duree": 8914,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 18,
+    "id": "x73j1TpKf4E",
+    "titre": "Gönül Dağı 18. Bölüm @trt1",
+    "duree": 9076,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 19,
+    "id": "heXx2UzdDM8",
+    "titre": "Gönül Dağı 19. Bölüm @trt1",
+    "duree": 8814,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 20,
+    "id": "RoNPNAMiWso",
+    "titre": "Gönül Dağı 20. Bölüm @trt1",
+    "duree": 9741,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 21,
+    "id": "h2Rbcw88dpM",
+    "titre": "Gönül Dağı 21. Bölüm @trt1",
+    "duree": 9105,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 22,
+    "id": "HmB1CY8wtsY",
+    "titre": "Gönül Dağı 22. Bölüm @trt1",
+    "duree": 9431,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 23,
+    "id": "yiNAj7iB3OQ",
+    "titre": "Gönül Dağı 23. Bölüm @trt1",
+    "duree": 8757,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 24,
+    "id": "4vuomuTxsYo",
+    "titre": "Gönül Dağı 24. Bölüm @trt1",
+    "duree": 8494,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 25,
+    "id": "5ofgyzKEy1w",
+    "titre": "Gönül Dağı 25. Bölüm @trt1",
+    "duree": 8668,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 26,
+    "id": "SyDJ4d9XGWw",
+    "titre": "Gönül Dağı 26. Bölüm @trt1",
+    "duree": 8746,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 27,
+    "id": "1qbknORqK0w",
+    "titre": "Gönül Dağı 27. Bölüm @trt1",
+    "duree": 8425,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 28,
+    "id": "YzNiJHmNF_8",
+    "titre": "Gönül Dağı 28. Bölüm @trt1",
+    "duree": 9367,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 29,
+    "id": "fZcknn0iifI",
+    "titre": "Gönül Dağı 29. Bölüm @trt1",
+    "duree": 8570,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 30,
+    "id": "hIKYhh7Xt0w",
+    "titre": "Gönül Dağı 30. Bölüm (Sezon Finali) @trt1",
+    "duree": 9572,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 31,
+    "id": "fKPqIav0rrI",
+    "titre": "Gönül Dağı 31. Bölüm @trt1",
+    "duree": 10466,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 32,
+    "id": "EEaU17ld4ek",
+    "titre": "Gönül Dağı 32. Bölüm @trt1",
+    "duree": 9198,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 33,
+    "id": "pE4zhwj3-0g",
+    "titre": "Gönül Dağı 33. Bölüm @trt1",
+    "duree": 9682,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 34,
+    "id": "PVYAYXOY1cI",
+    "titre": "Gönül Dağı 34. Bölüm @trt1",
+    "duree": 9085,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 35,
+    "id": "RYNPjjKKtf4",
+    "titre": "Gönül Dağı 35. Bölüm @trt1",
+    "duree": 8856,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 36,
+    "id": "o6s6rGDg8IE",
+    "titre": "Gönül Dağı 36. Bölüm @trt1",
+    "duree": 8977,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 37,
+    "id": "rhO53ljuCX4",
+    "titre": "Gönül Dağı 37. Bölüm @trt1",
+    "duree": 8772,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 38,
+    "id": "3HQeRxJmmf8",
+    "titre": "Gönül Dağı 38. Bölüm @trt1",
+    "duree": 8863,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 39,
+    "id": "sNC09KQ-UNY",
+    "titre": "Gönül Dağı 39. Bölüm @trt1",
+    "duree": 8735,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 40,
+    "id": "ortZjuPxdmc",
+    "titre": "Gönül Dağı 40. Bölüm @trt1",
+    "duree": 9094,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 41,
+    "id": "G1mgrdWmMrM",
+    "titre": "Gönül Dağı 41. Bölüm @trt1",
+    "duree": 9068,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 42,
+    "id": "WZS4m1_4Eoc",
+    "titre": "Gönül Dağı 42. Bölüm @trt1",
+    "duree": 8990,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 43,
+    "id": "2QDwaIwd2f8",
+    "titre": "Gönül Dağı 43. Bölüm @trt1",
+    "duree": 8894,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 44,
+    "id": "oT_vlzNIQEI",
+    "titre": "Gönül Dağı 44. Bölüm @trt1",
+    "duree": 9018,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 45,
+    "id": "N8nhPAXUz7c",
+    "titre": "Gönül Dağı 45. Bölüm @trt1",
+    "duree": 9171,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 46,
+    "id": "H5z-a6zMLN4",
+    "titre": "Gönül Dağı 46. Bölüm @trt1",
+    "duree": 9248,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 47,
+    "id": "9GAd-bP-1dQ",
+    "titre": "Gönül Dağı 47. Bölüm @trt1",
+    "duree": 9392,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 48,
+    "id": "eIcpbUD8KDU",
+    "titre": "Gönül Dağı 48. Bölüm @trt1",
+    "duree": 8915,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 49,
+    "id": "JGOJP-skrXo",
+    "titre": "Gönül Dağı 49. Bölüm @trt1",
+    "duree": 9203,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 50,
+    "id": "kO-RcQVFRA0",
+    "titre": "Gönül Dağı 50. Bölüm @trt1",
+    "duree": 9458,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 51,
+    "id": "CDVqAqbzkzQ",
+    "titre": "Gönül Dağı 51. Bölüm @trt1",
+    "duree": 9152,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 52,
+    "id": "XKaTQoaS2SU",
+    "titre": "Gönül Dağı 52. Bölüm @trt1",
+    "duree": 9472,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 53,
+    "id": "sIYeAdZpCxM",
+    "titre": "Gönül Dağı 53. Bölüm @trt1",
+    "duree": 9203,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 54,
+    "id": "RhLjqc1m9Eo",
+    "titre": "Gönül Dağı 54. Bölüm @trt1",
+    "duree": 9133,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 55,
+    "id": "5LKOfiLmVvg",
+    "titre": "Gönül Dağı 55. Bölüm @trt1",
+    "duree": 9532,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 56,
+    "id": "A-Np65VInS4",
+    "titre": "Gönül Dağı 56. Bölüm @trt1",
+    "duree": 9300,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 57,
+    "id": "yQXv6S7Ey_I",
+    "titre": "Gönül Dağı 57. Bölüm @trt1",
+    "duree": 8791,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 58,
+    "id": "6HpXVv0uVeA",
+    "titre": "Gönül Dağı 58. Bölüm @trt1",
+    "duree": 9249,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 59,
+    "id": "4OPI63szobk",
+    "titre": "Gönül Dağı 59. Bölüm @trt1",
+    "duree": 9333,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 60,
+    "id": "dWM00M-Cmxo",
+    "titre": "Gönül Dağı 60. Bölüm @trt1",
+    "duree": 8704,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 61,
+    "id": "Ijja5LHlk88",
+    "titre": "Gönül Dağı 61. Bölüm @trt1",
+    "duree": 8859,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 62,
+    "id": "gaNcvwODgR8",
+    "titre": "Gönül Dağı 62. Bölüm @trt1",
+    "duree": 8362,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 63,
+    "id": "psS-b_msrcM",
+    "titre": "Gönül Dağı 63. Bölüm @trt1",
+    "duree": 8513,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 64,
+    "id": "tbdT1GtvdZ0",
+    "titre": "Gönül Dağı 64. Bölüm @trt1",
+    "duree": 9503,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 65,
+    "id": "T_UstjTIHSQ",
+    "titre": "Gönül Dağı 65. Bölüm (Sezon Finali) @trt1",
+    "duree": 10272,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 66,
+    "id": "OKbQz5hDlmE",
+    "titre": "Gönül Dağı 66. Bölüm (3. Sezon ) @trt1",
+    "duree": 9820,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 67,
+    "id": "cpABfyT88nY",
+    "titre": "Gönül Dağı 67. Bölüm @trt1",
+    "duree": 8928,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 68,
+    "id": "ZR95KJL5_wk",
+    "titre": "Gönül Dağı 68. Bölüm @trt1",
+    "duree": 8715,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 69,
+    "id": "ewr2oG_Frvc",
+    "titre": "Gönül Dağı 69. Bölüm @trt1",
+    "duree": 8588,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 70,
+    "id": "0cigblWrHiY",
+    "titre": "Gönül Dağı 70. Bölüm @trt1",
+    "duree": 9235,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 71,
+    "id": "BMb2yz5x9Os",
+    "titre": "Gönül Dağı 71. Bölüm @trt1",
+    "duree": 8466,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 72,
+    "id": "yG3nCmVrC8w",
+    "titre": "Gönül Dağı 72. Bölüm @trt1",
+    "duree": 8279,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 73,
+    "id": "aK8bqY37NwU",
+    "titre": "Gönül Dağı 73. Bölüm @trt1",
+    "duree": 8425,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 74,
+    "id": "va7Izy08FAY",
+    "titre": "Gönül Dağı 74. Bölüm @trt1",
+    "duree": 8594,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 75,
+    "id": "W1jZ8lN6jCY",
+    "titre": "Gönül Dağı 75. Bölüm @trt1",
+    "duree": 8833,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 76,
+    "id": "DAPUU1SPOTs",
+    "titre": "Gönül Dağı 76. Bölüm @trt1",
+    "duree": 8093,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 77,
+    "id": "H34OAxDeb3w",
+    "titre": "Gönül Dağı 77. Bölüm @trt1",
+    "duree": 8070,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 78,
+    "id": "x_ZGGLX1WL8",
+    "titre": "Gönül Dağı 78. Bölüm @trt1",
+    "duree": 8084,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 79,
+    "id": "Qjl5GZ1JOA4",
+    "titre": "Gönül Dağı 79. Bölüm @trt1",
+    "duree": 8880,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 80,
+    "id": "kosPQrCv9Ns",
+    "titre": "Gönül Dağı 80. Bölüm @trt1",
+    "duree": 8420,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 81,
+    "id": "XRZG2plYWS4",
+    "titre": "Gönül Dağı 81. Bölüm @trt1",
+    "duree": 8554,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 82,
+    "id": "kx4UgaNgg_U",
+    "titre": "Gönül Dağı 82. Bölüm @trt1",
+    "duree": 8604,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 83,
+    "id": "ANjCYvUCiPE",
+    "titre": "Gönül Dağı 83. Bölüm @trt1",
+    "duree": 9352,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 84,
+    "id": "ThtupFPf_Ac",
+    "titre": "Gönül Dağı 84. Bölüm @trt1",
+    "duree": 8479,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 86,
+    "id": "VkwMdfuv88U",
+    "titre": "Gönül Dağı 86. Bölüm @trt1",
+    "duree": 8111,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 87,
+    "id": "GN_VwA-BUkw",
+    "titre": "Gönül Dağı 87. Bölüm @trt1",
+    "duree": 8277,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 88,
+    "id": "E1ONB6Pzy2U",
+    "titre": "Gönül Dağı 88. Bölüm @trt1",
+    "duree": 8390,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 89,
+    "id": "O3jyCQcnt_U",
+    "titre": "Gönül Dağı 89. Bölüm @trt1",
+    "duree": 8987,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 90,
+    "id": "j8wHc_Lh_i4",
+    "titre": "Gönül Dağı 90. Bölüm @trt1",
+    "duree": 8102,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 91,
+    "id": "XULVxXA6KEg",
+    "titre": "Gönül Dağı 91. Bölüm @trt1",
+    "duree": 8659,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 92,
+    "id": "TcfQroX62E0",
+    "titre": "Gönül Dağı 92. Bölüm @trt1",
+    "duree": 7776,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 96,
+    "id": "whhmZuvyZ10",
+    "titre": "Gönül Dağı 96. Bölüm @GonulDagiTRT@trt1",
+    "duree": 9099,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 97,
+    "id": "r7Mj0qi1nik",
+    "titre": "Gönül Dağı 97. Bölüm @GonulDagiTRT@trt1",
+    "duree": 9344,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 98,
+    "id": "_0SBig_DJIA",
+    "titre": "Gönül Dağı 98. Bölüm @trt1",
+    "duree": 8861,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 99,
+    "id": "xNhuRcCJxhM",
+    "titre": "Gönül Dağı 99. Bölüm @GonulDagiTRT@trt1",
+    "duree": 8525,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 100,
+    "id": "A5FPWzVoroQ",
+    "titre": "Gönül Dağı 100. Bölüm @GonulDagiTRT@trt1",
+    "duree": 8039,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 101,
+    "id": "sKI_65K3Tro",
+    "titre": "Gönül Dağı 101. Bölüm @GonulDagiTRT@trt1",
+    "duree": 8440,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 103,
+    "id": "ibuJGadkYGM",
+    "titre": "Gönül Dağı 103. Bölüm (Sezon Finali) @trt1",
+    "duree": 9346,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 104,
+    "id": "92-1cgYUNr8",
+    "titre": "Gönül Dağı 104. Bölüm  @trt1",
+    "duree": 8261,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 105,
+    "id": "V0zsWPMTu-w",
+    "titre": "Gönül Dağı 105. Bölüm @trt1",
+    "duree": 8411,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 106,
+    "id": "68DOeBGWGPQ",
+    "titre": "Gönül Dağı 106. Bölüm @GonulDagiTRT",
+    "duree": 9079,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 107,
+    "id": "6ZTTvVNjBF4",
+    "titre": "Gönül Dağı 107. Bölüm  @trt1",
+    "duree": 9133,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 108,
+    "id": "S91a6qbEeZ4",
+    "titre": "Gönül Dağı 108. Bölüm @trt1",
+    "duree": 8960,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 109,
+    "id": "Js5OF6ThOFk",
+    "titre": "Gönül Dağı 109. Bölüm @trt1",
+    "duree": 9139,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 110,
+    "id": "uipA0mfK3xw",
+    "titre": "Gönül Dağı 110. Bölüm @trt1",
+    "duree": 8690,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 111,
+    "id": "vLxXqPX6Zks",
+    "titre": "Gönül Dağı 111. Bölüm @trt1",
+    "duree": 8179,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 112,
+    "id": "YGRjFriryzA",
+    "titre": "Gönül Dağı 112. Bölüm @trt1",
+    "duree": 8559,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 113,
+    "id": "0tW-OzLWtDs",
+    "titre": "Gönül Dağı 113. Bölüm @trt1",
+    "duree": 8510,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 114,
+    "id": "lbZQz7vqEVU",
+    "titre": "Gönül Dağı 114. Bölüm @trt1",
+    "duree": 7192,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 115,
+    "id": "5cPfRq_YQaQ",
+    "titre": "Gönül Dağı 115. Bölüm @trt1",
+    "duree": 8915,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 116,
+    "id": "KGoCwkcOUzE",
+    "titre": "Gönül Dağı 116. Bölüm @trt1",
+    "duree": 9537,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 117,
+    "id": "CMgTZRdq_fY",
+    "titre": "Gönül Dağı 117. Bölüm @trt1",
+    "duree": 8815,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 118,
+    "id": "Kag9DjIefrI",
+    "titre": "Gönül Dağı 118. Bölüm @trt1",
+    "duree": 8178,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 119,
+    "id": "hUs9FfSoGxo",
+    "titre": "Gönül Dağı 119. Bölüm @trt1",
+    "duree": 8804,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 121,
+    "id": "YNGONN2eYZw",
+    "titre": "Gönül Dağı 121. Bölüm @trt1",
+    "duree": 9096,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 122,
+    "id": "wTS_2ndHRhw",
+    "titre": "Gönül Dağı 122. Bölüm @trt1",
+    "duree": 8429,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 123,
+    "id": "hw-EJVZuL7o",
+    "titre": "Gönül Dağı 123. Bölüm @trt1",
+    "duree": 8824,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 124,
+    "id": "FpvCmNebF7Y",
+    "titre": "Gönül Dağı 124. Bölüm @trt1",
+    "duree": 9170,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 125,
+    "id": "0kIAToF4TPM",
+    "titre": "Gönül Dağı 125. Bölüm @trt1",
+    "duree": 8510,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 126,
+    "id": "KD3mDtyDww8",
+    "titre": "Gönül Dağı 126. Bölüm @trt1",
+    "duree": 8863,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 128,
+    "id": "JeYinLa_zzc",
+    "titre": "Gönül Dağı 128. Bölüm @trt1",
+    "duree": 8405,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 129,
+    "id": "fGmPBhdEBGU",
+    "titre": "Gönül Dağı 129. Bölüm @trt1",
+    "duree": 8582,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 130,
+    "id": "DL65yjmaTGY",
+    "titre": "Gönül Dağı 130. Bölüm @trt1",
+    "duree": 10442,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 131,
+    "id": "VTGRdZkai4U",
+    "titre": "Gönül Dağı 131. Bölüm @trt1",
+    "duree": 8835,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 132,
+    "id": "EcM4yq9dz9I",
+    "titre": "Gönül Dağı 132. Bölüm @trt1",
+    "duree": 8605,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 133,
+    "id": "KNuAPKh2CWY",
+    "titre": "Gönül Dağı 133. Bölüm @trt1",
+    "duree": 8698,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 134,
+    "id": "KbRpWq2Auc0",
+    "titre": "Gönül Dağı 134. Bölüm @trt1",
+    "duree": 8672,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 135,
+    "id": "h1Xze_E9IP4",
+    "titre": "Gönül Dağı 135. Bölüm @trt1",
+    "duree": 8901,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 136,
+    "id": "d8bdHob5e_A",
+    "titre": "Gönül Dağı 136. Bölüm @trt1",
+    "duree": 8014,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 137,
+    "id": "EmsTiwdL8kY",
+    "titre": "Gönül Dağı 137. Bölüm @trt1",
+    "duree": 8754,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 138,
+    "id": "8QNRWb27SZU",
+    "titre": "Gönül Dağı 138. Bölüm @trt1",
+    "duree": 9208,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 139,
+    "id": "G81iaQNxKSU",
+    "titre": "Gönül Dağı 139. Bölüm @trt1",
+    "duree": 8976,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 140,
+    "id": "2vHMzqRApHk",
+    "titre": "Gönül Dağı 140. Bölüm @trt1",
+    "duree": 8721,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 141,
+    "id": "rSopOZX1jOo",
+    "titre": "Gönül Dağı 141. Bölüm @trt1",
+    "duree": 8876,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 142,
+    "id": "wxBfnbBVlIU",
+    "titre": "Gönül Dağı 142. Bölüm | SEZON FİNALİ @trt1",
+    "duree": 8597,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 143,
+    "id": "ByctPQI7qlA",
+    "titre": "Gönül Dağı 143. Bölüm @trt1",
+    "duree": 8887,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 144,
+    "id": "wLX1xkn5YyQ",
+    "titre": "Gönül Dağı 144. Bölüm @trt1",
+    "duree": 8842,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 146,
+    "id": "1t2JVor-rOw",
+    "titre": "Gönül Dağı 146. Bölüm @trt1",
+    "duree": 8898,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 147,
+    "id": "GI2KFGr3k7w",
+    "titre": "Gönül Dağı 147. Bölüm @trt1",
+    "duree": 9286,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 152,
+    "id": "xjJyAcnVlcg",
+    "titre": "Gönül Dağı 152. Bölüm @trt1",
+    "duree": 8383,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 154,
+    "id": "GzQeqd5cd_c",
+    "titre": "Gönül Dağı 154. Bölüm @trt1",
+    "duree": 8589,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 171,
+    "id": "4JIabe0Li6A",
+    "titre": "Gönül Dağı 171. Bölüm @trt1",
+    "duree": 8386,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 175,
+    "id": "kEeblbA1Yyk",
+    "titre": "Gönül Dağı 175. Bölüm @trt1",
+    "duree": 8354,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   },
+   {
+    "n": 183,
+    "id": "7eAuwCy4fFI",
+    "titre": "Gönül Dağı 183. Bölüm @trt1",
+    "duree": 9091,
+    "resume": "",
+    "subfr": null,
+    "lang": null
+   }
+  ]
+ },
+ {
+  "id": "mehmed-fetihler-sultani",
+  "titre": "Mehmed: Fetihler Sultanı",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026–",
+  "chaine": "TRT 1",
+  "genre": [],
+  "casting": "",
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "evlilik-guzeldir",
+  "titre": "Evlilik Güzeldir",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026–",
+  "chaine": "TRT 1",
+  "genre": [],
+  "casting": [
+   "Fikret Kuşkan",
+   "Hande Soral",
+   "İlayda Alişan",
+   "Seçkin Özdemir"
+  ],
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "daha-17",
+  "titre": "Daha 17",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026–",
+  "chaine": "Kanal D",
+  "genre": [],
+  "casting": "",
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "anne-yarisi",
+  "titre": "Anne Yarısı",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026–",
+  "chaine": "NOW",
+  "genre": [],
+  "casting": [
+   "Burcu Özberk",
+   "Cihangir Ceyhan"
+  ],
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "muhtemel-ask",
+  "titre": "Muhtemel Aşk",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026–",
+  "chaine": "Show TV",
+  "genre": [],
+  "casting": "",
+  "synopsis": "",
+  "statut": "En cours",
+  "note": "Ajout bac Lot A (règle proprio : le maximum, rien ne doit manquer) — épisodes officiels à brancher par le robot priorité, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "abi",
+  "titre": "A.B.İ.",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [
+   "Kenan İmirzalıoğlu",
+   "Bergüzar Korel"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Arrêtée après 23 épisodes : dernier épisode diffusé le 6 octobre 2026, avec des audiences en forte baisse (Total de 9,81 au départ à 3,04 au final). Aucun motif officiel détaillé communiqué par la chaîne ; la décision est reliée par la presse à ces audiences (Onedio, 13/12/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "ask-ve-taht",
+  "titre": "Aşk ve Taht",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [
+   "Akın Akınözü",
+   "Merjem Šiljak"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Arrêtée après 5 épisodes : dernier épisode le 7 octobre 2026. La série a perdu les deux tiers de son audience entre le premier épisode (Total 2,49) et la finale (0,85) ; la décision de fin a été prise après le 3e épisode (Onedio, 10/10/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "mercan-kosk",
+  "titre": "Mercan Köşk",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [
+   "Kubilay Aka",
+   "Hafsanur Sancaktutan"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Arrêtée après 7 épisodes : dernier épisode le 17 octobre 2026. Selon la journaliste Birsen Altuntaş, les audiences n'ont pas atteint les attentes de la chaîne pendant la diffusion (Milli Gazete, 17/10/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "cirkin",
+  "titre": "Çirkin",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "Star TV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Terminée à l'épisode 11 de la saison 2, diffusé le 4 octobre 2026, après que les audiences ont chuté de moitié (4,75 → 2,38). L'équipe a annoncé la fin « pour des raisons indépendantes de notre volonté » ; aucun motif officiel détaillé (Haberler, 06/12/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "sevdam-karadeniz",
+  "titre": "Sevdam Karadeniz",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "NOW",
+  "genre": [],
+  "casting": [
+   "Erdem Adilce",
+   "Meltem Akçöl"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Arrêtée après 4 épisodes seulement : premier épisode le 12 octobre 2026, dernier le 2 novembre 2026 (Total 0,91, dernière du classement du soir). La décision de fin est intervenue après les faibles audiences des premiers épisodes (Onedio, 21/11/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "haysiyet",
+  "titre": "Haysiyet",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "Kanal D",
+  "genre": [],
+  "casting": [
+   "Kerem Alışık",
+   "Doğukan Güngör",
+   "Reha Özcan"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Terminée après 13 épisodes : dernier épisode le 10 décembre 2026. L'annonce de la fin, le 19 novembre (Birsen Altuntaş), n'a été accompagnée d'aucun motif officiel ; les audiences étaient restées stables (3,50 au départ, 2,71 au final) (Onedio, 21/11/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "baskalarinin-hayati",
+  "titre": "Başkalarının Hayatı",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2026",
+  "chaine": "Star TV",
+  "genre": [],
+  "casting": [
+   "Eylül Lize Kandemir",
+   "Mehmet Aslantuğ"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Terminée après 11 épisodes, dernier épisode le 12 décembre 2026 — alors que les audiences avaient doublé entre le premier épisode (2,05) et la finale (4,13). Selon la presse (Birsen Altuntaş via Haberler, 06/12/2026), la diffusion avait été prolongée pour les ventes à l'étranger et la série s'est achevée au terme du nombre d'épisodes prévu ; aucun motif officiel communiqué.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "hercai",
+  "titre": "Hercai",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2019–2021",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "bir-zamanlar-cukurova",
+  "titre": "Bir Zamanlar Çukurova",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2018–2022",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [
+   "Hilal Altınbilek"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "dirilis-ertugrul",
+  "titre": "Diriliş Ertuğrul",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2014–2019",
+  "chaine": "TRT 1",
+  "genre": [],
+  "casting": [
+   "Engin Altan Düzyatan",
+   "Esra Bilgiç"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "eskiya-dunyaya-hukumdar-olmaz",
+  "titre": "Eşkıya Dünyaya Hükümdar Olmaz",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2015–2021",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Terminée après 199 épisodes : dernier épisode diffusé le 15 juin 2021. Une 7e saison et un 200e épisode étaient attendus, mais la nouvelle saison n'a finalement pas été diffusée (presse turque, 18/11/2026).",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "muhtesem-yuzyil",
+  "titre": "Muhteşem Yüzyıl",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2011–2014",
+  "chaine": "Star TV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "yasak-elma",
+  "titre": "Yasak Elma",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2018–2023",
+  "chaine": "NOW",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "mucize-doktor",
+  "titre": "Mucize Doktor",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2019–2021",
+  "chaine": "NOW",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "kara-para-ask",
+  "titre": "Kara Para Aşk",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2014–2015",
+  "chaine": "ATV",
+  "genre": [],
+  "casting": [
+   "Engin Akyürek",
+   "Tuba Büyüküstün"
+  ],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "sefirin-kizi",
+  "titre": "Sefirin Kızı",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2019–2021",
+  "chaine": "Star TV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
+ },
+ {
+  "id": "soz",
+  "titre": "Söz",
+  "titre_fr": "",
+  "titre_en": "",
+  "annees": "2017–2019",
+  "chaine": "Star TV",
+  "genre": [],
+  "casting": [],
+  "synopsis": "",
+  "statut": "Terminée",
+  "note": "Ajout bac Lot C (règle proprio : le maximum, rien ne doit manquer) — affiches et épisodes officiels à brancher par le robot, sources vérifiées uniquement.",
+  "affiche": "",
+  "episodes": []
  }
 ]
