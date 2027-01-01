@@ -1,0 +1,269 @@
+{
+ "description": "Watchlist coulisses créée le 31/12/2026 (ordre proprio : scanner en continu l'actualité films/séries pour connaître à l'avance les titres qui vont sortir, les surveiller et les ajouter à la liste). Cycle pour chaque titre découvert : actu -> fiche watchlist -> recherche en chaîne (maison de production/studio, diffuseur, casting, dates de sortie UNIQUEMENT si annoncées par une source, chaînes officielles/partenaires) -> chaque info trouvée sert à élargir les recherches -> à la sortie, si version officielle légale gratuite lisible dans le lecteur et accessible depuis la France : ajout au catalogue (+ sous-titres FR fabriqués si étranger). Une date 'attendue/annoncée par la presse' est notée comme telle ; jamais de date inventée. Rien n'est publié tant que le titre n'est pas sorti et vérifié.",
+ "maj": "2026-12-31",
+ "sources_a_scanner": {
+  "turques": [
+   "annonces diffuseurs (Kanal D, atv, Show TV, NOW, Star TV, TRT)",
+   "Birsen Altuntaş",
+   "Dizilah",
+   "DiziTakvimi",
+   "Episode Magazine",
+   "grilles TVMaze"
+  ],
+  "francaises": [
+   "annonces diffuseurs/plateformes officielles et communiqués des maisons",
+   "presse spécialisée FR",
+   "grilles TVMaze"
+  ],
+  "asiatiques": [
+   "annonces diffuseurs/studios KR/TH/TW/CN/JP",
+   "presse spécialisée",
+   "grilles TVMaze"
+  ],
+  "bollywood_indien": [
+   "annonces des studios (Dharma, Maddock, Bhansali Productions, Rohit Shetty Picturez, Pen Studios...)",
+   "presse indienne spécialisée",
+   "calendriers de sorties publiés"
+  ]
+ },
+ "watchlist": [
+  {
+   "titre": "Adana Ayazı",
+   "categorie": "série turque",
+   "diffuseur": "atv",
+   "maison": "",
+   "casting_connu": [
+    "Uğur Güneş",
+    "Ebru Şahin"
+   ],
+   "sortie_annoncee": "Date à confirmer (presse : premiers mois de 2027)",
+   "source": "atv (officiel) 19/12/2026 — première bande-annonce officielle publiée le 19/12/2026 sur la chaîne officielle de la série",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Hamal",
+   "categorie": "série turque",
+   "diffuseur": "atv",
+   "maison": "KYN Yapım",
+   "casting_connu": [
+    "Oktay Kaynarca",
+    "Fahriye Evcen",
+    "Caner Cindoruk"
+   ],
+   "sortie_annoncee": "1er janvier 2027 à 20h00 (atv)",
+   "source": "atv (officiel) 21/12/2026 — date de première diffusion annoncée par la chaîne",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Bir Gün Unutursam",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [
+    "Vahide Perçin",
+    "Kaan Miraç Sezen"
+   ],
+   "sortie_annoncee": "Date à confirmer (presse : février/mars 2027 ; série d'abord annoncée sous le nom « Centilmen », renommée « Bir Gün Unutursam »)",
+   "source": "Birsen Altuntaş via Onedio 13/12/2026 — nouveau titre et calendrier (tournage début janvier 2027 visé)",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Cevher",
+   "categorie": "série turque",
+   "diffuseur": "Show TV",
+   "maison": "",
+   "casting_connu": [
+    "Elçin Sangu"
+   ],
+   "sortie_annoncee": "non précisée (nouveauté préparée)",
+   "source": "Onedio 22/11/2026 ; roEvent 04/12/2026 ; Show TV (officiel) — première bande-annonce officielle YouTube vérifiée le 31/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Şapkacı Kadınlar",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "première en janvier 2027 (presse)",
+   "source": "roEvent 04/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Bir Hayat Hikâyesi",
+   "categorie": "série turque",
+   "diffuseur": "atv",
+   "maison": "",
+   "casting_connu": [
+    "Hazal Subaşı"
+   ],
+   "sortie_annoncee": "2027 (guide presse, date jour non annoncée)",
+   "source": "roEvent 04/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Yörük Kızı",
+   "categorie": "série turque",
+   "diffuseur": "TRT 1",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "2027 (guide presse, date jour non annoncée)",
+   "source": "Onedio 22/11/2026 ; roEvent 04/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Kaderin Cilvesi",
+   "categorie": "série turque",
+   "diffuseur": "non précisé dans la source",
+   "maison": "",
+   "casting_connu": [
+    "Neslihan Atagül (série de retour)"
+   ],
+   "sortie_annoncee": "guide 2027, date non annoncée",
+   "source": "roEvent 04/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Love & War",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Bhansali Productions",
+   "casting_connu": [
+    "Ranbir Kapoor",
+    "Alia Bhatt",
+    "Vicky Kaushal"
+   ],
+   "sortie_annoncee": "21 janvier 2027 (calendriers publiés)",
+   "source": "Wikipedia 'List of Hindi films of 2027' 30/12/2026 ; BollywoodMDB calendrier 2027 ; NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Golmaal 5",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Rohit Shetty Picturez",
+   "casting_connu": [
+    "Ajay Devgn",
+    "Akshay Kumar",
+    "Arshad Warsi"
+   ],
+   "sortie_annoncee": "8 janvier 2027",
+   "source": "BollywoodMDB calendrier 2027 ; NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Naagzilla",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Dharma Productions + Mahaveer Jain Films",
+   "casting_connu": [
+    "Kartik Aaryan"
+   ],
+   "sortie_annoncee": "12 février 2027 (tableau Wikipedia)",
+   "source": "Wikipedia 30/12/2026 ; NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Baawri",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Benaras Media Works",
+   "casting_connu": [
+    "Taapsee Pannu",
+    "Saakshi Tanwar",
+    "Saurabh Shukla"
+   ],
+   "sortie_annoncee": "8 janvier 2027 (calendrier publié)",
+   "source": "BollywoodMDB calendrier 2027",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Bayaan",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Platoon One Films + Summit Studios",
+   "casting_connu": [
+    "Huma Qureshi"
+   ],
+   "sortie_annoncee": "8 janvier 2027 (calendrier publié)",
+   "source": "BollywoodMDB calendrier 2027",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Circle",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Trident Arts",
+   "casting_connu": [
+    "Kangana Ranaut",
+    "R. Madhavan"
+   ],
+   "sortie_annoncee": "29 janvier 2027 (calendrier publié)",
+   "source": "BollywoodMDB calendrier 2027",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Ramayana : Part 2",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "visée pour Diwali 2027 ; aucune date officielle annoncée",
+   "source": "NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Tumbbad 2",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "Sohum Shah Films + Pen Studios",
+   "casting_connu": [
+    "Sohum Shah",
+    "Nawazuddin Siddiqui",
+    "Alia Bhatt"
+   ],
+   "sortie_annoncee": "sortie mondiale attendue le 3 décembre 2027 (presse)",
+   "source": "NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Spirit",
+   "categorie": "film Bollywood",
+   "diffuseur": "",
+   "maison": "",
+   "casting_connu": [
+    "Prabhas"
+   ],
+   "sortie_annoncee": "probablement fin octobre 2027 (Diwali) selon la presse ; non confirmé",
+   "source": "NationPress 22/12/2026",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "Centilmen",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [
+    "Vahide Perçin",
+    "Kaan Miraç Sezen"
+   ],
+   "sortie_annoncee": "Date à confirmer",
+   "source": "Presse série 2026-27 — à confirmer par la chaîne officielle",
+   "statut": "surveillance"
+  },
+  {
+   "titre": "İyilik Öğretmeni",
+   "categorie": "série turque",
+   "diffuseur": "Kanal D",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "Date à confirmer",
+   "source": "Presse série 2026-27 — à confirmer par la chaîne officielle",
+   "statut": "surveillance"
+  }
+ ],
+ "notes": [
+  "Karakuyu et Susuz Yaz, cités dans les guides 2027 comme nouveautés Kanal D, sont déjà dans Ma Minette (suivis par le robot) : exclus de la watchlist.",
+  "Les titres turcs 'en cours' des guides (Mercan Köşk, A.B.İ., Daha 17, Muhtemel Aşk, Anne Yarısı...) relèvent du scanner de découverte existant (TVMaze + chaînes officielles) : vérifier leur présence au catalogue à chaque passage, sans doublon."
+ ]
+}
