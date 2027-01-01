@@ -1,5 +1,31 @@
 [
  {
+  "titreFr": "L'acteur populaire a fait ses adieux à la série : « Comme vous le savez, on ne vit pas très longtemps dans le milieu ».",
+  "titre": "Sevilen oyuncu diziye veda etti: ''Yeraltı dünyasında fazla uzun yaşanmıyor malum''",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "1 janvier 2027",
+  "lien": "https://www.sozcu.com.tr/sevilen-oyuncu-diziye-veda-etti-yeralti-dunyasinda-fazla-uzun-yasanmiyor-malum-p395380",
+  "series": "yeralti",
+  "serie_titre": "Yeraltı",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "auto": true
+ },
+ {
+  "titreFr": "Un autre acteur a dit adieu à « Tuzlu Kahve » : 7 acteurs ont quitté la série à la hâte en 4 mois",
+  "titre": "Bir oyuncu daha Tuzlu Kahve'ye veda etti: 4 ayda 7 oyuncu apar topar ayrıldı",
+  "categorie": "actu",
+  "source": "Sözcü Magazin",
+  "date": "1 janvier 2027",
+  "lien": "https://www.sozcu.com.tr/bir-oyuncu-daha-tuzlu-kahve-ye-veda-etti-4-ayda-7-oyuncu-apar-topar-ayrildi-p395375",
+  "series": "tuzlu-kahve",
+  "serie_titre": "Tuzlu Kahve",
+  "acteurs": [],
+  "couleur": "linear-gradient(150deg,#6b1428,#170a10)",
+  "auto": true
+ },
+ {
   "titreFr": "Un transfert sensationnel pour la série « Evlat » ! Berk Oktay retourne sur les plateaux de tournage",
   "titre": "Evlat dizisine bomba transfer! Berk Oktay setlere dönüyor",
   "categorie": "actu",

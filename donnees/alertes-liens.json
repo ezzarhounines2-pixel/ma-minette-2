@@ -1,5 +1,14 @@
 [
  {
+  "episode": "cukur-120",
+  "slug": "cukur",
+  "n": 120,
+  "videoId": "h2PENm6v7d8",
+  "titre": "Çukur 4. Sezon 120.  Bölüm Tek Parça",
+  "code": 404,
+  "constate_le": "2027-01-01"
+ },
+ {
   "episode": "halef-1",
   "slug": "halef",
   "n": 1,
@@ -394,6 +403,15 @@
   "titre": "Karakuyu 3. Bölüm - Full Bölüm",
   "code": 404,
   "constate_le": "2026-12-31"
+ },
+ {
+  "episode": "sen-cal-kapimi-1",
+  "slug": "sen-cal-kapimi",
+  "n": 1,
+  "videoId": "M8D30bEq95k",
+  "titre": "Sen Çal Kapımı 1. Bölüm (4K)",
+  "code": 401,
+  "constate_le": "2027-01-01"
  },
  {
   "episode": "sevdigim-sensin-1",
