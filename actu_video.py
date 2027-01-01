@@ -8,7 +8,11 @@ Pour chaque actualité sans vidéo, le robot :
    femme, tono chaleureux et familier, sans répéter : titre puis phrases dans l'ordre) ;
 3. compose une vidéo verticale (cartes image + titre/texte, zooms lents façon
    magazine vidéo) synchronisée sur la voix, segment par segment ;
-4. écrit site/videos/actu-<index>.mp4 et met à jour donnees/actu-videos.json.
+4. écrit site/videos/actu-<slug-du-titre>-<hash8>.mp4 (nom stable, indépendant
+   de la position de l'article dans la liste) et met à jour donnees/actu-videos.json ;
+5. choisit aussi une belle image de repli par actu (still TVmaze récent, sinon photo
+   d'acteur mentionné, sinon affiche) dans donnees/actu-images.json (clé = titreFr),
+   pour les actus dont la vidéo n'est pas encore générée.
 
 Options : --max N (nb max de nouvelles vidéos par passage, défaut 4),
  --only IDX (une seule actu, pour tests), --force (régénérer même si existante),
@@ -17,7 +21,7 @@ Dépendances : ffmpeg (préinstallé sur les runners Ubuntu), Pillow, edge-tts.
 Idempotent : une actu déjà générée (fichier + index) est sautée sauf --force.
 Non bloquant côté workflow : en cas d'échec sur une actu, on continue les suivantes.
 """
-import argparse, asyncio, collections, datetime, json, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, asyncio, collections, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.parse, urllib.request
 
 BASE = pathlib.Path("donnees")
 OUT_DIR = pathlib.Path("site/videos")
@@ -51,6 +55,18 @@ def duration_of(path):
     m = re.search(r"Duration:\s*(\d+):(\d+):([\d.]+)", r.stderr or "")
     if not m: return 5.0
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+def nom_fichier(titre):
+    """Nom de fichier stable d'une actu : slug du titre + hash court.
+
+    Indépendant de la position de l'article dans actualites.json : si le
+    collecteur ajoute un article en tête de liste, les vidéos déjà générées
+    gardent leur bon nom (aucune actu ne récupère la vidéo d'une autre)."""
+    t = unicodedata.normalize("NFKD", titre or "")
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40] or "actu"
+    h = hashlib.sha1((titre or "").encode("utf-8")).hexdigest()[:8]
+    return f"actu-{slug}-{h}.mp4"
 
 def phrases(txt):
     if isinstance(txt, list): txt = " ".join(str(x) for x in txt)
@@ -221,7 +237,7 @@ def build_video(actu, idx, images, width, work):
     subprocess.run([FF, "-y", "-f", "concat", "-safe", "0", "-i", str(alst),
                     "-c:a", "aac", "-b:a", "64k", str(joined_a)], check=True, capture_output=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    final = OUT_DIR / f"actu-{idx}.mp4"
+    final = OUT_DIR / nom_fichier(titre)
     subprocess.run([FF, "-y", "-i", str(joined_v), "-i", str(joined_a),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
                     "-movflags", "+faststart", str(final)], check=True, capture_output=True)
@@ -247,8 +263,8 @@ def main():
     cibles = []
     for idx, a in enumerate(actualites if isinstance(actualites, list) else []):
         if args.only is not None and idx != args.only: continue
-        f = OUT_DIR / f"actu-{idx}.mp4"
         cle = a.get("titreFr") or a.get("titre") or ""
+        f = OUT_DIR / nom_fichier(cle)
         if cle and cle in index and f.exists() and not args.force: continue
         cibles.append(idx)
     cibles = cibles[: args.max] if args.only is None else cibles
@@ -276,7 +292,7 @@ def main():
                 sub = work / f"a{idx}"; sub.mkdir(exist_ok=True)
                 final, duree = build_video(a, idx, images, args.width, sub)
                 index[a.get("titreFr") or a.get("titre") or str(idx)] = {
-                    "fichier": f"videos/actu-{idx}.mp4",
+                    "fichier": "videos/" + nom_fichier(a.get("titreFr") or a.get("titre") or ""),
                     "duree": round(duree, 1),
                     "genere_le": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "titre": a.get("titreFr") or a.get("titre") or "",
@@ -286,6 +302,40 @@ def main():
                 print(f"  -> {final} ({final.stat().st_size} octets, {duree:.1f}s)", flush=True)
             except Exception as e:
                 print(f"  ÉCHEC actu {idx} (on continue) : {str(e)[:200]}", flush=True)
+    # Images de repli (actus sans vidéo encore) : une belle image par actu,
+    # écrite dans donnees/actu-images.json (clé = titreFr). Idempotent : une
+    # actu déjà couverte n'est pas recalculée.
+    try:
+        images_path = BASE / "actu-images.json"
+        images_map = load_json(images_path, {})
+        if not isinstance(images_map, dict): images_map = {}
+        cache_stills, modifie = {}, False
+        for idx, a in enumerate(actualites if isinstance(actualites, list) else []):
+            cle = a.get("titreFr") or a.get("titre") or ""
+            if not cle or cle in images_map: continue
+            serie = by_id.get(a.get("series") or "")
+            url = ""
+            if serie is not None:
+                sid = serie.get("id")
+                if sid not in cache_stills:
+                    try: cache_stills[sid] = stills_pour(serie)
+                    except Exception: cache_stills[sid] = []
+                st = cache_stills[sid]
+                if st: url = st[idx % len(st)]
+            if not url:
+                blob = ((a.get("titreFr") or "") + " " + (a.get("titre") or "") + " " + " ".join(a.get("texteFr") or []))
+                for nm, ph in photo_by_nom.items():
+                    if nm in (a.get("acteurs") or []) or nm in blob:
+                        url = ph; break
+            if not url and serie and str(serie.get("affiche") or "").startswith("http"):
+                url = serie["affiche"]
+            if url:
+                images_map[cle] = url; modifie = True
+        if modifie: save_json(images_path, images_map)
+        print(f"Images d'actus : {len(images_map)} actus couvertes.", flush=True)
+    except Exception as e:
+        print("Images d'actus KO (on continue) :", str(e)[:200], flush=True)
+
     print(f"Vidéos fabriquées ce passage : {fabriquees} (cibles: {len(cibles)})", flush=True)
 
 if __name__ == "__main__":
