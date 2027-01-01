@@ -1,5 +1,5 @@
 {
- "curseur": 2100,
+ "curseur": 2160,
  "resultats": {
   "karakuyu-1": {
    "code": 200,
@@ -10495,7 +10495,307 @@
    "code": 200,
    "videoId": "x6AswjgfiUI",
    "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-29": {
+   "code": 200,
+   "videoId": "S6QBHcJdSGg",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-30": {
+   "code": 200,
+   "videoId": "74SnBEqc4Pk",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-31": {
+   "code": 200,
+   "videoId": "wfbJY_4Yk7I",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-1": {
+   "code": 200,
+   "videoId": "OjCW3DxxhaE",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-2": {
+   "code": 200,
+   "videoId": "tdZxfUmSMoo",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-3": {
+   "code": 200,
+   "videoId": "S3HdV4ZrYeI",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-4": {
+   "code": 200,
+   "videoId": "8iZsGg3Xf5g",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-5": {
+   "code": 200,
+   "videoId": "-s67iOPx23s",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-6": {
+   "code": 200,
+   "videoId": "MrSLdhgWt-w",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-7": {
+   "code": 200,
+   "videoId": "Tt7Nwi7N35U",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-8": {
+   "code": 200,
+   "videoId": "6VfP0xgC6zY",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-9": {
+   "code": 200,
+   "videoId": "dbO62OpB-Y0",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-10": {
+   "code": 200,
+   "videoId": "3n5I9xoQHSk",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-11": {
+   "code": 200,
+   "videoId": "VSPgSMuAWfc",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-12": {
+   "code": 200,
+   "videoId": "xb_fmYii4lY",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-13": {
+   "code": 200,
+   "videoId": "zEqb48DijN4",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-14": {
+   "code": 200,
+   "videoId": "Bq6LECodbN8",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-15": {
+   "code": 200,
+   "videoId": "WFqypzOoLnI",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-18": {
+   "code": 200,
+   "videoId": "YQ828DOEaoQ",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-19": {
+   "code": 200,
+   "videoId": "TAQDETmjh5w",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-21": {
+   "code": 200,
+   "videoId": "1hMZLcutB8M",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-22": {
+   "code": 200,
+   "videoId": "bizu1UztB00",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-24": {
+   "code": 200,
+   "videoId": "m736RIbwIVg",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-25": {
+   "code": 200,
+   "videoId": "irlysZ73Sn0",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-26": {
+   "code": 200,
+   "videoId": "2XynZGisAnY",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-27": {
+   "code": 200,
+   "videoId": "l1iwE95OseU",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-28": {
+   "code": 200,
+   "videoId": "uEWrlv3qlBs",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-30": {
+   "code": 200,
+   "videoId": "uJxelUedvV8",
+   "date": "2027-01-01"
+  },
+  "aslan-ailem-31": {
+   "code": 200,
+   "videoId": "UASyVmOy5kA",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-1": {
+   "code": 200,
+   "videoId": "Bzb_amKFgJo",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-2": {
+   "code": 200,
+   "videoId": "Ca99UVbfJio",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-3": {
+   "code": 200,
+   "videoId": "tURlS--GxCQ",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-4": {
+   "code": 200,
+   "videoId": "HJlBnB1S_jI",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-5": {
+   "code": 200,
+   "videoId": "FOrHJpeZAng",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-6": {
+   "code": 200,
+   "videoId": "m40xrj2qVjY",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-7": {
+   "code": 200,
+   "videoId": "nTQd9meCwLY",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-8": {
+   "code": 200,
+   "videoId": "Gdd_ODYkOdg",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-9": {
+   "code": 200,
+   "videoId": "a8lCX5kzhv0",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-10": {
+   "code": 200,
+   "videoId": "3iLMfizI4XY",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-11": {
+   "code": 200,
+   "videoId": "qvlvPaLspyQ",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-12": {
+   "code": 200,
+   "videoId": "S5x68I-zRQ0",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-13": {
+   "code": 200,
+   "videoId": "ct2DoTM1WvQ",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-14": {
+   "code": 200,
+   "videoId": "N3SkS71S2QI",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-15": {
+   "code": 200,
+   "videoId": "EOnpMfg57LQ",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-16": {
+   "code": 200,
+   "videoId": "M64IV6Uzkqc",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-17": {
+   "code": 200,
+   "videoId": "kfTDNz43Mig",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-18": {
+   "code": 200,
+   "videoId": "kHKlFzsTOkw",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-19": {
+   "code": 200,
+   "videoId": "XjWCRKoq3TA",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-20": {
+   "code": 200,
+   "videoId": "YopWCzBurCo",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-21": {
+   "code": 200,
+   "videoId": "FcYYFUFYU2U",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-22": {
+   "code": 200,
+   "videoId": "hyz_zoQHTSU",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-23": {
+   "code": 200,
+   "videoId": "C9ZLhKRyjko",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-24": {
+   "code": 200,
+   "videoId": "d50rU95Gdvc",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-25": {
+   "code": 200,
+   "videoId": "gP9nb3BmPDI",
+   "date": "2027-01-01"
+  },
+  "zumruduanka-26": {
+   "code": 200,
+   "videoId": "8Jb5VKyB2gM",
+   "date": "2027-01-01"
+  },
+  "ask-mantik-intikam-1": {
+   "code": 200,
+   "videoId": "V66UnOGyemI",
+   "date": "2027-01-01"
+  },
+  "ask-mantik-intikam-2": {
+   "code": 200,
+   "videoId": "2cCvQXfa-PE",
+   "date": "2027-01-01"
+  },
+  "ask-mantik-intikam-3": {
+   "code": 200,
+   "videoId": "HJ-A9YDmWQI",
+   "date": "2027-01-01"
+  },
+  "ask-mantik-intikam-4": {
+   "code": 200,
+   "videoId": "316cAJjTuas",
+   "date": "2027-01-01"
+  },
+  "ask-mantik-intikam-5": {
+   "code": 200,
+   "videoId": "E7m5qAlhyZI",
+   "date": "2027-01-01"
   }
  },
- "dernier_passage": "2027-01-01T20:06:24.407744+00:00"
+ "dernier_passage": "2027-01-01T21:04:32.712776+00:00"
 }
