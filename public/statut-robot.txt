@@ -1,7 +1,7 @@
 Ma Minette — statut robot (regere a chaque passage)
-genere: 2027-01-01T16:33:08.826375+00:00
-series: 49
+genere: 2027-01-01T17:07:37.294708+00:00
+series: 73
 films: 0
-episodes: 2293
+episodes: 2637
 fr_label: 175
 fr_fichiers: 4
