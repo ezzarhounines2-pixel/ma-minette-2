@@ -1016,7 +1016,24 @@ function setupCC(s,ep){
     }
     cues=[];
   }
-  function selectFR(){
+  function _fmtSrt(t){ t=Math.max(0,Math.round((t||0)*1000)); var h=Math.floor(t/3600000), m=Math.floor(t%3600000/60000), sec=Math.floor(t%60000/1000), ms=t%1000; function p2(x){ return String(x).padStart(2,'0'); } return p2(h)+':'+p2(m)+':'+p2(sec)+','+String(ms).padStart(3,'0'); }
+    async function telechargerSrt(){
+      await loadCues();
+      if(!cues||!cues.length){ if(line) line.textContent='Aucun sous-titre FR du robot à télécharger pour cet épisode.'; return; }
+      var txt=cues.map(function(c,i){ return (i+1)+'\n'+_fmtSrt(c[0])+' --> '+_fmtSrt(c[1])+'\n'+String(c[2]||'').replace(/\s+/g,' ').trim()+'\n'; }).join('\n');
+      var blob=new Blob(['﻿'+txt],{type:'text/plain;charset=utf-8'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(s.id||'episode')+'-'+(ep.n||'')+'.srt'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    }
+    function brancherBoutonSrt(){
+      var b=document.getElementById('mmSrtBtn'); if(b||!ep.subfr) return;
+      b=document.createElement('button'); b.id='mmSrtBtn'; b.type='button'; b.className='ccbtn'; b.textContent='⬇ Télécharger .srt';
+      b.addEventListener('click',telechargerSrt);
+      var zone=line?line.parentNode:null;
+      if(zone) zone.appendChild(b); else if(btn.parentNode) btn.parentNode.appendChild(b);
+    }
+    brancherBoutonSrt();
+    function selectFR(){
     if(!player||!player.setOption) return false;
     try{ player.setOption('captions','language','fr'); }catch(e){}
     var track={languageCode:'fr'};
