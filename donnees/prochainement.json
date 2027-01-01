@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "titres": [
   {
    "titre": "Adana Ayazı",
@@ -18,9 +18,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": "vtzg7v-ci2A",
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Hamal",
@@ -40,9 +42,11 @@
    "reseau_tvmaze": "ATV",
    "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633170.jpg",
    "bande_annonce": "p-wEtZjr1ko",
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Bir Gün Unutursam",
@@ -61,9 +65,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Cevher",
@@ -81,9 +87,11 @@
    "reseau_tvmaze": "Show TV",
    "affiche_tvmaze": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631000.jpg",
    "bande_annonce": "7_QiI_clFyQ",
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Şapkacı Kadınlar",
@@ -99,9 +107,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Bir Hayat Hikâyesi",
@@ -119,9 +129,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Yörük Kızı",
@@ -137,9 +149,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Kaderin Cilvesi",
@@ -157,9 +171,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Love & War",
@@ -179,9 +195,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Golmaal 5",
@@ -201,9 +219,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Naagzilla",
@@ -221,9 +241,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Baawri",
@@ -243,9 +265,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Bayaan",
@@ -263,9 +287,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Circle",
@@ -284,9 +310,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Ramayana : Part 2",
@@ -302,9 +330,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Tumbbad 2",
@@ -324,9 +354,21 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": {
+    "youtube_id": "a4C2VwN8aaw",
+    "titre": "Tumbbad 2 - Hindi Trailer|2025 | Ranveer Singh | Mohammad Samad | Sohum Shah | Tumbbad Trailer",
+    "chaine": "T-Series One • 3M views • 1 hours ago...",
+    "duree_secondes": 72,
+    "score_confiance": 8,
+    "oembed_ok": true,
+    "a_verifier": true,
+    "lien": "https://www.youtube.com/watch?v=a4C2VwN8aaw",
+    "note": "Candidat repéré par recherche : officialité et disponibilité France à confirmer avant publication (contrôles robot habituels)."
+   },
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Spirit",
@@ -344,9 +386,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-31"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "Centilmen",
@@ -365,9 +409,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-27"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   },
   {
    "titre": "İyilik Öğretmeni",
@@ -383,9 +429,11 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2026-12-27"
+   "maj": "2027-01-01",
+   "vu_le": "2026-01-01"
   }
  ]
 }
