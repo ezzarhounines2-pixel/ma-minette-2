@@ -1,5 +1,5 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 1320 | liens morts en alerte : 100
+Controles ce passage : 60 | total suivi : 1380 | liens morts en alerte : 100
 
 MORT [404] cukur-120 (h2PENm6v7d8) constate le 2027-01-01 — Çukur 4. Sezon 120.  Bölüm Tek Parça
 MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
