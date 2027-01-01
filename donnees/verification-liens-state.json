@@ -1,5 +1,5 @@
 {
- "curseur": 1440,
+ "curseur": 1500,
  "resultats": {
   "karakuyu-1": {
    "code": 200,
@@ -7200,7 +7200,307 @@
    "code": 200,
    "videoId": "0A3suMvU76o",
    "date": "2027-01-01"
+  },
+  "askimemnu-24": {
+   "code": 200,
+   "videoId": "lFMw6LiJxbs",
+   "date": "2027-01-01"
+  },
+  "askimemnu-25": {
+   "code": 200,
+   "videoId": "e1yWR0yNyHw",
+   "date": "2027-01-01"
+  },
+  "askimemnu-26": {
+   "code": 200,
+   "videoId": "DydKeEYSg1k",
+   "date": "2027-01-01"
+  },
+  "askimemnu-27": {
+   "code": 200,
+   "videoId": "quKR3kKMpCs",
+   "date": "2027-01-01"
+  },
+  "askimemnu-28": {
+   "code": 200,
+   "videoId": "8Y1vvOtL6wI",
+   "date": "2027-01-01"
+  },
+  "askimemnu-29": {
+   "code": 200,
+   "videoId": "Yn87GI0ZSfw",
+   "date": "2027-01-01"
+  },
+  "askimemnu-30": {
+   "code": 200,
+   "videoId": "2tQhixJT-ws",
+   "date": "2027-01-01"
+  },
+  "askimemnu-31": {
+   "code": 200,
+   "videoId": "i_X9DloZGek",
+   "date": "2027-01-01"
+  },
+  "askimemnu-32": {
+   "code": 200,
+   "videoId": "udXDrLMKSEk",
+   "date": "2027-01-01"
+  },
+  "askimemnu-33": {
+   "code": 200,
+   "videoId": "iHqA0RujqH4",
+   "date": "2027-01-01"
+  },
+  "askimemnu-34": {
+   "code": 200,
+   "videoId": "qjXeSDa_RZA",
+   "date": "2027-01-01"
+  },
+  "askimemnu-35": {
+   "code": 200,
+   "videoId": "Jt3C_A7dyFk",
+   "date": "2027-01-01"
+  },
+  "askimemnu-36": {
+   "code": 200,
+   "videoId": "kp7iTO0Ighg",
+   "date": "2027-01-01"
+  },
+  "askimemnu-37": {
+   "code": 200,
+   "videoId": "kKeNYzD_23Q",
+   "date": "2027-01-01"
+  },
+  "askimemnu-38": {
+   "code": 200,
+   "videoId": "BpZyZz-eMNo",
+   "date": "2027-01-01"
+  },
+  "askimemnu-39": {
+   "code": 200,
+   "videoId": "i6x6586Vcg0",
+   "date": "2027-01-01"
+  },
+  "askimemnu-40": {
+   "code": 200,
+   "videoId": "IP56GZVW0T8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-41": {
+   "code": 200,
+   "videoId": "EBAXyHZBp1k",
+   "date": "2027-01-01"
+  },
+  "askimemnu-42": {
+   "code": 200,
+   "videoId": "BGWXbjgL7jM",
+   "date": "2027-01-01"
+  },
+  "askimemnu-43": {
+   "code": 200,
+   "videoId": "TfrwIAoe0Vk",
+   "date": "2027-01-01"
+  },
+  "askimemnu-44": {
+   "code": 200,
+   "videoId": "97vfpLeY3BM",
+   "date": "2027-01-01"
+  },
+  "askimemnu-45": {
+   "code": 200,
+   "videoId": "VsU-YI0JGNg",
+   "date": "2027-01-01"
+  },
+  "askimemnu-46": {
+   "code": 200,
+   "videoId": "VmhgHr-agic",
+   "date": "2027-01-01"
+  },
+  "askimemnu-47": {
+   "code": 200,
+   "videoId": "9ldF0LdZ0eg",
+   "date": "2027-01-01"
+  },
+  "askimemnu-48": {
+   "code": 200,
+   "videoId": "4hkZK3RwfS8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-49": {
+   "code": 200,
+   "videoId": "LZTkJipIwS8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-50": {
+   "code": 200,
+   "videoId": "g45I74T9r_g",
+   "date": "2027-01-01"
+  },
+  "askimemnu-51": {
+   "code": 200,
+   "videoId": "oLg5uTv4MKM",
+   "date": "2027-01-01"
+  },
+  "askimemnu-52": {
+   "code": 200,
+   "videoId": "j-okArvD3MM",
+   "date": "2027-01-01"
+  },
+  "askimemnu-53": {
+   "code": 200,
+   "videoId": "CyYIYpJRBGA",
+   "date": "2027-01-01"
+  },
+  "askimemnu-54": {
+   "code": 200,
+   "videoId": "naHLi4jG1DE",
+   "date": "2027-01-01"
+  },
+  "askimemnu-55": {
+   "code": 200,
+   "videoId": "c9WGuDh1Vl8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-56": {
+   "code": 200,
+   "videoId": "6UqqqV9tc_w",
+   "date": "2027-01-01"
+  },
+  "askimemnu-57": {
+   "code": 200,
+   "videoId": "pP_YdyGm5yg",
+   "date": "2027-01-01"
+  },
+  "askimemnu-58": {
+   "code": 200,
+   "videoId": "CujE-vAG7Nk",
+   "date": "2027-01-01"
+  },
+  "askimemnu-59": {
+   "code": 200,
+   "videoId": "hlw6XGKol8Y",
+   "date": "2027-01-01"
+  },
+  "askimemnu-60": {
+   "code": 200,
+   "videoId": "TnLRlsijJBU",
+   "date": "2027-01-01"
+  },
+  "askimemnu-61": {
+   "code": 200,
+   "videoId": "OxMWnzXReYA",
+   "date": "2027-01-01"
+  },
+  "askimemnu-62": {
+   "code": 200,
+   "videoId": "nwZk_kXAqAI",
+   "date": "2027-01-01"
+  },
+  "askimemnu-63": {
+   "code": 200,
+   "videoId": "TjHeMEr2InU",
+   "date": "2027-01-01"
+  },
+  "askimemnu-64": {
+   "code": 200,
+   "videoId": "5atSezfcAUE",
+   "date": "2027-01-01"
+  },
+  "askimemnu-65": {
+   "code": 200,
+   "videoId": "GAfOhtruGwc",
+   "date": "2027-01-01"
+  },
+  "askimemnu-66": {
+   "code": 200,
+   "videoId": "qlEZjMzsmBk",
+   "date": "2027-01-01"
+  },
+  "askimemnu-67": {
+   "code": 200,
+   "videoId": "uoT_9hrKYG8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-68": {
+   "code": 200,
+   "videoId": "ZXDWq8QXios",
+   "date": "2027-01-01"
+  },
+  "askimemnu-69": {
+   "code": 200,
+   "videoId": "oo_mmtpntTQ",
+   "date": "2027-01-01"
+  },
+  "askimemnu-70": {
+   "code": 200,
+   "videoId": "nFVmPm-YZrY",
+   "date": "2027-01-01"
+  },
+  "askimemnu-71": {
+   "code": 200,
+   "videoId": "_O8Iml_7pNE",
+   "date": "2027-01-01"
+  },
+  "askimemnu-72": {
+   "code": 200,
+   "videoId": "lX2z7qMiw2Q",
+   "date": "2027-01-01"
+  },
+  "askimemnu-73": {
+   "code": 200,
+   "videoId": "IZ9iqnU3f2Y",
+   "date": "2027-01-01"
+  },
+  "askimemnu-74": {
+   "code": 200,
+   "videoId": "VyuI8CK_fT8",
+   "date": "2027-01-01"
+  },
+  "askimemnu-75": {
+   "code": 200,
+   "videoId": "WV0k5XrZCSs",
+   "date": "2027-01-01"
+  },
+  "askimemnu-76": {
+   "code": 200,
+   "videoId": "lUm5eBq-Dzo",
+   "date": "2027-01-01"
+  },
+  "askimemnu-77": {
+   "code": 401,
+   "videoId": "NY_fViDUZGg",
+   "date": "2027-01-01"
+  },
+  "askimemnu-78": {
+   "code": 401,
+   "videoId": "WaXuHeephik",
+   "date": "2027-01-01"
+  },
+  "askimemnu-79": {
+   "code": 200,
+   "videoId": "h2hnq3QSH9Q",
+   "date": "2027-01-01"
+  },
+  "kara-sevda-1": {
+   "code": 200,
+   "videoId": "zku_Hv2hGJM",
+   "date": "2027-01-01"
+  },
+  "kara-sevda-2": {
+   "code": 200,
+   "videoId": "A3KHTmZWEdE",
+   "date": "2027-01-01"
+  },
+  "kara-sevda-3": {
+   "code": 200,
+   "videoId": "BMIFQgAkio0",
+   "date": "2027-01-01"
+  },
+  "kara-sevda-4": {
+   "code": 200,
+   "videoId": "vgKBVNZYOMU",
+   "date": "2027-01-01"
   }
  },
- "dernier_passage": "2027-01-01T14:21:59.005191+00:00"
+ "dernier_passage": "2027-01-01T14:54:36.777131+00:00"
 }

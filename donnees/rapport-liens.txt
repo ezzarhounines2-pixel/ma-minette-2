@@ -1,6 +1,8 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 1440 | liens morts en alerte : 100
+Controles ce passage : 60 | total suivi : 1500 | liens morts en alerte : 102
 
+MORT [401] askimemnu-77 (NY_fViDUZGg) constate le 2027-01-01 — Aşk-ı Memnu 77. Bölüm -Full Bölüm
+MORT [401] askimemnu-78 (WaXuHeephik) constate le 2027-01-01 — Aşk-ı Memnu 78. Bölüm - Full Bölüm
 MORT [404] cukur-120 (h2PENm6v7d8) constate le 2027-01-01 — Çukur 4. Sezon 120.  Bölüm Tek Parça
 MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
 MORT [401] halef-10 (5TmQnt1rgNE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 10. Bölüm
