@@ -1,5 +1,70 @@
 [
  {
+  "nom": "Afra Saraçoğlu",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/111/278165.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1997-12-02",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/168619/afra-saracoglu",
+  "bio": "Afra Saraçoğlu (née le 2 décembre 1997 à Balıkesir) est une actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Afra_Sara%C3%A7o%C4%9Flu"
+ },
+ {
+  "nom": "Akın Akınözü",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/143/359402.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1990-01-01",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/142571/akin-akinozu",
+  "bio": "Akın Süreyya Akınözü (né le 22 septembre 1990, Ankara), acteur turc. Il joue dans des séries télévisées turques depuis 2015. Il s'est fait connaître en Turquie, ainsi qu'en Espagne, dans les pays d'Amérique latine et en Russie, grâce à ses rôles dans les séries Hercai, Kaderimin Oyunu, Tuzak et Payitaht Abdülhamid, respectivement.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Ak%C4%B1n_Ak%C4%B1n%C3%B6z%C3%BC"
+ },
+ {
+  "nom": "Alice David",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/101/254117.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1987-03-22",
+  "pays": "France",
+  "source_tvmaze": "https://www.tvmaze.com/people/96444/alice-david",
+  "bio": "Alice David (née le 22 mars 1987 à Paris) est une actrice française.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Alice_David"
+ },
+ {
+  "nom": "Almila Ada",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/161/402912.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1994-08-04",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/180128/almila-ada",
+  "bio": "Almila Ada Çilsal (nom de jeune fille : Bayazıtoğlu, née le 4 août 1994, Istanbul) est une actrice turque de séries télévisées et de cinéma, mannequin et ballerine.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Almila_Ada"
+ },
+ {
+  "nom": "Alp Navruz",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/503/1258208.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1990-01-15",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/168472/alp-navruz",
+  "bio": "Seyit Alp Navruz (né le 15 janvier 1990, Istanbul) est un acteur turc.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Alp_Navruz"
+ },
+ {
   "nom": "Aras Bulut İynemli",
   "maj": "2027-01-01",
   "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/160826.jpg",
@@ -11,6 +76,85 @@
   "bio_langue": "fr",
   "bio_source": "Wikipédia (tr)",
   "bio_url": "https://tr.wikipedia.org/wiki/Aras_Bulut_%C4%B0ynemli"
+ },
+ {
+  "nom": "Aslı Enver",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/469/1173403.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1984-05-10",
+  "pays": "United Kingdom",
+  "source_tvmaze": "https://www.tvmaze.com/people/129261/asli-enver",
+  "bio": "Aslı Ayten Enver (née le 10 mai 1984, Londres), actrice chypriote turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Asl%C4%B1_Enver"
+ },
+ {
+  "nom": "Audrey Fleurot",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/429/1074576.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1977-07-06",
+  "pays": "France",
+  "source_tvmaze": "https://www.tvmaze.com/people/66522/audrey-fleurot",
+  "bio": "Audrey Fleurot (née le 6 juillet 1977) est une actrice française. Elle a débuté sa carrière d'actrice en 2000.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Audrey_Fleurot"
+ },
+ {
+  "nom": "Azra Aksu",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/464/1161123.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/385095/azra-aksu",
+  "bio": "Azra Aksu (née le 26 janvier 2015 à Istanbul) est une jeune actrice turque.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Azra_Aksu"
+ },
+ {
+  "nom": "Baptiste Lecaplain",
+  "maj": "2027-01-01",
+  "source_tvmaze": "https://www.tvmaze.com/people/221652/baptiste-lecaplain",
+  "bio": "Baptiste Lecaplain est un humoriste et acteur français, né le 23 mai 1985 à Avranches (Manche).",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (fr)",
+  "bio_url": "https://fr.wikipedia.org/wiki/Baptiste_Lecaplain",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Baptiste_Lecaplain_2016.jpg/500px-Baptiste_Lecaplain_2016.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "photo_source": "Wikipédia (fr)"
+ },
+ {
+  "nom": "Barış Arduç",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/567/1417750.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1987-10-09",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/98157/baris-arduc",
+  "bio": "Barış Arduç (né le 9 octobre 1987 en Suisse) est un acteur turc de séries télévisées et de cinéma.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Ardu%C3%A7"
+ },
+ {
+  "nom": "Barış Kılıç",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/161411.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/127885/baris-kilic",
+  "bio": "Barış Kılıç (né le 22 juin 1978 à Malatya) est un acteur turc.",
+  "bio_langue": "fr",
+  "bio_source": "Wikipédia (tr)",
+  "bio_url": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_K%C4%B1l%C4%B1%C3%A7"
+ },
+ {
+  "nom": "Batuhan Bozkurt Yüzgüleç",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/652/1631076.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/508361/batuhan-bozkurt-yuzgulec"
  },
  {
   "nom": "Beren Saat",
@@ -26,6 +170,58 @@
   "bio_url": "https://tr.wikipedia.org/wiki/Beren_Saat"
  },
  {
+  "nom": "Bérengère Krief",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/101/254116.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1983-04-16",
+  "pays": "France",
+  "source_tvmaze": "https://www.tvmaze.com/people/96442/berengere-krief"
+ },
+ {
+  "nom": "Bergüzar Korel",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/160949.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1982-08-27",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/133855/berguzar-korel"
+ },
+ {
+  "nom": "Berk Oktay",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/64/160794.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1982-10-28",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/128790/berk-oktay"
+ },
+ {
+  "nom": "Beyza Gümülcine",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/640/1602053.jpg",
+  "photo_source": "TVmaze",
+  "source_tvmaze": "https://www.tvmaze.com/people/501902/beyza-gumulcine"
+ },
+ {
+  "nom": "Bige Önal",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/523/1308331.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1990-02-01",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/167763/bige-onal"
+ },
+ {
+  "nom": "Birce Akalay",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/578/1445588.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1984-06-19",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/152003/birce-akalay"
+ },
+ {
   "nom": "Buğra Gülsoy",
   "maj": "2027-01-01",
   "photo": "https://static.tvmaze.com/uploads/images/original_untouched/224/561047.jpg",
@@ -37,6 +233,24 @@
   "bio_langue": "fr",
   "bio_source": "Wikipédia (tr)",
   "bio_url": "https://tr.wikipedia.org/wiki/Bu%C4%9Fra_G%C3%BClsoy"
+ },
+ {
+  "nom": "Bülent Inal",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/66/166422.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1973-05-19",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/138678/bulent-inal"
+ },
+ {
+  "nom": "Burak Deniz",
+  "maj": "2027-01-01",
+  "photo": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337659.jpg",
+  "photo_source": "TVmaze",
+  "naissance": "1991-02-17",
+  "pays": "Turkey",
+  "source_tvmaze": "https://www.tvmaze.com/people/135583/burak-deniz"
  },
  {
   "nom": "Burak Özçivit",

@@ -1,12 +1,30 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 480 | liens morts en alerte : 12
+Controles ce passage : 60 | total suivi : 540 | liens morts en alerte : 30
 
 MORT [404] karakuyu-3 (2-mze2fL-1Q) constate le 2026-12-31 — Karakuyu 3. Bölüm - Full Bölüm
 MORT [401] sevdigim-sensin-1 (_bQaK14Cavs) constate le 2027-01-01 — Sevdiğim Sensin 1. Bölüm
 MORT [401] sevdigim-sensin-10 (C1Lt63LTCJw) constate le 2027-01-01 — Sevdiğim Sensin 10. Bölüm
 MORT [401] sevdigim-sensin-11 (OJpgy-9I0Ns) constate le 2027-01-01 — Sevdiğim Sensin 11. Bölüm
+MORT [401] sevdigim-sensin-12 (yc0NJGtbDmk) constate le 2027-01-01 — Sevdiğim Sensin 12. Bölüm
+MORT [401] sevdigim-sensin-13 (xa7kWFB2_8Y) constate le 2027-01-01 — Sevdiğim Sensin 13. Bölüm
+MORT [401] sevdigim-sensin-14 (7Yn5uHFI3Ug) constate le 2027-01-01 — Sevdiğim Sensin 14. Bölüm
+MORT [401] sevdigim-sensin-15 (PrQ99jTqeKY) constate le 2027-01-01 — Sevdiğim Sensin 15. Bölüm (SEZON FİNALİ)
+MORT [401] sevdigim-sensin-17 (-TQ3wFE-osk) constate le 2027-01-01 — Sevdiğim Sensin 17. Bölüm
+MORT [401] sevdigim-sensin-18 (UfiBTSWz4a4) constate le 2027-01-01 — Sevdiğim Sensin 18. Bölüm
+MORT [401] sevdigim-sensin-19 (3jXDRc8dwlg) constate le 2027-01-01 — Sevdiğim Sensin 19. Bölüm
 MORT [401] sevdigim-sensin-2 (Ih-_ALi74OA) constate le 2027-01-01 — Sevdiğim Sensin 2. Bölüm
+MORT [401] sevdigim-sensin-20 (80ZQ1Luh6mI) constate le 2027-01-01 — Sevdiğim Sensin 20. Bölüm
+MORT [401] sevdigim-sensin-21 (iYZAAOLpAW0) constate le 2027-01-01 — Sevdiğim Sensin 21. Bölüm
+MORT [401] sevdigim-sensin-22 (6oZidisH3e8) constate le 2027-01-01 — Sevdiğim Sensin 22. Bölüm
+MORT [401] sevdigim-sensin-23 (44KbTjqvDBA) constate le 2027-01-01 — Sevdiğim Sensin 23. Bölüm
+MORT [401] sevdigim-sensin-24 (pyG3VMSlWyI) constate le 2027-01-01 — Sevdiğim Sensin 24. Bölüm
+MORT [401] sevdigim-sensin-25 (CEk9Ic2IDI0) constate le 2027-01-01 — Sevdiğim Sensin 25. Bölüm
+MORT [401] sevdigim-sensin-26 (r4jbWifFthw) constate le 2027-01-01 — Sevdiğim Sensin 26. Bölüm
+MORT [401] sevdigim-sensin-27 (GQNs3LbPCUY) constate le 2027-01-01 — Sevdiğim Sensin 27. Bölüm
+MORT [401] sevdigim-sensin-28 (4RhT3ozU9UI) constate le 2027-01-01 — Sevdiğim Sensin 28. Bölüm
+MORT [401] sevdigim-sensin-29 (bSxBRE958eA) constate le 2027-01-01 — Sevdiğim Sensin 29. Bölüm
 MORT [401] sevdigim-sensin-3 (srhO2rngqSc) constate le 2027-01-01 — Sevdiğim Sensin 3. Bölüm
+MORT [401] sevdigim-sensin-30 (GX0hjGlEqGI) constate le 2027-01-01 — Sevdiğim Sensin 30. Bölüm (FİNAL)
 MORT [401] sevdigim-sensin-4 (Qn1kdkbfgsw) constate le 2027-01-01 — Sevdiğim Sensin 4. Bölüm
 MORT [401] sevdigim-sensin-5 (__V-kAg_He8) constate le 2027-01-01 — Sevdiğim Sensin 5. Bölüm
 MORT [401] sevdigim-sensin-6 (OTLRr3tc8kc) constate le 2027-01-01 — Sevdiğim Sensin 6. Bölüm
