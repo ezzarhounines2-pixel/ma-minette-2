@@ -36,6 +36,17 @@ jobs:
       - name: Installer yt-dlp
         run: python -m pip install -r requirements.txt
 
+      - name: Priorité sorties (nouveaux épisodes et nouvelles séries d'abord)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python priorite_sorties.py || echo "Priorité sorties en échec — le site continue sans elle ce passage."
+
+      - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
+        env:
+          PYTHONUNBUFFERED: "1"
+          MA_MINETTE_CI: "1"
+        run: python auto_update.py --ci
+
       - name: Actus Ma Minette (collecteur sources officielles/magazines, non bloquant)
         env:
           PYTHONUNBUFFERED: "1"
@@ -45,12 +56,6 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: python collecteur_acteurs.py || echo "Collecteur d'acteurs en échec — le site continue sans lui ce passage."
-
-      - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
-        env:
-          PYTHONUNBUFFERED: "1"
-          MA_MINETTE_CI: "1"
-        run: python auto_update.py --ci
 
       - name: Vérification disponibilité des liens (lot tournant, non bloquant)
         run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
