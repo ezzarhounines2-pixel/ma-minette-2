@@ -1,5 +1,5 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 900 | liens morts en alerte : 95
+Controles ce passage : 60 | total suivi : 960 | liens morts en alerte : 100
 
 MORT [404] cukur-120 (h2PENm6v7d8) constate le 2027-01-01 — Çukur 4. Sezon 120.  Bölüm Tek Parça
 MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
@@ -47,6 +47,11 @@ MORT [401] halef-8 (nClMdiEeqBw) constate le 2027-01-01 — Halef: Köklerin Ça
 MORT [401] halef-9 (iHOl83SLDF8) constate le 2027-01-01 — Halef: Köklerin Çağrısı 9. Bölüm
 MORT [404] karakuyu-3 (2-mze2fL-1Q) constate le 2026-12-31 — Karakuyu 3. Bölüm - Full Bölüm
 MORT [401] sen-cal-kapimi-1 (M8D30bEq95k) constate le 2027-01-01 — Sen Çal Kapımı 1. Bölüm (4K)
+MORT [401] sen-cal-kapimi-21 (qRweu14MAKA) constate le 2027-01-01 — Sen Çal Kapımı 21. Bölüm (4K)
+MORT [401] sen-cal-kapimi-23 (4xdooXAj1rQ) constate le 2027-01-01 — Sen Çal Kapımı 23. Bölüm (4K)
+MORT [401] sen-cal-kapimi-24 (Amd6ghzxLJY) constate le 2027-01-01 — Sen Çal Kapımı 24. Bölüm (4K)
+MORT [401] sen-cal-kapimi-34 (bgDdjGSj6e4) constate le 2027-01-01 — Sen Çal Kapımı 34. Bölüm (4K)
+MORT [401] sen-cal-kapimi-45 (Mao77LGlhu8) constate le 2027-01-01 — Sen Çal Kapımı 45. Bölüm (4K)
 MORT [401] sevdigim-sensin-1 (_bQaK14Cavs) constate le 2027-01-01 — Sevdiğim Sensin 1. Bölüm
 MORT [401] sevdigim-sensin-10 (C1Lt63LTCJw) constate le 2027-01-01 — Sevdiğim Sensin 10. Bölüm
 MORT [401] sevdigim-sensin-11 (OJpgy-9I0Ns) constate le 2027-01-01 — Sevdiğim Sensin 11. Bölüm
