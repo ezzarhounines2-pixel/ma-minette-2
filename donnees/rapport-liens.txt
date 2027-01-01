@@ -1,5 +1,5 @@
 Verification des liens — 2027-01-01
-Controles ce passage : 60 | total suivi : 660 | liens morts en alerte : 86
+Controles ce passage : 60 | total suivi : 720 | liens morts en alerte : 93
 
 MORT [401] halef-1 (HJeQd3xGT2U) constate le 2027-01-01 — Halef: Köklerin Çağrısı 1. Bölüm
 MORT [401] halef-10 (5TmQnt1rgNE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 10. Bölüm
@@ -31,7 +31,14 @@ MORT [401] halef-33 (Y17M-B85B4w) constate le 2027-01-01 — Halef: Köklerin Ç
 MORT [401] halef-34 (azN3MPjy9o4) constate le 2027-01-01 — Halef: Köklerin Çağrısı 34. Bölüm
 MORT [401] halef-35 (xH7aTBqJnpY) constate le 2027-01-01 — Halef: Köklerin Çağrısı 35. Bölüm (SEZON FİNALİ)
 MORT [401] halef-36 (eh9A4b5Hfi8) constate le 2027-01-01 — Halef: Köklerin Çağrısı 36. Bölüm
+MORT [401] halef-37 (Wo4Wy8MTylg) constate le 2027-01-01 — Halef: Köklerin Çağrısı 37. Bölüm
+MORT [401] halef-38 (Xk3ym_eSjmo) constate le 2027-01-01 — Halef: Köklerin Çağrısı 38. Bölüm
+MORT [401] halef-39 (KIbcQc-RNkc) constate le 2027-01-01 — Halef: Köklerin Çağrısı 39. Bölüm
 MORT [401] halef-4 (jIjax76kzQM) constate le 2027-01-01 — Halef: Köklerin Çağrısı 4. Bölüm
+MORT [401] halef-40 (EIpPbc0hQR0) constate le 2027-01-01 — Halef: Köklerin Çağrısı 40. Bölüm
+MORT [401] halef-41 (WYgjQh-WqdE) constate le 2027-01-01 — Halef: Köklerin Çağrısı 41. Bölüm
+MORT [401] halef-42 (5HAZhqug8xc) constate le 2027-01-01 — Halef: Köklerin Çağrısı 42. Bölüm
+MORT [401] halef-43 (rImDFRP0UZI) constate le 2027-01-01 — Halef: Köklerin Çağrısı 43. Bölüm (FİNAL)
 MORT [401] halef-5 (BvGEDn84DZY) constate le 2027-01-01 — Halef: Köklerin Çağrısı 5. Bölüm
 MORT [401] halef-6 (59Lhd0Mv9cg) constate le 2027-01-01 — Halef: Köklerin Çağrısı 6. Bölüm
 MORT [401] halef-7 (HuLARkxwmak) constate le 2027-01-01 — Halef: Köklerin Çağrısı 7. Bölüm
