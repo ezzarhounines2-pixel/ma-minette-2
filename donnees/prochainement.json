@@ -347,6 +347,45 @@
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
    "maj": "2026-12-31"
+  },
+  {
+   "titre": "Centilmen",
+   "categorie": "série turque",
+   "diffuseur": "NOW",
+   "maison": "",
+   "casting_connu": [
+    "Vahide Perçin",
+    "Kaan Miraç Sezen"
+   ],
+   "sortie_annoncee": "Date à confirmer",
+   "source_annonce": "Presse série 2026-27 — à confirmer par la chaîne officielle",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-27"
+  },
+  {
+   "titre": "İyilik Öğretmeni",
+   "categorie": "série turque",
+   "diffuseur": "Kanal D",
+   "maison": "",
+   "casting_connu": [],
+   "sortie_annoncee": "Date à confirmer",
+   "source_annonce": "Presse série 2026-27 — à confirmer par la chaîne officielle",
+   "synopsis": "",
+   "premiered_tvmaze": "",
+   "premiered_precision": "",
+   "reseau_tvmaze": "",
+   "affiche_tvmaze": "",
+   "bande_annonce": null,
+   "deja_au_catalogue": false,
+   "statut": "en_surveillance",
+   "maj": "2026-12-27"
   }
  ]
 }
