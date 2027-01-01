@@ -1,5 +1,5 @@
 {
- "curseur": 2040,
+ "curseur": 2100,
  "resultats": {
   "karakuyu-1": {
    "code": 200,
@@ -10195,7 +10195,307 @@
    "code": 200,
    "videoId": "9Kzt3AnwM-o",
    "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-3": {
+   "code": 200,
+   "videoId": "96vd-I5fq9c",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-4": {
+   "code": 200,
+   "videoId": "pEW-mI3I7JI",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-5": {
+   "code": 200,
+   "videoId": "zu57B-Qg3VI",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-6": {
+   "code": 200,
+   "videoId": "yYIkPzpwAyg",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-7": {
+   "code": 200,
+   "videoId": "hGRcP2cNN-E",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-8": {
+   "code": 200,
+   "videoId": "6E1_DsMlQQs",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-9": {
+   "code": 200,
+   "videoId": "kgxCubMkIzs",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-10": {
+   "code": 200,
+   "videoId": "pukt2si6QO0",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-11": {
+   "code": 200,
+   "videoId": "x8gfcFT4psc",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-12": {
+   "code": 200,
+   "videoId": "9IEWcUXzXOQ",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-13": {
+   "code": 200,
+   "videoId": "UgfsYUHxozs",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-14": {
+   "code": 200,
+   "videoId": "SZGxmSt2Lwc",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-15": {
+   "code": 200,
+   "videoId": "HdOc-bmo-zI",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-16": {
+   "code": 200,
+   "videoId": "GxDc1NJJmq4",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-17": {
+   "code": 200,
+   "videoId": "4GJiOWIHKpw",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-18": {
+   "code": 200,
+   "videoId": "P8Sreszongk",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-19": {
+   "code": 200,
+   "videoId": "_3wXvP6JP9k",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-20": {
+   "code": 200,
+   "videoId": "lbHnICAb87Q",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-21": {
+   "code": 200,
+   "videoId": "4qS4Mx_d7LY",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-22": {
+   "code": 200,
+   "videoId": "3DAx2zmv6nI",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-23": {
+   "code": 200,
+   "videoId": "6JZKbrRO-E4",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-24": {
+   "code": 200,
+   "videoId": "nBpORh4rALc",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-25": {
+   "code": 200,
+   "videoId": "V4hrt1tvUU0",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-26": {
+   "code": 200,
+   "videoId": "2-vCfygHXTw",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-27": {
+   "code": 200,
+   "videoId": "auurC2V_8Jo",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-28": {
+   "code": 200,
+   "videoId": "3fisFRMU0_c",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-29": {
+   "code": 200,
+   "videoId": "h8LvJIdtmzU",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-30": {
+   "code": 200,
+   "videoId": "Sg3UBjZdOnM",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-31": {
+   "code": 200,
+   "videoId": "SI6UfVJerYE",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-32": {
+   "code": 200,
+   "videoId": "TMWeduZ5c1c",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-33": {
+   "code": 200,
+   "videoId": "42W6-C39Cs4",
+   "date": "2027-01-01"
+  },
+  "uyanis-buyuk-selcuklu-34": {
+   "code": 200,
+   "videoId": "0dFgQn3Vznc",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-1": {
+   "code": 200,
+   "videoId": "lXXQkehZYd0",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-2": {
+   "code": 200,
+   "videoId": "dNdmd2hI1JE",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-3": {
+   "code": 200,
+   "videoId": "ytnX0NzYeW8",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-4": {
+   "code": 200,
+   "videoId": "Ofplut58HY0",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-5": {
+   "code": 200,
+   "videoId": "rhhIXb8IahQ",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-6": {
+   "code": 200,
+   "videoId": "z618CdOPKCw",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-7": {
+   "code": 200,
+   "videoId": "TbK9B2u4EmI",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-8": {
+   "code": 200,
+   "videoId": "Ir1rdkdRXtE",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-9": {
+   "code": 200,
+   "videoId": "vOJJE2GeBLA",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-10": {
+   "code": 200,
+   "videoId": "g4XYi4LV6g8",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-11": {
+   "code": 200,
+   "videoId": "3Oy4Orjcb_8",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-12": {
+   "code": 200,
+   "videoId": "A6PsdxDn8e8",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-13": {
+   "code": 200,
+   "videoId": "VqiaqhfUOTE",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-14": {
+   "code": 200,
+   "videoId": "HCFGiOp0RCc",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-15": {
+   "code": 200,
+   "videoId": "DcEsBcSRZ58",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-16": {
+   "code": 200,
+   "videoId": "8hYWqilJEGE",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-17": {
+   "code": 200,
+   "videoId": "aceqqXI1Koo",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-18": {
+   "code": 200,
+   "videoId": "fdJ1JxDoAlM",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-19": {
+   "code": 200,
+   "videoId": "0ErOlinOf-I",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-20": {
+   "code": 200,
+   "videoId": "3GvZzLA6wcQ",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-21": {
+   "code": 200,
+   "videoId": "v32eV8FOJ3M",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-22": {
+   "code": 200,
+   "videoId": "D2FoN70P-nE",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-23": {
+   "code": 200,
+   "videoId": "x3SsAbdhDoU",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-24": {
+   "code": 200,
+   "videoId": "iuGwgXkR4N4",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-25": {
+   "code": 200,
+   "videoId": "q1Xe05L05xI",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-26": {
+   "code": 200,
+   "videoId": "PC5mSTYJIdI",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-27": {
+   "code": 200,
+   "videoId": "cMGXr-mbOJ4",
+   "date": "2027-01-01"
+  },
+  "ask-laftan-anlamaz-28": {
+   "code": 200,
+   "videoId": "x6AswjgfiUI",
+   "date": "2027-01-01"
   }
  },
- "dernier_passage": "2027-01-01T19:47:50.852459+00:00"
+ "dernier_passage": "2027-01-01T20:06:24.407744+00:00"
 }
