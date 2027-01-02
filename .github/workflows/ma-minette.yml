@@ -105,6 +105,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python musiques_collector.py --max 12 || echo "Musiques en échec — le site continue sans elles ce passage."
 
+      # Phase 1 : compléter les affiches manquantes du catalogue (TVmaze,
+      # correspondance exacte du titre, jamais d'affiche inventée)
+      - name: Affiches des séries (TVmaze, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python affiches_collector.py || echo "Affiches en échec — le site continue sans elles ce passage."
+
       - name: Vérification disponibilité des liens (lot tournant, non bloquant)
         run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
 
@@ -119,6 +126,13 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: python extract_subtitles.py --limit 40
+
+      # Phase 2 (partielle) : génération FINALE après tous les collecteurs,
+      # pour que le site en ligne reflète toutes les données du passage.
+      - name: Génération finale du site (après tous les collecteurs, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python build_site_v3.py || echo "Génération finale en échec — le site du passage normal est conservé."
 
       - name: Préparer le dossier public (ce que Cloudflare Pages publiera)
         run: |
