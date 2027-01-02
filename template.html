@@ -945,6 +945,13 @@ body.mm-light .sitefoot a{color:#87600F}
 .backbtn{min-height:44px}
 .btn{min-height:44px}
 .pill{display:inline-flex;align-items:center;min-height:36px}
+/* mm-cover-v29 : photo complete sans recadrage (contain + fond flou), soleil retire */
+.amag-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.52) saturate(1.12);transform:scale(1.15)}
+.amag-cover img.amag-real{object-fit:contain!important;object-position:center!important;z-index:1}
+.amag-veil{z-index:2;background:linear-gradient(180deg,rgba(8,8,10,.3) 0%,rgba(8,8,10,.08) 36%,rgba(8,8,10,.62) 78%,rgba(6,6,8,.92) 100%)!important}
+.amag-sun{display:none!important}
+.amag-cover.hasreal .amag-sky,.amag-cover.hasreal .amag-init,.amag-cover.hasreal .amag-serielab{display:none!important}
+.amag-cover img.amag-real{opacity:1!important}
 </style>
 </head>
 <body><div class="intro" id="introLayer">
@@ -2503,7 +2510,7 @@ function _amagCover(a,hero){
   var init=esc(((a.serie_titre||a.titreFr||'M')+'').charAt(0).toUpperCase());
   var lab=esc(a.serie_titre||'Ma Minette');
   var badge=a.categorie==='rumeur'?'<span class="amag-badge rum">Rumeur · non confirmée</span>':(hero?'<span class="amag-badge">🔥 À la une</span>':'');
-  var real=affiche?'<img class="amag-real" loading="lazy" src="'+esc(affiche)+'" alt=""><span class="amag-veil"></span>':'';
+  var real=affiche?'<img class="amag-blur" loading="lazy" src="'+esc(affiche)+'" alt="" aria-hidden="true"><img class="amag-real" loading="lazy" src="'+esc(affiche)+'" alt=""><span class="amag-veil"></span>':'';
   return '<div class="amag-cover'+(affiche?' hasreal':'')+'" style="background:'+esc(a.couleur||'linear-gradient(150deg,#2C2C2C,#121212)')+'">'+real+badge+'<span class="amag-sun"></span>'+_AMAG_SKY+'<span class="amag-init">'+init+'</span><span class="amag-serielab">'+lab+'</span></div>';
 }
 function _amagCard(a){

@@ -26,6 +26,7 @@ import argparse, asyncio, collections, datetime, hashlib, json, pathlib, re, shu
 BASE = pathlib.Path("donnees")
 OUT_DIR = pathlib.Path("site/videos")
 INDEX_PATH = BASE / "actu-videos.json"
+IMG_DIR = pathlib.Path("site/images/actu")
 VOICE = "fr-FR-DeniseNeural"
 SERIF_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -93,6 +94,27 @@ def download_img(url):
         im = None
     IMG_CACHE[url] = im
     return im
+
+def variante_legere(url, cle):
+    """Télécharge l'image, la réduit en JPEG léger (max 900 px, qualité 74)
+    dans site/images/actu/ et retourne le chemin relatif au site.
+    En cas d'échec, retourne l'URL d'origine (jamais d'image inventée)."""
+    if not url or not str(url).startswith("http"):
+        return url
+    try:
+        im = download_img(url)
+        if im is None:
+            return url
+        im = im.copy()
+        if im.width > 900:
+            im = im.resize((900, round(im.height * 900 / im.width)))
+        IMG_DIR.mkdir(parents=True, exist_ok=True)
+        nom = nom_fichier(cle).replace(".mp4", ".jpg")
+        im.save(IMG_DIR / nom, "JPEG", quality=74, optimize=True)
+        return "images/actu/" + nom
+    except Exception as e:
+        print("variante_legere KO:", str(e)[:120], flush=True)
+        return url
 
 def stills_pour(serie):
     """Stills d'épisodes TVmaze pour une série du catalogue (récents d'abord)."""
@@ -312,7 +334,15 @@ def main():
         cache_stills, modifie = {}, False
         for idx, a in enumerate(actualites if isinstance(actualites, list) else []):
             cle = a.get("titreFr") or a.get("titre") or ""
-            if not cle or cle in images_map: continue
+            if not cle: continue
+            _exist = images_map.get(cle) or ""
+            if _exist.startswith("images/actu/"): continue
+            if _exist.startswith("http"):
+                # ancienne entrée lourde (original TVmaze) : on la convertit
+                _leg = variante_legere(_exist, cle)
+                if _leg != _exist:
+                    images_map[cle] = _leg; modifie = True
+                continue
             serie = by_id.get(a.get("series") or "")
             url = ""
             if serie is not None:
@@ -330,7 +360,7 @@ def main():
             if not url and serie and str(serie.get("affiche") or "").startswith("http"):
                 url = serie["affiche"]
             if url:
-                images_map[cle] = url; modifie = True
+                images_map[cle] = variante_legere(url, cle); modifie = True
         if modifie: save_json(images_path, images_map)
         print(f"Images d'actus : {len(images_map)} actus couvertes.", flush=True)
     except Exception as e:
