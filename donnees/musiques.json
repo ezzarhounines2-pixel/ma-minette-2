@@ -1009,5 +1009,2123 @@
     ]
    }
   ]
+ },
+ "uzak-sehir": {
+  "titre": "Uzak Şehir",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Çek Tetiği (Uzak Şehir Orijinal Dizi Müzikleri) - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dc/19/5c/dc195cc6-3b01-70d2-6f5a-f9e060ad5859/199806320112.jpg/600x600bb.jpg",
+    "annee": "2025",
+    "apple": "https://music.apple.com/tr/album/%C3%A7ek-teti%C4%9Fi-uzak-%C5%9Fehir-orijinal-dizi-m%C3%BCzikleri-single/1850471625?uo=4",
+    "titres": [
+     {
+      "titre": "Çek Tetiği (Uzak Şehir Orijinal Dizi Müzikleri)",
+      "artiste": "Ozan Akbaba",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/8a/01/ec8a012d-0421-cf94-fd59-5f37943957ab/mzaf_10570271921744215901.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ]
+ },
+ "yeralti": {
+  "titre": "Yeraltı",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Yeraltı (Orijinal Dizi Müzikleri)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/90/11/fb9011a7-9edd-a6e2-10aa-f385a451ac6e/687848067046_cover.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/yeralt%C4%B1-orijinal-dizi-m%C3%BCzikleri/1880793042?uo=4",
+    "titres": [
+     {
+      "titre": "Haydar Haydar",
+      "artiste": "Sertaç Özgümüş",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/67/50/64675050-d227-041f-264e-0c4a6755db41/mzaf_14973862019755420780.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yürüyüş",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/04/e8/0004e8be-c3b4-6a26-c8bf-39ff76096c5d/mzaf_15375072265260781514.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Fırtına",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/82/8d/5b828d6e-34d2-0af2-15c3-944b617d14c7/mzaf_651670610592088910.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şok",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/f4/ca/d6f4ca61-6507-e92d-befb-b2ce6b185a48/mzaf_1991881400793625269.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İntikam",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/fb/d4/1efbd40c-7295-0a0d-ba50-6e9786ac5500/mzaf_18369811007224615874.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Atak",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/e7/b7/4ae7b78e-4fcc-1ced-5bb9-6851918b5543/mzaf_8963240279338882375.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Görüşme",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/b0/9f/f3b09fe4-d071-7bbc-248c-100b30501e64/mzaf_2913816576313588402.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sığınak",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/87/17/57871733-04b1-b890-2f39-06070abb7832/mzaf_16791697693043435809.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Umut",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/21/0c/6d210c9c-1c5c-c459-b7d5-5e437cfbd9a2/mzaf_15108598005923796450.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Eski Sevgili",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/ec/29/ffec2926-9082-52e9-af2a-07a84412c51c/mzaf_1573725463733090789.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yabancı",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/82/02/d682020d-7f40-6a71-2a8d-7b164d0d11b0/mzaf_14600052250174840033.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hasım",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/d9/67/fed96767-c618-bfc9-12ac-2a7ef8c17cb5/mzaf_3852274597727370916.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gösteriş",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/3f/d8/533fd88f-5719-8549-6e42-f7688bea21e7/mzaf_8223871381350637847.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Panik",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/84/14/79841409-cd37-508a-ed44-2f86ca6a3cc2/mzaf_17745225271298147834.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Don Çiçi",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/78/57/10785799-8a47-6462-fcaf-d232601996a2/mzaf_4333272000494661782.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Operasyon",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/7f/69/ad7f6900-5c65-6281-4389-5d9353bde3b6/mzaf_898492447268097939.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Öfke",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/03/16/9a031669-b1db-da8d-b139-bb7a14ad1788/mzaf_8305363979978982719.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şüpheler",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/19/15/571915e5-5f5a-6501-8968-e59883c76639/mzaf_1683303699527559503.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aşktan",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/aa/37/83aa3786-bae9-7006-1889-ea6f2fb7397c/mzaf_1966996707537882109.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kuyu",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/f3/01/b3f301a2-67d2-eb39-eda1-a402fcd9a5f8/mzaf_4445695496844906096.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Masadakiler",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/8c/73/5d8c7337-7375-70da-e88d-c8591b2b3001/mzaf_13595928550301235438.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Büyü",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/a2/2b/04a22bb6-49d7-0389-761a-2243a75c7049/mzaf_13854058053620952328.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ceylan",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/ce/b8/5bceb81c-41c2-d173-e790-b2eab7994ddc/mzaf_15519023584395813448.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Donuk",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/65/11/426511b9-105d-529e-5a25-03b1deb2e050/mzaf_12499012602898885995.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Efraim",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/7f/3c/727f3caf-c803-d9f1-ab94-a38d892928e4/mzaf_17060389544586728690.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Eski Hesap",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/00/d2/9500d241-7298-9c33-9d1b-c863cd26af3c/mzaf_2373230675840266230.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Evler",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/e1/f2/02e1f21c-a815-bcca-c127-d542d9d90dc2/mzaf_14850645434185224266.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gaf",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/dc/35/d9dc35fb-31c8-11c9-bd8a-d8773cf98a0a/mzaf_8291176472577937299.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gerginlik",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/8a/34/228a3470-c9ea-3f58-969d-ea95da0417d7/mzaf_17047432767708533466.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geri Sayım",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/b7/d1/6fb7d1f4-eab1-defd-79e8-d8a2b49a51f8/mzaf_3666351500806581961.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Günah",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/96/c3/9c96c375-0111-8bf8-3700-2a20a43b8526/mzaf_10417187604778675557.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karanlık",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/d0/1f/60d01fe3-3289-488d-e304-2e28896cbdb8/mzaf_6774584283874200162.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kavgalı",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/ad/26/32ad2661-436e-40cd-c0ce-f32b868dcbb2/mzaf_10130562617010085337.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kız Kardeş",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/c2/ea/edc2eadb-9a8b-48b5-84ce-09e531952c09/mzaf_14286885857212796865.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kızgın",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/ec/5b/63ec5b7d-2d12-c5ee-8e2f-99f0463d4b38/mzaf_7897781823201298263.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kurt",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/6f/26/1b6f26fd-ea0c-cc83-37ed-6aa92f1f3c2b/mzaf_427736061155687683.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Meydan",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/cb/c2/f0cbc2a5-a7b3-c454-9e84-5a5e0edd9d33/mzaf_13031189501841901104.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mesaj",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/0a/b9/930ab9c0-cbe3-4a34-016f-89428e2a5469/mzaf_1555925179595306366.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Nefes",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/95/27/70952705-2b4d-42d7-b394-d5d8f6644386/mzaf_521762881655313326.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Olaylı",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/f0/01/9af00166-06ec-0fd2-2ad1-9fa7b23bcd1f/mzaf_11358171393466426175.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Özlem",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/6a/c3/1a6ac395-4403-467d-b78f-467a14453b6e/mzaf_8636149273877502858.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Amca",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/83/ad/3483adea-3792-24be-8f1b-f997846c35d2/mzaf_4777976746501604867.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sakıncalı",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/2e/39/422e39ee-8780-a3fa-b89b-6fa51d958759/mzaf_16284359976850797041.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Saygı",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/53/06/8f53069c-047e-45fd-9de5-43dd0d7de5b6/mzaf_7585636821352590641.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şiddetli",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/1e/93/e91e934c-af76-991b-20d7-da340fc5e2a7/mzaf_6147084565626676021.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şüpheler Versiyon",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/33/5b/a5335b6e-d986-f8e1-74bc-b8fa83498d55/mzaf_16836335337468580529.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tansiyon",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/e0/5e/d5e05eb8-9e8b-189d-2624-b43253aa73d9/mzaf_7892598106741851027.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tereddüt",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/a4/c8/69a4c896-30a7-6209-fd82-6ef023345369/mzaf_10816897816636884368.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yabancılar",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/a7/b8/81a7b81e-c583-33e1-3434-2da062236abc/mzaf_9658877827265515503.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İstihbarat",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/83/38/19833826-465d-ee99-8863-6dc64a96571a/mzaf_5438860767687664638.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ağır Durum",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/75/11/357511d1-83ba-a99e-d0e2-5a87a43148ed/mzaf_9246071687218814853.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Alttakiler",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/56/da/4e56dab0-e615-c84a-1f39-5e14737e2965/mzaf_8624811274359910577.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Yeraltı - Veda - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/6b/45/cf6b4541-5f87-7829-c982-e00c822ccacd/687848068944_cover.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/yeralt%C4%B1-veda-single/6764891669?uo=4",
+    "titres": [
+     {
+      "titre": "Yeraltı - Veda",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/0d/04/c50d04c1-e8b3-7e5c-6888-6449d5b832b7/mzaf_14231473961847431866.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Yeraltı (Orijinal Dizi Müzikleri Vol. 2)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/57/c2/b957c2f3-9879-feea-6def-e7540741b78f/687089490863_cover.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/yeralt%C4%B1-orijinal-dizi-m%C3%BCzikleri-vol-2/6852112042?uo=4",
+    "titres": [
+     {
+      "titre": "Veda",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/81/b5/1c81b5b8-23a6-85b9-9164-fd187d594ebb/mzaf_2586598800392702389.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ajan",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/6a/3a/636a3ad2-d387-4746-6cc6-ee6db485cfb5/mzaf_2578781735530747323.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kartal",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/20/4c/d1204cb7-3df8-f6e0-51b6-2b5f290e6262/mzaf_2215447253114884759.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Racon",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/34/e7/ad34e78d-5b20-a1f2-3c11-25232021d227/mzaf_11034608284184873822.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Rüzgar",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/51/b2/e151b2d3-a656-c3d9-b786-bde5095ae325/mzaf_10135381889504559238.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ansızın",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/fe/1a/32fe1ab3-4564-b843-bf81-cf69e03b8db7/mzaf_17837410383110429425.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Nöbet",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/7c/e3/487ce396-5003-4dcb-1fdf-93e02081d881/mzaf_12367415867549326399.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Nefret",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/be/47/debe4749-2186-91b3-1d39-7af38c39cacb/mzaf_12818946539097948213.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Behram",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/14/05/6f/14056f01-b26c-e432-dea7-6ebfac5fee0e/mzaf_9393237789000453216.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Keskin",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/85/e2/3185e203-f12e-909f-9cce-9e982577caa4/mzaf_16761049760481597592.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Azize",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/87/24/0a87243d-44ef-5394-f338-590892ea64b5/mzaf_14751458676313315893.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Cevapsız",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/70/95/cf7095db-3412-eddd-7b3a-1f7c6b4e57d8/mzaf_2160928590926073077.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sabıka",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/a4/ad/62a4ad9a-a9fb-f264-0c13-100fe4745c31/mzaf_9816275322863671494.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Dehliz",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/40/5b/d5405b66-229b-7e57-765a-2c9ddb7f9bed/mzaf_6003060316497927155.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Derman",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/55/57/cf5557fb-63cf-b9c5-465b-c424e96896fb/mzaf_18366789315111381640.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Narko",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/74/6d/7a746d17-33f5-42f9-2bc8-946431e672ba/mzaf_1591979103772210526.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Nereye",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/8c/bf/2e8cbf50-26e5-310a-d880-69c53afaed7d/mzaf_7995770143743207982.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sessiz Oda",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/a6/9c/34a69c42-7177-480e-a155-b92037e59b1e/mzaf_16770088627035680237.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yenilik",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/00/7a/54007af6-0130-5f8a-d933-ebb22d760f29/mzaf_4566804599710727362.plus.aac.p.m4a"
+     },
+     {
+      "titre": "AltÜst",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/39/f6/5b39f644-14d1-8194-a3a5-7be68a48282e/mzaf_6266444556868888760.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Korku",
+      "artiste": "Sertaç Özgümüş & Çağlar Haznedaroğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/73/e1/3873e10b-2ebb-83cb-bcdd-de063e98983a/mzaf_6109108939232278430.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ]
+ },
+ "tuzlu-kahve": {
+  "titre": "Tuzlu Kahve",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Tuzlu Kahve - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/72/26/3b722630-a600-2967-9c4e-980fd86cdc0f/885288294903.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/tuzlu-kahve-single/6800776441?uo=4",
+    "titres": [
+     {
+      "titre": "Tuzlu Kahve",
+      "artiste": "Melis Fis",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/39/ec/1f39ec18-3e72-cc1b-f5f5-1b3a5a928b52/mzaf_1106136907832150308.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Tuzlu Kahve, Vol. 1 (Original Television Soundtrack)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/c1/0e/4cc10e40-82d8-4b8b-74a8-efa9d518d6ea/artwork.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/tuzlu-kahve-vol-1-original-television-soundtrack/6830607209?uo=4",
+    "titres": [
+     {
+      "titre": "Annesinin",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/b2/74/7db2744e-7a5a-7301-f106-551793b3a77c/mzaf_18298309250586055202.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Annesinin (Boğulma)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/d2/a0/b0d2a048-317b-05a3-3aa5-22b4308c0f26/mzaf_3278970145153562493.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Annesinin Müziği",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/da/24/c0da2428-4b7d-0a31-7688-7c56ca4e4ecc/mzaf_7970381126428082235.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Annesinin (Opera)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/95/ca/6295ca27-98d5-e94b-2f32-13adceb2c1ff/mzaf_8139124884972094501.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Candan Hasret",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/0c/bd/960cbda6-49b6-07d5-cd3b-d8bb7641aa24/mzaf_15448985176731523826.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tontiş",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/6b/b4/c76bb48d-c1f4-4f55-3b10-49d3e278cdc1/mzaf_13409061517435587743.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Candan Çiftetellisi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/4c/ac/744cac32-46a1-a87a-6e43-7766f7b1e0f1/mzaf_16151088482942169129.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Candan Mezdekesi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/68/b6/0b68b651-dd8a-6356-46be-d46f2a616bff/mzaf_9051132882000683967.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aybüke",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/61/1b/5b611bf3-02f2-197b-f04c-802cf8ca41f2/mzaf_10465695019461029447.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Candan Ve Aybüke",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/7e/46/357e4625-0f8d-2f8e-bf0a-e61ca98f9bd9/mzaf_14756583483008886557.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Derin Ve Mehmet",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/53/72/b353726b-12e9-79ce-2202-eb022c52a32e/mzaf_17103687655732245397.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hatun Kaynana",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/96/46/239646e8-47cd-1da6-789c-b1cb78a673a9/mzaf_10007465718625821020.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şerife Kovboy",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/9e/0b/379e0be0-1565-4fdb-c856-e7409b17dadc/mzaf_9958198203522942535.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aydınoğlu Ailesi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/02/81/b80281eb-98e8-8e0d-93cf-796026dde223/mzaf_7893183262871655172.plus.aac.p.m4a"
+     },
+     {
+      "titre": "18 Yıl Sonra",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/7e/c2/857ec213-af4d-6eb0-aea8-7b11d7b9dd2a/mzaf_10868018340795005723.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Baba, Oğul, Dede",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/43/13/ad43133d-c437-0709-377f-a8f5381ab856/mzaf_12453040726730369135.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Derin'in Yalısı",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/f9/f4/0ff9f489-bd27-14cb-ef12-e7bb753dd5cd/mzaf_3157237903858838406.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Elit Ve Derin Rekabeti",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/f2/90/0af290a8-f89d-4a03-5c89-a8794634c994/mzaf_10211517083372156829.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kardeşler",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/6b/ac/8b6bac71-af55-29e8-a965-da1a3789b195/mzaf_2295100851001737166.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tuzlu Kahve Entrikası",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/2c/65/bf2c6519-08b8-727c-ce29-5cc9df5b1e92/mzaf_2056170378961117159.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İpekli Planları",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/6e/f5/c46ef574-9874-71e3-d623-0687d63b615f/mzaf_15264443332973492619.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Duygulandım",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/f8/98/76f89888-ed7f-23e7-9e2f-222ebe56c837/mzaf_10810576513488041883.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Feryal İpekli",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/a4/76/fba47646-5c3a-c982-83ca-6382a7a37fbc/mzaf_1460511382827555415.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gözyaşı",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/f1/a5/32f1a548-de92-1648-b1d8-cca79b6f21ab/mzaf_9455268688300001235.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hatun Köy Komedisi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/68/2d/1f682d3f-fa25-6f37-20ee-a2531b978eb0/mzaf_16479687689390467027.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İlk Bakışma",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/53/d5/4753d50d-029c-e237-16e2-479a87912019/mzaf_11290114472697505482.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İlk Randevu",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/2a/ae/d62aae36-44d3-c366-ffdf-806a52be303e/mzaf_15875449269231303814.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tuzlu Kahve Komedisi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/59/0a/07590a8d-749b-56f3-0d1e-6cbb034b5b57/mzaf_8767079157955008701.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Romantik Komedi Bandosu",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/ac/00/c9ac00c4-cb92-e9f2-843b-8406e5eecf7d/mzaf_10937753032675792674.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yalı",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/6b/cd/1c6bcd3b-51ea-193d-173c-63ce74b1d14b/mzaf_12045947437672512567.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yalıda Akordeon",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/33/c5/1533c554-530b-48d0-fab8-a23046963b7c/mzaf_15406628895821693919.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Naif Aile",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/d9/64/0bd964e7-4a03-a964-6eb6-022e8fc6cdf7/mzaf_2274552521719409271.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Naif Aile (Balkan)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/e6/e3/9de6e374-1d06-280f-9cbe-96690827c23a/mzaf_15169836285457793626.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karakol",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/29/fd/7129fd9d-1c1d-a7cf-c7e4-8dc206686911/mzaf_12874924311957430242.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geliyor",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/5e/6d/685e6d69-dd4f-b9f3-7bc1-805a0fb2bf55/mzaf_14162089876344643170.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Tuzlu Kahve: Extras, Vol. 1 (Original Television Soundtrack)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/85/7b/b8857b54-5516-7c58-d49f-da938a435db6/artwork.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/tuzlu-kahve-extras-vol-1-original-television-soundtrack/6836032926?uo=4",
+    "titres": [
+     {
+      "titre": "Annesunun Ha Uşağum Ha",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/11/31/181131e0-cd0a-44a3-7ebf-558b344e5c02/mzaf_18011228901894826651.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aybüke Karadeniz",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/27/14/eb27145e-4d7c-c360-8b9d-ff4cd5cb98af/mzaf_11126082093577717672.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Candan Kız İsteme",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/25/fb/5225fb41-b190-adee-77c0-c46505387ba7/mzaf_565492319799401693.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Dans Yalı Klasik",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/03/0a/de030a19-f74f-f53e-ed09-83d350acf217/mzaf_13641866800550974346.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hakan Altun Intro",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/f9/3a/f2f93a90-272b-03a2-3fff-c8a63169be1d/mzaf_1511122263326596540.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hızır İdi Yunus İdi",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/ae/f3/57aef385-52c9-3b1d-991d-d5d5ab256ed8/mzaf_2784014222850191391.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Horon Annesu",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/59/9e/ad599e3c-3264-9422-c96a-f7f14ee1ce74/mzaf_10469663969066832935.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karadeniz (Diyalog)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/1c/e7/501ce7bc-17b8-25a9-74a5-d9f247f24cb0/mzaf_5326845380655635492.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karadeniz (Yeni Diyalog 1)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/9b/7d/6e9b7de0-1143-b4c1-d983-02c27b44842e/mzaf_5144036908655382065.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karadeniz (Yeni Diyalog 2)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/f5/f1/c4f5f1c5-992d-d393-5f6f-2145fccdeeb8/mzaf_16113438766138220568.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Komedi (Karadeniz Versiyonu)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/76/cb/f976cb28-9e63-143d-bddb-4617cbe1e4c0/mzaf_13544259642399265828.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Murat Elit Ayrılık",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/1e/9a/c81e9a47-0a70-4334-d7fe-e4ecd52ffb80/mzaf_16189799389523310832.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Murat Halay",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/a9/b6/e1a9b68c-22db-5003-1ede-d7d22fe3ef16/mzaf_13012935161000890712.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Piyano Ayrılık (Kısa)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/71/15/f47115e0-2390-68a8-1fb5-4aa5c4ec86b1/mzaf_2812053178780610854.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Rekabet Roman Havası",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/cc/ca/26ccca50-2f44-f38c-1562-221288cd3650/mzaf_12814792983408049595.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tontiş (Versiyon 1)",
+      "artiste": "Ceyhun Çelikten",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/aa/d5/7eaad5c7-f317-6bb5-dd09-7ae2510895a6/mzaf_4491661861561234555.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ]
+ },
+ "halef": {
+  "titre": "Halef : Köklerin Çağrısı",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Halef Original Soundtrack of \"Köklerin Çağrısı\"",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/60/f7/1260f709-ec87-2b95-ea58-3e6a0f083342/8721465012590.png/600x600bb.jpg",
+    "annee": "2025",
+    "apple": "https://music.apple.com/tr/album/halef-original-soundtrack-of-k%C3%B6klerin-%C3%A7a%C4%9Fr%C4%B1s%C4%B1/6788353201?uo=4",
+    "titres": [
+     {
+      "titre": "Jenerik",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/7d/87/0b7d874a-2d63-6686-ae68-0c81ea6dd229/mzaf_3281849805766821741.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kaderim",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/09/d8/da09d8f8-ae30-63a9-d214-8f20496a4128/mzaf_8773311119689989585.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gel Ey Gönül",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/ea/4f/7dea4f4d-2638-d990-68bd-51880dbaa58a/mzaf_9406850513119329906.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Melek",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/f1/0c/20f10c80-64b0-0ed7-2b14-93a005e98ea6/mzaf_12786582286122594454.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yıldız",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/7d/4e/017d4e88-45cb-8038-ff25-af3c554e4bbd/mzaf_11435748866401563349.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kök",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/3d/4f/a93d4f0e-dfa8-52f3-4470-043d7e5bda0f/mzaf_11012082599390905226.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çakkal",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/bd/9b/b2bd9b84-10ae-ca6a-a139-891263702a97/mzaf_18403251990746967065.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kuş Olsam",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/9d/3d/579d3dab-f66c-6f2e-ddd6-d2d47d29e025/mzaf_18173299766855154272.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Toprak",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/63/c7/f863c79f-030c-de37-8ac1-c36294142692/mzaf_14063339843158181478.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sermel",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/1f/2c/7f1f2cd8-db81-1c27-c5ba-06e21fedd083/mzaf_17219393319337521070.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yılser",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/e1/42/34e142c9-b3a6-aeaf-de44-0501cafd38f4/mzaf_16660187794480921994.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bazaar",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/7c/71/4a7c7166-e039-53b3-9411-331de64b8a62/mzaf_1297712568774897926.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Köklerin Yakarışı",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/92/60/cd92603f-9f92-ec88-83be-a6cd253165e7/mzaf_2650466638415127486.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kadim Ses",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/d4/00/c7d4006e-1242-8a2d-9576-87cdabd35c17/mzaf_3454571898205508597.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sultan",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/f6/fd/67f6fdcf-c50a-c13d-73e4-3a4b7485eb4c/mzaf_10524052939857016961.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Deli Sevde",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/8e/1a/e38e1a25-5625-28bf-04f6-c1601fbf4c09/mzaf_11901962262963997753.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Düğün Alayı",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/e5/f5/3fe5f5cf-4fb8-305f-dded-3f204d2779af/mzaf_7189716626142583763.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İhanet",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/3d/56/2f3d5603-fdfc-43e3-8c6c-a302103aa3bc/mzaf_2572894349223454716.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sür",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/4f/9f/d64f9fb7-d311-1ac1-08a5-de37150f3442/mzaf_3877050506923479279.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oriental Night",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/8e/fe/9f8efe88-0ffa-65bc-ce77-16d01b636319/mzaf_7794909564146242525.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kaderim (Soft Version)",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/5e/f4/de5ef419-1104-27ef-8126-ae6671fb6f08/mzaf_9458589441835218633.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oyun Havası",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/5b/e5/9f5be526-9093-46d3-869a-bc417d3c7325/mzaf_17944783150556595936.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Jenerik Saz",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/fc/e0/dffce052-0003-a3fe-74d0-b921bb160852/mzaf_12478831608078473985.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çekirdek",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/1c/e3/3a1ce378-d089-c95a-36ba-26cbd76db8c7/mzaf_13480856889334865829.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Zılgıt",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/5c/49/2e5c4912-5224-586b-a180-8a183f5efc6f/mzaf_3189805362632987097.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yemin Olsun",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/cd/85/fccd85fa-adf0-73b5-4f9c-d367b23ceef5/mzaf_11654898645692539962.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Halef'e Ağıt",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/c6/b6/5bc6b66a-2486-b062-f0b3-b14c85140f2c/mzaf_12588195208804432788.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ana Kız",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/3e/99/5f3e9907-6477-0496-151b-8edde5746631/mzaf_11815932682445857898.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Karşılaşma",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/3b/7d/ac3b7deb-52c6-a737-95ef-e016011cf89f/mzaf_8474663424151724055.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yaralı Gönül",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/c8/70/d7c8703b-9fe6-9a87-47ca-f4afff6cb645/mzaf_16311483944521227810.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yıldızın Hayali",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/9e/95/939e95f5-8b88-a8ee-9185-ba77b6d4b906/mzaf_2993874091877540607.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kök (Soft Version)",
+      "artiste": "Güldiyar Tanrıdağlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/a3/49/d8a3495a-05c3-47c2-f49d-0cbc1c4e38ea/mzaf_8341028908877813349.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yas",
+      "artiste": "Doğan Saldanlı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/8b/79/2a8b79b3-af56-7f11-5ced-55f2654de503/mzaf_6659813888972210287.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ]
+ },
+ "yargi": {
+  "titre": "Yargı",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Yargı (Music From The Original Tv Series)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0c/42/60/0c426085-d258-5d6d-1a41-55279629716e/196626191854.jpg/600x600bb.jpg",
+    "annee": "2022",
+    "apple": "https://music.apple.com/tr/album/yarg%C4%B1-music-from-the-original-tv-series/1604637987?uo=4",
+    "titres": [
+     {
+      "titre": "Yargı Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/56/93/da/5693dabb-f46c-6a14-30ef-72733582b7a7/mzaf_11372519762274226311.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz İki Masum / Ceylin-Ilgaz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ff/2d/94/ff2d94b1-10ad-9bca-b034-2ea19291795c/mzaf_10041012935909494292.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İçimdeki Çığlık / Kalbimdeki Sancı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ad/4a/bd/ad4abd0f-8597-a61b-c6cb-f1f2a958cdaa/mzaf_2299893051610787608.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katilin Peşinde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/a9/37/4e/a9374e61-992e-c524-e261-d5bfb2de329e/mzaf_11774685049729493764.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çember Daralıyor",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/f5/f4/e5/f5f4e5e3-9f02-37ca-5445-5bdcaa7a766d/mzaf_17152827283534811510.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gerçeğe Doğru",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/68/30/06/68300654-20f6-552f-40ed-198494416d53/mzaf_17413544124413013017.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acımı Kim Dindirecek / Ceylin",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/92/37/d2/9237d292-2239-ebe8-b404-4275a57bdf59/mzaf_6300876562543633294.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oğlum / Vicdan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/81/e9/6d/81e96df8-321a-e14e-b9bc-52d55bba3d40/mzaf_14535630325793151203.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzleşme",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/1e/06/e1/1e06e133-0d78-ea27-cb18-075fd44144ab/mzaf_9029181787981465542.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katil Kim / Labirent",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/59/40/35/594035df-5953-cb85-fb10-fc5e527aed03/mzaf_9967593154233471091.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kördüğüm",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/12/a0/a7/12a0a753-08c9-0934-edf1-e90198a0ca5c/mzaf_5360793860856688215.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Elimi Tut / Ceylin-Ilgaz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/81/0d/a8/810da856-768a-5ff7-98c9-22aa7e08ce27/mzaf_15822072697348471828.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yara",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/52/6f/61/526f61f6-2ec2-0a67-c20b-1fe07e10b538/mzaf_11229405309549457058.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalabalık İçinde Yapayalnız",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/83/a2/73/83a273db-9813-0c52-ea58-383997bd8ba4/mzaf_13275197258430001088.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İz Peşinde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/68/ff/0c/68ff0ca2-d76b-b3bd-bbc8-016ecc6cb645/mzaf_11173146397941816971.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Merdan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ca/fb/e0/cafbe000-b658-aa2f-6bb9-d74b2aba758f/mzaf_7189520826224161522.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz İki Masum (Piyano Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/22/25/79/2225797f-c848-ad4e-8a9d-1ff1b9f84dfa/mzaf_17862808819997878326.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şüphe",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/6e/fd/e6/6efde622-e28d-da97-9a25-00a184b5a006/mzaf_15267870566438026683.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yargı Jenerik Müziği (Versiyon 2)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/f2/ed/b2/f2edb21e-3d15-73a6-99be-60e5280d99b7/mzaf_5109410708987472226.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Beni Affet",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/92/24/11/9224118c-86ca-c1a4-21d3-42722b7856b8/mzaf_18416513284432720782.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Özlüyorum",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ec/84/57/ec84576f-2bad-5026-2ece-6ddba88098cf/mzaf_3961391712818933598.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katilin Peşinde 2 / Yüz Yüze",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/11/2b/71/112b71a0-bd52-9a04-31ff-83861431bb0e/mzaf_3381381555876394692.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ceylin Bir Yolunu Bulur",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b3/6d/88/b36d88be-34af-b486-3484-aae8312bc067/mzaf_18443267061525467627.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzleşme (Versiyon 2)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/02/f6/ca/02f6cadf-09a9-c8d1-2c49-d6d90117b880/mzaf_14217812826760359016.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Masumiyet / Ağıt (feat. Tuana Mey)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/a0/df/d2/a0dfd233-f3eb-777d-cdb6-c7f45d5fab92/mzaf_9672839281342209647.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/a9/9e/98/a99e989b-7505-e6f1-6b39-1e33836f0394/mzaf_17332931197653126457.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yap Boz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/d3/8d/3e/d38d3edf-85c7-7bd3-bb90-94e1300ea97b/mzaf_2880302945782527123.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yarım Kalan Hayatlar",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/2d/03/cd/2d03cdbc-48f5-a77c-483b-a31cda775295/mzaf_10215705783603859101.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Uzak",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/51/bb/0b/51bb0b21-dd3d-23af-9f8c-33bdd9a151c3/mzaf_2493308808899731054.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Duvar",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/8c/0e/a4/8c0ea440-75e2-13ad-095a-54b444bdae6a/mzaf_9277218720020873069.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bana Bırak",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/79/16/be/7916befa-a0b0-468a-883e-36aad2168c9f/mzaf_16093410949515015851.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalp Çarpıntısı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/c9/71/a6/c971a6c8-bab2-ef2c-104b-35769bf7ffd6/mzaf_2845553350821470771.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Yargı (Music From The Original Tv Series)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a7/4e/bf/a74ebf95-d66c-ed48-9fad-69ace6b7e04f/196925039871.jpg/600x600bb.jpg",
+    "annee": "2022",
+    "apple": "https://music.apple.com/tr/album/yarg%C4%B1-music-from-the-original-tv-series/1627248750?uo=4",
+    "titres": [
+     {
+      "titre": "Yargı Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/72/00/76720052-ada3-3e37-591a-5b3ee9f9c7c8/mzaf_18089288540657344389.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ben Ölürsem",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/7c/ed/087ced8c-77a3-bfe3-9f77-97faaf87e41e/mzaf_9818086577346325023.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz İki Masum / Ceylin-Ilgaz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/f2/cb/4bf2cb61-4af4-e769-cba9-9bde15770f08/mzaf_11678058095057275928.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İçimdeki Çığlık / Kalbimdeki Sancı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/0c/ab/1f0cabb9-6514-0e9c-1dd6-35e6ba741615/mzaf_7424108257963210544.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katilin Peşinde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/fa/a5/c8faa595-2a37-efd8-49dd-b4f4a99ce15a/mzaf_11358385656843243287.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çember Daralıyor",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/c3/e8/c5c3e863-5f0f-834d-9a18-c46a00260e0d/mzaf_6630213728056565651.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gerçeğe Doğru",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/1b/c0/891bc0fd-bc43-2894-5f25-fde51a5daf6b/mzaf_1024158740603729085.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acımı Kim Dindirecek / Ceylin",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/2c/a0/772ca003-fba8-cfeb-a2b1-53ae58ec1125/mzaf_17208567645364534853.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oğlum / Vicdan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/f9/e9/6df9e947-7b30-1767-5e69-c989bae1a143/mzaf_2268048382181458908.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzleşme",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/47/c8/3447c869-4baf-2911-3016-2ba5b2b1fb24/mzaf_17071684202678216500.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katil Kim / Labirent",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/8a/4a/868a4a16-7f47-7072-643d-b1db8afad9d0/mzaf_11120880980832811374.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kördüğüm",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/17/8f/3d178f31-d652-f3d8-3376-216b8d0763da/mzaf_11735193403585304542.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Elimi Tut / Ceylin-Ilgaz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/e2/85/44e2856d-7601-4fd1-c14b-a354b6c866f3/mzaf_18435639641801814850.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yara",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/ac/18/dbac189e-1f54-bf4a-fa96-9fa92f57d0d3/mzaf_2791663052312601598.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalabalık İçinde Yapayalnız",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/ec/7b/d6ec7bc2-2074-bda6-4fad-04b42a9af4e1/mzaf_9390737678187956038.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İz Peşinde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/8a/d0/9c8ad0f9-daa4-a1c4-e67b-a69499b7e1be/mzaf_15195715211965476134.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Merdan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/9c/bb/059cbba6-c72d-bfbe-6229-6faadc3f93e5/mzaf_16901409458045346319.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz İki Masum (Piyano Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/e6/5a/c9e65a40-80d7-aafa-057c-5d42275992b8/mzaf_830884373136705155.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Şüphe",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/2b/9f/f02b9f95-3863-1aac-c89e-ba452aea9749/mzaf_7933357002567135485.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yargı Jenerik Müziği (Versiyon 2)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/e5/9a/6ee59a97-997c-425d-dd7b-f6e2196bb202/mzaf_7665858335007978836.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Beni Affet",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/c7/79/74c77988-8196-adf9-400d-f7157c9be38f/mzaf_7360784881916579036.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Özlüyorum",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/d8/59/05d85926-0630-2790-941a-94c373194aa7/mzaf_18002535455302611116.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Katilin Peşinde 2 / Yüz Yüze",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/a6/9b/75a69b21-8379-9c84-2b73-30c05f2e0fec/mzaf_17936498192615344674.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ceylin Bir Yolunu Bulur",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/c4/51/7ec45128-e7cf-a176-2329-0c6986f1bac4/mzaf_2988412893166539915.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzleşme (Versiyon 2)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/10/b0/ba10b0b5-b059-25d8-24b8-996fe7247033/mzaf_10411424649520454545.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Masumiyet / Ağıt (feat. Tuana Mey)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/a9/f3/c7a9f3a2-e5dd-864c-3661-73d5ad8644a7/mzaf_15164516595261725218.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/6c/f9/5f6cf91f-a6be-3d47-849b-5ce4c7fc3051/mzaf_1176960436735134700.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yap Boz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/90/dc/8790dc17-5136-0941-6fdb-805e9be08e7c/mzaf_1309040077098325530.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yarım Kalan Hayatlar",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/74/1d/00741d4e-1883-111d-40e0-468ab1aebe86/mzaf_15457591638920837076.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Uzak",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/f5/6a/49f56aa8-4eb3-f173-c836-a8d02b9df9e4/mzaf_16964845891227009788.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Duvar",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/9b/32/2c9b32a2-5bed-a98f-668b-eaea0624a92d/mzaf_10869175121317303787.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bana Bırak",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/2b/19/892b198e-b933-3aed-c8b8-e9e38b4ad313/mzaf_14636378558989026333.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalp Çarpıntısı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/97/1c/58971c07-3c0e-ca4f-00cb-beb155526a82/mzaf_5916124633343925306.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Yargı:Sezon 2&3 (Original Soundtrack)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/51/5b/f2/515bf29e-6d2b-e330-9e94-dec604b5dfb7/197190948868.jpg/600x600bb.jpg",
+    "annee": "2024",
+    "apple": "https://music.apple.com/tr/album/yarg%C4%B1-sezon-2-3-original-soundtrack/1727457338?uo=4",
+    "titres": [
+     {
+      "titre": "Yargı Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/1d/8d/e01d8d5d-e722-9c91-f777-5f9e58d24e1d/mzaf_1600440363029336335.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acıdan Boğuluyorum / Sessiz Çığlık",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/05/a1/b905a105-0b3b-2637-089d-a6aaaf657a36/mzaf_18017014686712691991.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bu Acı Nasıl Geçecek ?",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/69/74/63697469-21db-6129-1b7e-b8ed7f070add/mzaf_4875183425508453278.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Giz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/b1/66/86b1666b-681f-2a81-4a15-cbd1f2b9824d/mzaf_14393252462577445149.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yürüyorum Dikenlerin Üstünde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/d7/b7/36d7b798-69ab-0c5c-642b-9196d0254778/mzaf_10136136335039620550.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Akıl Oyunları",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/41/07/4e41071e-8d0c-77a7-4423-fe2a91615f3f/mzaf_13888376871893403425.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mercan / Kızım",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/2d/e7/f02de7e6-19b3-1a8c-cc03-99bc1fe3ffdb/mzaf_7914337615075848798.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ben Ölürsem",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/f9/10/0af910d0-76ae-9ae5-a2f3-37d4d770e30a/mzaf_7788548480241678977.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Derdim Çok Derinlerde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/98/f6/0398f6d8-f992-bb84-a0a7-772abbc96983/mzaf_11942444047298969015.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Benim Suçum",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/41/fc/fc41fc16-7da7-a3c0-8227-d165f3cd4c5b/mzaf_11724280588853434380.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sil Baştan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/de/e9/e1dee9eb-7377-b0e0-c643-554877fe0120/mzaf_14049966836050130980.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acımı Kim Dindirecek (Slowed Version)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/4e/d6/464ed6d0-12f7-a00c-0768-c167360b415c/mzaf_4017229903028714326.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acıdan Boğuluyorum (Piyano versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/36/56/0d365629-0dcf-c09e-0d55-52b4f7506f2d/mzaf_16915994309789930963.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Neden Ben ?",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/de/ab/17deab8a-7b48-e881-1359-1f4240ec136f/mzaf_12929344416828832871.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İçimdeki Çığlık (Slowed version)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/ec/80/dbec804c-0743-1be2-ecbb-6c632ce510ad/mzaf_12134024329495553473.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Benim Kaderim",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/10/94/701094ac-5b12-fef4-19dd-1e2633e80bb0/mzaf_2681770860163571089.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mercan / Kızım (Piyano Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/96/f7/9c96f7c2-8a72-8472-fc74-4598df1bb04e/mzaf_203752559449092223.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kara Plan / Kadir",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/13/de/bb13de90-5ba3-fbe5-843f-a187c9bc4c13/mzaf_13082318421506490926.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bir An Gelse",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/38/29/ac38291e-296d-af9d-e4ea-cd368b9afc45/mzaf_14832477807845216470.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Küçük Hayaller",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/a3/06/7ea3063c-a16e-d6c7-71bb-607971f3657b/mzaf_17229204230225009003.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Seri Katil",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/10/da/6310da26-c642-f6dc-664f-4c90de6a9784/mzaf_8990494828334084080.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/355/889613.jpg"
+ },
+ "cukur": {
+  "titre": "Çukur",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Çukur - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/20/de/2c20debc-eb81-90d8-4955-85fecf8f50c0/0.jpg/600x600bb.jpg",
+    "annee": "2019",
+    "apple": "https://music.apple.com/tr/album/%C3%A7ukur-single/1871191278?uo=4",
+    "titres": [
+     {
+      "titre": "Çukur",
+      "artiste": "ikikardesh & Eza",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/04/a9/b404a967-9255-681d-388c-e723fd6481e6/mzaf_12095759038326867811.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Çukur (Original Soundtrack) - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/66/6a/82/666a8279-cea8-6f5c-4817-be18090b001a/192562083635.jpg/600x600bb.jpg",
+    "annee": "2018",
+    "apple": "https://music.apple.com/tr/album/%C3%A7ukur-original-soundtrack-single/1332913172?uo=4",
+    "titres": [
+     {
+      "titre": "Çukur Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/40/02/72/4002723f-4694-de8e-033d-c5640f1af62f/mzaf_11252266272375178324.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çukur Jenerik Müziği (Bağlama & Kopuz Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c9/a0/10/c9a010cb-1f5b-bcfd-b00e-04a9bc3d4a93/mzaf_5820770774271650031.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Çukur (Original Soundtrack)  [Live]",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b2/32/19/b2321948-fb9c-3134-7f5e-4088ba826fd1/192562683996.jpg/600x600bb.jpg",
+    "annee": "2018",
+    "apple": "https://music.apple.com/tr/album/%C3%A7ukur-original-soundtrack-live/1398281272?uo=4",
+    "titres": [
+     {
+      "titre": "Çukur Jenerik Müziği (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/08/99/c8/0899c8dc-fb6b-5511-04d4-5bdd4f3cd605/mzaf_1300982634874324199.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Vartolu (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/35/3d/d6/353dd68f-1ea8-e233-f137-9bfb4a064ac2/mzaf_3975027960280928515.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kumpas (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e5/fd/85/e5fd855c-b38c-aa57-7c97-e638ab151463/mzaf_9895964297273467981.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Acı / Baba-Oğul (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f3/ae/d5/f3aed5de-1bdd-9f44-824e-234357d84111/mzaf_17230440949998719217.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aliço / Pusu (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/69/af/27/69af2725-8703-3742-acbd-f90bf467a8d8/mzaf_15399196267383718584.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çukurun Dibi (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ab/58/fa/ab58fa76-7f9d-7302-38cc-e7b6c1e2ff87/mzaf_6294306372678247000.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sokakların Sesi (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1c/64/b9/1c64b9fd-31b6-0304-22ad-e668cde268d7/mzaf_10502023058541666394.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kasırga (Live)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d3/23/48/d32348cf-b641-6ff5-f64b-d9a24b1a02a6/mzaf_1290628437150786476.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/297/744398.jpg"
+ },
+ "sen-cal-kapimi": {
+  "titre": "Sen Çal Kapımı",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Sen Çal Kapımı - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/28/e8/bf/28e8bf91-e2a0-dcac-511b-df2e8bb529f8/03616408947570_Cover.jpg/600x600bb.jpg",
+    "annee": "2020",
+    "apple": "https://music.apple.com/tr/album/sen-%C3%A7al-kap%C4%B1m%C4%B1-single/1544191364?uo=4",
+    "titres": [
+     {
+      "titre": "Sen Çal Kapımı",
+      "artiste": "Başak Gümülcinelioğlu",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/d6/39/b0d63954-48f5-4af0-6bcb-85a2653bef93/mzaf_11625517011362981097.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/265/662633.jpg"
+ },
+ "yabani": {
+  "titre": "Sauvage ou Coeur Sauvage",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Yabani (Orijinal Dizi Müzikleri)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/46/71/1a46710f-f861-2ca2-7988-742d635bcb3b/727156795450_cover.jpg/600x600bb.jpg",
+    "annee": "2024",
+    "apple": "https://music.apple.com/tr/album/yabani-orijinal-dizi-m%C3%BCzikleri/1736934788?uo=4",
+    "titres": [
+     {
+      "titre": "Yabani Jenerik",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/a4/65/3ea465aa-9564-b573-1376-237103483859/mzaf_2546709863339707985.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ali'yi Kaybettim",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/07/4c/b2074c07-8e2e-345a-b1b0-97e89231c0dd/mzaf_18105539154165913327.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bana Doğruyu Söyle",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/53/fe/6e53fe3b-7d15-20fb-2e3f-071333dcb5d6/mzaf_4128215509768483952.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bir Ömürden Fazlası",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/b2/fd/78b2fd80-2f6f-fee3-2cf8-8fd551111460/mzaf_430430336672362698.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzleşme",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/2e/98/162e9802-fc81-f9c8-bd3d-37a7d857208c/mzaf_15426999904280770438.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Seni Buldum Ali",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/d1/a9/a3d1a998-9e36-ad05-5beb-572b4e71e54e/mzaf_7326236694112081830.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yabani Evine Döndü",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/1f/57/351f5756-0062-5e80-e49e-0b8911cae129/mzaf_3109009477813213584.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz Sokak Çocuğuyuz",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/08/30/650830b1-b67f-d473-0140-71d967e32fbc/mzaf_10942352543317853392.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Anne Sözü",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/14/ec/3914ec7b-edda-e470-30b1-20f9f719c346/mzaf_11781616318293964913.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Dönülmez Yollar",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/62/34/116234df-a4a3-3b86-d734-e67f4373fe72/mzaf_1699009153551515293.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Soysalanlar",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/00/3f/30003f86-e033-efe3-83c5-2c082a0b77d7/mzaf_6189465924448269912.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Canım Acıyor",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/58/7e/c1587e99-fe38-d274-f653-c73d6c4b1307/mzaf_9057760243613902452.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gücüm Kalmadı (Kemençe Versiyon)",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/c5/4d/c8c54d6d-cfca-faae-e697-f227a8bde3d8/mzaf_5904178544846658435.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gücüm Kalmadı",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/2a/ff/382aff1a-7597-ec9c-a441-da08578be222/mzaf_926976361222704667.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hırslar İçinde",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/a8/5b/6da85b83-1d69-a0ce-7efa-7e942607e368/mzaf_15546390233691551031.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Alaz'ın İntikamı",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/b1/4c/57b14cf1-ac10-bedb-3b08-e254d9f9fb9c/mzaf_10292063319490181064.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Serhan'ın Oyunları",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/e0/ab/8ae0ab83-ab02-6009-2f95-2d90c4af413c/mzaf_16601459093056620629.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Aşk Acıtır",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/06/47/a60647c1-d71e-5165-8501-cef88ea8cee7/mzaf_15573375135704146093.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Herşeyden Önce Anneyim",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/14/9a/17149acd-b38e-84b5-f808-d2ccef257597/mzaf_4926758814659742511.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oyun Zamanı",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/b3/25/72b32579-6889-cdc6-a468-957ad4a6bb75/mzaf_6817530656020785473.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sona Yaklaştık",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/c3/7b/c2c37be6-7778-5f15-ee32-657848ac56ce/mzaf_18235561392351257493.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bir Tercih Yap",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/03/ca/db03caf6-7eea-080f-71e2-a48ad8e8fcc5/mzaf_6199322081434830728.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Son Bir Şansım Olsa",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a7/55/bb/a755bb01-9510-c63b-60c0-13991b6e8eaf/mzaf_14321529269670283626.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geri Dönülmez Yollar",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/90/be/a390be3a-0ed5-50e9-a2e1-b4f78ef29d5f/mzaf_16802631042739655529.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Muhteşem Dörtlü",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/9c/cc/339ccc19-c733-d134-4191-99e3df79ce54/mzaf_5339631194376287492.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Umut Etmeyi Bırakma",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/3c/50/923c5065-1813-693d-6557-2fa16817ab48/mzaf_16229446546271547051.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gül ki Çocuk",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/86/2c/81862c4f-921e-4ac1-be72-ca7fc924cd08/mzaf_8104119755724524231.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bugüne Kadar Neredeydiniz?",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/9b/92/bb9b9274-fcec-b811-81c7-3b01f3a933c7/mzaf_18378309734109465409.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Serhan ve Şebnem",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/e8/fa/c6e8fa1e-8727-8493-4ab2-08c4de2a9559/mzaf_1382945823614781826.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Seni Asla Bırakmayacağım",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/52/31/b55231df-b1b5-5839-9aa2-713c429fe88a/mzaf_15121584968376607331.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz Sokaklarda Büyüdük",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/66/e7/2866e783-bda7-f88c-b504-e9d8aa5e805b/mzaf_11803354317774900925.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gözlerimin İçine Bak",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/ff/58/a5ff58fe-1dda-00e2-561c-991f384ce914/mzaf_13226218815724146480.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Alaz'ın Delirişi",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/73/26/987326d6-e71b-3a10-923c-92bad13621aa/mzaf_3916372712849913725.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Çok Özledim",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/a4/88/f1a488bd-78b9-1bc7-c0a9-ff6eb219392b/mzaf_15826501151009551116.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Deden Seni Hep Koruyacak",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/9c/84/6f9c8499-dd67-fb5f-4b3d-27e864228f81/mzaf_7071103340335024556.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Deden Seni Hep Koruyacak (Ud Versiyon)",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/33/93/06339305-d828-041c-1daa-49505cfd33fd/mzaf_5382286509077638117.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yüzümü Güldürensin",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/17/18/1c1718a4-ccae-41ce-19f6-b1a20abf5466/mzaf_8119059206199839801.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sustuklarım",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/b0/0b/00b00bd2-cc4e-2ce5-ce60-54383839ae71/mzaf_4542964329311172318.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İçimde Sakladım Seni",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/05/f2/d105f267-4a53-ef68-455b-6b3b72eab7d1/mzaf_16838007194501189767.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Biz Senin Aileniz",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/59/dd/7259dd8c-767a-2f55-1e25-197e28436456/mzaf_15404693666859713863.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hep Bir Umut Var",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/51/0f/08510fde-323c-e80f-dae3-7463fd8f5eeb/mzaf_16689351148073779542.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Siz Kardeşsiniz (Ud Versiyon)",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/f2/83/35f28350-2304-e1d2-78be-0e121f4b9ed7/mzaf_4811985298728244000.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Siz Kardeşsiniz",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/14/46/85/1446850f-56ad-4cd4-11b0-c3d52551c114/mzaf_7797331687836807134.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mutlu Olduğun Yere Dön",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/cc/be/f6ccbec4-bf29-670d-a4c3-61df0dee5ab5/mzaf_6941899582443997914.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mutlu Olduğun Yere Dön (Ud Versiyon)",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/79/93/e279934f-bf3d-c1b1-17d2-3ce59b995728/mzaf_15042996470788979111.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ne Umutlar Tükettik",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/1a/0b/771a0b01-3c5d-4f80-1c63-30376850fe75/mzaf_6419304405541611690.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Mucize",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/61/f1/5461f184-0418-4aa3-bf51-4b2d116880cd/mzaf_13106827802386224329.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Anılar",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/02/f1/2a02f180-aeb5-2fa9-4cc3-1e442239cd76/mzaf_10399448958474211287.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kirli Düşler",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/13/fc/6813fcb9-9ac8-6994-66de-86d859f35770/mzaf_14959061297017995299.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bana Yalan Söyleme",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/03/c5/6803c57c-cb0c-bf42-72c8-fb2ab7c94415/mzaf_9253080473950298492.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sen Yaşamalısın Çocuk",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/1d/99/ea1d99dc-4818-cc24-892b-3dce12b5a286/mzaf_7914885560682960698.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sokaklar Tehlikeli",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/5a/20/af5a20e0-72e8-5abc-c469-a781915aadf0/mzaf_7516524304835922677.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Eski Hayatıma Dönüyorum",
+      "artiste": "Ender Gündüzlü, Metin Arıgül & Can Sanıbelli",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/80/e9/1e80e9c1-e0f9-81a2-723e-c46f60c9a1c9/mzaf_14074096755768110682.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/475/1188224.jpg"
+ },
+ "bana-sevmeyi-anlat": {
+  "titre": "Parle-Moi d'Amour, Dis-moi Comment Aimer (Les Ailes de l'Amour pour la version anglaise)",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Bana Sevmeyi Anlat (Orijinal Dizi Müzikleri)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/ab/a1/30/aba13078-b7a7-04b3-f8ab-32e05e85ca4a/191018760762.jpg/600x600bb.jpg",
+    "annee": "2017",
+    "apple": "https://music.apple.com/tr/album/bana-sevmeyi-anlat-orijinal-dizi-m%C3%BCzikleri/1195526707?uo=4",
+    "titres": [
+     {
+      "titre": "Bana Sevmeyi Anlat Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9e/e4/6a/9ee46a50-2b5d-e6c5-2079-2466a724ffc6/mzaf_5804183640644409422.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bizim Küçük Hikayemiz (Leyla&Alper) [Çello Versiyon]",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6c/fa/b8/6cfab851-58f8-c18d-779f-427335e6b676/mzaf_8258446992193943106.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Külkedisi (Leyla)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/96/73/cf/9673cfaa-d1cc-b262-c9bd-adad1ae9bffb/mzaf_2661873308008070318.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Girdabın İçinde Aşk",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3d/bb/0d/3dbb0d5e-cf61-ca51-92e1-05a688ca03b5/mzaf_11579673586018198643.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gücüm Kalmadı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4a/01/40/4a0140b8-5351-ce71-02c6-b390529d8d2e/mzaf_4697110611951226391.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gölge Oyunu (Haşmet)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c5/3d/75/c53d7568-859f-c5b9-3844-2575d155827c/mzaf_14033863111933256700.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Leyla'nın Peşinde",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/63/6c/9e/636c9e00-9073-48cf-fafa-973b45e523d1/mzaf_2774688609200587235.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kaygılarım & Umutlarım (Alper)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/32/39/fe/3239fe98-1398-e36c-9058-b161b0327db1/mzaf_6401421441280597123.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Seni Gördüğüm An (Haşmet&Leyla)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/bb/f1/2d/bbf12d1a-2c0a-5943-f7d9-57b12afd924b/mzaf_14937236317460807972.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geri Sayım",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3c/e9/eb/3ce9eb49-b899-37da-e2fe-440bd9d48c8e/mzaf_13610506738381511015.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tehdit",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9f/24/87/9f2487a1-5dfd-57a9-8238-c4b33febd856/mzaf_3024110051497523848.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geçmişin Kırıntıları (Canan)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/59/98/34/59983402-5b75-0add-89a5-18734232adf7/mzaf_6502968276268111003.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Bizim Küçük Hikayemiz (Klarnet Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/18/92/1f/18921fa7-c59e-b00d-215e-b7d9379c2f8a/mzaf_2027575312783209862.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Benden Kopamazsın (Ezgi&Engin)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/52/41/f9/5241f9a7-1233-336f-a41c-546e28fb1d04/mzaf_3658944757724924689.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kaderin Ağları",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/08/62/70/086270f0-da7b-c4db-e494-ae5bc4a1c3f8/mzaf_13099469280538836379.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Düşlerim (Leyla)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c5/90/13/c5901332-5c73-1335-1b94-5f88e1877cb7/mzaf_10001759607268738647.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalp Kırıkları",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9a/3e/71/9a3e711b-8862-c493-3cc3-cb50bd0a378d/mzaf_13579015974270231900.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Girdabın İçinde Aşk 2",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ac/75/75/ac757567-47b2-bc4f-c943-2c53fb4489bb/mzaf_13874214938269077240.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hatalarım",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a0/32/ea/a032ea92-26da-adc4-f80e-e0e58a3c0e96/mzaf_9848559275622474631.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Zamana Karşı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5b/60/51/5b60511e-64e5-1d57-b51b-065a8f081538/mzaf_15291690454780982988.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yoluma Çıkma",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/eb/76/04/eb7604e9-de2c-8ea8-9f92-558029dc1772/mzaf_76038774561068481.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yeni Bir Hayat (Eylül&Burak)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/af/5f/2f/af5f2fdc-de88-8813-3f82-4ea257f5fc20/mzaf_4346075613094210300.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Plan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a0/7a/9d/a07a9d96-c2bf-2f93-6401-c28fe71d5150/mzaf_17990896462074894632.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Umudum Yok (Berna)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/25/85/6e/25856ecc-ff1f-4d5b-2f92-c975d5d5a36b/mzaf_3608983418960799525.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Benden Kopamazsın (Piyano Versiyon)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/95/f1/03/95f10307-8afe-f6db-7b19-7002c0c67cc7/mzaf_14707434544508254892.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oyunun Kuralı Yok",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e4/32/ff/e432ff31-a05e-dc70-c52f-09407d2bcfca/mzaf_6597085790212776635.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Gülümse (Çiçek&Alper)",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/79/13/5f/79135f06-2db9-410b-6198-a43924b191f8/mzaf_13874439173769762567.plus.aac.p.m4a"
+     }
+    ]
+   },
+   {
+    "titre": "Bana Sevmeyi Anlat - Single",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/71/74/7e717485-ab43-b305-c050-6306cd3045f8/artwork.jpg/600x600bb.jpg",
+    "annee": "2026",
+    "apple": "https://music.apple.com/tr/album/bana-sevmeyi-anlat-single/6773943631?uo=4",
+    "titres": [
+     {
+      "titre": "Bana Sevmeyi Anlat",
+      "artiste": "Sahipsiz Şarkılar",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/1e/a3/ca1ea3b5-08c0-7b45-b8be-dcb80e556633/mzaf_10009284599343911314.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/80/201642.jpg"
+ },
+ "adim-farah": {
+  "titre": "Je m'appelle Farah - Mon Nom est Farah",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "El Farah (Original Motion Picture Soundtrack)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/37/72/72/37727279-1e82-fb2c-fb65-c7a558af2679/artwork.jpg/600x600bb.jpg",
+    "annee": "2009",
+    "apple": "https://music.apple.com/us/album/el-farah-original-motion-picture-soundtrack/1749863988?uo=4",
+    "titres": [
+     {
+      "titre": "El Farah intro",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/01/d3/c901d39c-7429-a126-b140-30ed822b462a/mzaf_12321390517151745085.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Paths of Destiny",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/ab/87/1cab876b-c85f-b7b1-7dae-4dda886f1097/mzaf_9577141908716034040.plus.aac.p.m4a"
+     },
+     {
+      "titre": "The Fake Wedding",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/f8/14/ddf814bd-5011-f6e4-1ca8-69caa98139bb/mzaf_14814149956422406427.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Dance of Denial",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/47/ec/8247ecae-b487-0326-c071-02f83b30160d/mzaf_2288469979913262611.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Scent of Seduction",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/89/aa/7389aafa-fafa-0d02-02da-50c49ca3855d/mzaf_17330222176396316967.plus.aac.p.m4a"
+     },
+     {
+      "titre": "You’re My Wife",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/cf/82/c3cf8204-8e16-3f28-f131-a259c11283fe/mzaf_7175532117757421767.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Asked You To Stay Away",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/a8/ee/e1a8ee6d-cdc2-7a30-9430-9360fc865fd0/mzaf_18164987594080988602.plus.aac.p.m4a"
+     },
+     {
+      "titre": "A Stolen joy",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/66/33/65663381-3874-6984-e0f1-7c64fc24ef93/mzaf_13136210075145447458.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Feminine Murder",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/b3/ae/08b3aeab-f96b-5d42-0783-a01639f47687/mzaf_13001475574476970407.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Curse of Joy",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/2c/45/132c4587-1949-6fc5-7df5-3a64557aabb1/mzaf_6956883877541260861.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Fair Revenge",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/b5/1c/9ab51c09-2bf3-5309-51d7-86084b4527cb/mzaf_14384861974572477535.plus.aac.p.m4a"
+     },
+     {
+      "titre": "A Crying joke",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/61/b5/b061b513-3a38-078c-a6e5-b4e74310c895/mzaf_1104245402392839600.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Ashamed",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/b5/86/23b5867d-bc0b-659c-6b7e-36aeda0fc4c2/mzaf_14679365249152314654.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Tears of Regret",
+      "artiste": "Khaled Hammad",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/25/fa/1e25face-35b6-cd4f-f69e-1453a6df1e76/mzaf_15964075429097115484.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/449/1122977.jpg"
+ },
+ "bu-sehir-arkandan-gelecek": {
+  "titre": "Le cœur de la ville",
+  "maj": "2027-01-02",
+  "albums": [
+   {
+    "titre": "Bu Şehir Arkandan Gelecek (Orijinal Dizi Müzikleri)",
+    "pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music82/v4/26/6e/2b/266e2b7d-2510-73ba-85c6-9370c2cb2a5b/191773145873.jpg/600x600bb.jpg",
+    "annee": "2017",
+    "apple": "https://music.apple.com/tr/album/bu-%C5%9Fehir-arkandan-gelecek-orijinal-dizi-m%C3%BCzikleri/1236761775?uo=4",
+    "titres": [
+     {
+      "titre": "Bu Şehir Arkandan Gelecek Jenerik Müziği",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f7/ad/52/f7ad5298-bc7b-e887-2e0f-a9298672e92f/mzaf_14110290991161703259.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Beni Savuran Fırtına",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f4/b8/47/f4b847b2-fb90-44c8-fa5d-dd085da21137/mzaf_14181977072961896754.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kayıp Çocukluğum / Ali",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2e/b9/68/2eb96829-3234-9393-144b-3f286943e660/mzaf_7390122613965527437.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Benin Hikayem",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/44/a9/6d/44a96dea-42d4-c8e5-a938-1da682e6f1ca/mzaf_12909993185100144421.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalbimin En Derin Yeri / Derin & Ali",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/87/8c/aa/878caadc-56c6-a697-7da7-96c9fc4b072e/mzaf_9886589889013945492.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Oğlum / Şahin & Ali",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/59/0e/9e/590e9eb5-b8f8-cbf2-72e5-d4faef9e17c1/mzaf_15901250331785554482.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yitip Giden",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/86/82/bf/8682bf58-3f16-a63d-4d8c-b02fa9dc1da8/mzaf_10568025769166566683.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kırık Hayallerim / Aslı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7b/d5/8c/7bd58c27-50e4-1227-d554-38bab55e1a94/mzaf_13925559661233371254.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yalnızlığım",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d3/1f/d4/d31fd406-fbfb-d24e-aea6-4a658b6f2221/mzaf_4642321130539498187.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Örümcek Ağı",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a4/95/3c/a4953cc6-f84d-1f83-d348-e0ce8b3f3bfe/mzaf_1686655574361481739.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Yara",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4f/6b/5e/4f6b5e78-dff7-af27-33c2-19467366dad5/mzaf_16831537533308289371.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Kalp Çarpıntısı / Nesrin & Şahin",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/56/b9/11/56b91133-9d83-f44e-6fb4-90bc15738ebc/mzaf_3070543553751207441.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Derin",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c8/80/9d/c8809d2d-da14-9e29-2e97-3912f4f84dea/mzaf_12001651252553087556.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Zafere Doğru / Ali Smith",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6a/93/de/6a93decd-039b-47fe-b8f6-fe9ed7fb3188/mzaf_7704881979411704634.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Geceden Güne",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/58/2b/77/582b7723-8404-a97a-3eca-cccdceba6d25/mzaf_18264012522490876048.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Hesaplaşma",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/81/e7/93/81e7931b-8335-7eb9-a242-70490fc71151/mzaf_12861287973394845350.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Peşini Bırakmam / Yiğit",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/89/9d/bf/899dbf13-93c8-7d96-08ee-5276ada2e127/mzaf_3262639438516202089.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Sırlarım Girdap",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/db/d6/39/dbd639eb-a599-dfab-8640-3cbf03e0d781/mzaf_17661366646145168191.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Senden Uzak",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2e/b6/7b/2eb67b70-0947-d05e-726b-51355dfc20c6/mzaf_626728066859770383.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Umuda Doğru",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/82/23/5e/82235e91-27e7-dbca-13a2-ab584fea2874/mzaf_17971964578368171495.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Akrep & Yelkovan",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9c/07/4b/9c074bad-4901-23e3-107f-fbef3fd41c9a/mzaf_3247192068155228658.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Pes Etmek Yok",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/aa/71/bd/aa71bd62-aec8-dff3-360d-a550fe9b680f/mzaf_12377754547291593159.plus.aac.p.m4a"
+     },
+     {
+      "titre": "Konuşamıyorum",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b6/f2/ae/b6f2ae56-504b-2407-f413-15ccbed4cefb/mzaf_7805550227609964302.plus.aac.p.m4a"
+     },
+     {
+      "titre": "İçimdeki Deniz",
+      "artiste": "Toygar Işıklı",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7c/f2/07/7cf207e2-4ea4-ec67-79b0-ac521db63334/mzaf_11202436915078797152.plus.aac.p.m4a"
+     }
+    ]
+   }
+  ],
+  "affiche": "https://static.tvmaze.com/uploads/images/original_untouched/91/227971.jpg"
  }
 }
