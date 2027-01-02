@@ -18,7 +18,7 @@ une série, on continue les suivantes.
 
 Options : --max N (séries traitées par passage, défaut 12), --only SLUG (test).
 """
-import argparse, datetime, json, pathlib, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, datetime, time, json, pathlib, re, sys, unicodedata, urllib.parse, urllib.request
 
 BASE = pathlib.Path("donnees")
 OUT_PATH = BASE / "musiques.json"
@@ -39,9 +39,18 @@ def save_json(path, obj):
 
 
 def api_json(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+    # iTunes 429 = trop de requêtes : on attend puis on réessaie (2 fois),
+    # les données existantes ne sont jamais écrasées par un échec.
+    for essai in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except Exception as e:
+            if getattr(e, "code", None) == 429 and essai < 2:
+                time.sleep(5 * (essai + 1))
+                continue
+            raise
 
 
 def norm(s):
@@ -281,8 +290,16 @@ def main():
                         break
                     if not t.get("pochette") and album.get("pochette"):
                         t["pochette"] = album["pochette"]
-                    if t.get("clip") or t.get("_noclip"):
+                    if t.get("clip"):
                         continue
+                    _nc = t.get("_noclip")
+                    if _nc:
+                        try:
+                            _d = datetime.date.fromisoformat(str(_nc)[:10])
+                            if (datetime.date.today() - _d).days < 30:
+                                continue  # déjà cherché il y a moins de 30 jours
+                        except Exception:
+                            continue
                     cherches += 1
                     vid, vign = cherche_clip(t.get("titre") or "", t.get("artiste") or "")
                     if vid:
@@ -290,7 +307,7 @@ def main():
                         if vign:
                             t["vignette"] = vign
                     else:
-                        t["_noclip"] = "1"
+                        t["_noclip"] = datetime.date.today().isoformat()
         if cherches:
             print(f"Clips cherchés ce passage : {cherches}", flush=True)
     except Exception as e:

@@ -11,6 +11,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ma Minette">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ma Minette — Séries turques sous-titrées FR">
+<meta property="og:description" content="Séries turques sous-titrées en français : épisodes officiels, journal en vidéo, musiques et clips des séries.">
+<meta property="og:image" content="https://ma-minette-2.pages.dev/banniere-logo-1200x630.png">
+<meta property="og:locale" content="fr_FR">
 <title>Ma Minette — Séries turques</title>
 <style>
 :root{--bg:#121212;--bg2:#1E1E1E;--card:#282828;--txt:#fff;--mut:#B5B5B5;--acc:#E50914;--acc2:#D9A93C;--line:rgba(255,255,255,.12);--r:10px}
@@ -931,6 +936,15 @@ body.mm-light .sitefoot a{color:#87600F}
 .detailhero .kicker{margin-bottom:8px}
 .detailhero .lead{font-size:16.5px;line-height:1.62;color:#F3EFE8;max-width:70ch}
 .detailhero .lead a{color:#F0C75E;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(240,199,94,.55)}
+/* mm-heroes-v27 : regle scrim generalisee (hero accueil + couvertures d'actus) */
+.hero img.bg{filter:brightness(.72) saturate(1.05)!important}
+.hero:after{background:linear-gradient(90deg,rgba(10,10,12,.95) 0%,rgba(10,10,12,.74) 42%,rgba(10,10,12,.2) 78%,transparent),linear-gradient(0deg,var(--bg) 0%,rgba(8,8,10,.6) 34%,transparent 64%)!important}
+.amag-veil{background:linear-gradient(180deg,rgba(8,8,10,.52) 0%,rgba(8,8,10,.3) 36%,rgba(8,8,10,.8) 74%,rgba(6,6,8,.96) 100%)!important}
+.amag-real{filter:brightness(.95) saturate(1.03)}
+/* mm-final-v28 : cibles tactiles 44 px (regle WCAG grands boutons) */
+.backbtn{min-height:44px}
+.btn{min-height:44px}
+.pill{display:inline-flex;align-items:center;min-height:36px}
 </style>
 </head>
 <body><div class="intro" id="introLayer">
