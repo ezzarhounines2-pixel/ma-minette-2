@@ -39,7 +39,7 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Installer yt-dlp
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt || echo "Installation yt-dlp en échec — les robots vidéo seront dégradés ce passage."
 
       - name: Priorité sorties (nouveaux épisodes et nouvelles séries d'abord)
         env:
@@ -59,7 +59,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           MA_MINETTE_CI: "1"
-        run: python auto_update.py --ci
+        run: python auto_update.py --ci || echo "Passage normal en échec — les sous-titres et la génération continuent ce passage."
 
       # PRIORITÉ ABSOLUE (02/01) : les sous-titres FR partent à CHAQUE passage,
       # juste après l'ajout des nouveaux épisodes et avant la génération finale :
