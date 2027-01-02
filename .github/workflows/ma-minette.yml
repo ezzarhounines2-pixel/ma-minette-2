@@ -46,6 +46,15 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python priorite_sorties.py || echo "Priorité sorties en échec — le site continue sans elle ce passage."
 
+      # Nouvelles séries sourcées (02/01) : les fiches TVmaze manquantes
+      # (Eşref Rüya, Veliaht, classiques…) entrent au catalogue AVANT le
+      # passage normal, pour que la découverte rattache leurs épisodes
+      # officiels dès ce passage — et les sous-titres nouveautés ensuite.
+      - name: Nouvelles séries (fiches sourcées au catalogue)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python nouvelles_series.py || echo "Nouvelles séries en échec — le site continue sans elles ce passage."
+
       - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
         env:
           PYTHONUNBUFFERED: "1"
@@ -64,9 +73,9 @@ jobs:
         run: |
           python -m pip install -q faster-whisper imageio-ffmpeg || true
           if [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python extract_subtitles.py --limit 150 --max-chars 1200000 --max-whisper 2 || echo "Sous-titres (gros passage quotidien) en échec — le site continue sans eux ce passage."
+            python extract_subtitles.py --limit 400 --max-chars 6000000 --max-whisper 3 || echo "Sous-titres (gros passage quotidien) en échec — le site continue sans eux ce passage."
           else
-            python extract_subtitles.py --limit 25 --max-chars 250000 --max-whisper 1 || echo "Sous-titres en échec — le site continue sans eux ce passage."
+            python extract_subtitles.py --limit 80 --max-chars 1500000 --max-whisper 2 || echo "Sous-titres en échec — le site continue sans eux ce passage."
           fi
           git config user.name "Ma Minette Auto"
           git config user.email "auto@users.noreply.github.com"
@@ -159,6 +168,16 @@ jobs:
       # pour que le site en ligne reflète toutes les données du passage.
       - name: Chasseur d'infos (la totale sourcée, non bloquant)
         run: python chasseur_infos.py --max-acteurs 120 --max-series 80 || echo "Chasseur d'infos en échec — le site continue sans lui ce passage."
+      # Recherche élargie d'informations (02/01, demande proprio) : les
+      # vidéos restent sur les chaînes officielles, mais les fiches
+      # (résumé FR, casting, chaîne, affiche) se complètent depuis plusieurs
+      # sources publiques — TVmaze, Wikipédia FR/EN/TR, diffuseurs officiels,
+      # chaîne YouTube officielle — avant la génération finale du site.
+      - name: Recherche élargie (infos des fiches, multi-sources)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python recherche_elargie.py --max 25 || echo "Recherche élargie en échec — le site continue avec les fiches actuelles ce passage."
+
       - name: Génération finale du site (après tous les collecteurs, non bloquant)
         env:
           PYTHONUNBUFFERED: "1"
