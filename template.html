@@ -952,8 +952,131 @@ body.mm-light .sitefoot a{color:#87600F}
 .amag-sun{display:none!important}
 .amag-cover.hasreal .amag-sky,.amag-cover.hasreal .amag-init,.amag-cover.hasreal .amag-serielab{display:none!important}
 .amag-cover img.amag-real{opacity:1!important}
+/* mm-pers-v30 : cartes personnes avec vraie photo complete (contain + fond flou) */
+.mmpers-ph{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#1E1E1E;margin:0 0 2px}
+.mmpers-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.36) saturate(.85);transform:scale(1.12)}
+.mmcast-card img.mmpers-blur{display:none!important}
+.mmcast-card img.mmpers-real{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:contain;object-position:center;opacity:1!important;background:#141414}
+.mmcast-card span.mmpers-ph{width:100%!important;height:auto!important;border-radius:12px!important;background:#141414!important}
+/* mm-search-v31 : resultats groupes par type, vignettes, pilule de categorie */
+.mmsh-hint{color:var(--mut);font-size:14.5px;line-height:1.5;margin:14px 0 0}
+.mmsh-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mmsh-cat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;min-height:88px}
+.mmsh-catic{font-size:22px;line-height:1}
+.mmsh-cat b{font-size:16px;color:var(--txt);font-family:Fraunces,Georgia,serif}
+.mmsh-cat span:last-child{font-size:12.5px;color:var(--mut);line-height:1.4}
+.mmsh-sub{margin:22px 0 0;font-size:17px}
+.mmsh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mmsh-chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13.5px;font-weight:700}
+.mmsh-group{margin-top:20px}
+.mmsh-gt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);font-weight:900;margin:0 0 8px}
+.mmsh-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;text-decoration:none}
+.mmsh-thumb{flex:0 0 auto;width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1E1E1E;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;color:#FFF6EF}
+.mmsh-thumb.round{border-radius:50%}
+.mmsh-tt{flex:1;min-width:0;display:block}
+.mmsh-t{display:block;font-weight:750;font-size:15px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmsh-s{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmsh-pill{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:#141414;background:var(--acc2);padding:4px 8px;border-radius:999px}
+/* mm-bio-v32 : fiche personne complete pour fans (photo + roles + chiffres) */
+.mmbio-head{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:6px}
+.mmbio-ph{position:relative;display:block;flex:0 1 280px;width:100%;max-width:280px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#141414;border:1px solid var(--line)}
+.mmbio-real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.mmbio-phinit{display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:64px;font-weight:600;color:#FFF6EF;background:linear-gradient(150deg,#3D2C2C,#171717)}
+.mmbio-id{flex:1 1 260px;min-width:0}
+.mmbio-stats{display:flex;gap:10px;margin:14px 0}
+.mmbio-stat{flex:1;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.mmbio-stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--txt)}
+.mmbio-stat span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.mmbio-bio{font-size:16px;line-height:1.6}
+.mmbio-newrow{align-items:center}
+.mmbio-nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:750;font-size:14.5px;line-height:1.35;color:var(--txt)}
+/* mm-bio-tabs-v33 : barre d'onglets collee, acces direct sans rechargement */
+.mmbio-tabs{position:sticky;top:64px;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:var(--bg);scrollbar-width:none;margin-top:14px}
+.mmbio-tabs::-webkit-scrollbar{display:none}
+.mmbio-tab{flex:0 0 auto;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13.5px;font-weight:800}
+.mmbio-tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#bio-roles,#bio-musiques,#bio-journal,#bio-partenaires{scroll-margin-top:134px}
+.mmbio-oneline{color:var(--mut);font-size:13.5px;font-weight:700;margin:10px 0 2px}
+.mmbio-more{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;margin-top:2px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc2);font-size:13px;font-weight:800}
+.mmbio-roles .mmsh-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+/* mm-bio-futur-v34 : hero degrade futuriste feminin + onglets verre depoli */
+.mmbio-ph{padding:3px;background:linear-gradient(160deg,rgba(240,199,94,.95),rgba(200,16,46,.8) 55%,rgba(94,12,34,.95))}
+.mmbio-real{inset:3px!important;border-radius:13px;background:#141414}
+body.mm-light .mmbio-ph{background:linear-gradient(160deg,#D9A93C,#C8102E 60%,#7F1D1D)}
+.mmbio-id h1{font-style:italic}
+.mmbio-tabs{background:rgba(18,18,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.mm-light .mmbio-tabs{background:rgba(255,249,243,.82)}
+.mmbio-rum{background:#C8102E!important;color:#fff!important}
+.mmbio-ex{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic}
+#bio-privee{scroll-margin-top:134px}
+.mmpers-phinit{display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:600;color:#FFF6EF;background:linear-gradient(150deg,#3D2C2C,#171717)}
 </style>
-</head>
+<style>
+/* mm-chaines-v35 : cartes chaines compactes, mosaique d'affiches reelles */
+.mmch-card{display:block;background:#1E1E1E;border:1px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.mmch-card:focus-visible{outline:2px solid rgba(217,169,60,.7);outline-offset:2px}
+.mmch-mos{display:flex;gap:2px;background:#141414;aspect-ratio:2/1}
+.mmch-mos img{flex:1;min-width:0;width:100%;height:100%;object-fit:contain;background:#141414;opacity:1}
+.mmch-init{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;width:100%;font-family:Fraunces,serif;font-size:44px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#E5192B,#8f0d1d)}
+.mmch-name{display:block;padding:10px 12px 0;font-weight:750;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmch-meta{display:block;padding:2px 12px 12px;color:#B5B5B5;font-size:13px}
+</style><style>
+/* mm-musiques-v36 : cartes compactes sans vide, affiches entieres */
+.mmus-grid{align-items:start}
+.mmus-card img{object-fit:contain;background:#141414}
+.mmus-card .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;font-size:15px}
+.mmus-card .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style><style>
+/* mm-musiques-v37 : accueil facon plateforme musicale (rail + liste) */
+.mmus37-sec{font-size:17px;font-weight:800;margin:22px 0 10px}
+.mmus37-rail{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.mmus37-rail::-webkit-scrollbar{display:none}
+.mmus37-card{flex:0 0 124px;text-decoration:none;color:var(--txt);-webkit-tap-highlight-color:transparent}
+.mmus37-card img{width:100%;aspect-ratio:1;object-fit:contain;background:#141414;border-radius:10px;display:block}
+.mmus37-init{display:flex;aspect-ratio:1;border-radius:10px;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:40px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#E5192B,#8f0d1d)}
+.mmus37-t{display:block;margin-top:8px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmus37-m{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mmus37-rows{display:flex;flex-direction:column}
+.mmus37-row{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);-webkit-tap-highlight-color:transparent}
+.mmus37-row:last-child{border-bottom:0}
+.mmus37-row img{flex:0 0 auto;width:52px;height:52px;border-radius:8px;object-fit:contain;background:#141414}
+.mmus37-init2{flex:0 0 auto;width:52px;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:24px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#E5192B,#8f0d1d)}
+.mmus37-tt{flex:1;min-width:0}
+.mmus37-t2{display:block;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmus37-m2{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mmus37-chev{flex:0 0 auto;color:var(--mut);font-size:22px;line-height:1}
+</style><style>
+/* mm-musiques-v38 : clip officiel en tete de page album */
+.mmus38-clip{margin:18px 0 6px}
+.mmus38-capt{margin:10px 2px 0;color:var(--mut);font-size:13.5px}
+.mmus38-capt a{color:var(--acc2);font-weight:700;text-decoration:none}
+</style><style>
+/* mm-actu-v39 : liste compacte et effets modernes */
+.mmact39-chips{position:sticky;top:64px;z-index:20;padding:10px 0;background:rgba(18,18,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.mm-light .mmact39-chips{background:rgba(255,249,243,.82)}
+.mmact39-hero{display:flex;align-items:stretch;text-decoration:none}
+.mmact39-hero .amag-cover{flex:0 0 42%;aspect-ratio:auto;min-height:148px}
+.mmact39-hero .amag-herobody{flex:1;min-width:0;padding:14px 14px 14px 16px;display:flex;flex-direction:column}
+.mmact39-hero .amag-htitle{font-size:19px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mmact39-hero .amag-readbtn{align-self:flex-start;margin-top:auto}
+.mmact39-hero .amag-badge{left:10px;top:10px}
+.mmact39-list{display:flex;flex-direction:column;margin-top:12px}
+.mmact39-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);-webkit-tap-highlight-color:transparent}
+.mmact39-row:active{background:rgba(255,255,255,.04)}
+.mmact39-row .amag-cover{flex:0 0 92px;width:92px;aspect-ratio:4/3;border-radius:10px}
+.mmact39-row .amag-cover img.amag-real,.mmact39-hero .amag-cover img.amag-real{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.mmact39-row:active .amag-cover img.amag-real,.mmact39-hero:active .amag-cover img.amag-real{transform:scale(1.05)}
+.mmact39-tx{flex:1;min-width:0;display:block}
+.mmact39-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.35}
+.mmact39-meta{display:block;margin-top:3px;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmact39-fr{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#141414;background:var(--acc2);border-radius:999px;padding:3px 7px}
+.mmact39-chev{flex:0 0 auto;color:var(--mut);font-size:20px;line-height:1}
+.mmact39-rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.mmact39-rv.in{opacity:1;transform:none}
+.mmact39-row .amag-cover,.mmact39-hero .amag-cover{background:linear-gradient(110deg,#17181d 40%,#23242c 50%,#17181d 60%);background-size:200% 100%;animation:mm39shimmer 2.2s linear infinite}
+@keyframes mm39shimmer{from{background-position:120% 0}to{background-position:-80% 0}}
+@media (prefers-reduced-motion:reduce){.mmact39-rv{opacity:1;transform:none;transition:none}.mmact39-row .amag-cover,.mmact39-hero .amag-cover{animation:none}}
+</style></head>
 <body><div class="intro" id="introLayer">
       <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
       <button type="button" class="skip" id="skipBtn">Passer ›</button>
@@ -1409,7 +1532,8 @@ function renderDetail(id){
   var _frn=list.filter(function(e){return hasFR(e);}).length;
   var casting=Array.isArray(s.casting)?s.casting.join(', '):(s.casting||'');
   var _noms=_castingNoms(s);
-    var _castHtml=_noms.length?'<h2 class="mmsec">Casting</h2><p class="mmsub">Les visages de la série — touche une personne pour ouvrir sa fiche.</p><div class="mmcastrow">'+_noms.map(function(nm){ var _aa=null; try{_aa=_acteurDe(nm);}catch(e){} var _av=_aa&&_aa.photo?'<img src="'+esc(_aa.photo)+'" alt="">':'<span>'+esc(nm.charAt(0))+'</span>'; return '<a class="mmcast-card" href="#/acteur/'+encodeURIComponent(_aa&&_aa.nom?_aa.nom:nm)+'">'+_av+'<span class="mmcast-name">'+esc(_aa&&_aa.nom?_aa.nom:nm)+'</span><span class="mmcast-go">Sa fiche →</span></a>'; }).join('')+'</div>':'';
+    var _rolesMap={}; try{ (Array.isArray(s.casting)?s.casting:String(s.casting||'').split(',')).forEach(function(it){ var m=String(it).match(/^\s*(.+?)\s*\(([^)]+)\)\s*$/); if(m) _rolesMap[_mm9Norm(_mm9CleanNom(m[1]))]=m[2]; }); }catch(e){}
+    var _castHtml=_noms.length?'<h2 class="mmsec">Casting</h2><p class="mmsub">Les visages de la série — touche une personne pour ouvrir sa fiche complète.</p><div class="mmcastrow">'+_noms.map(function(nm){ return _mm9CartePersonne(nm, _rolesMap[_mm9Norm(nm)]||''); }).join('')+'</div>':'';
     var _liees=(typeof ACTUS3!=='undefined'?(ACTUS3||[]).filter(function(a){ if(a.series===id) return true; var nt=_mm9Norm(s.titre); if(_mm9Norm(a.serie_titre)===nt) return true; var tt=_mm9Norm((a.titreFr||'')+' '+(a.titre||'')+' '+((a.texteFr||[]).join(' '))); return !!nt&&tt.indexOf(nt)>=0; }):[]);
     var _actusHtml=_liees.length?'<h2 class="mmsec">Dans le journal</h2><p class="mmsub">Les articles qui parlent de cette série.</p><div class="grid">'+_liees.map(_actuCard).join('')+'</div>':'';
     var _mm9MemeChaine=s.chaine?SERIES3.filter(function(o){ return o.id!==id&&_mm9Norm(_mm9CanonChaine(o.chaine))===_mm9Norm(_mm9CanonChaine(s.chaine)); }):[];
@@ -2236,19 +2360,50 @@ function searchResults(q){
   return SERIES3.filter(s=>JSON.stringify([s.titre,s.titre_fr,s.titre_en,s.chaine,s.genre,s.casting,s.annees]).toLowerCase().indexOf(q)>=0);
 }
 function renderRecherche(){
-  app.innerHTML='<div class="wrap"><div class="mmtype" data-t="actu"><i></i>RECHERCHE</div><h1>Recherche</h1><input class="searchbox" id="q" type="search" placeholder="Une série, un acteur, une chaîne…" autocomplete="off">'+
-    '<div class="chiprow"><button type="button" class="fchip" id="mmFrChip" aria-pressed="false">🇫🇷 Français uniquement</button></div>'+
-    '<div id="res" style="margin-top:18px"></div></div>';
+  app.innerHTML='<div class="wrap"><div class="mmtype" data-t="actu"><i></i>RECHERCHE</div><h1>Recherche</h1><input class="searchbox" id="q" type="search" placeholder="Un titre, un acteur, une musique…" autocomplete="off"><div id="res"></div></div>';
   var input=document.getElementById('q'); var res=document.getElementById('res');
-  var frOnly=false; var chip=document.getElementById('mmFrChip');
-  function draw(){
-    var list=searchResults(input.value.trim());
-    if(frOnly) list=list.filter(seriesFR);
-    res.innerHTML=list.length?'<div class="grid">'+list.map(s=>card(s,badgeOf(s))).join('')+'</div>':'<div class="empty">Aucun résultat.</div>';
+  function N(s){ return (window._mm9Norm?_mm9Norm(s):String(s||'').toLowerCase()); }
+  function row(href,thumb,title,sub,pill,round){
+    var th=thumb?'<img class="mmsh-thumb'+(round?' round':'')+'" loading="lazy" src="'+esc(thumb)+'" alt="">':'<span class="mmsh-thumb'+(round?' round':'')+'">'+esc((title||'?').charAt(0).toUpperCase())+'</span>';
+    return '<a class="mmsh-row" href="'+href+'">'+th+'<span class="mmsh-tt"><span class="mmsh-t">'+esc(title)+'</span>'+(sub?'<span class="mmsh-s">'+esc(sub)+'</span>':'')+'</span><span class="mmsh-pill">'+pill+'</span></a>';
   }
-  if(chip) chip.addEventListener('click',function(){ frOnly=!frOnly; chip.setAttribute('aria-pressed',frOnly?'true':'false'); draw(); });
+  function group(lab,items){ return items.length?'<div class="mmsh-group"><div class="mmsh-gt">'+lab+'</div>'+items.join('')+'</div>':''; }
+  function draw(){
+    var q=input.value.trim(); var nq=N(q);
+    if(!nq){
+      var chips=SERIES3.slice(0,8).map(function(s){ return '<button type="button" class="mmsh-chip" data-q="'+esc(s.titre)+'">'+esc(s.titre)+'</button>'; }).join('');
+      res.innerHTML='<p class="mmsh-hint">Tu cherches une série, un visage, une musique ou un article ? Commence à écrire, je trie pour toi.</p>'
+        +'<div class="mmsh-cats">'
+        +'<a class="mmsh-cat" href="#/series"><span class="mmsh-catic">🎬</span><b>Séries</b><span>Toutes les séries turques</span></a>'
+        +'<a class="mmsh-cat" href="#/personnes"><span class="mmsh-catic">👤</span><b>Biographies</b><span>Acteurs et visages</span></a>'
+        +'<a class="mmsh-cat" href="#/musiques"><span class="mmsh-catic">🎵</span><b>Musiques</b><span>Aperçus et clips des séries</span></a>'
+        +'<a class="mmsh-cat" href="#/actualites"><span class="mmsh-catic">📰</span><b>Actualités</b><span>Le journal en français</span></a>'
+        +'</div><h2 class="mmsh-sub">Recherches fréquentes</h2><div class="mmsh-chips">'+chips+'</div>';
+      res.querySelectorAll('[data-q]').forEach(function(b){ b.addEventListener('click',function(){ input.value=b.getAttribute('data-q'); draw(); try{input.focus({preventScroll:true});}catch(e){} }); });
+      return;
+    }
+    var gS=[],gA=[],gM=[],gT=[],gC=[];
+    SERIES3.filter(function(s){ return N(s.titre).indexOf(nq)>=0||N(s.titre_fr).indexOf(nq)>=0||N(s.titre_en).indexOf(nq)>=0; }).slice(0,5).forEach(function(s){
+      gS.push(row('#/serie/'+encodeURIComponent(s.id), s.affiche||'', s.titre, [s.titre_fr&&s.titre_fr!==s.titre?s.titre_fr:'', s.annees||'', s.chaine||''].filter(Boolean).join(' · '), 'SÉRIE', false));
+    });
+    ACTEURS3.filter(function(a){ return a.nom&&N(a.nom).indexOf(nq)>=0; }).slice(0,5).forEach(function(a){
+      gA.push(row('#/acteur/'+encodeURIComponent(a.nom), a.photo||'', a.nom, 'Voir sa fiche complète', 'BIO', true));
+    });
+    var MO=window.MUSIQUES3||{};
+    Object.keys(MO).forEach(function(slug){ if(gM.length>=5) return; var e=MO[slug]; if(!e) return;
+      (e.albums||[]).forEach(function(al){ (al.titres||[]).forEach(function(t){ if(gM.length>=5) return;
+        if(N(t.titre).indexOf(nq)>=0||N(t.artiste).indexOf(nq)>=0||N(e.titre).indexOf(nq)>=0)
+          gM.push(row('#/musique/'+encodeURIComponent(slug), t.pochette||al.pochette||e.affiche||'', t.titre, (t.artiste?t.artiste+' · ':'')+(e.titre||slug), 'MUSIQUE', false));
+      }); });
+    });
+    ACTUS3.forEach(function(a,idx){ if(gT.length>=5) return; if(N(a.titreFr||a.titre).indexOf(nq)>=0)
+      gT.push(row('#/actu/'+idx, _actuAffiche(a), a.titreFr||a.titre||'Article', 'Lire dans le journal', 'ARTICLE', false)); });
+    var seen={}; SERIES3.forEach(function(s){ var c=(s.chaine||'').trim(); if(c&&!seen[c]&&N(c).indexOf(nq)>=0){ seen[c]=1; if(gC.length<3) gC.push(row('#/chaine/'+encodeURIComponent(c),'',c,'Les séries de cette chaîne','CHAÎNE',false)); } });
+    var html=group('Séries',gS)+group('Biographies',gA)+group('Musiques',gM)+group('Articles du journal',gT)+group('Chaînes',gC);
+    res.innerHTML=html||('<div class="empty">Aucun résultat pour « '+esc(q)+' ».<br>Essaie un autre mot — titre, acteur, musique…</div>');
+  }
   input.addEventListener('input',draw); draw();
-  setTimeout(()=>{try{input.focus({preventScroll:true});}catch(e){}},30);
+  setTimeout(function(){ try{ input.focus({preventScroll:true}); }catch(e){} },30);
 }
 /* ---------- OUTILS : STUDIO SOUS-TITRES (navigateur) + ROBOT PAR LIEN ---------- */
 var stVideoFile=null, stTranscriber=null, stSourceLang="";
@@ -2493,11 +2648,11 @@ function renderOutils(){
  
 }
 
-function _actuAffiche(a){   try{ var mp=window.MM_ACTU_IMGS||{}; var key=a.titreFr||a.titre||''; if(mp[key]) return mp[key];   var blob=key+' '+(a.titre||'')+' '+((a.texteFr||'')+''); var cast=(a.acteurs&&a.acteurs.length)?a.acteurs:[];   for(var j=0;j<ACTEURS3.length;j++){ var nm=ACTEURS3[j].nom; if(nm&&(cast.indexOf(nm)>=0||blob.indexOf(nm)>=0)&&ACTEURS3[j].photo) return ACTEURS3[j].photo; } }catch(e){}   if(a.series&&byId[a.series]&&byId[a.series].affiche) return byId[a.series].affiche;   if(a.acteurs&&a.acteurs.length){ for(var i=0;i<SERIES3.length;i++){ if(_castingNoms(SERIES3[i]).indexOf(a.acteurs[0])>=0&&SERIES3[i].affiche) return SERIES3[i].affiche; } }   return ''; }
-function _actuCard(a){
+function _actuAffiche(a){   try{ var mp=window.MM_ACTU_IMGS||{}; var key=a.titreFr||a.titre||''; if(mp[key]) return mp[key]; if(a.titre&&mp[a.titre]) return mp[a.titre];   var blob=key+' '+(a.titre||'')+' '+((a.texteFr||'')+''); var cast=(a.acteurs&&a.acteurs.length)?a.acteurs:[];   for(var j=0;j<ACTEURS3.length;j++){ var nm=ACTEURS3[j].nom; if(nm&&(cast.indexOf(nm)>=0||blob.indexOf(nm)>=0)&&ACTEURS3[j].photo) return ACTEURS3[j].photo; } }catch(e){}   if(a.series&&byId[a.series]&&byId[a.series].affiche) return byId[a.series].affiche;   if(a.acteurs&&a.acteurs.length){ for(var i=0;i<SERIES3.length;i++){ if(_castingNoms(SERIES3[i]).indexOf(a.acteurs[0])>=0&&SERIES3[i].affiche) return SERIES3[i].affiche; } }   return ''; }
+function _actuRepli(a){ try{ if(a.series&&byId[a.series]&&byId[a.series].affiche) return byId[a.series].affiche; if(a.serie_titre){ var _nt=_mm9Norm(a.serie_titre); for(var m=0;m<SERIES3.length;m++){ if((_mm9Norm(SERIES3[m].titre)===_nt||_mm9Norm(SERIES3[m].titre_fr||'')===_nt)&&SERIES3[m].affiche) return SERIES3[m].affiche; } } if(a.acteurs&&a.acteurs.length){ var _na=_mm9Norm(a.acteurs[0]); for(var k2=0;k2<ACTEURS3.length;k2++){ if(ACTEURS3[k2].nom&&_mm9Norm(ACTEURS3[k2].nom)===_na&&ACTEURS3[k2].photo) return ACTEURS3[k2].photo; } } }catch(e){} return ''; } function _actuCard(a){
   var idx=(ACTUS3||[]).indexOf(a);
   var affiche=_actuAffiche(a);
-  var visuel=affiche?'<img loading="lazy" src="'+esc(affiche)+'" alt="">':'<span class="actu-initiale">'+esc((a.titreFr||a.titre||'A').charAt(0))+'</span>';
+  var _rep=_actuRepli(a); var visuel=affiche?'<img loading="lazy" src="'+esc(affiche)+'" alt=""'+((_rep&&_rep!==affiche)?' onerror="this.onerror=null;this.src=&quot;'+esc(_rep)+'&quot;"':'')+'>':'<span class="actu-initiale">'+esc((a.titreFr||a.titre||'A').charAt(0))+'</span>';
   var badge=a.categorie==='rumeur'?'<span class="badge actu-badge rum">RUMEUR · NON CONFIRMÉE</span>':'';
   return '<a class="card actu-card ovl" href="#/actu/'+idx+'"><div class="poster actu-poster" style="background:'+esc(a.couleur||'linear-gradient(150deg,#2C2C2C,#121212)')+'">'+visuel+badge+'<span class="ptitre">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</span></div></a>';
 }
@@ -2510,17 +2665,17 @@ function _amagCover(a,hero){
   var init=esc(((a.serie_titre||a.titreFr||'M')+'').charAt(0).toUpperCase());
   var lab=esc(a.serie_titre||'Ma Minette');
   var badge=a.categorie==='rumeur'?'<span class="amag-badge rum">Rumeur · non confirmée</span>':(hero?'<span class="amag-badge">🔥 À la une</span>':'');
-  var real=affiche?'<img class="amag-blur" loading="lazy" src="'+esc(affiche)+'" alt="" aria-hidden="true"><img class="amag-real" loading="lazy" src="'+esc(affiche)+'" alt=""><span class="amag-veil"></span>':'';
+  var _rep=_actuRepli(a); var real=affiche?'<img class="amag-blur" loading="lazy" src="'+esc(affiche)+'" alt="" aria-hidden="true" onerror="this.style.display=&quot;none&quot;"><img class="amag-real" loading="lazy" src="'+esc(affiche)+'" alt=""'+((_rep&&_rep!==affiche)?' onerror="this.onerror=null;this.src=&quot;'+esc(_rep)+'&quot;"':'')+'><span class="amag-veil"></span>':'';
   return '<div class="amag-cover'+(affiche?' hasreal':'')+'" style="background:'+esc(a.couleur||'linear-gradient(150deg,#2C2C2C,#121212)')+'">'+real+badge+'<span class="amag-sun"></span>'+_AMAG_SKY+'<span class="amag-init">'+init+'</span><span class="amag-serielab">'+lab+'</span></div>';
 }
 function _amagCard(a){
   var idx=(ACTUS3||[]).indexOf(a);
-  var fr=((a.texteFr&&a.texteFr.length)||a.resume)?'<span class="amag-frflag">🇫🇷 Texte FR sur le site</span>':'<span class="amag-frflag off">Texte FR en préparation</span>';
-  return '<a class="amag-card" href="#/actu/'+idx+'">'+_amagCover(a,false)+'<div class="amag-cbody"><h3 class="amag-ctitle">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</h3><div class="amag-meta">'+esc(_amagMeta(a))+'</div>'+fr+'</div></a>';
+  var fr=((a.texteFr&&a.texteFr.length)||a.resume)?'<span class="mmact39-fr">FR</span>':'';
+  return '<a class="mmact39-row mmact39-rv" href="#/actu/'+idx+'">'+_amagCover(a,false)+'<span class="mmact39-tx"><span class="mmact39-title">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</span><span class="mmact39-meta">'+esc(_amagMeta(a))+'</span></span>'+fr+'<span class="mmact39-chev">›</span></a>';
 }
 function _amagHero(a){
   var idx=(ACTUS3||[]).indexOf(a);
-  return '<a class="amag-hero" href="#/actu/'+idx+'">'+_amagCover(a,true)+'<div class="amag-herobody"><div class="amag-meta">'+esc(_amagMeta(a))+'</div><h2 class="amag-htitle">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</h2><span class="amag-readbtn">Lire en français →</span></div></a>';
+  return '<a class="amag-hero mmact39-hero mmact39-rv" href="#/actu/'+idx+'">'+_amagCover(a,true)+'<div class="amag-herobody"><div class="amag-meta">'+esc(_amagMeta(a))+'</div><h2 class="amag-htitle">'+esc(a.titreFr||a.titre||'Actu Ma Minette')+'</h2><span class="amag-readbtn">Lire en français →</span></div></a>';
 }
 function renderActuDetail(idx){
   var a=(ACTUS3||[])[parseInt(idx,10)];
@@ -2543,6 +2698,8 @@ function renderActuDetail(idx){
   var _srel=(a.series&&byId[a.series])?byId[a.series]:null;
   if(!_srel&&a.serie_titre){ var _nt=_mm9Norm(a.serie_titre); SERIES3.forEach(function(o){ if(!_srel&&_mm9Norm(o.titre)===_nt) _srel=o; }); }
   if(_srel){ html+='<div class="mmrel"><span class="mmrel-thumb">'+(_srel.affiche?'<img src="'+esc(_srel.affiche)+'" alt="">':'<span class="mmrel-init">'+esc((_srel.titre||'?').charAt(0))+'</span>')+'</span><span class="mmrel-txt"><span class="mmrel-k">SÉRIE CONCERNÉE</span><span class="mmrel-t">'+esc(a.serie_titre||_srel.titre||'')+'</span></span><a class="btn dark" href="#/serie/'+esc(_srel.id)+'">Voir la fiche →</a></div>'; }
+  if(_srel&&window.MUSIQUES3&&window.MUSIQUES3[_srel.id]){ var _mu=window.MUSIQUES3[_srel.id]; var _nb=0,_nc=0,_poch=''; (_mu.albums||[]).forEach(function(al){ if(!_poch&&al.pochette) _poch=al.pochette; (al.titres||[]).forEach(function(t){ _nb++; if(t.clip) _nc++; }); });
+    html+='<h2 class="mmsec">Les musiques de cette série</h2><p class="mmsub">La bande-son officielle — aperçus 30 s et clips intégrés.</p><a class="mmsh-row" href="#/musique/'+encodeURIComponent(_srel.id)+'">'+(_poch?'<img class="mmsh-thumb" loading="lazy" src="'+esc(_poch)+'" alt="">':'<span class="mmsh-thumb">🎵</span>')+'<span class="mmsh-tt"><span class="mmsh-t">'+esc(_srel.titre)+' — la musique</span><span class="mmsh-s">'+_nb+' titre(s)'+(_nc?(' · '+_nc+' clip(s)'):'')+'</span></span><span class="mmsh-pill">'+(_nc?'🎬 CLIP':'ÉCOUTER')+'</span></a>'; }
   if(a.acteurs&&a.acteurs.length){ html+='<h2 class="mmsec">Les personnes citées</h2><p class="mmsub">Leur fiche complète — séries, articles et partenaires à l’écran.</p><div class="mmcastrow">'+a.acteurs.map(function(nm){ return _mm9CartePersonne(nm,''); }).join('')+'</div>'; }
   var _mm9Idx=parseInt(idx,10);
   var _memeSujet=(ACTUS3||[]).filter(function(x,i){ if(i===_mm9Idx) return false; if(a.series&&x.series===a.series) return true; if(_srel&&x.series===_srel.id) return true; var xa=x.acteurs||[]; return xa.some(function(nm){ return (a.acteurs||[]).some(function(m){ return _mm9Norm(m)===_mm9Norm(nm); }); }); }).slice(0,6);
@@ -2562,13 +2719,14 @@ function renderActualites(){
   var rums=(ACTUS3||[]).filter(function(a){return a.categorie==='rumeur';});
   var list=_amagFilter==='rumeur'?rums:actus;
   var html='<div class="wrap"><div class="amag-kicker">Le journal de la communauté</div><h1 class="amag-pagetitle">Actualités</h1><p class="amag-sub">Les nouvelles des séries turques, traduites et lues en français ici même — toujours avec la source et la date.</p>';
-  html+='<div class="amag-chips"><button type="button" class="amag-chip'+(_amagFilter==='actu'?' on':'')+'" data-amag-chip="actu">Actualités<span class="n">'+actus.length+'</span></button><button type="button" class="amag-chip rum'+(_amagFilter==='rumeur'?' on':'')+'" data-amag-chip="rumeur">Rumeurs & People<span class="n">'+rums.length+'</span></button></div>';
+  html+='<div class="amag-chips mmact39-chips"><button type="button" class="amag-chip'+(_amagFilter==='actu'?' on':'')+'" data-amag-chip="actu">Actualités<span class="n">'+actus.length+'</span></button><button type="button" class="amag-chip rum'+(_amagFilter==='rumeur'?' on':'')+'" data-amag-chip="rumeur">Rumeurs & People<span class="n">'+rums.length+'</span></button></div>';
   if(_amagFilter==='rumeur'&&rums.length) html+='<p class="amag-sub" style="margin-top:-8px">Magazine people : toujours sourcé et daté, clairement indiqué non confirmé. Aucune rumeur inventée.</p>';
-  if(list.length){ html+=_amagHero(list[0]); if(list.length>1) html+='<div class="amag-grid">'+list.slice(1).map(_amagCard).join('')+'</div>'; }
+  if(list.length){ html+=_amagHero(list[0]); if(list.length>1) html+='<div class="mmact39-list">'+list.slice(1).map(_amagCard).join('')+'</div>'; }
   else html+='<p class="amag-sub">Aucun article pour le moment. Le robot ira chercher les prochaines aux sources validées.</p>';
   if(_amagFilter==='actu'&&list.length){ var _mm9Vis={}; (ACTUS3||[]).forEach(function(a){ (a.acteurs||[]).forEach(function(nm){ var c=_mm9CleanNom(nm); var k=_mm9Norm(c); if(k&&!_mm9Vis[k]) _mm9Vis[k]=c; }); }); var _mm9Vl=Object.keys(_mm9Vis).sort().map(function(k){ return _mm9Vis[k]; }); if(_mm9Vl.length){ html+='<h2 class="mmsec">Les visages du journal</h2><p class="mmsub">Les personnes des articles ci-dessus — touche un visage pour ouvrir sa fiche complète.</p><div class="mmcastrow">'+_mm9Vl.map(function(nm){ return _mm9CartePersonne(nm,''); }).join('')+'</div><p class="mmsub"><a href="#/personnes">Annuaire complet des personnes →</a> · <a href="#/chaines">Les chaînes →</a></p>'; } }
   html+='</div>'; app.innerHTML=html;
   app.querySelectorAll('[data-amag-chip]').forEach(function(b){ b.addEventListener('click',function(){ _amagFilter=b.getAttribute('data-amag-chip'); renderActualites(); }); });
+  if(window.IntersectionObserver){ var _io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); _io.unobserve(en.target); } }); },{threshold:.08}); app.querySelectorAll('.mmact39-rv').forEach(function(el){ _io.observe(el); }); }
 }
 function _normNom(s){ return String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim(); }
 function _acteurDe(nom){ var r=null; (ACTEURS3||[]).forEach(function(a){ if(_normNom(a.nom)===_normNom(nom)) r=a; }); return r; }
@@ -2581,7 +2739,7 @@ function _mm9TxtArticle(a){ return _mm9Norm([a&&a.titreFr,a&&a.titre,a&&a.serie_
 var _mm9ArtCache=null;
 function _mm9ArtTxts(){ if(_mm9ArtCache) return _mm9ArtCache; _mm9ArtCache=(ACTUS3||[]).map(function(a){ return _mm9TxtArticle(a); }); return _mm9ArtCache; }
 function _mm9ArticlesPour(nom){ var n=_mm9Norm(nom); var prenom=n.split(' ')[0]||''; var txts=_mm9ArtTxts(); var reP=null; if(prenom.length>=4){ try{ reP=new RegExp('(^|[^a-z0-9])'+prenom.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)'); }catch(e){ reP=null; } } return (ACTUS3||[]).filter(function(a,i){ var t=txts[i]||''; if(n&&t.indexOf(n)>=0) return true; if(reP&&reP.test(t)) return true; return false; }); }
-function _mm9CartePersonne(nm, metaTxt){ var aa=null; try{ aa=_acteurDe(nm); }catch(e){} var canon=aa&&aa.nom?_mm9CleanNom(aa.nom):_mm9CleanNom(nm); var av=aa&&aa.photo?'<img src="'+esc(aa.photo)+'" alt="">':'<span>'+esc(canon.charAt(0))+'</span>'; return '<a class="mmcast-card" href="#/acteur/'+encodeURIComponent(canon)+'">'+av+'<span class="mmcast-name">'+esc(canon)+'</span>'+(metaTxt?'<span class="mm9-pmeta">'+esc(metaTxt)+'</span>':'<span class="mmcast-go">Sa fiche →</span>')+'</a>'; }
+function _mm9CartePersonne(nm, metaTxt){ var aa=null; try{ aa=_acteurDe(nm); }catch(e){} var canon=aa&&aa.nom?_mm9CleanNom(aa.nom):_mm9CleanNom(nm); var av=aa&&aa.photo?'<span class="mmpers-ph"><img class="mmpers-blur" loading="lazy" src="'+esc(aa.photo)+'" alt="" aria-hidden="true"><img class="mmpers-real" loading="lazy" src="'+esc(aa.photo)+'" alt=""></span>':'<span class="mmpers-ph mmpers-phinit"><span>'+esc(canon.charAt(0))+'</span></span>'; return '<a class="mmcast-card" href="#/acteur/'+encodeURIComponent(canon)+'">'+av+'<span class="mmcast-name">'+esc(canon)+'</span>'+(metaTxt?'<span class="mm9-pmeta">'+esc(metaTxt)+'</span>':'<span class="mmcast-go">Sa fiche →</span>')+'</a>'; }
 function renderActeur(nom){
   nom=decodeURIComponent(nom||''); if(!nom) nom='Acteur';
   var cle=_mm9Norm(nom);
@@ -2590,25 +2748,81 @@ function renderActeur(nom){
   var oeuvres=SERIES3.filter(function(s){ return _castingNoms(s).some(function(n){ return _mm9Norm(n)===cle; }); });
   var proches=(PROCH3||[]).filter(function(x){ return (x.casting_connu||[]).some(function(n){ return _mm9Norm(_mm9CleanNom(n))===cle; }); });
   var news=_mm9ArticlesPour(nomAffiche);
-  var _comp={}; oeuvres.forEach(function(s){ _castingNoms(s).forEach(function(n){ var k=_mm9Norm(n); if(k===cle||!k) return; if(!_comp[k]) _comp[k]={nom:_mm9CleanNom(n),c:0}; _comp[k].c++; }); });
+  var _motsCoeur=/copain|petit.?ami|fianc|mariage|épouse|epouse|amoureux|en couple|relation|sépar|divorc|célibataire|vie privée|enceinte|grossesse/i;
+  var privees=news.filter(function(a){ var blob=(a.titreFr||'')+' '+((a.texteFr||[]).join(' '))+' '+(a.resume||''); return _motsCoeur.test(blob); });
+  function _extrait(a){ var txts=(a.texteFr&&a.texteFr.length)?a.texteFr:(a.resume?[a.resume]:[]); for(var i=0;i<txts.length;i++){ var ps=String(txts[i]).split(/\.(?=\s)/); for(var j=0;j<ps.length;j++){ if(_motsCoeur.test(ps[j])) return ps[j].trim().slice(0,180); } } return ''; }
+  var _comp={}, roles=[];
+  oeuvres.forEach(function(s){
+    var _raw=[]; try{ _raw=Array.isArray(s.casting)?s.casting:String(s.casting||'').split(','); }catch(e){}
+    var _role='';
+    _raw.forEach(function(it){ var m=String(it).match(/^\s*(.+?)\s*\(([^)]+)\)\s*$/); var nm=m?m[1]:String(it); if(_mm9Norm(_mm9CleanNom(nm))===cle&&m) _role=m[2]; });
+    roles.push({serie:s, role:_role});
+    _castingNoms(s).forEach(function(n){ var k=_mm9Norm(n); if(k===cle||!k) return; if(!_comp[k]) _comp[k]={nom:_mm9CleanNom(n),c:0,series:[]}; _comp[k].c++; if(_comp[k].series.indexOf(s.titre)<0) _comp[k].series.push(s.titre); });
+  });
   var partenaires=Object.keys(_comp).map(function(k){ return _comp[k]; }).sort(function(a,b){ return b.c-a.c||String(a.nom).localeCompare(String(b.nom),'fr'); }).slice(0,14);
-  var html='<div class="wrap">';
-  var _photo=_a&&_a.photo?'<img class="acteur-photo" src="'+esc(_a.photo)+'" alt="'+esc(nomAffiche)+'">':'<div class="acteur-photo-ph">'+esc(nomAffiche.charAt(0))+'</div>';
+  var MO=window.MUSIQUES3||{};
+  var musiques=oeuvres.filter(function(s){ return MO[s.id]; });
+  function ligne(href,thumb,title,sub,pill,round){
+    var th=thumb?'<img class="mmsh-thumb'+(round?' round':'')+'" loading="lazy" src="'+esc(thumb)+'" alt="">':'<span class="mmsh-thumb'+(round?' round':'')+'">'+esc((title||'?').charAt(0).toUpperCase())+'</span>';
+    return '<a class="mmsh-row" href="'+href+'">'+th+'<span class="mmsh-tt"><span class="mmsh-t">'+esc(title)+'</span>'+(sub?'<span class="mmsh-s">'+esc(sub)+'</span>':'')+'</span>'+(pill?'<span class="mmsh-pill">'+pill+'</span>':'')+'</a>';
+  }
+  var html='<div class="wrap"><button class="backbtn" type="button" data-back>← Retour</button>';
+  var _photo=_a&&_a.photo?'<span class="mmbio-ph"><img class="mmbio-real" loading="lazy" src="'+esc(_a.photo)+'" alt="'+esc(nomAffiche)+'"></span>':'<span class="mmbio-ph mmbio-phinit">'+esc(nomAffiche.charAt(0))+'</span>';
   var _paysMap={'Turkey':'Turquie','United States':'États-Unis','United Kingdom':'Royaume-Uni','Germany':'Allemagne','France':'France'};
   var _meta='';
-  if(_a&&_a.naissance){ var _mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']; var _d=String(_a.naissance).split('-'); if(_d.length===3&&_mois[parseInt(_d[1],10)-1]) _meta+='<span class="pill">🎂 Naissance : '+parseInt(_d[2],10)+' '+_mois[parseInt(_d[1],10)-1]+' '+_d[0]+'</span>'; }
+  if(_a&&_a.naissance){ var _mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']; var _d=String(_a.naissance).split('-'); if(_d.length===3&&_mois[parseInt(_d[1],10)-1]){ var _jr=parseInt(_d[2],10); var _fem=(_a.bio&&/actrice/i.test(_a.bio))?'Née':'Né'; _meta+='<span class="pill">🎂 '+_fem+' le '+(_jr===1?'1er':_jr)+' '+_mois[parseInt(_d[1],10)-1]+' '+_d[0]+'</span>'; } }
   if(_a&&_a.pays) _meta+='<span class="pill">'+esc(_paysMap[_a.pays]||_a.pays)+'</span>';
-  _meta+='<span class="pill">'+oeuvres.length+' série(s) au catalogue</span>';
-  if(news.length) _meta+='<span class="pill">'+news.length+' article(s) dans le journal</span>';
-  html+='<div class="acteur-head">'+_photo+'<div style="min-width:0"><div class="mmtype" data-t="personne"><i></i>PERSONNE</div><h1>'+esc(nomAffiche)+'</h1>'+(_meta?'<div class="meta">'+_meta+'</div>':'')+(_a&&_a.bio?'<p class="lead">'+esc(_a.bio)+'</p>':'')+(_a?'<p class="prochnote" style="font-size:12px">Fiche sourcée'+(_a.photo_source?(' · photo : '+esc(_a.photo_source)):'')+(_a.bio?(' · bio : '+(_a.bio_url?'<a href="'+esc(_a.bio_url)+'" target="_blank" rel="noopener">'+esc(_a.bio_source||'Wikipédia')+'</a>':esc(_a.bio_source||'Wikipédia'))):'')+(_a.maj?(' · mise à jour '+esc(_a.maj)):'')+'.</p>':'')+'</div></div>';
-  if(!_a){ html+='<div class="mm9-encadre"><h2>Fiche en construction</h2><p>Cette personne joue dans une série du catalogue ou dans les articles du journal, mais nous n’avons pas encore de portrait sourcé à afficher ici.</p><p>Le robot enrichira cette fiche dès qu’une source fiable (presse, chaîne, interview) fournira sa biographie et sa photo. En attendant, ses séries et ses articles sont ci-dessous — chaque carte mène à une vraie fiche.</p></div>'; }
-  if(oeuvres.length) html+='<h2 class="mmsec">Ses séries</h2><p class="mmsub">Sa filmographie — les séries présentes au catalogue Ma Minette.</p>'+row('',oeuvres);
-  else html+='<p class="lead">Aucune série au catalogue pour le moment — regarde ses articles ci-dessous, le robot ajoutera ses séries dès leur arrivée.</p>';
+  html+='<div class="mmbio-head">'+_photo+'<div class="mmbio-id"><div class="mmtype" data-t="personne"><i></i>PERSONNE</div><h1>'+esc(nomAffiche)+'</h1>'+(_meta?'<div class="meta">'+_meta+'</div>':'')
+    +'<p class="mmbio-oneline">'+oeuvres.length+' série(s) au catalogue'+(partenaires.length?(' · '+partenaires.length+' partenaires'):'')+(news.length?(' · '+news.length+' article(s) dans le journal'):'')+(musiques.length?(' · '+musiques.length+' avec musiques'):'')+'</p>'
+    +(_a&&_a.bio?'<p class="lead mmbio-bio">'+esc(_a.bio)+'</p>':'<p class="mmsub">Biographie en préparation — le robot l’ajoutera dès qu’une source fiable la fournira.</p>')
+    +(_a?'<p class="prochnote" style="font-size:12px">Fiche sourcée'+(_a.photo_source?(' · photo : '+esc(_a.photo_source)):'')+(_a.bio?(' · bio : '+(_a.bio_url?'<a href="'+esc(_a.bio_url)+'" target="_blank" rel="noopener">'+esc(_a.bio_source||'Wikipédia')+'</a>':esc(_a.bio_source||'Wikipédia'))):'')+(_a.maj?(' · mise à jour '+esc(_a.maj)):'')+'.</p>':'')
+    +'</div></div>';
+  if(!_a){ html+='<div class="mm9-encadre"><h2>Fiche en construction</h2><p>Cette personne joue dans une série du catalogue ou dans les articles du journal, mais nous n’avons pas encore de portrait sourcé à afficher ici. Le robot enrichira cette fiche dès qu’une source fiable fournira sa photo et sa biographie. En attendant, ses rôles, partenaires et articles sont ci-dessous.</p></div>'; }
+  var _tabs='<button type="button" class="mmbio-tab on" data-biotab="top">Aperçu</button>'+(roles.length?'<button type="button" class="mmbio-tab" data-biotab="bio-roles">Rôles · '+roles.length+'</button>':'')+(musiques.length?'<button type="button" class="mmbio-tab" data-biotab="bio-musiques">Musiques</button>':'')+(news.length?'<button type="button" class="mmbio-tab" data-biotab="bio-journal">Journal · '+news.length+'</button>':'')+(privees.length?'<button type="button" class="mmbio-tab" data-biotab="bio-privee">❤ Vie privée</button>':'')+(partenaires.length?'<button type="button" class="mmbio-tab" data-biotab="bio-partenaires">Partenaires</button>':'');
+  html+='<nav class="mmbio-tabs" aria-label="Sections de la fiche">'+_tabs+'</nav>';
+  if(roles.length){
+    html+='<h2 class="mmsec" id="bio-roles">Ses rôles, série par série</h2><p class="mmsub">Chaque série du catalogue où elle ou il apparaît — avec le nom du personnage quand la chaîne le publie.</p>';
+    html+='<div class="mmbio-roles">'; roles.forEach(function(r){ var s=r.serie; var sub=(r.role?('dans le rôle de '+r.role+' · '):'')+[s.annees||'',s.chaine||'',s.statut||''].filter(Boolean).join(' · ');
+      html+=ligne('#/serie/'+encodeURIComponent(s.id), s.affiche||'', s.titre, sub, 'SÉRIE', false); }); html+='</div>';
+  }
+  if(musiques.length){
+    html+='<h2 class="mmsec" id="bio-musiques">Les musiques de ses séries</h2><p class="mmsub">Bandes-son officielles des séries ci-dessus — aperçus 30 s et clips intégrés.</p>';
+    musiques.forEach(function(s){ var e=MO[s.id]; var nb=0,nc=0,poch=''; (e.albums||[]).forEach(function(al){ if(!poch&&al.pochette) poch=al.pochette; (al.titres||[]).forEach(function(t){ nb++; if(t.clip) nc++; }); });
+      html+=ligne('#/musique/'+encodeURIComponent(s.id), poch||e.affiche||'', s.titre+' — la musique', nb+' titre(s)'+(nc?(' · '+nc+' clip(s)'):'')+' · bande-son officielle', nc?'🎬 CLIP':'ÉCOUTER', false); });
+  }
   if(proches.length){ html+='<h2 class="mmsec">Bientôt à l’écran</h2><p class="mmsub">Les prochaines séries annoncées qui comptent cette personne au casting.</p><div class="grid">'+proches.map(function(x){ var vis=x.affiche_tvmaze?'<img loading="lazy" src="'+esc(x.affiche_tvmaze)+'" alt="">':'<span class="proch-initiale">'+esc((x.titre||'?').charAt(0))+'</span>'; return '<a class="card ovl" href="#/prochainement/'+encodeURIComponent(x.titre||'')+'"><div class="poster">'+vis+'<span class="ptitre">'+esc(x.titre)+'</span></div></a>'; }).join('')+'</div>'; }
-  if(news.length) html+='<h2 class="mmsec">Dans le journal — coulisses &amp; vie privée sourcés</h2><p class="mmsub">Les articles qui parlent de cette personne : interviews, annonces et coulisses, toujours avec la source et la date. Les rumeurs portent le badge « non confirmée » — rien n’est inventé.</p><div class="grid">'+news.map(_actuCard).join('')+'</div>';
-  if(partenaires.length) html+='<h2 class="mmsec">Ses partenaires à l’écran</h2><p class="mmsub">Les personnes qui ont joué avec elle ou lui dans les séries du catalogue — touche un visage pour ouvrir sa fiche.</p><div class="mmcastrow">'+partenaires.map(function(p){ return _mm9CartePersonne(p.nom, p.c>1?(p.c+' séries en commun'):''); }).join('')+'</div>';
+  if(news.length){
+    html+='<h2 class="mmsec" id="bio-journal">Dans le journal — coulisses &amp; vie privée sourcés</h2><p class="mmsub">Les articles qui parlent de cette personne : interviews, annonces et coulisses, toujours avec la source et la date. Les rumeurs portent le badge « non confirmée » — rien n’est inventé.</p>';
+    news.slice(0,10).forEach(function(a){ var idx=ACTUS3.indexOf(a); var href=idx>=0?('#/actu/'+idx):'#/actualites';
+      var th=_actuAffiche(a);
+      var thHtml=th?'<img class="mmsh-thumb" loading="lazy" src="'+esc(th)+'" alt="">':'<span class="mmsh-thumb">📰</span>';
+      html+='<a class="mmsh-row mmbio-newrow" href="'+href+'">'+thHtml+'<span class="mmsh-tt"><span class="mmbio-nt">'+esc(a.titreFr||a.titre||'Article')+'</span><span class="mmsh-s">'+esc(_amagMeta(a))+'</span></span><span class="mmsh-pill">ARTICLE</span></a>'; });
+  }
+  if(privees.length){
+    html+='<h2 class="mmsec" id="bio-privee">❤ Amour, mariage &amp; vie privée — dans le journal</h2><p class="mmsub">Les articles du journal qui parlent d’amour, de mariage ou de vie privée — des séries comme des vrais gens. Toujours avec la source et la date ; les rumeurs portent le badge rouge « non confirmée ». Ici, rien n’est inventé : quand le journal n’en parle pas, la rubrique reste vide et l’onglet n’apparaît pas.</p>';
+    privees.slice(0,8).forEach(function(a){ var idx=ACTUS3.indexOf(a); var href=idx>=0?('#/actu/'+idx):'#/actualites'; var th=_actuAffiche(a); var ex=_extrait(a); var rum=a.categorie==='rumeur';
+      html+='<a class="mmsh-row" href="'+href+'">'+(th?'<img class="mmsh-thumb" loading="lazy" src="'+esc(th)+'" alt="">':'<span class="mmsh-thumb">❤</span>')+'<span class="mmsh-tt"><span class="mmbio-nt">'+esc(a.titreFr||a.titre||'Article')+'</span>'+(ex?'<span class="mmsh-s mmbio-ex">« '+esc(ex)+' »</span>':'')+'<span class="mmsh-s">'+esc(_amagMeta(a))+'</span></span><span class="mmsh-pill'+(rum?' mmbio-rum':'')+'">'+(rum?'NON CONFIRMÉE':'ARTICLE')+'</span></a>'; });
+  }
+  if(partenaires.length){ html+='<h2 class="mmsec" id="bio-partenaires">Ses partenaires à l’écran</h2><p class="mmsub">Les personnes qui ont joué avec elle ou lui — touche un visage pour ouvrir sa fiche.</p><div class="mmcastrow">'+partenaires.map(function(p){ var meta=p.series.length?(p.series[0]+(p.series.length>1?(' +'+(p.series.length-1)):'')):''; return _mm9CartePersonne(p.nom, meta); }).join('')+'</div>'; }
   html+='<p class="mmsub"><a href="#/personnes">Annuaire complet des personnes →</a></p>';
   html+='</div>'; app.innerHTML=html;
+  try{ bindBackFollow(); }catch(e){}
+  try{
+    var _btabs=document.querySelectorAll('[data-biotab]');
+    _btabs.forEach(function(b){ b.addEventListener('click',function(){
+      _btabs.forEach(function(x){ x.classList.toggle('on', x===b); });
+      var t=b.getAttribute('data-biotab');
+      if(t==='top'){ window.scrollTo({top:0,behavior:'smooth'}); }
+      else { var el=document.getElementById(t); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    }); });
+    var _bioEl=document.querySelector('.mmbio-bio');
+    if(_bioEl&&_a&&_a.bio&&_a.bio.length>280){
+      var _full=_bioEl.textContent; _bioEl.textContent=_full.slice(0,280).trim()+'…';
+      var _btn=document.createElement('button'); _btn.type='button'; _btn.className='mmbio-more'; _btn.textContent='Lire la suite ↓';
+      _btn.addEventListener('click',function(){ _bioEl.textContent=_full; _btn.remove(); });
+      _bioEl.parentNode.insertBefore(_btn,_bioEl.nextSibling);
+    }
+  }catch(e){}
 }
 function renderPersonnes(){
   var univers=_mm9UniversPersonnes().sort(function(a,b){ return String(a).localeCompare(String(b),'fr'); });
@@ -2619,7 +2833,7 @@ function renderPersonnes(){
   var html='<div class="wrap"><div class="mmtype" data-t="personne"><i></i>ANNUAIRE</div><h1>Personnes</h1><p class="lead">Toutes les personnes des séries et du journal — acteurs, actrices et visages du catalogue. Touche un visage pour ouvrir sa fiche : ses séries, ses articles, ses partenaires à l’écran.</p>';
   html+='<div class="mm9-letters"><button type="button" data-mm9lett="" class="'+(_mm9PersLett?'':'on')+'">Toutes</button>'+lettres.map(function(L){ return '<button type="button" data-mm9lett="'+esc(L)+'" class="'+(_mm9PersLett===L?'on':'')+'">'+esc(L)+'</button>'; }).join('')+'</div>';
   html+='<p class="mmsub">'+liste.length+' personne(s)'+(_mm9PersLett?(' — lettre '+esc(_mm9PersLett)):'')+'</p>';
-  html+='<div class="mm9-persgrid">'+liste.map(function(nm){ var k=_mm9Norm(nm); var na=_mm9ArticlesPour(nm).length; var meta=((nbS[k]||0)+' série(s)')+(na?(' · '+na+' article(s)'):''); return _mm9CartePersonne(nm,meta); }).join('')+'</div>';
+  html+='<div class="mm9-persgrid">'+liste.map(function(nm){ var k=_mm9Norm(nm); var na=_mm9ArticlesPour(nm).length; var _ns=nbS[k]||0; var meta=(_ns?(_ns+' série(s)'):'')+(na?((_ns?' · ':'')+na+' article(s)'):''); return _mm9CartePersonne(nm,meta); }).join('')+'</div>';
   html+='</div>'; app.innerHTML=html;
   app.querySelectorAll('[data-mm9lett]').forEach(function(b){ b.addEventListener('click',function(){ _mm9PersLett=b.getAttribute('data-mm9lett')||''; renderPersonnes(); }); });
 }
@@ -2628,9 +2842,9 @@ function renderChaines(){
   function ensure(c){ var canon=_mm9CanonChaine(c); if(!canon) return null; var k=_mm9Norm(canon); if(!map[k]) map[k]={nom:canon,series:[],proch:[]}; return map[k]; }
   SERIES3.forEach(function(s){ var e=ensure(s.chaine); if(e&&s.categorie!=='ASIA'&&s.categorie!=='FR') e.series.push(s); });
   (PROCH3||[]).forEach(function(x){ var e=ensure(x.diffuseur); if(e) e.proch.push(x); });
-  var liste=Object.keys(map).map(function(k){ return map[k]; }).filter(function(e){ return e.series.length||e.proch.length; }).sort(function(a,b){ return b.series.length-a.series.length||String(a.nom).localeCompare(String(b.nom),'fr'); });
+  var liste=Object.keys(map).map(function(k){ return map[k]; }).filter(function(e){ return (e.series.length||e.proch.length)&&!/non pr/i.test(e.nom); }).sort(function(a,b){ return b.series.length-a.series.length||String(a.nom).localeCompare(String(b.nom),'fr'); });
   var html='<div class="wrap"><div class="mmtype" data-t="serie"><i></i>CHAÎNES</div><h1>Chaînes</h1><p class="lead">Les chaînes turques du catalogue — touche une chaîne pour retrouver toutes ses séries, ses prochaines sorties et ses articles.</p><div class="mm9-persgrid">';
-  html+=liste.map(function(e){ return '<a class="mmcast-card" href="#/chaine/'+encodeURIComponent(e.nom)+'"><span>'+esc(e.nom.charAt(0))+'</span><span class="mmcast-name">'+esc(e.nom)+'</span><span class="mm9-pmeta">'+e.series.length+' série(s)'+(e.proch.length?(' · '+e.proch.length+' bientôt'):'')+'</span></a>'; }).join('');
+  html+=liste.map(function(e){ var pool=e.series.filter(function(s){return s.affiche;}).slice().sort(function(a,b){return String(b.annees||'').localeCompare(String(a.annees||''));}); var vis=pool.slice(0,3).map(function(s){return s.affiche;}); var mos=vis.length?'<span class="mmch-mos">'+vis.map(function(src){return '<img loading="lazy" src="'+esc(src)+'" alt="">';}).join('')+'</span>':(e.proch[0]&&e.proch[0].affiche_tvmaze?'<span class="mmch-mos"><img loading="lazy" src="'+esc(e.proch[0].affiche_tvmaze)+'" alt=""></span>':'<span class="mmch-init">'+esc(e.nom.charAt(0).toUpperCase())+'</span>'); var meta=[e.series.length?(e.series.length+' série'+(e.series.length>1?'s':'')):'',e.proch.length?(e.proch.length+' bientôt'):''].filter(Boolean).join(' · '); return '<a class="mmch-card" href="#/chaine/'+encodeURIComponent(e.nom)+'">'+mos+'<span class="mmch-name">'+esc(e.nom)+'</span>'+(meta?'<span class="mmch-meta">'+meta+'</span>':'')+'</a>'; }).join('');
   html+='</div></div>'; app.innerHTML=html;
 }
 function renderChaine(nom){
@@ -2641,7 +2855,7 @@ function renderChaine(nom){
   var titres={}; series.forEach(function(s){ titres[_mm9Norm(s.titre)]=1; });
   var articles=(ACTUS3||[]).filter(function(a){ return ids[a.series]||titres[_mm9Norm(a.serie_titre)]; });
   var html='<div class="wrap"><div class="mmtype" data-t="serie"><i></i>CHAÎNE</div><h1>'+esc(canon)+'</h1><p class="lead">Tout ce que Ma Minette suit sur '+esc(canon)+' : les séries au catalogue, les prochaines sorties annoncées et les articles du journal.</p>';
-  html+='<div class="meta"><span class="pill">'+series.length+' série(s) au catalogue</span>'+(proches.length?'<span class="pill">'+proches.length+' bientôt</span>':'')+(articles.length?'<span class="pill">'+articles.length+' article(s)</span>':'')+'</div>';
+  html+='<div class="meta"><span class="pill">'+series.length+' série'+(series.length>1?'s':'')+' au catalogue</span>'+(proches.length?'<span class="pill">'+proches.length+' bientôt</span>':'')+(articles.length?'<span class="pill">'+articles.length+' article'+(articles.length>1?'s':'')+'</span>':'')+'</div>';
   if(series.length) html+='<h2 class="mmsec">Ses séries sur Ma Minette</h2>'+row('',series);
   else html+='<p class="lead">Aucune série au catalogue pour cette chaîne pour le moment.</p>';
   if(proches.length){ html+='<h2 class="mmsec">Bientôt sur '+esc(canon)+'</h2><div class="grid">'+proches.map(function(x){ var vis=x.affiche_tvmaze?'<img loading="lazy" src="'+esc(x.affiche_tvmaze)+'" alt="">':'<span class="proch-initiale">'+esc((x.titre||'?').charAt(0))+'</span>'; return '<a class="card ovl" href="#/prochainement/'+encodeURIComponent(x.titre||'')+'"><div class="poster">'+vis+'<span class="ptitre">'+esc(x.titre)+'</span></div></a>'; }).join('')+'</div>'; }
@@ -3405,17 +3619,26 @@ document.addEventListener('click',function(ev){
   /* ---------- pages ---------- */
   window.renderMusiques = function(){
     var slugs = Object.keys(MO).sort();
-    var h = '<div class="wrap"><div class="mmtype" data-t="musique"><i></i>MUSIQUES</div><h1>Musiques des séries</h1><p class="lead">Les bandes-son officielles des séries que tu aimes, réunies au même endroit. Touche une série, puis un titre, pour l’écouter.</p>';
+    var h = '<div class="wrap"><div class="mmtype" data-t="musique"><i></i>MUSIQUES</div><h1>Musiques</h1><p class="lead">Les bandes-son officielles de tes séries — touche une série, puis un titre, pour l’écouter.</p>';
     if(!slugs.length){
       h += '<p class="lead">Les premières bandes-son arrivent très bientôt, ma Minette.</p></div>';
     } else {
-      h += '<div class="mmus-grid">';
+      var top = slugs.slice().sort(function(a,b){ return nbTitres(MO[b])-nbTitres(MO[a]); }).slice(0,8);
+      h += '<h2 class="mmus37-sec">Bandes-son populaires</h2><div class="mmus37-rail">';
+      top.forEach(function(sl){
+        var e = MO[sl]; var img = (e.albums && e.albums[0] && e.albums[0].pochette) || e.affiche || '';
+        h += '<a class="mmus37-card" href="#/musique/'+encodeURIComponent(sl)+'">';
+        h += img ? '<img loading="lazy" src="'+escM(img)+'" alt="">' : '<span class="mmus37-init">'+escM((e.titre||sl).charAt(0).toUpperCase())+'</span>';
+        h += '<span class="mmus37-t">'+escM(e.titre||sl)+'</span><span class="mmus37-m">'+nbTitres(e)+' titres · '+((e.albums||[]).length)+' album'+(((e.albums||[]).length)>1?'s':'')+'</span></a>';
+      });
+      h += '</div>';
+      h += '<h2 class="mmus37-sec">Toutes les séries</h2><div class="mmus37-rows">';
       slugs.forEach(function(sl){
-        var e = MO[sl];
-        var img = e.affiche || (e.albums && e.albums[0] && e.albums[0].pochette) || '';
-        h += '<a class="mmus-card" href="#/musique/'+encodeURIComponent(sl)+'">';
-        if(img) h += '<img loading="lazy" src="'+escM(img)+'" alt="">';
-        h += '<div class="t">'+escM(e.titre||sl)+'</div><div class="m">'+nbTitres(e)+' titres · '+((e.albums||[]).length)+' album'+(((e.albums||[]).length)>1?'s':'')+'</div></a>';
+        var e = MO[sl]; var img = (e.albums && e.albums[0] && e.albums[0].pochette) || e.affiche || '';
+        var _c=false; (e.albums||[]).forEach(function(a){ (a.titres||[]).forEach(function(t){ if(t.clip) _c=true; }); });
+        h += '<a class="mmus37-row" href="#/musique/'+encodeURIComponent(sl)+'">';
+        h += img ? '<img loading="lazy" src="'+escM(img)+'" alt="">' : '<span class="mmus37-init2">'+escM((e.titre||sl).charAt(0).toUpperCase())+'</span>';
+        h += '<span class="mmus37-tt"><span class="mmus37-t2">'+escM(e.titre||sl)+'</span><span class="mmus37-m2">Bandes-son · '+nbTitres(e)+' titres'+(_c?' · 🎬 Clip':'')+'</span></span><span class="mmus37-chev">›</span></a>';
       });
       h += '</div></div>';
     }
@@ -3431,6 +3654,11 @@ document.addEventListener('click',function(ev){
     h += '<div class="mmtype" data-t="musique"><i></i>MUSIQUES</div><h1>'+escM(e.titre||slug)+'</h1>';
     h += '<p class="lead">'+nbTitres(e)+' titres · '+((e.albums||[]).length)+' album'+(((e.albums||[]).length)>1?'s':'')+' officiel(s). Aperçus audio de 30 secondes.</p>';
     h += '<div class="mmus-actions"><button type="button" class="btn red" id="mmusAll">▶ Tout écouter</button></div>';
+    var _pc = null;
+    (e.albums||[]).forEach(function(a){ (a.titres||[]).forEach(function(t){ if(!_pc && t.clip) _pc = { id:t.clip, titre:t.titre||'', artiste:t.artiste||'' }; }); });
+    if(_pc){
+      h += '<div class="mmus38-clip"><div class="mmtype" data-t="musique"><i></i>CLIP OFFICIEL</div><div class="playerbox"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(_pc.id)+'?rel=0&modestbranding=1&playsinline=1" title="Clip officiel : '+escM(_pc.titre)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="mmus38-capt">🎬 '+escM(_pc.titre)+(_pc.artiste?(' — '+escM(_pc.artiste)):'')+' · <a href="#/clip/'+encodeURIComponent(_pc.id)+'/'+encodeURIComponent(slug)+'">page du clip ↗</a></p></div>';
+    }
     (e.albums||[]).forEach(function(a){
       h += '<div class="mmus-album">';
       if(a.pochette) h += '<img loading="lazy" src="'+escM(a.pochette)+'" alt="">';

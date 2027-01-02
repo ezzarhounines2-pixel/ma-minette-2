@@ -145,7 +145,7 @@ def titres_album(collection_id):
     return [c for c in chansons if c["titre"]]
 
 
-def cherche_clip(titre, artiste):
+def cherche_clip(titre, artiste, suffixe=" official video"):
     """Clip officiel YouTube d'une chanson (yt-dlp, recherche bornée).
 
     On garde la meilleure candidate : titre de la vidéo contenant le nom de
@@ -157,7 +157,7 @@ def cherche_clip(titre, artiste):
     import shutil as _sh, subprocess as _sp
     if not _sh.which("yt-dlp"):
         return None, None
-    q = f"{titre} {artiste} official video"
+    q = f"{titre} {artiste}{suffixe}"
     try:
         r = _sp.run(["yt-dlp", "--flat-playlist", "-J", f"ytsearch5:{q}"],
                     capture_output=True, text=True, timeout=30)
@@ -279,6 +279,46 @@ def main():
     # présentes dans les anciennes données sont complétées au passage.
     try:
         cherches = 0
+        # Passe clip garanti par album : chasse renforcee (requetes TR/FR/EN)
+        # sur le premier titre sans clip de chaque album sans aucun clip,
+        # au plus 12 albums par passage, rotation de 7 jours par marqueur.
+        _tentes = 0
+        for slug, entree in musiques.items():
+            if cherches >= args.max_clips or _tentes >= 12:
+                break
+            for album in entree.get("albums") or []:
+                if cherches >= args.max_clips or _tentes >= 12:
+                    break
+                if any(t.get("clip") for t in (album.get("titres") or [])):
+                    continue
+                _cands = [t for t in (album.get("titres") or []) if not t.get("clip")]
+                if not _cands:
+                    continue
+                t = _cands[0]
+                _mg = t.get("_clip_garanti_le")
+                if _mg:
+                    try:
+                        if (datetime.date.today() - datetime.date.fromisoformat(str(_mg)[:10])).days < 7:
+                            continue
+                    except Exception:
+                        pass
+                _tentes += 1
+                _trouv = False
+                for suffixe in (" klip", " clip officiel", " official video"):
+                    if cherches >= args.max_clips:
+                        break
+                    cherches += 1
+                    vid, vign = cherche_clip(t.get("titre") or "", t.get("artiste") or "", suffixe)
+                    if vid:
+                        t["clip"] = vid
+                        if vign:
+                            t["vignette"] = vign
+                        t.pop("_noclip", None)
+                        _trouv = True
+                        break
+                t["_clip_garanti_le"] = datetime.date.today().isoformat()
+                if _trouv:
+                    print(f"  clip garanti trouve ({slug}) : {t.get('titre')}", flush=True)
         for slug, entree in musiques.items():
             if cherches >= args.max_clips:
                 break
