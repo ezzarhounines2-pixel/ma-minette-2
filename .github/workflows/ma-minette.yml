@@ -105,6 +105,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python musiques_collector.py --max 12 || echo "Musiques en échec — le site continue sans elles ce passage."
 
+      # Module Personnes : versions légères des photos d'acteurs hébergées
+      # sur le site (les originaux TVmaze font ~700 Ko, l'annuaire ramait)
+      - name: Photos légères des personnes (non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python personnes_images.py || echo "Photos personnes en échec — le site continue avec les photos distantes."
+
       # Phase 1 : compléter les affiches manquantes du catalogue (TVmaze,
       # correspondance exacte du titre, jamais d'affiche inventée)
       - name: Affiches des séries (TVmaze, non bloquant)
@@ -129,6 +136,8 @@ jobs:
 
       # Phase 2 (partielle) : génération FINALE après tous les collecteurs,
       # pour que le site en ligne reflète toutes les données du passage.
+      - name: Chasseur d'infos (la totale sourcée, non bloquant)
+        run: python chasseur_infos.py --max-acteurs 120 --max-series 80 || echo "Chasseur d'infos en échec — le site continue sans lui ce passage."
       - name: Génération finale du site (après tous les collecteurs, non bloquant)
         env:
           PYTHONUNBUFFERED: "1"
