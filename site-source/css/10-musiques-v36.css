@@ -1,0 +1,6 @@
+/* Module CSS 10 (musiques-v36) — decoupe de l'ancien template, ordre en cascade preserve. */
+/* mm-musiques-v36 : cartes compactes sans vide, affiches entieres */
+.mmus-grid{align-items:start}
+.mmus-card img{object-fit:contain;background:#141414}
+.mmus-card .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;font-size:15px}
+.mmus-card .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -1,0 +1,26 @@
+/* Module CSS 13 (actu-v39) — decoupe de l'ancien template, ordre en cascade preserve. */
+/* mm-actu-v39 : liste compacte et effets modernes */
+.mmact39-chips{position:sticky;top:64px;z-index:20;padding:10px 0;background:rgba(18,18,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.mm-light .mmact39-chips{background:rgba(255,249,243,.82)}
+.mmact39-hero{display:flex;align-items:stretch;text-decoration:none}
+.mmact39-hero .amag-cover{flex:0 0 42%;aspect-ratio:auto;min-height:148px}
+.mmact39-hero .amag-herobody{flex:1;min-width:0;padding:14px 14px 14px 16px;display:flex;flex-direction:column}
+.mmact39-hero .amag-htitle{font-size:19px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mmact39-hero .amag-readbtn{align-self:flex-start;margin-top:auto}
+.mmact39-hero .amag-badge{left:10px;top:10px}
+.mmact39-list{display:flex;flex-direction:column;margin-top:12px}
+.mmact39-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);-webkit-tap-highlight-color:transparent}
+.mmact39-row:active{background:rgba(255,255,255,.04)}
+.mmact39-row .amag-cover{flex:0 0 92px;width:92px;aspect-ratio:4/3;border-radius:10px}
+.mmact39-row .amag-cover img.amag-real,.mmact39-hero .amag-cover img.amag-real{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.mmact39-row:active .amag-cover img.amag-real,.mmact39-hero:active .amag-cover img.amag-real{transform:scale(1.05)}
+.mmact39-tx{flex:1;min-width:0;display:block}
+.mmact39-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.35}
+.mmact39-meta{display:block;margin-top:3px;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmact39-fr{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#141414;background:var(--acc2);border-radius:999px;padding:3px 7px}
+.mmact39-chev{flex:0 0 auto;color:var(--mut);font-size:20px;line-height:1}
+.mmact39-rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.mmact39-rv.in{opacity:1;transform:none}
+.mmact39-row .amag-cover,.mmact39-hero .amag-cover{background:linear-gradient(110deg,#17181d 40%,#23242c 50%,#17181d 60%);background-size:200% 100%;animation:mm39shimmer 2.2s linear infinite}
+@keyframes mm39shimmer{from{background-position:120% 0}to{background-position:-80% 0}}
+@media (prefers-reduced-motion:reduce){.mmact39-rv{opacity:1;transform:none;transition:none}.mmact39-row .amag-cover,.mmact39-hero .amag-cover{animation:none}}

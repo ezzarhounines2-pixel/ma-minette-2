@@ -1,0 +1,5 @@
+/* Module CSS 12 (clip-v38) — decoupe de l'ancien template, ordre en cascade preserve. */
+/* mm-musiques-v38 : clip officiel en tete de page album */
+.mmus38-clip{margin:18px 0 6px}
+.mmus38-capt{margin:10px 2px 0;color:var(--mut);font-size:13.5px}
+.mmus38-capt a{color:var(--acc2);font-weight:700;text-decoration:none}

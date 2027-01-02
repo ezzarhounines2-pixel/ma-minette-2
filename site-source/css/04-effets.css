@@ -1,0 +1,63 @@
+/* Module CSS 04 (effets) — decoupe de l'ancien template, ordre en cascade preserve. */
+/* mm-effets-2026 */
+
+/* ===== mm-effets-2026 : effets modernes, legers, natifs =====
+   Regles 2026 : animer transform/opacity uniquement ; chaque effet
+   derriere @supports ou dans no-preference ; contenu toujours visible
+   sans les effets ; entrees de page/render en douceur (150-400 ms). */
+@keyframes mmPageIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mmReveal{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes mmProg{to{scale:1 1}}
+@keyframes mmParallax{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.14) translateY(22px)}}
+@keyframes mmShimmer{from{background-position:200% 0}to{background-position:-100% 0}}
+@keyframes mmSunBreath{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.07)}}
+@media (prefers-reduced-motion: no-preference){
+  #app>section,#app>.wrap,#app>.watchwrap{animation:mmPageIn .45s cubic-bezier(.22,.8,.3,1) both}
+  .btn,button{transition:transform .15s ease}
+  button:active,.btn:active{transform:scale(.97)}
+  .card:active .poster img{transform:scale(1.04)}
+  
+}
+/* revelations au scroll : CSS natif view(), repli propre sans le support */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .row .card,.amag-card,.mmcast-card,.grid .card{
+      animation:mmReveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 90%;
+    }
+  }
+}
+/* barre de progression de lecture (scroll natif) */
+.mmscrollprog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:200;pointer-events:none;
+  background:linear-gradient(90deg,#E50914,#F08C46,#D9A93C);transform-origin:0 50%;scale:0 1}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion: no-preference){
+    .mmscrollprog{animation:mmProg linear both;animation-timeline:scroll(root block)}
+  }
+}
+/* parallaxe douce des fonds de heros, pilotee par le scroll de la page */
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion: no-preference){
+    .hero img.bg,.detailhero img.bg{animation:mmParallax linear both;animation-timeline:scroll(root block);animation-range:0 50vh}
+  }
+}
+/* affiches : scintillement tant que l'image charge, fondu a l'apparition, reflet au survol */
+.poster{background-color:var(--bg2);background-image:linear-gradient(110deg,var(--bg2) 30%,var(--card) 50%,var(--bg2) 70%);
+  background-size:200% 100%;background-image:none}
+.poster img,.amag-cover img.amag-real,.mmcast-card img{transition:opacity .55s ease}
+@media (prefers-reduced-motion: no-preference){
+  .js-mmimg .poster img,.js-mmimg .amag-cover img.amag-real,.js-mmimg .mmcast-card img{opacity:0}
+  .js-mmimg .mm-imgdone{opacity:1}
+}
+
+@media (prefers-reduced-motion: no-preference){
+  
+}
+/* transitions de page natives (fondu court, jamais vers la video) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion: reduce){
+  #app>section,#app>.wrap,#app>.watchwrap{animation:none!important}
+  .poster{animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}
+}

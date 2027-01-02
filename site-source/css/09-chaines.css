@@ -1,0 +1,9 @@
+/* Module CSS 09 (chaines) — decoupe de l'ancien template, ordre en cascade preserve. */
+/* mm-chaines-v35 : cartes chaines compactes, mosaique d'affiches reelles */
+.mmch-card{display:block;background:#1E1E1E;border:1px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.mmch-card:focus-visible{outline:2px solid rgba(217,169,60,.7);outline-offset:2px}
+.mmch-mos{display:flex;gap:2px;background:#141414;aspect-ratio:2/1}
+.mmch-mos img{flex:1;min-width:0;width:100%;height:100%;object-fit:contain;background:#141414;opacity:1}
+.mmch-init{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;width:100%;font-family:Fraunces,serif;font-size:44px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#E5192B,#8f0d1d)}
+.mmch-name{display:block;padding:10px 12px 0;font-weight:750;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmch-meta{display:block;padding:2px 12px 12px;color:#B5B5B5;font-size:13px}
