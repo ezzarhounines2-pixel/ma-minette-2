@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "titres": [
   {
    "titre": "Adana Ayazı",
@@ -21,7 +21,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -45,7 +45,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -68,7 +68,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -90,7 +90,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -110,7 +110,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -132,7 +132,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -152,7 +152,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -174,7 +174,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -198,7 +198,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -232,7 +232,7 @@
    },
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -254,7 +254,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -278,7 +278,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -300,7 +300,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -323,7 +323,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -343,7 +343,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -367,7 +367,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -386,20 +386,10 @@
    "reseau_tvmaze": "",
    "affiche_tvmaze": "",
    "bande_annonce": null,
-   "bande_annonce_candidate": {
-    "youtube_id": "_YhSSfXmr9c",
-    "titre": "SPIRIT - #OneBadHabit (Hindi) | PRABHAS | Triptii D, Vivek Oberoi | Sandeep R Vanga | Bhushan Kumar",
-    "chaine": "T-Series",
-    "duree_secondes": 92,
-    "score_confiance": 5,
-    "oembed_ok": true,
-    "a_verifier": true,
-    "lien": "https://www.youtube.com/watch?v=_YhSSfXmr9c",
-    "note": "Candidat repéré par recherche : officialité et disponibilité France à confirmer avant publication (contrôles robot habituels)."
-   },
+   "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -422,7 +412,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   },
   {
@@ -442,7 +432,7 @@
    "bande_annonce_candidate": null,
    "deja_au_catalogue": false,
    "statut": "en_surveillance",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "vu_le": "2026-01-01"
   }
  ]
