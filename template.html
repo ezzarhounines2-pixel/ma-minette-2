@@ -1045,6 +1045,28 @@ body.mm-light .mmbio-tabs{background:rgba(255,249,243,.82)}
 .mmus37-t2{display:block;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mmus37-m2{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .mmus37-chev{flex:0 0 auto;color:var(--mut);font-size:22px;line-height:1}
+.mmus-bar.show{flex-direction:column;align-items:stretch}
+.mmus-bar{z-index:90}
+.mmus-bar-row{display:flex;align-items:center;gap:8px}
+.mmus45-prog{width:100%;margin-top:6px;accent-color:#E50914}
+.mmus45-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:700px){.mmus45-grid{grid-template-columns:1fr 1fr 1fr}}
+.mmus45-card{position:relative;display:block}
+.mmus45-card img{width:100%;aspect-ratio:1;object-fit:cover;background:#141414;border-radius:14px;display:block}
+.mmus45-init{display:flex;width:100%;aspect-ratio:1;border-radius:14px;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:44px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#E5192B,#8f0d1d)}
+.mmus45-playbtn{position:absolute;right:8px;bottom:54px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(229,9,20,.92);color:#fff;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
+.mmus45-t{display:block;margin-top:8px;font-size:14px;font-weight:700;line-height:1.25}
+.mmus45-m{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.mmus45-clip{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
+.mmus45-sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#1b1b1b;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 16px 18px;box-shadow:0 -8px 30px rgba(0,0,0,.6)}
+.mmus45-grip{width:44px;height:5px;border-radius:99px;background:#444;margin:0 auto 10px}
+.mmus45-track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--txt);padding:11px 2px;cursor:pointer;font:inherit}
+.mmus45-track.on{color:#3ddc84}
+.mmus45-track .n{flex:0 0 26px;color:var(--mut);font-weight:800;text-align:center}
+.mmus45-track.on .n{color:#3ddc84}
+.mmus45-track .tt{flex:1;min-width:0}
+.mmus45-track .tt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmus45-track .tt span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style><style>
 /* mm-musiques-v38 : clip officiel en tete de page album */
 .mmus38-clip{margin:18px 0 6px}
@@ -1547,7 +1569,7 @@ function renderDetail(id){
     '<div class="meta"><span class="match">'+(isFilm(s)?'Film':list.length+' épisodes')+'</span><span>'+esc(s.annees||'')+'</span>'+(s.chaine?'<span><a href="#/chaine/'+encodeURIComponent(_mm9CanonChaine(s.chaine))+'">'+esc(_mm9CanonChaine(s.chaine))+'</a></span>':'<span></span>')+'<span>'+esc(s.statut||'')+'</span>'+(_frn?'<span class="pill" style="color:#D9A93C;border-color:rgba(217,169,60,.45)">🇫🇷 '+_frn+' épisode'+(_frn>1?'s':'')+' en français</span>':'')+'</div>'+
     '<div class="meta">'+(genres?'<span class="pill">'+esc(genres).split(',').map(function(g){ g=g.trim(); return g?'<a href="#/tag/'+encodeURIComponent(g)+'">'+esc(g)+'</a>':''; }).join(', ')+'</span>':'')+''+'</div>'+
     '<p class="lead">'+esc(s.synopsis||'')+'</p>'+
-    (s.note?'<div class="mmstopbox"><h3>🛑 Fin de la série</h3><p>'+esc(s.note)+'</p></div>':'')+
+    (s.dispo_label?'<span class="pill" style="'+(s.dispo_classe==='complet'?'color:#3ddc84;border-color:rgba(61,220,132,.45)':(s.dispo_classe==='encours'?'color:#7cc4ff;border-color:rgba(124,196,255,.45)':'color:#ffb84d;border-color:rgba(255,184,77,.5)'))+'">'+esc(s.dispo_label)+'</span>':'')+(s.note?'<p class="lead" style="margin:4px 0 0;font-size:13px;opacity:.75">'+esc(s.note)+'</p>':'')+
     '<div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
     (list.length?'<a class="btn" href="#/voir/'+esc(id)+'/'+next+'">Lecture</a>':'<span class="pill">Épisodes en cours de branchement — chaînes officielles</span><button class="btn dark" type="button" data-link-open="">🔗 Proposer un lien pour un épisode</button>')+
     (_resumeN?'<a class="btn" href="#/voir/'+esc(id)+'/'+_resumeN+'">↻ Reprendre — Épisode '+_resumeN+((_hh&&_hh.t&&!_hh.done)?' à '+fmtH(_hh.t):'')+'</a>':'')+'<button class="btn dark" type="button" data-follow="'+esc(id)+'">'+(isSuivi(id)?'✓ Dans ma liste':'+ Ma liste')+'</button></div></div></section>';
@@ -3566,7 +3588,7 @@ document.addEventListener('click',function(ev){
     if(b) return b;
     b = document.createElement('div');
     b.className = 'mmus-bar'; b.id = 'mmusBar';
-    b.innerHTML = '<img id="mmusBarImg" alt=""><div class="bt"><div class="btt" id="mmusBarT"></div><div class="bta" id="mmusBarA"></div></div><button type="button" class="mmus-bbtn" id="mmusBarBtn" aria-label="Lecture ou pause">▶</button><button type="button" class="mmus-bx" id="mmusBarX" aria-label="Fermer le lecteur">✕</button>';
+    b.innerHTML = '<div class="mmus-bar-row"><img id="mmusBarImg" alt=""><div class="bt"><div class="btt" id="mmusBarT"></div><div class="bta" id="mmusBarA"></div></div><button type="button" class="mmus-bbtn" id="mmusBarPrev" aria-label="Titre précédent">⏮</button><button type="button" class="mmus-bbtn" id="mmusBarBtn" aria-label="Lecture ou pause">▶</button><button type="button" class="mmus-bbtn" id="mmusBarNext" aria-label="Titre suivant">⏭</button><button type="button" class="mmus-bx" id="mmusBarList" aria-label="Liste des titres de l’album" style="font-size:19px">☰</button><button type="button" class="mmus-bx" id="mmusBarX" aria-label="Fermer le lecteur">✕</button></div><input type="range" id="mmusBarProg" class="mmus45-prog" min="0" max="100" value="0" aria-label="Progression du titre">';
     document.body.appendChild(b);
     document.getElementById('mmusBarBtn').addEventListener('click', function(){
       if(etat.audio.paused){ etat.audio.play().catch(function(){}); } else { etat.audio.pause(); }
@@ -3576,17 +3598,59 @@ document.addEventListener('click',function(ev){
       try{ etat.audio.pause(); etat.audio.currentTime = 0; }catch(e){}
       etat.idx = -1; majBar(); majLignes();
     });
+    document.getElementById('mmusBarPrev').addEventListener('click', function(){ if(etat.idx > 0) jouer(etat.idx - 1, true); });
+    document.getElementById('mmusBarNext').addEventListener('click', function(){ if(etat.idx >= 0 && etat.idx + 1 < etat.liste.length) jouer(etat.idx + 1, true); });
+    document.getElementById('mmusBarList').addEventListener('click', function(){ toggleSheet(); });
+    document.getElementById('mmusBarProg').addEventListener('input', function(){
+      if(etat.audio.duration) etat.audio.currentTime = (+this.value) / 100 * etat.audio.duration;
+    });
     return b;
   }
   function majBar(){
     var b = bar(), t = etat.liste[etat.idx];
-    if(!t || etat.idx < 0){ b.classList.remove('show'); return; }
+    if(!t || etat.idx < 0){ b.classList.remove('show'); document.querySelectorAll('[data-play]').forEach(function(bb){ bb.textContent = '▶'; }); var _sh = document.getElementById('mmusSheet'); if(_sh) _sh.style.display = 'none'; return; }
     b.classList.add('show');
     var img = document.getElementById('mmusBarImg');
     if(t.pochette){ img.src = t.pochette; img.style.display=''; } else { img.style.display='none'; }
     document.getElementById('mmusBarT').textContent = t.titre || '';
     document.getElementById('mmusBarA').textContent = t.artiste || '';
     document.getElementById('mmusBarBtn').textContent = etat.audio.paused ? '▶' : '⏸';
+    var _pv = document.getElementById('mmusBarProg'); if(_pv && document.activeElement !== _pv) _pv.value = etat.audio.duration ? Math.round(100 * etat.audio.currentTime / etat.audio.duration) : 0;
+    var _bp = document.getElementById('mmusBarPrev'); if(_bp) _bp.style.opacity = etat.idx > 0 ? '1' : '.35';
+    var _bn = document.getElementById('mmusBarNext'); if(_bn) _bn.style.opacity = etat.idx + 1 < etat.liste.length ? '1' : '.35';
+    document.querySelectorAll('[data-play]').forEach(function(bb){ bb.textContent = (bb.getAttribute('data-play') === etat.slug && etat.idx >= 0 && !etat.audio.paused) ? '⏸' : '▶'; });
+    majSheet();
+  }
+  function sheetEl(){
+    var s = document.getElementById('mmusSheet');
+    if(s) return s;
+    s = document.createElement('div'); s.className = 'mmus45-sheet'; s.id = 'mmusSheet';
+    s.style.display = 'none'; document.body.appendChild(s); return s;
+  }
+  function majSheet(force){
+    var s = sheetEl();
+    if(s.style.display === 'none' && !force) return;
+    if(!etat.liste.length){ s.style.display = 'none'; return; }
+    var h = '<div class="mmus45-grip"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b style="font-size:16px">'+escM(etat.contexte || 'Album')+'</b><button type="button" id="mmusSheetX" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer" aria-label="Fermer la liste">✕</button></div><div style="max-height:46vh;overflow:auto">';
+    etat.liste.forEach(function(tr, i){
+      var on = (i === etat.idx);
+      h += '<button type="button" class="mmus45-track'+(on ? ' on' : '')+'" data-si="'+i+'"><span class="n">'+(on ? '♪' : (i + 1))+'</span><span class="tt"><b>'+escM(tr.titre || '')+'</b><span>'+escM(tr.artiste || '')+'</span></span><span>'+(on ? (etat.audio.paused ? '▶' : '⏸') : '▶')+'</span></button>';
+    });
+    h += '</div>';
+    s.innerHTML = h;
+    document.getElementById('mmusSheetX').addEventListener('click', function(){ s.style.display = 'none'; });
+    s.querySelectorAll('[data-si]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = +btn.getAttribute('data-si');
+        if(i === etat.idx){ if(etat.audio.paused){ etat.audio.play().catch(function(){}); } else { etat.audio.pause(); } majBar(); }
+        else jouer(i, false);
+      });
+    });
+  }
+  function toggleSheet(){
+    var s = sheetEl();
+    if(s.style.display === 'none'){ majSheet(true); var bb = document.getElementById('mmusBar'); if(bb) s.style.paddingBottom = (bb.offsetHeight + (window.innerWidth <= 760 ? 78 : 0) + 12) + 'px'; s.style.display = ''; }
+    else s.style.display = 'none';
   }
   function majLignes(){
     document.querySelectorAll('.mmus-row').forEach(function(r){
@@ -3613,37 +3677,49 @@ document.addEventListener('click',function(ev){
     if(etat.chaine && etat.idx + 1 < etat.liste.length){ jouer(etat.idx + 1, true); }
     else { majBar(); majLignes(); }
   });
+  etat.audio.addEventListener('timeupdate', function(){
+    var p = document.getElementById('mmusBarProg');
+    if(p && etat.audio.duration && document.activeElement !== p) p.value = Math.round(100 * etat.audio.currentTime / etat.audio.duration);
+  });
   etat.audio.addEventListener('play', function(){ majBar(); majLignes(); });
   etat.audio.addEventListener('pause', function(){ majBar(); majLignes(); });
 
   /* ---------- pages ---------- */
   window.renderMusiques = function(){
     var slugs = Object.keys(MO).sort();
-    var h = '<div class="wrap"><div class="mmtype" data-t="musique"><i></i>MUSIQUES</div><h1>Musiques</h1><p class="lead">Les bandes-son officielles de tes séries — touche une série, puis un titre, pour l’écouter.</p>';
+    var h = '<div class="wrap"><div class="mmtype" data-t="musique"><i></i>MUSIQUES</div><h1>Musiques</h1><p class="lead">Les bandes-son officielles de tes séries. Touche ▶ sur une pochette pour écouter, ou ouvre une série pour son clip et tous ses titres.</p>';
     if(!slugs.length){
       h += '<p class="lead">Les premières bandes-son arrivent très bientôt, ma Minette.</p></div>';
     } else {
-      var top = slugs.slice().sort(function(a,b){ return nbTitres(MO[b])-nbTitres(MO[a]); }).slice(0,8);
-      h += '<h2 class="mmus37-sec">Bandes-son populaires</h2><div class="mmus37-rail">';
-      top.forEach(function(sl){
-        var e = MO[sl]; var img = (e.albums && e.albums[0] && e.albums[0].pochette) || e.affiche || '';
-        h += '<a class="mmus37-card" href="#/musique/'+encodeURIComponent(sl)+'">';
-        h += img ? '<img loading="lazy" src="'+escM(img)+'" alt="">' : '<span class="mmus37-init">'+escM((e.titre||sl).charAt(0).toUpperCase())+'</span>';
-        h += '<span class="mmus37-t">'+escM(e.titre||sl)+'</span><span class="mmus37-m">'+nbTitres(e)+' titres · '+((e.albums||[]).length)+' album'+(((e.albums||[]).length)>1?'s':'')+'</span></a>';
-      });
-      h += '</div>';
-      h += '<h2 class="mmus37-sec">Toutes les séries</h2><div class="mmus37-rows">';
+      h += '<h2 class="mmus37-sec">Toutes les séries</h2><div class="mmus45-grid">';
       slugs.forEach(function(sl){
         var e = MO[sl]; var img = (e.albums && e.albums[0] && e.albums[0].pochette) || e.affiche || '';
-        var _c=false; (e.albums||[]).forEach(function(a){ (a.titres||[]).forEach(function(t){ if(t.clip) _c=true; }); });
-        h += '<a class="mmus37-row" href="#/musique/'+encodeURIComponent(sl)+'">';
-        h += img ? '<img loading="lazy" src="'+escM(img)+'" alt="">' : '<span class="mmus37-init2">'+escM((e.titre||sl).charAt(0).toUpperCase())+'</span>';
-        h += '<span class="mmus37-tt"><span class="mmus37-t2">'+escM(e.titre||sl)+'</span><span class="mmus37-m2">Bandes-son · '+nbTitres(e)+' titres'+(_c?' · 🎬 Clip':'')+'</span></span><span class="mmus37-chev">›</span></a>';
+        var _c = false; (e.albums||[]).forEach(function(a){ (a.titres||[]).forEach(function(tr){ if(tr.clip) _c = true; }); });
+        h += '<div class="mmus45-card"><a href="#/musique/'+encodeURIComponent(sl)+'" style="display:block;text-decoration:none;color:inherit">';
+        h += img ? '<img loading="lazy" src="'+escM(img)+'" alt="">' : '<span class="mmus45-init">'+escM((e.titre||sl).charAt(0).toUpperCase())+'</span>';
+        if(_c) h += '<span class="mmus45-clip">🎬 CLIP</span>';
+        h += '<span class="mmus45-t">'+escM(e.titre||sl)+'</span><span class="mmus45-m">'+nbTitres(e)+' titres · '+((e.albums||[]).length)+' album'+(((e.albums||[]).length)>1?'s':'')+'</span></a>';
+        h += '<button type="button" class="mmus45-playbtn" data-play="'+escM(sl)+'" aria-label="Écouter les titres de '+escM(e.titre||sl)+'">▶</button></div>';
       });
       h += '</div></div>';
     }
     document.getElementById('app').innerHTML = h;
     window.scrollTo(0,0);
+    document.querySelectorAll('[data-play]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var sl = btn.getAttribute('data-play'); var e = MO[sl]; if(!e) return;
+        if(etat.slug === sl && etat.idx >= 0){
+          if(etat.audio.paused){ etat.audio.play().catch(function(){}); } else { etat.audio.pause(); }
+          majBar(); return;
+        }
+        var liste = [];
+        (e.albums||[]).forEach(function(a){ (a.titres||[]).forEach(function(tr){ if(tr.preview) liste.push({titre:tr.titre, artiste:tr.artiste, preview:tr.preview, pochette:tr.pochette||a.pochette||e.affiche||''}); }); });
+        if(!liste.length) return;
+        etat.liste = liste; etat.slug = sl; etat.contexte = e.titre || sl;
+        jouer(0, true);
+      });
+    });
+    majBar();
   };
 
   window.renderMusique = function(slug){
@@ -3677,7 +3753,7 @@ document.addEventListener('click',function(ev){
     h += '</div>';
     document.getElementById('app').innerHTML = h;
     window.scrollTo(0,0);
-    etat.liste = liste; etat.idx = -1; etat.chaine = false;
+    etat.liste = liste; etat.idx = -1; etat.chaine = false; etat.slug = slug; etat.contexte = e.titre || slug;
     majBar(); majLignes();
     var all = document.getElementById('mmusAll');
     if(all) all.addEventListener('click', function(){ jouer(0, true); });

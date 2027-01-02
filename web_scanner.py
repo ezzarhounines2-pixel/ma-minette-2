@@ -38,7 +38,7 @@ from datetime import datetime, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
-PAYS_SCOPE = {'TR', 'KR', 'TH', 'TW', 'JP', 'CN'}
+PAYS_SCOPE = {'TR'}  # 02/01 proprio : Ma Minette = séries TURQUES uniquement (fini les animés/K-dramas auto-ajoutés)
 EXCL_KW = ('fragman', 'özet', 'tanıtım', 'trailer', 'teaser', 'highlights', 'sahnesi',
            'tüm bölümler', 'saatte', 'bölüm fragman', 'episode.*trailer')
 HUES = [[244, 114, 182], [56, 189, 248], [167, 139, 250], [251, 191, 36],
@@ -117,7 +117,7 @@ def src_tvmaze_schedules():
     """Séries en diffusion (épisode hier/aujourd'hui/demain) sur TVMaze."""
     out = []
     today = datetime.now().date()
-    for pays in ('TR', 'KR', 'TH', 'TW'):
+    for pays in ('TR',):
         for delta in (-1, 0, 1):
             d = (today + timedelta(days=delta)).isoformat()
             try:

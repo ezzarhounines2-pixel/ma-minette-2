@@ -1381,7 +1381,7 @@ def _fusionne_series(frais_json, ancien_json):
             _total = len(eps_reels)
             _embed = sum(1 for e in eps_reels if e.get('mode') == 'embed')
             _ext = sorted(e.get('n') for e in eps_reels if isinstance(e.get('n'), int) and e.get('mode') != 'embed')
-            _motif = re.compile(r"⚠️ Série incomplète pour le moment : \d+ épisode\(s\) sur \d+ diffusés sont disponibles dans le lecteur intégré ; épisode\(s\) manquant\(s\) : [\d,\s]+(?:…)?\. Les nouveaux épisodes officiels seront ajoutés au fur et à mesure\.\s*")
+            _motif = re.compile(r"⚠️ Série incomplète pour le moment : \d+ épisode\(s\) sur \d+ diffusés sont disponibles dans le lecteur intégré ; épisode\(s\) manquant\(s\) : [\d,\s]+(?:…)?\. Les (?:nouveaux épisodes officiels|épisodes officiels manquants) seront ajoutés au fur et à mesure\.\s*")
             if not _ext:
                 _note2 = _motif.sub('', _note).strip()
                 if _note2:

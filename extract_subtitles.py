@@ -291,21 +291,23 @@ def traduis_cues(cues_tr, budget):
         n += len(x) + 1
     if lot:
         lots.append(lot)
+    def _un_lot(lot):
+        # Un lot = une requete de traduction (decoupage @@@ reverifie).
+        if len(lot) == 1:
+            return {lot[0]: _traduire_lot(lot[0])}
+        res = _traduire_lot('@@@'.join(lot))
+        parties = res.split('@@@')
+        if len(parties) != len(lot):
+            return {x: _traduire_lot(x) for x in lot}
+        return {x: p.strip() for x, p in zip(lot, parties)}
     trad = {}
     try:
-        for lot in lots:
-            if len(lot) == 1:
-                trad[lot[0]] = _traduire_lot(lot[0])
-            else:
-                res = _traduire_lot('@@@'.join(lot))
-                parties = res.split('@@@')
-                if len(parties) != len(lot):
-                    for x in lot:
-                        trad[x] = _traduire_lot(x)
-                else:
-                    for x, p in zip(lot, parties):
-                        trad[x] = p.strip()
-            time.sleep(0.3)
+        # Lots traduits en parallele (6 requetes a la fois) : x4-x6 plus vite,
+        # meme garde-fou quota (le moindre echec annule l'episode entier).
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for res in ex.map(_un_lot, lots):
+                trad.update(res)
     except Exception:
         return None, 0
     return [[c[0], c[1], trad.get(c[2], c[2])] for c in cues_tr], total_chars
@@ -427,7 +429,7 @@ def main():
     # Analyse des arguments : la valeur de --limit n'est PAS un nom de série
     # (bug historique : "--limit 40" filtrait sur la série "40" -> rien traité).
     args = sys.argv[1:]
-    wanted, force, limit, max_chars, max_whisper, whisper_modele = [], False, None, 250000, 2, 'small'
+    wanted, force, limit, max_chars, max_whisper, whisper_modele = [], False, None, 1200000, 2, 'small'
     i = 0
     while i < len(args):
         tok = args[i]
@@ -610,7 +612,7 @@ def main():
                 vus[cle] = {'date': aujourdhui.isoformat(), 'resultat': 'ok' if origine == 'fr-directe' else 'ok_tr'}
                 ok += 1
                 print(f"[{total}] {sid} ép{n_str} {vid} -> {len(cues)} sous-titres FR + .srt : {out_path}", flush=True)
-                time.sleep(6.0)
+                time.sleep(2.0)
             except Exception as e:
                 err += 1
                 vus[cle] = {'date': aujourdhui.isoformat(), 'resultat': 'erreur'}
