@@ -9,13 +9,7 @@
 name: Ma Minette — fabrication sous-titres audio
 
 on:
-  schedule:
-    # Deux fois par jour (03:17 et 15:17 UTC) : les nouveaux épisodes
-    # passent en premier dans la file. Si GitHub signale un dépassement
-    # de minutes gratuites, espacer cette ligne (ex. une fois par jour).
-    - cron: '17 3,15 * * *'
-  workflow_dispatch:
-
+  workflow_dispatch:  # NEUTRALISE le 02/01 : plus aucun declenchement/push automatique en parallele du passage principal (conflits de commits). Lancement manuel conserve.
 permissions:
   contents: write
 
