@@ -337,9 +337,20 @@ def _whisper_cues(vid, modele):
                 return []
         fd, tmp = tempfile.mkstemp(suffix='.audio')
         os.close(fd)
-        opts = {'quiet': True, 'no_warnings': True, 'format': 'bestaudio/best', 'outtmpl': tmp, 'noplaylist': True}
-        with YoutubeDL(opts) as ydl:
-            ydl.download([f'https://www.youtube.com/watch?v={vid}'])
+        opts = {'quiet': True, 'no_warnings': True, 'format': 'bestaudio/best', 'outtmpl': tmp, 'noplaylist': True, 'socket_timeout': 20}
+        _dl_ok = False
+        for _extra_w in ({'impersonate': 'chrome'}, {}):
+            _opts_w = dict(opts)
+            _opts_w.update(_extra_w)
+            try:
+                with YoutubeDL(_opts_w) as ydl:
+                    ydl.download([f'https://www.youtube.com/watch?v={vid}'])
+                _dl_ok = True
+                break
+            except Exception:
+                continue
+        if not _dl_ok:
+            return []
         brut = _sp.run([ff, '-v', 'error', '-i', tmp, '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True, timeout=900).stdout
         if not brut:
             return []
@@ -567,7 +578,7 @@ def main():
     if ordered:
         print("Sous-titres — priorité nouveautés d'abord : " + ", ".join(f"{c[0]}#{c[1]}" for c in nouveautes[:15]), flush=True)
         print(f"Sous-titres — {len(nouveautes)} nouveautés en tête, puis {len(directs)} directs FR confirmés, puis {len(trs)} anciens épisodes. Budget traduction du passage : {max_chars} caractères.", flush=True)
-    opts = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'noplaylist': True}
+    opts = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'noplaylist': True, 'socket_timeout': 20, 'extractor_retries': 1}
     total = ok = no_track = err = 0
     bot_errs = 0
     budget = max_chars
@@ -580,17 +591,24 @@ def main():
                 break
             total += 1
             try:
-                try:
-                    info = ydl.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
-                except Exception as _e1:
-                    _m1 = str(_e1)
-                    if 'Sign in to confirm' in _m1 or 'not a bot' in _m1 or '429' in _m1:
-                        _opts_alt = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'noplaylist': True,
-                                     'extractor_args': {'youtube': {'player_client': ['android', 'web']}}}
-                        with YoutubeDL(_opts_alt) as _ydl2:
-                            info = _ydl2.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
-                    else:
-                        raise
+                info = None
+                _errs = []
+                _variantes = [
+                    {'impersonate': 'chrome', 'extractor_args': {'youtube': {'player_client': ['web']}}},
+                    {'extractor_args': {'youtube': {'player_client': ['android', 'web']}}},
+                    {},
+                ]
+                for _extra in _variantes:
+                    _opts_v = dict(opts)
+                    _opts_v.update(_extra)
+                    try:
+                        with YoutubeDL(_opts_v) as _ydlv:
+                            info = _ydlv.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
+                        break
+                    except Exception as _ev:
+                        _errs.append(_ev)
+                if info is None:
+                    raise _errs[-1]
                 cues = cues_depuis_formats(info, 'fr') if mode == 'direct' else []
                 origine = 'fr-directe'
                 if not cues:
@@ -616,11 +634,15 @@ def main():
                         continue
                     origine = origine if origine == 'transcription-whisper-traduite' else 'traduction-auto-tr-fr'
                 payload = {'v': 1, 'lang': 'fr', 'source': origine, 'cues': cues}
-                with open(out_path, 'w', encoding='utf-8') as f:
+                _tmp = out_path + '.tmp'
+                with open(_tmp, 'w', encoding='utf-8') as f:
                     json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
+                os.replace(_tmp, out_path)
                 try:
-                    with open(out_path[:-5] + '.srt', 'w', encoding='utf-8') as f:
+                    _tmps = out_path[:-5] + '.srt.tmp'
+                    with open(_tmps, 'w', encoding='utf-8') as f:
                         f.write(cues_vers_srt(cues))
+                    os.replace(_tmps, out_path[:-5] + '.srt')
                 except Exception:
                     pass
                 vus[cle] = {'date': aujourdhui.isoformat(), 'resultat': 'ok' if origine == 'fr-directe' else 'ok_tr'}
