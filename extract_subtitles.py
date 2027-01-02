@@ -423,6 +423,9 @@ def main():
         _until = float(open(_cool, encoding='utf-8').read().strip())
     except Exception:
         _until = 0
+    if _until > time.time() + 2700:
+        print("Ancienne pause anti-robot longue détectée (> 45 min) : raccourcie, reprise immédiate des sous-titres.", flush=True)
+        _until = 0
     if _until > time.time():
         print(f"Pause anti-robot YouTube en cours ({int(_until - time.time())} s restantes) : aucun appel YouTube, reprise plus tard.", flush=True)
         return
@@ -566,6 +569,7 @@ def main():
         print(f"Sous-titres — {len(nouveautes)} nouveautés en tête, puis {len(directs)} directs FR confirmés, puis {len(trs)} anciens épisodes. Budget traduction du passage : {max_chars} caractères.", flush=True)
     opts = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'noplaylist': True}
     total = ok = no_track = err = 0
+    bot_errs = 0
     budget = max_chars
     n_whisper = 0
     with YoutubeDL(opts) as ydl:
@@ -576,7 +580,17 @@ def main():
                 break
             total += 1
             try:
-                info = ydl.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
+                try:
+                    info = ydl.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
+                except Exception as _e1:
+                    _m1 = str(_e1)
+                    if 'Sign in to confirm' in _m1 or 'not a bot' in _m1 or '429' in _m1:
+                        _opts_alt = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'noplaylist': True,
+                                     'extractor_args': {'youtube': {'player_client': ['android', 'web']}}}
+                        with YoutubeDL(_opts_alt) as _ydl2:
+                            info = _ydl2.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
+                    else:
+                        raise
                 cues = cues_depuis_formats(info, 'fr') if mode == 'direct' else []
                 origine = 'fr-directe'
                 if not cues:
@@ -611,6 +625,7 @@ def main():
                     pass
                 vus[cle] = {'date': aujourdhui.isoformat(), 'resultat': 'ok' if origine == 'fr-directe' else 'ok_tr'}
                 ok += 1
+                bot_errs = 0
                 print(f"[{total}] {sid} ép{n_str} {vid} -> {len(cues)} sous-titres FR + .srt : {out_path}", flush=True)
                 time.sleep(2.0)
             except Exception as e:
@@ -619,16 +634,19 @@ def main():
                 msg = str(e)
                 print(f"[{total}] {sid} ép{n_str} {vid} -> ERREUR {type(e).__name__}: {msg[:100]}", flush=True)
                 if 'Sign in to confirm' in msg or 'not a bot' in msg or '429' in msg:
-                    try:
-                        open(os.path.join(DATA, 'youtube-cooldown.txt'), 'w', encoding='utf-8').write(str(int(time.time() + 45 * 60)))
-                    except Exception:
-                        pass
-                    print("YouTube bloque temporairement (anti-robot) : pause propre imposée de 45 min, reprise au prochain passage.", flush=True)
-                    if not wanted and cands:
-                        state['curseur'] = (curseur + total) % len(cands) if cands else 0
-                    state['vus'] = vus
-                    _save_state_extract(state)
-                    return
+                    bot_errs += 1
+                    if bot_errs >= 3:
+                        try:
+                            open(os.path.join(DATA, 'youtube-cooldown.txt'), 'w', encoding='utf-8').write(str(int(time.time() + 45 * 60)))
+                        except Exception:
+                            pass
+                        print("YouTube bloque temporairement (anti-robot, 3 refus consécutifs) : pause propre de 45 min, reprise au passage suivant.", flush=True)
+                        if not wanted and cands:
+                            state['curseur'] = (curseur + total) % len(cands) if cands else 0
+                        state['vus'] = vus
+                        _save_state_extract(state)
+                        return
+                    print(f"Blocage bot probable ({bot_errs}/3) : on tente les vidéos suivantes de ce passage.", flush=True)
     if not wanted and cands:
         state['curseur'] = (curseur + total) % len(cands) if cands else 0
     state['vus'] = vus
