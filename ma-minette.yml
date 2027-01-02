@@ -1,0 +1,186 @@
+name: Ma Minette — mises à jour automatiques
+
+# Passage normal toutes les 30 min (minutes décalées : moins de congestion GitHub),
+# plus un passage quotidien qui lance aussi la vérification des langues FR/SQ (bornée).
+# GitHub lit les cron en UTC : "17,47 * * * *" = toutes les 30 min, heure de Paris
+# décalée d'1 h l'été (cadence horaire inchangée) ; "23 4 * * *" = 05:23 Paris
+# l'hiver / 06:23 l'été (passage de nuit, avant ton café du matin).
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+    - cron: "23 4 * * *"
+  # Bouton « Run workflow » pour tester manuellement dans l'onglet Actions.
+  workflow_dispatch:
+
+# Le robot a le droit d'écrire dans le dépôt (commits automatiques des données et du site).
+permissions:
+  contents: write
+
+# Un seul passage à la fois écrit dans le dépôt (évite les conflits de push).
+# cancel-in-progress: false = jamais d'annulation d'un passage en cours
+# (un robot de données doit finir ce qu'il a commencé, le suivant attend).
+concurrency:
+  group: ma-minette-ecriture
+  cancel-in-progress: false
+
+jobs:
+  mises-a-jour:
+    runs-on: ubuntu-slim
+    timeout-minutes: 35
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installer yt-dlp
+        run: python -m pip install -r requirements.txt
+
+      - name: Priorité sorties (nouveaux épisodes et nouvelles séries d'abord)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python priorite_sorties.py || echo "Priorité sorties en échec — le site continue sans elle ce passage."
+
+      - name: Passage normal (épisodes, résumés TR, découverte, génération du site)
+        env:
+          PYTHONUNBUFFERED: "1"
+          MA_MINETTE_CI: "1"
+        run: python auto_update.py --ci
+
+      - name: Actus Ma Minette (collecteur sources officielles/magazines, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python collecteur_actus.py || echo "Collecteur d'actus en échec — le site continue sans lui ce passage."
+
+      - name: Acteurs Ma Minette (fiches sourcées TVmaze/Wikipédia, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python collecteur_acteurs.py || echo "Collecteur d'acteurs en échec — le site continue sans lui ce passage."
+
+      # v2 : donnees/prochainement.json n'etait ecrit par aucun passage
+      # (collecteur jamais lance) -> les annonces "Bientot" ne se
+      # rafraichissaient plus toutes seules. Passage quotidien borne,
+      # testable a la main via "Run workflow".
+      - name: Prochainement (premieres TVmaze, quotidien borne, non bloquant)
+        if: github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python prochainement_collector.py || echo "Collecteur Prochainement en échec — le site continue sans lui ce passage."
+
+      # v2 : horodatage "vu le" des nouveautes (episodes + annonces).
+      # Alimente le Salam du matin : "depuis ta derniere visite".
+      # Marqueur durable (donnees/robot-vu.json) : un passage en retard
+      # rattrape depuis le marqueur au lieu de sauter une fenetre.
+      - name: Horodatage des nouveautés (Salam récapitulatif, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python horodatage_nouveautes.py || echo "Horodatage en échec — le site continue sans lui ce passage."
+
+      # v3 : brief du jour (module « En bref ») — compose a partir des nouveautes
+      # horodater ci-dessus ; le builder du passage suivant l'embarque dans le site.
+      - name: Brief du jour (nouveautes du jour, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python brief_jour.py || echo "Brief du jour en échec — le site continue sans lui ce passage."
+
+      # v25 : vidéos d'actus (affiche animée + voix de femme qui lit l'article) —
+      # chaque passage fabrique jusqu'à 4 vidéos pour les actus qui n'en ont pas
+      # encore ; le builder les embarque au passage suivant. + image de repli par actu.
+      - name: Vidéos d'actus (voix + affiches animées, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m pip install -q edge-tts pillow imageio-ffmpeg || true
+          python actu_video.py --max 4 || echo "Vidéos d'actus en échec — le site continue sans elles ce passage."
+
+      # v25 : musiques des séries (bandes-son officielles iTunes, aperçu 30 s) —
+      # rotation bornée : 12 séries traitées par passage, jamais traitées d'abord.
+      - name: Musiques des séries (bandes-son officielles, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python musiques_collector.py --max 12 || echo "Musiques en échec — le site continue sans elles ce passage."
+
+      # Module Personnes : versions légères des photos d'acteurs hébergées
+      # sur le site (les originaux TVmaze font ~700 Ko, l'annuaire ramait)
+      - name: Photos légères des personnes (non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python personnes_images.py || echo "Photos personnes en échec — le site continue avec les photos distantes."
+
+      # Phase 1 : compléter les affiches manquantes du catalogue (TVmaze,
+      # correspondance exacte du titre, jamais d'affiche inventée)
+      - name: Affiches des séries (TVmaze, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python affiches_collector.py || echo "Affiches en échec — le site continue sans elles ce passage."
+
+      - name: Vérification disponibilité des liens (lot tournant, non bloquant)
+        run: python verification_liens.py --nb 60 || echo "Vérification des liens en échec — le site continue sans elle ce passage."
+
+      - name: Langues FR/SQ (quotidien seulement, 40 épisodes max)
+        if: github.event.schedule == '23 4 * * *'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python probe_langues.py --limit 40
+
+      - name: Sous-titres FR légers (quotidien seulement, 40 épisodes max)
+        if: github.event.schedule == '23 4 * * *'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python extract_subtitles.py --limit 40
+
+      # Phase 2 (partielle) : génération FINALE après tous les collecteurs,
+      # pour que le site en ligne reflète toutes les données du passage.
+      - name: Chasseur d'infos (la totale sourcée, non bloquant)
+        run: python chasseur_infos.py --max-acteurs 120 --max-series 80 || echo "Chasseur d'infos en échec — le site continue sans lui ce passage."
+      - name: Génération finale du site (après tous les collecteurs, non bloquant)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python build_site_v3.py || echo "Génération finale en échec — le site du passage normal est conservé."
+
+      - name: Préparer le dossier public (ce que Cloudflare Pages publiera)
+        run: |
+          mkdir -p public
+          cp site/index.html site/manifest.webmanifest site/sw.js site/icon-180.png site/icon-192.png site/icon-512.png public/
+          if [ -d site/sous-titres ]; then cp -r site/sous-titres public/; fi
+          if [ -d site/videos ]; then cp -r site/videos public/; fi
+
+      # v2 : horodatage visible du passage (verification d'un coup d'oeil :
+      # si ce fichier ne bouge plus, le robot ne tourne plus).
+      - name: Statut horodaté du passage (public/statut-robot.txt)
+        run: |
+          python3 -c "
+          import json,datetime,pathlib
+          def nb(p):
+              try: return len(json.loads(pathlib.Path(p).read_text()))
+              except Exception: return '?'
+          lignes=['Ma Minette — robot','UTC : '+datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')+'Z','Series au catalogue : '+str(nb('donnees/v3-catalogue.json')),'Annonces Prochainement : '+str(nb('donnees/prochainement.json')),'Actus en base : '+str(nb('donnees/actualites.json'))]
+          pathlib.Path('public').mkdir(exist_ok=True)
+          pathlib.Path('public/statut-robot.txt').write_text('\n'.join(lignes)+'\n')
+          "
+
+      - name: Commettre les changements
+        run: |
+          git config user.name "Ma Minette Auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add donnees site public
+          if git diff --cached --quiet; then
+            echo "Dernier commit : $(git log -1 --format=%cs) — aucun changement à publier."
+            # Battement de coeur si le dernier commit date de plus de 50 jours :
+            # évite la désactivation GitHub des planifications après 60 jours sans activité.
+            if [ "$(git log -1 --format=%ct)" -lt $(( $(date +%s) - 4320000 )) ]; then
+              git commit --allow-empty -m "Battement de coeur automatique"
+            else
+              exit 0
+            fi
+          else
+            git commit -m "Mise à jour automatique Ma Minette ($(date +%Y-%m-%d %H:%M UTC))"
+          fi
+          branch="${GITHUB_REF_NAME:-main}"
+          git pull --rebase origin "$branch" || true
+          git push origin "HEAD:$branch" || { git pull --rebase origin "$branch"; git push origin "HEAD:$branch"; }
