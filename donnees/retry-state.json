@@ -1,23 +1,23 @@
 {
  "aslan-ailem-16": {
   "dernier": "2027-01-02",
-  "tentatives": 91
+  "tentatives": 92
  },
  "aslan-ailem-17": {
   "dernier": "2027-01-02",
-  "tentatives": 91
+  "tentatives": 92
  },
  "aslan-ailem-20": {
   "dernier": "2027-01-02",
-  "tentatives": 91
+  "tentatives": 92
  },
  "aslan-ailem-23": {
   "dernier": "2027-01-02",
-  "tentatives": 91
+  "tentatives": 92
  },
  "aslan-ailem-29": {
   "dernier": "2027-01-02",
-  "tentatives": 91
+  "tentatives": 92
  },
  "sen-cal-kapimi-1": {
   "dernier": "2027-01-02",
@@ -80,16 +80,12 @@
   "tentatives": 4
  },
  "yeralti-21": {
-  "dernier": "2027-01-01",
-  "tentatives": 2
+  "dernier": "2027-01-02",
+  "tentatives": 3
  },
  "yeralti-22": {
-  "dernier": "2027-01-01",
-  "tentatives": 2
- },
- "yeralti-23": {
-  "dernier": "2027-01-01",
-  "tentatives": 2
+  "dernier": "2027-01-02",
+  "tentatives": 3
  },
  "yeralti-3": {
   "dernier": "2027-01-02",

@@ -1,5 +1,7 @@
-Ma Minette — robot
-UTC : 2027-01-02 01:51Z
-Series au catalogue : 200
-Annonces Prochainement : 2
-Actus en base : 38
+Ma Minette — statut robot (regere a chaque passage)
+genere: 2027-01-02T11:40:18.759179+00:00
+series: 99
+films: 0
+episodes: 2637
+fr_label: 175
+fr_fichiers: 4
