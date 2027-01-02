@@ -93,16 +93,36 @@ jobs:
       # vidéo (nouveautés d'abord dans le robot). Le passage quotidien et le
       # lancement manuel élargissent le budget pour rattraper l'arrière-catalogue.
       # Les fichiers créés sont sécurisés par un commit immédiat dans l'étape.
+      - name: Node 22 (serveur de jetons PO anti-blocage)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Sous-titres FR (nouveautés d'abord, à chaque passage)
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          python -m pip install -q faster-whisper imageio-ffmpeg || true
+          python -m pip install -q faster-whisper imageio-ffmpeg bgutil-ytdlp-pot-provider || true
+          # Serveur de jetons PO (Brainicism/bgutil) : YouTube exige un jeton
+          # genere localement pour les IP de data-center (CI). 100% en filet :
+          # chaque commande est protegee, l'extraction continue meme sans lui.
+          git clone -q --depth 1 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /tmp/bgutil-pot || true
+          if [ -d /tmp/bgutil-pot/server ]; then (cd /tmp/bgutil-pot/server && npm install -q --no-audit --no-fund && npx tsc) || true; fi
+          POT_PID=""
+          if [ -f /tmp/bgutil-pot/server/build/main.js ]; then
+            node /tmp/bgutil-pot/server/build/main.js > /tmp/pot-server.log 2>&1 &
+            POT_PID=$!
+            for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do curl -s -o /dev/null --max-time 3 http://127.0.0.1:4416/ping && break || sleep 2; done
+            echo "Serveur PO demarre (pid $POT_PID)."
+          else
+            echo "Serveur PO indisponible ce passage - variantes classiques utilisees."
+          fi
           if [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             timeout -k 30 2400 python extract_subtitles.py --limit 400 --max-chars 6000000 --max-whisper 3 || echo "Sous-titres (gros passage quotidien) en échec ou temps écoulé — le site continue sans eux ce passage."
           else
             timeout -k 30 1500 python extract_subtitles.py --limit 80 --max-chars 1500000 --max-whisper 2 || echo "Sous-titres en échec ou temps écoulé — le site continue sans eux ce passage."
           fi
+          if [ -n "$POT_PID" ]; then kill $POT_PID 2>/dev/null || true; fi
           git config user.name "Ma Minette Auto"
           git config user.email "auto@users.noreply.github.com"
           git add site/sous-titres donnees/sous-titres-extract-state.json 2>/dev/null || true
