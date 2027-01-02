@@ -26,7 +26,7 @@ concurrency:
 jobs:
   mises-a-jour:
     runs-on: ubuntu-slim
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - name: Récupérer le projet
         uses: actions/checkout@v4
@@ -51,6 +51,31 @@ jobs:
           PYTHONUNBUFFERED: "1"
           MA_MINETTE_CI: "1"
         run: python auto_update.py --ci
+
+      # PRIORITÉ ABSOLUE (02/01) : les sous-titres FR partent à CHAQUE passage,
+      # juste après l'ajout des nouveaux épisodes et avant la génération finale :
+      # un épisode qui arrive reçoit son fichier FR dans le même passage que sa
+      # vidéo (nouveautés d'abord dans le robot). Le passage quotidien et le
+      # lancement manuel élargissent le budget pour rattraper l'arrière-catalogue.
+      # Les fichiers créés sont sécurisés par un commit immédiat dans l'étape.
+      - name: Sous-titres FR (nouveautés d'abord, à chaque passage)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m pip install -q faster-whisper imageio-ffmpeg || true
+          if [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python extract_subtitles.py --limit 150 --max-chars 1200000 --max-whisper 2 || echo "Sous-titres (gros passage quotidien) en échec — le site continue sans eux ce passage."
+          else
+            python extract_subtitles.py --limit 25 --max-chars 250000 --max-whisper 1 || echo "Sous-titres en échec — le site continue sans eux ce passage."
+          fi
+          git config user.name "Ma Minette Auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add site/sous-titres donnees/sous-titres-extract-state.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Sous-titres FR ($(date +%Y-%m-%d %H:%M UTC))" || true
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME:-main}" || true
+          fi
 
       - name: Actus Ma Minette (collecteur sources officielles/magazines, non bloquant)
         env:
@@ -128,11 +153,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python probe_langues.py --limit 40
 
-      - name: Sous-titres FR légers (quotidien seulement, 40 épisodes max)
-        if: github.event.schedule == '23 4 * * *'
-        env:
-          PYTHONUNBUFFERED: "1"
-        run: python extract_subtitles.py --limit 40
+      # (Sous-titres FR : déplacés juste après le passage normal — étape dédiée plus haut.)
 
       # Phase 2 (partielle) : génération FINALE après tous les collecteurs,
       # pour que le site en ligne reflète toutes les données du passage.
