@@ -7,13 +7,7 @@
 # déclenchent pas ce workflow : aucune boucle possible.
 name: Déclenchement après dépôt
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - '*.py'
-      - '*.json'
-  workflow_dispatch:
+  workflow_dispatch:  # NEUTRALISE le 02/01 : plus aucun declenchement/push automatique en parallele du passage principal (conflits de commits). Lancement manuel conserve.
 permissions:
   actions: write
   contents: read
