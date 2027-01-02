@@ -339,7 +339,7 @@ def _whisper_cues(vid, modele):
         os.close(fd)
         opts = {'quiet': True, 'no_warnings': True, 'format': 'bestaudio/best', 'outtmpl': tmp, 'noplaylist': True, 'socket_timeout': 20}
         _dl_ok = False
-        for _extra_w in ({'impersonate': 'chrome'}, {}):
+        for _extra_w in ({'impersonate': 'chrome', 'extractor_args': {'youtube': {'fetch_pot': ['always']}}}, {'extractor_args': {'youtube': {'fetch_pot': ['always']}}}):
             _opts_w = dict(opts)
             _opts_w.update(_extra_w)
             try:
@@ -594,9 +594,9 @@ def main():
                 info = None
                 _errs = []
                 _variantes = [
-                    {'impersonate': 'chrome', 'extractor_args': {'youtube': {'player_client': ['web']}}},
-                    {'extractor_args': {'youtube': {'player_client': ['android', 'web']}}},
-                    {},
+                    {'impersonate': 'chrome', 'extractor_args': {'youtube': {'player_client': ['web'], 'fetch_pot': ['always']}}},
+                    {'extractor_args': {'youtube': {'player_client': ['android', 'web'], 'fetch_pot': ['always']}}},
+                    {'extractor_args': {'youtube': {'fetch_pot': ['always']}}},
                 ]
                 for _extra in _variantes:
                     _opts_v = dict(opts)
